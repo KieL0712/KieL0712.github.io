@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bisakah Kurs Rupiah Diramal? | Wisam Ahmada</title>
+<meta name="description" content="Backtest empat model peramalan kurs USD/IDR melawan random walk, dengan uji Diebold-Mariano dan interval GARCH.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bisakah Kurs Rupiah Diramal? | Wisam Ahmada">
+<meta property="og:description" content="Backtest empat model peramalan kurs USD/IDR melawan random walk, dengan uji Diebold-Mariano dan interval GARCH.">
+<meta property="og:url" content="https://kiel0712.github.io/kurs.html">
+<meta name="theme-color" content="#0D1117">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D1117}
+a{color:#FFC53D;text-underline-offset:3px}
+a:hover{color:#FFD873}
+a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3px}
+.pill:hover{border-color:#FFC53D}
+.batang{transition:left .35s ease,width .35s ease}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+<style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
+</head>
+<body>
+<div id="app">
+<div style="background: #0D1117; color: #E9EDF2; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header style="border-bottom: 1px solid #232B36">
+<nav aria-label="Navigasi proyek" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
+<a href="index.html" style="color: #E9EDF2; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Semua proyek</a>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 15px; font-weight: 600">
+<a href="gempa.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Gempa</a>
+<a href="disperkim.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Disperkim</a>
+<a href="kurs.html" aria-current="page" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #FFC53D; color: #0D1117; border: 1px solid #FFC53D">Kurs</a>
+<a href="bsps.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">BSPS</a>
+<a href="sinyal-4g.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Sinyal 4G</a>
+<a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Skripsi</a>
+</div>
+</nav>
+</header>
+
+<main>
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
+<div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Ekonomi, deret waktu</p>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Bisakah kurs Rupiah diramal?</h1>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Empat model peramalan USD/IDR diadu dengan tebakan paling sederhana: kurs besok sama dengan hari ini. Hasilnya dilaporkan apa adanya, termasuk saat model gagal.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
+<a href="https://github.com/KieL0712/Forecasting-Kurs-Rupiah/blob/main/reports/LAPORAN.md" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Baca laporan</a>
+<a href="https://github.com/KieL0712/Forecasting-Kurs-Rupiah" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
+</div>
+</div>
+<dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
+<div><dt style="color: #A6B0BD; font-size: 14px">Perangkat</dt><dd style="margin: 0; font-weight: 600">Python, statsmodels, scikit-learn</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">Data</dt><dd style="margin: 0; font-weight: 600">Kurs harian April 2005 sampai November 2026</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">Uji</dt><dd style="margin: 0; font-weight: 600">Diebold-Mariano, interval score</dd></div>
+</dl>
+</section>
+
+<section aria-label="Angka kunci" style="max-width: 1240px; margin: 0 auto; padding: 8px 24px 24px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #2B3542; border-bottom: 1px solid #2B3542">
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">5.547</p><p style="margin: 0; color: #B7C0CC">data kurs harian</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">750</p><p style="margin: 0; color: #B7C0CC">titik asal ramalan, sekitar 3 tahun uji</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">4 model</p><p style="margin: 0; color: #B7C0CC">melawan random walk</p></div>
+<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">0</p><p style="margin: 0; color: #B7C0CC">model yang menang secara signifikan</p></div>
+</div>
+</section>
+
+<section aria-labelledby="judul-uji" style="max-width: 1240px; margin: 0 auto; padding: 64px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
+<h2 id="judul-uji" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Pilih jarak ramalan</h2>
+<p style="margin: 0; color: #B7C0CC">Batang menunjukkan selisih galat (RMSE) tiap model terhadap random walk. Ke kiri berarti lebih akurat, ke kanan lebih buruk.</p>
+</div>
+<div role="group" aria-label="Jarak ramalan" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
+
+<button type="button" data-on-click="h0" aria-pressed="false" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: transparent; color: #CDD4DD">1 hari</button>
+
+<button type="button" data-on-click="h1" aria-pressed="false" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: transparent; color: #CDD4DD">5 hari</button>
+
+<button type="button" data-on-click="h2" aria-pressed="true" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: #FFC53D; color: #0D1117">20 hari</button>
+
+</div>
+</div>
+
+<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-size: 19px; font-weight: 600; max-width: 70ch">Untuk ramalan 20 hari kerja ke depan, model terbaik (RW + drift) hanya 2,3% lebih akurat dari random walk, dan selisih itu tidak signifikan (p = 0,243).</p>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; gap: 16px; align-items: flex-end; font-size: 14px; color: #A6B0BD">
+<span style="flex: 0 0 190px"></span>
+<span style="flex: 1 1 auto; position: relative; height: 20px"><span style="position: absolute; left: 25%; transform: translateX(-50%); white-space: nowrap">random walk</span></span>
+<span style="flex: 0 0 210px"></span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 12px 0; border-top: 1px solid #232B36">
+<span style="flex: 0 0 190px; font-weight: 600">RW + drift</span>
+<span aria-hidden="true" style="flex: 1 1 260px; position: relative; height: 30px; min-width: 200px">
+<span style="position: absolute; left: 25%; top: -6px; bottom: -6px; width: 2px; background: #E9EDF2"></span>
+<span class="batang" style="position: absolute; top: 3px; height: 24px; border-radius: 6px; left: 19.25%; width: 5.749999999999998%; background: #5B8ED0"></span>
+</span>
+<span style="flex: 0 0 210px; display: flex; flex-direction: column; line-height: 1.3">
+<span style="font-weight: 700">-2,3%</span>
+<span style="font-size: 14px; color: #A6B0BD">tidak signifikan, p = 0,243</span>
+</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 12px 0; border-top: 1px solid #232B36">
+<span style="flex: 0 0 190px; font-weight: 600">ARIMA</span>
+<span aria-hidden="true" style="flex: 1 1 260px; position: relative; height: 30px; min-width: 200px">
+<span style="position: absolute; left: 25%; top: -6px; bottom: -6px; width: 2px; background: #E9EDF2"></span>
+<span class="batang" style="position: absolute; top: 3px; height: 24px; border-radius: 6px; left: 19.25%; width: 5.749999999999998%; background: #5B8ED0"></span>
+</span>
+<span style="flex: 0 0 210px; display: flex; flex-direction: column; line-height: 1.3">
+<span style="font-weight: 700">-2,3%</span>
+<span style="font-size: 14px; color: #A6B0BD">tidak signifikan, p = 0,215</span>
+</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 12px 0; border-top: 1px solid #232B36">
+<span style="flex: 0 0 190px; font-weight: 600">ETS (Holt teredam)</span>
+<span aria-hidden="true" style="flex: 1 1 260px; position: relative; height: 30px; min-width: 200px">
+<span style="position: absolute; left: 25%; top: -6px; bottom: -6px; width: 2px; background: #E9EDF2"></span>
+<span class="batang" style="position: absolute; top: 3px; height: 24px; border-radius: 6px; left: 25%; width: 0.6%; background: #586272"></span>
+</span>
+<span style="flex: 0 0 210px; display: flex; flex-direction: column; line-height: 1.3">
+<span style="font-weight: 700">0,0%</span>
+<span style="font-size: 14px; color: #A6B0BD">tidak signifikan, p = 0,974</span>
+</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 12px 0; border-top: 1px solid #232B36">
+<span style="flex: 0 0 190px; font-weight: 600">Gradient boosting</span>
+<span aria-hidden="true" style="flex: 1 1 260px; position: relative; height: 30px; min-width: 200px">
+<span style="position: absolute; left: 25%; top: -6px; bottom: -6px; width: 2px; background: #E9EDF2"></span>
+<span class="batang" style="position: absolute; top: 3px; height: 24px; border-radius: 6px; left: 25%; width: 69.99999999999999%; background: #DB8048"></span>
+</span>
+<span style="flex: 0 0 210px; display: flex; flex-direction: column; line-height: 1.3">
+<span style="font-weight: 700">+28,0%</span>
+<span style="font-size: 14px; color: #E9EDF2">signifikan lebih buruk, p = 0,002</span>
+</span>
+</div>
+
+</div>
+<p style="margin: 0; font-size: 15px; color: #A6B0BD">Galat rata-rata random walk untuk jarak ini: Rp 258 (RMSE). Uji Diebold-Mariano dengan koreksi Harvey-Leybourne-Newbold dan ragam Newey-West.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Seberapa jujur rentang ramalannya?</h3>
+<p style="margin: 0; color: #B7C0CC; max-width: 66ch">Interval 90% yang baik memuat kurs sebenarnya sekitar 90% dari waktu, tidak lebih sempit atau lebih lebar dari perlu. Garis putih adalah target 90%.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+
+<div style="flex: 1 1 420px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span style="font-weight: 700">RW + GARCH(1,1)-t</span><span style="font-weight: 700; color: #FFC53D"></span></div>
+<div aria-hidden="true" style="position: relative; height: 16px; background: #232B36; border-radius: 8px">
+<span class="batang" style="position: absolute; left: 0; top: 0; bottom: 0; width: 67.00000000000003%; background: #5B8ED0; border-radius: 8px"></span>
+<span style="position: absolute; left: 50%; top: -5px; bottom: -5px; width: 2px; background: #E9EDF2"></span>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; color: #A6B0BD"><span>85%</span><span>target 90%</span><span>95%</span></div>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px 28px">
+<div><dt style="font-size: 14px; color: #A6B0BD">Cakupan</dt><dd style="margin: 0; font-weight: 700">91,7%</dd></div>
+<div><dt style="font-size: 14px; color: #A6B0BD">Lebar rata-rata</dt><dd style="margin: 0; font-weight: 700">Rp 937</dd></div>
+<div><dt style="font-size: 14px; color: #A6B0BD">Interval score</dt><dd style="margin: 0; font-weight: 700">7,16</dd></div>
+</dl>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0; background: #151B23; border: 1px solid #FFC53D; border-radius: 18px; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span style="font-weight: 700">RW + kuantil empiris</span><span style="font-weight: 700; color: #FFC53D">terbaik</span></div>
+<div aria-hidden="true" style="position: relative; height: 16px; background: #232B36; border-radius: 8px">
+<span class="batang" style="position: absolute; left: 0; top: 0; bottom: 0; width: 82.00000000000003%; background: #5B8ED0; border-radius: 8px"></span>
+<span style="position: absolute; left: 50%; top: -5px; bottom: -5px; width: 2px; background: #E9EDF2"></span>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; color: #A6B0BD"><span>85%</span><span>target 90%</span><span>95%</span></div>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px 28px">
+<div><dt style="font-size: 14px; color: #A6B0BD">Cakupan</dt><dd style="margin: 0; font-weight: 700">93,2%</dd></div>
+<div><dt style="font-size: 14px; color: #A6B0BD">Lebar rata-rata</dt><dd style="margin: 0; font-weight: 700">Rp 994</dd></div>
+<div><dt style="font-size: 14px; color: #A6B0BD">Interval score</dt><dd style="margin: 0; font-weight: 700">6,90</dd></div>
+</dl>
+</div>
+
+</div>
+<p style="margin: 0; font-size: 15px; color: #A6B0BD">Interval score menghukum interval yang terlalu lebar dan yang meleset. Makin kecil makin baik.</p>
+</div>
+</section>
+
+<section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Dari pertanyaan ke jawaban</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pertanyaan</h3><p style="margin: 0; color: #CDD4DD">Model peramalan sering dinilai tanpa pembanding sederhana. Apakah ada model yang lebih akurat daripada random walk, tolok ukur yang dalam literatur dikenal sulit dikalahkan untuk kurs?</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pendekatan</h3><p style="margin: 0; color: #CDD4DD">Backtest rolling-origin: jendela latih bergulir sekitar 5 tahun, parameter diestimasi ulang tiap 20 titik asal, ramalan 1, 5, dan 20 hari kerja. Akurasi diuji signifikansinya, bukan hanya dibandingkan angkanya.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Jawaban</h3><p style="margin: 0; color: #CDD4DD">Tidak ada model yang signifikan lebih akurat. Gradient boosting justru signifikan lebih buruk di ketiga jarak ramalan. Yang lebih bisa dipegang adalah rentang ramalannya: cakupan 90,7 sampai 93,2%, dekat dengan target 90%.</p></div>
+</div>
+<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 19px">Batasan</h3>
+<p style="margin: 0; color: #CDD4DD">Kurs USD/IDR di sini adalah kurs silang dari kurs referensi ECB, bukan JISDOR Bank Indonesia. Untuk jarak lebih dari sehari, ramalan dari titik asal yang berdekatan saling tumpang tindih; uji Diebold-Mariano sudah memperhitungkannya.</p>
+</div>
+</div>
+</section>
+
+<section aria-label="Proyek berikutnya" style="border-top: 1px solid #232B36">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box">
+<a href="bsps.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: #E9EDF2; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 26px 28px">
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A6B0BD; font-size: 15px">Proyek berikutnya</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Sentimen Warganet terhadap Program BSPS</span></span>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+</a>
+</div>
+</section>
+</main>
+</div>
+</div>
+<template id="tpl">
+<div style="background: #0D1117; color: #E9EDF2; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header style="border-bottom: 1px solid #232B36">
+<nav aria-label="Navigasi proyek" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
+<a href="index.html" style="color: #E9EDF2; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Semua proyek</a>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 15px; font-weight: 600">
+<a href="gempa.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Gempa</a>
+<a href="disperkim.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Disperkim</a>
+<a href="kurs.html" aria-current="page" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #FFC53D; color: #0D1117; border: 1px solid #FFC53D">Kurs</a>
+<a href="bsps.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">BSPS</a>
+<a href="sinyal-4g.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Sinyal 4G</a>
+<a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Skripsi</a>
+</div>
+</nav>
+</header>
+
+<main>
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
+<div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Ekonomi, deret waktu</p>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Bisakah kurs Rupiah diramal?</h1>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Empat model peramalan USD/IDR diadu dengan tebakan paling sederhana: kurs besok sama dengan hari ini. Hasilnya dilaporkan apa adanya, termasuk saat model gagal.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
+<a href="https://github.com/KieL0712/Forecasting-Kurs-Rupiah/blob/main/reports/LAPORAN.md" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Baca laporan</a>
+<a href="https://github.com/KieL0712/Forecasting-Kurs-Rupiah" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
+</div>
+</div>
+<dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
+<div><dt style="color: #A6B0BD; font-size: 14px">Perangkat</dt><dd style="margin: 0; font-weight: 600">Python, statsmodels, scikit-learn</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">Data</dt><dd style="margin: 0; font-weight: 600">Kurs harian April 2005 sampai November 2026</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">Uji</dt><dd style="margin: 0; font-weight: 600">Diebold-Mariano, interval score</dd></div>
+</dl>
+</section>
+
+<section aria-label="Angka kunci" style="max-width: 1240px; margin: 0 auto; padding: 8px 24px 24px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #2B3542; border-bottom: 1px solid #2B3542">
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">5.547</p><p style="margin: 0; color: #B7C0CC">data kurs harian</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">750</p><p style="margin: 0; color: #B7C0CC">titik asal ramalan, sekitar 3 tahun uji</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">4 model</p><p style="margin: 0; color: #B7C0CC">melawan random walk</p></div>
+<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">0</p><p style="margin: 0; color: #B7C0CC">model yang menang secara signifikan</p></div>
+</div>
+</section>
+
+<section aria-labelledby="judul-uji" style="max-width: 1240px; margin: 0 auto; padding: 64px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
+<h2 id="judul-uji" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Pilih jarak ramalan</h2>
+<p style="margin: 0; color: #B7C0CC">Batang menunjukkan selisih galat (RMSE) tiap model terhadap random walk. Ke kiri berarti lebih akurat, ke kanan lebih buruk.</p>
+</div>
+<div role="group" aria-label="Jarak ramalan" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
+<sc-for list="{{ horizon }}" as="h" hint-placeholder-count="3">
+<button type="button" onClick="{{ h.pick }}" aria-pressed="{{ h.on }}" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: {{ h.bg }}; color: {{ h.fg }}">{{ h.label }}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-size: 19px; font-weight: 600; max-width: 70ch">{{ kesimpulan }}</p>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; gap: 16px; align-items: flex-end; font-size: 14px; color: #A6B0BD">
+<span style="flex: 0 0 190px"></span>
+<span style="flex: 1 1 auto; position: relative; height: 20px"><span style="position: absolute; left: 25%; transform: translateX(-50%); white-space: nowrap">random walk</span></span>
+<span style="flex: 0 0 210px"></span>
+</div>
+<sc-for list="{{ baris }}" as="r" hint-placeholder-count="4">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 12px 0; border-top: 1px solid #232B36">
+<span style="flex: 0 0 190px; font-weight: 600">{{ r.model }}</span>
+<span aria-hidden="true" style="flex: 1 1 260px; position: relative; height: 30px; min-width: 200px">
+<span style="position: absolute; left: 25%; top: -6px; bottom: -6px; width: 2px; background: #E9EDF2"></span>
+<span class="batang" style="position: absolute; top: 3px; height: 24px; border-radius: 6px; left: {{ r.kiri }}%; width: {{ r.lebar }}%; background: {{ r.warna }}"></span>
+</span>
+<span style="flex: 0 0 210px; display: flex; flex-direction: column; line-height: 1.3">
+<span style="font-weight: 700">{{ r.selisih }}</span>
+<span style="font-size: 14px; color: {{ r.warnaKet }}">{{ r.ket }}</span>
+</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 15px; color: #A6B0BD">Galat rata-rata random walk untuk jarak ini: Rp {{ rmseRW }} (RMSE). Uji Diebold-Mariano dengan koreksi Harvey-Leybourne-Newbold dan ragam Newey-West.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Seberapa jujur rentang ramalannya?</h3>
+<p style="margin: 0; color: #B7C0CC; max-width: 66ch">Interval 90% yang baik memuat kurs sebenarnya sekitar 90% dari waktu, tidak lebih sempit atau lebih lebar dari perlu. Garis putih adalah target 90%.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<sc-for list="{{ interval }}" as="v" hint-placeholder-count="2">
+<div style="flex: 1 1 420px; min-width: 0; background: #151B23; border: 1px solid {{ v.bd }}; border-radius: 18px; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span style="font-weight: 700">{{ v.nama }}</span><span style="font-weight: 700; color: #FFC53D">{{ v.label }}</span></div>
+<div aria-hidden="true" style="position: relative; height: 16px; background: #232B36; border-radius: 8px">
+<span class="batang" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ v.posisi }}%; background: #5B8ED0; border-radius: 8px"></span>
+<span style="position: absolute; left: 50%; top: -5px; bottom: -5px; width: 2px; background: #E9EDF2"></span>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; color: #A6B0BD"><span>85%</span><span>target 90%</span><span>95%</span></div>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px 28px">
+<div><dt style="font-size: 14px; color: #A6B0BD">Cakupan</dt><dd style="margin: 0; font-weight: 700">{{ v.cakupan }}</dd></div>
+<div><dt style="font-size: 14px; color: #A6B0BD">Lebar rata-rata</dt><dd style="margin: 0; font-weight: 700">Rp {{ v.lebar }}</dd></div>
+<div><dt style="font-size: 14px; color: #A6B0BD">Interval score</dt><dd style="margin: 0; font-weight: 700">{{ v.skor }}</dd></div>
+</dl>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 15px; color: #A6B0BD">Interval score menghukum interval yang terlalu lebar dan yang meleset. Makin kecil makin baik.</p>
+</div>
+</section>
+
+<section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Dari pertanyaan ke jawaban</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pertanyaan</h3><p style="margin: 0; color: #CDD4DD">Model peramalan sering dinilai tanpa pembanding sederhana. Apakah ada model yang lebih akurat daripada random walk, tolok ukur yang dalam literatur dikenal sulit dikalahkan untuk kurs?</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pendekatan</h3><p style="margin: 0; color: #CDD4DD">Backtest rolling-origin: jendela latih bergulir sekitar 5 tahun, parameter diestimasi ulang tiap 20 titik asal, ramalan 1, 5, dan 20 hari kerja. Akurasi diuji signifikansinya, bukan hanya dibandingkan angkanya.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Jawaban</h3><p style="margin: 0; color: #CDD4DD">Tidak ada model yang signifikan lebih akurat. Gradient boosting justru signifikan lebih buruk di ketiga jarak ramalan. Yang lebih bisa dipegang adalah rentang ramalannya: cakupan 90,7 sampai 93,2%, dekat dengan target 90%.</p></div>
+</div>
+<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 19px">Batasan</h3>
+<p style="margin: 0; color: #CDD4DD">Kurs USD/IDR di sini adalah kurs silang dari kurs referensi ECB, bukan JISDOR Bank Indonesia. Untuk jarak lebih dari sehari, ramalan dari titik asal yang berdekatan saling tumpang tindih; uji Diebold-Mariano sudah memperhitungkannya.</p>
+</div>
+</div>
+</section>
+
+<section aria-label="Proyek berikutnya" style="border-top: 1px solid #232B36">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box">
+<a href="bsps.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: #E9EDF2; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 26px 28px">
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A6B0BD; font-size: 15px">Proyek berikutnya</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Sentimen Warganet terhadap Program BSPS</span></span>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+</a>
+</div>
+</section>
+</main>
+</div>
+</template>
+<script src="assets/morphdom.min.js"></script>
+<script src="assets/dc.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { h: 20 };
+  }
+  renderVals() {
+    const self = this;
+    const koma = function (x, d) { return x.toFixed(d).replace('.', ','); };
+    const data = {
+      1: { rw: 62, model: [['RW + drift', 0.999, 0.419], ['ARIMA', 0.997, 0.476], ['ETS (Holt teredam)', 0.998, 0.633], ['Gradient boosting', 1.084, 0.0004]],
+           iv: [['RW + GARCH(1,1)-t', 90.7, 203, 1.68], ['RW + kuantil empiris', 92.3, 220, 1.69]] },
+      5: { rw: 130, model: [['RW + drift', 0.995, 0.276], ['ARIMA', 1.002, 0.847], ['ETS (Holt teredam)', 1.006, 0.433], ['Gradient boosting', 1.112, 0.001]],
+           iv: [['RW + GARCH(1,1)-t', 91.1, 458, 3.58], ['RW + kuantil empiris', 92.4, 455, 3.44]] },
+      20: { rw: 258, model: [['RW + drift', 0.977, 0.243], ['ARIMA', 0.977, 0.215], ['ETS (Holt teredam)', 1.000, 0.974], ['Gradient boosting', 1.280, 0.002]],
+           iv: [['RW + GARCH(1,1)-t', 91.7, 937, 7.16], ['RW + kuantil empiris', 93.2, 994, 6.90]] }
+    };
+    const h = this.state.h;
+    const d = data[h];
+    const horizon = [[1, '1 hari'], [5, '5 hari'], [20, '20 hari']].map(function (x) {
+      const on = x[0] === h;
+      return { label: x[1], on: on, bg: on ? '#FFC53D' : 'transparent', fg: on ? '#0D1117' : '#CDD4DD', pick: function () { self.setState({ h: x[0] }); } };
+    });
+    const devs = d.model.map(function (m) { return (m[1] - 1) * 100; });
+    const maksPos = Math.max.apply(null, devs);
+    const skala = 70 / maksPos;
+    const pTeks = function (p) { return p < 0.001 ? 'p < 0,001' : 'p = ' + koma(p, 3); };
+    const baris = d.model.map(function (m, i) {
+      const v = Math.round(devs[i] * 10) / 10;
+      const w = Math.max(Math.abs(v) * skala, 0.6);
+      const sig = m[2] < 0.05;
+      return {
+        model: m[0],
+        kiri: v < 0 ? 25 - w : 25,
+        lebar: w,
+        warna: v < 0 ? '#5B8ED0' : (v > 0 ? '#DB8048' : '#586272'),
+        selisih: (v > 0 ? '+' : '') + koma(v, 1) + '%',
+        ket: (sig ? (v > 0 ? 'signifikan lebih buruk, ' : 'signifikan lebih baik, ') : 'tidak signifikan, ') + pTeks(m[2]),
+        warnaKet: sig ? '#E9EDF2' : '#A6B0BD'
+      };
+    });
+    let terbaik = 0;
+    d.model.forEach(function (m, i) { if (m[1] < d.model[terbaik][1]) terbaik = i; });
+    const mb = d.model[terbaik];
+    const jarak = h === 1 ? 'besok' : h + ' hari kerja ke depan';
+    const kesimpulan = mb[1] < 1
+      ? 'Untuk ramalan ' + jarak + ', model terbaik (' + mb[0] + ') hanya ' + koma((1 - mb[1]) * 100, 1) + '% lebih akurat dari random walk, dan selisih itu tidak signifikan (' + pTeks(mb[2]) + ').'
+      : 'Untuk ramalan ' + jarak + ', tidak ada model yang lebih akurat dari random walk.';
+    const skorMin = Math.min(d.iv[0][3], d.iv[1][3]);
+    const interval = d.iv.map(function (v) {
+      const best = v[3] === skorMin;
+      return { nama: v[0], label: best ? 'terbaik' : '', bd: best ? '#FFC53D' : '#2B3542', posisi: Math.max(0, Math.min(100, (v[1] - 85) / 10 * 100)), cakupan: koma(v[1], 1) + '%', lebar: v[2].toLocaleString('id-ID'), skor: koma(v[3], 2) };
+    });
+    return { horizon: horizon, baris: baris, kesimpulan: kesimpulan, rmseRW: d.rw, interval: interval };
+  }
+}
+window.Component = Component;
+</script>
+</body>
+</html>

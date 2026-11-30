@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kesenjangan Sinyal 4G di 81 Ribu Desa | Wisam Ahmada</title>
+<meta name="description" content="Analisis cakupan 4G di 81.826 desa untuk GEMASTIK XVIII: rata-rata tinggi menyembunyikan wilayah luas yang belum terjangkau.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kesenjangan Sinyal 4G di 81 Ribu Desa | Wisam Ahmada">
+<meta property="og:description" content="Analisis cakupan 4G di 81.826 desa untuk GEMASTIK XVIII: rata-rata tinggi menyembunyikan wilayah luas yang belum terjangkau.">
+<meta property="og:url" content="https://kiel0712.github.io/sinyal-4g.html">
+<meta name="theme-color" content="#0D1117">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D1117}
+a{color:#FFC53D;text-underline-offset:3px}
+a:hover{color:#FFD873}
+a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3px}
+.pill:hover{border-color:#FFC53D}
+.isi{transition:width .4s ease}
+.prov:hover{border-color:#FFC53D}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+<style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
+</head>
+<body>
+<div id="app">
+<div style="background: #0D1117; color: #E9EDF2; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header style="border-bottom: 1px solid #232B36">
+<nav aria-label="Navigasi proyek" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
+<a href="index.html" style="color: #E9EDF2; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Semua proyek</a>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 15px; font-weight: 600">
+<a href="gempa.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Gempa</a>
+<a href="disperkim.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Disperkim</a>
+<a href="kurs.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Kurs</a>
+<a href="bsps.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">BSPS</a>
+<a href="sinyal-4g.html" aria-current="page" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #FFC53D; color: #0D1117; border: 1px solid #FFC53D">Sinyal 4G</a>
+<a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Skripsi</a>
+</div>
+</nav>
+</header>
+
+<main>
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
+<div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Infrastruktur digital, GEMASTIK XVIII</p>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Rata-rata 90,7% terjangkau 4G. Kenyataannya, hampir separuh wilayah belum.</h1>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Analisis cakupan sinyal 4G di 81.826 desa untuk babak 2 GEMASTIK XVIII, divisi Penambangan Data, dan skor prioritas yang menunjukkan desa mana paling butuh menara.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
+<a href="https://github.com/KieL0712/GEMASTIK-XVIII-Pemerataan-4G" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
+</div>
+</div>
+<dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
+<div><dt style="color: #A6B0BD; font-size: 14px">Perangkat</dt><dd style="margin: 0; font-weight: 600">Python, pandas, scikit-learn</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">Cakupan data</dt><dd style="margin: 0; font-weight: 600">515 kabupaten/kota, 34 provinsi</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">Peran di tim</dt><dd style="margin: 0; font-weight: 600">Menulis kode dan menyusun algoritma analisis</dd></div>
+</dl>
+</section>
+
+<section aria-labelledby="judul-cara" style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
+<h2 id="judul-cara" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Satu data, dua cara menghitung</h2>
+<p style="margin: 0; color: #B7C0CC">Ganti cara menghitung dan lihat angkanya berubah.</p>
+</div>
+<div role="group" aria-label="Cara menghitung" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
+
+<button type="button" data-on-click="h0" aria-pressed="false" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: transparent; color: #CDD4DD">Rata-rata per desa</button>
+
+<button type="button" data-on-click="h1" aria-pressed="true" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: #FFC53D; color: #0D1117">Menurut luas wilayah</button>
+
+</div>
+</div>
+<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(64px, 9vw, 112px); line-height: 0.95; font-weight: 800; letter-spacing: -0.04em">55,3%</span>
+<span style="font-size: 20px; color: #CDD4DD; max-width: 28ch">luas wilayah desa yang terjangkau 4G</span>
+</div>
+<div aria-hidden="true" style="display: flex; height: 22px; border-radius: 8px; overflow: hidden; gap: 2px">
+<span class="isi" style="display: block; width: 55.3%; background: #5B8ED0"></span>
+<span class="isi" style="display: block; flex: 1 1 auto; background: #DB8048"></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; color: #CDD4DD">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #5B8ED0"></span>terjangkau 4G</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #DB8048"></span>belum terjangkau</span>
+</div>
+<p style="margin: 0; color: #CDD4DD; max-width: 72ch">Ditimbang dengan luas, sekitar 800 ribu dari 1,79 juta km² wilayah desa (45%) belum terjangkau. Desa yang belum terjangkau umumnya sangat luas.</p>
+</div>
+</section>
+
+<section aria-labelledby="judul-prov" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
+<h2 id="judul-prov" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Jelajahi per provinsi</h2>
+<p style="margin: 0; color: #B7C0CC">Urutkan, lalu klik sebuah provinsi. Perhatikan provinsi yang rata-rata desanya tinggi tetapi wilayahnya masih banyak yang kosong.</p>
+</div>
+<div role="group" aria-label="Urutkan" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
+
+<button type="button" data-on-click="h2" aria-pressed="true" style="font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 16px; min-height: 44px; background: #FFC53D; color: #0D1117">Luas tanpa 4G</button>
+
+<button type="button" data-on-click="h3" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 16px; min-height: 44px; background: transparent; color: #CDD4DD">Persen wilayah</button>
+
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+
+<button type="button" class="prov" data-on-click="h4" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Papua</span>
+<span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 100%; background: #5B8ED0; border-radius: 6px"></span></span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">211 ribu km²</span>
+</button>
+
+<button type="button" class="prov" data-on-click="h5" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Kalimantan Tengah</span>
+<span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 33.897479547926416%; background: #5B8ED0; border-radius: 6px"></span></span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">72 ribu km²</span>
+</button>
+
+<button type="button" class="prov" data-on-click="h6" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Kalimantan Timur</span>
+<span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 32.631578947368425%; background: #5B8ED0; border-radius: 6px"></span></span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">69 ribu km²</span>
+</button>
+
+<button type="button" class="prov" data-on-click="h7" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Kalimantan Barat</span>
+<span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 31.947794013335223%; background: #5B8ED0; border-radius: 6px"></span></span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">68 ribu km²</span>
+</button>
+
+<button type="button" class="prov" data-on-click="h8" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Papua Barat</span>
+<span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 29.8226698822528%; background: #5B8ED0; border-radius: 6px"></span></span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">63 ribu km²</span>
+</button>
+
+<button type="button" class="prov" data-on-click="h9" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Kalimantan Utara</span>
+<span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 16.615122712441483%; background: #5B8ED0; border-radius: 6px"></span></span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">35 ribu km²</span>
+</button>
+
+<button type="button" class="prov" data-on-click="h10" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Sulawesi Tengah</span>
+<span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 15.715704355227691%; background: #5B8ED0; border-radius: 6px"></span></span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">33 ribu km²</span>
+</button>
+
+<button type="button" class="prov" data-on-click="h11" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Maluku</span>
+<span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 13.435002600841727%; background: #5B8ED0; border-radius: 6px"></span></span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">28 ribu km²</span>
+</button>
+
+<button type="button" class="prov" data-on-click="h12" aria-pressed="true" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #FFC53D; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Aceh</span>
+<span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 13.11533550858278%; background: #FFC53D; border-radius: 6px"></span></span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">28 ribu km²</span>
+</button>
+
+<button type="button" class="prov" data-on-click="h13" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Riau</span>
+<span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 11.540171182673665%; background: #5B8ED0; border-radius: 6px"></span></span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">24 ribu km²</span>
+</button>
+
+<button type="button" data-on-click="h14" aria-pressed="false" style="font: inherit; font-weight: 700; cursor: pointer; align-self: flex-start; margin-top: 6px; background: transparent; color: #E9EDF2; border: 1px solid #3A4554; border-radius: 12px; padding: 10px 18px; min-height: 44px">Tampilkan semua 34 provinsi</button>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; color: #A6B0BD; font-size: 15px">Provinsi terpilih</p>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Aceh</h3>
+<p style="margin: 0; color: #CDD4DD">Rata-rata desanya 94,0% terjangkau, tetapi 49,4% wilayahnya belum. Rata-rata per desa menutupi kesenjangan ini.</p>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Jumlah desa</dt><dd style="margin: 0; font-weight: 700">6.497</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Rata-rata cakupan per desa</dt><dd style="margin: 0; font-weight: 700">94,0%</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Luas wilayah desa</dt><dd style="margin: 0; font-weight: 700">56.093 km²</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #CDD4DD">Belum terjangkau</dt><dd style="margin: 0; font-weight: 700">27.735 km² (49,4%)</dd></div>
+</dl>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="judul-desa" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
+<h2 id="judul-desa" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Skor prioritas per desa</h2>
+<p style="margin: 0; color: #B7C0CC">Skor = (1 − cakupan 4G) × luas desa, yaitu luas wilayah desa yang belum terjangkau. Sepuluh teratas ada di Papua Barat, Papua, dan Kalimantan.</p>
+</div>
+<img src="assets/img/sinyal4g.webp" alt="Grafik batang sepuluh desa dengan wilayah tanpa sinyal 4G terluas, dipimpin Malakuli di Fak Fak dengan 4.051 km persegi" style="width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid #2B3542">
+</section>
+
+<section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Yang saya pelajari</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Rata-rata bisa menipu</h3><p style="margin: 0; color: #CDD4DD">Desa yang belum terjangkau umumnya sangat luas. Rata-rata per desa menghitung desa kecil di Jawa dan desa seluas ribuan km² di Papua dengan bobot yang sama.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Akurasi 95% belum tentu bermakna</h3><p style="margin: 0; color: #CDD4DD">Model klasifikasi mencapai akurasi sekitar 95%, tetapi fiturnya memuat cakupan sinyal baik yang berkorelasi 0,87 dengan sumber label. Angka itu lebih mencerminkan kedekatan fitur dengan label daripada kemampuan memprediksi.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Skor perlu bobot penduduk</h3><p style="margin: 0; color: #CDD4DD">Skor prioritas hanya memakai luas, sehingga desa luas berpenduduk sedikit ikut terangkat. Bobot jumlah penduduk atau luas permukiman akan membuat urutannya lebih tepat untuk perencanaan.</p></div>
+</div>
+</div>
+</section>
+
+<section aria-label="Proyek berikutnya" style="border-top: 1px solid #232B36">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box">
+<a href="skripsi.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: #E9EDF2; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 26px 28px">
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A6B0BD; font-size: 15px">Proyek berikutnya</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Harga Pangan Saat MBG Berhenti dan Dibuka Lagi</span></span>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+</a>
+</div>
+</section>
+</main>
+</div>
+</div>
+<template id="tpl">
+<div style="background: #0D1117; color: #E9EDF2; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header style="border-bottom: 1px solid #232B36">
+<nav aria-label="Navigasi proyek" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
+<a href="index.html" style="color: #E9EDF2; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Semua proyek</a>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 15px; font-weight: 600">
+<a href="gempa.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Gempa</a>
+<a href="disperkim.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Disperkim</a>
+<a href="kurs.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Kurs</a>
+<a href="bsps.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">BSPS</a>
+<a href="sinyal-4g.html" aria-current="page" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #FFC53D; color: #0D1117; border: 1px solid #FFC53D">Sinyal 4G</a>
+<a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Skripsi</a>
+</div>
+</nav>
+</header>
+
+<main>
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
+<div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Infrastruktur digital, GEMASTIK XVIII</p>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Rata-rata 90,7% terjangkau 4G. Kenyataannya, hampir separuh wilayah belum.</h1>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Analisis cakupan sinyal 4G di 81.826 desa untuk babak 2 GEMASTIK XVIII, divisi Penambangan Data, dan skor prioritas yang menunjukkan desa mana paling butuh menara.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
+<a href="https://github.com/KieL0712/GEMASTIK-XVIII-Pemerataan-4G" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
+</div>
+</div>
+<dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
+<div><dt style="color: #A6B0BD; font-size: 14px">Perangkat</dt><dd style="margin: 0; font-weight: 600">Python, pandas, scikit-learn</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">Cakupan data</dt><dd style="margin: 0; font-weight: 600">515 kabupaten/kota, 34 provinsi</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">Peran di tim</dt><dd style="margin: 0; font-weight: 600">Menulis kode dan menyusun algoritma analisis</dd></div>
+</dl>
+</section>
+
+<section aria-labelledby="judul-cara" style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
+<h2 id="judul-cara" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Satu data, dua cara menghitung</h2>
+<p style="margin: 0; color: #B7C0CC">Ganti cara menghitung dan lihat angkanya berubah.</p>
+</div>
+<div role="group" aria-label="Cara menghitung" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
+<sc-for list="{{ cara }}" as="c" hint-placeholder-count="2">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(64px, 9vw, 112px); line-height: 0.95; font-weight: 800; letter-spacing: -0.04em">{{ m.angka }}</span>
+<span style="font-size: 20px; color: #CDD4DD; max-width: 28ch">{{ m.ket }}</span>
+</div>
+<div aria-hidden="true" style="display: flex; height: 22px; border-radius: 8px; overflow: hidden; gap: 2px">
+<span class="isi" style="display: block; width: {{ m.tercakup }}%; background: #5B8ED0"></span>
+<span class="isi" style="display: block; flex: 1 1 auto; background: #DB8048"></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; color: #CDD4DD">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #5B8ED0"></span>terjangkau 4G</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #DB8048"></span>belum terjangkau</span>
+</div>
+<p style="margin: 0; color: #CDD4DD; max-width: 72ch">{{ m.jelas }}</p>
+</div>
+</section>
+
+<section aria-labelledby="judul-prov" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
+<h2 id="judul-prov" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Jelajahi per provinsi</h2>
+<p style="margin: 0; color: #B7C0CC">Urutkan, lalu klik sebuah provinsi. Perhatikan provinsi yang rata-rata desanya tinggi tetapi wilayahnya masih banyak yang kosong.</p>
+</div>
+<div role="group" aria-label="Urutkan" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
+<sc-for list="{{ urut }}" as="u" hint-placeholder-count="2">
+<button type="button" onClick="{{ u.pick }}" aria-pressed="{{ u.on }}" style="font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 16px; min-height: 44px; background: {{ u.bg }}; color: {{ u.fg }}">{{ u.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ provinsi }}" as="p" hint-placeholder-count="10">
+<button type="button" class="prov" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid {{ p.bd }}; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">{{ p.nama }}</span>
+<span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: {{ p.lebar }}%; background: {{ p.warna }}; border-radius: 6px"></span></span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">{{ p.nilai }}</span>
+</button>
+</sc-for>
+<button type="button" onClick="{{ toggleSemua }}" aria-pressed="{{ semua }}" style="font: inherit; font-weight: 700; cursor: pointer; align-self: flex-start; margin-top: 6px; background: transparent; color: #E9EDF2; border: 1px solid #3A4554; border-radius: 12px; padding: 10px 18px; min-height: 44px">{{ labelSemua }}</button>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; color: #A6B0BD; font-size: 15px">Provinsi terpilih</p>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">{{ d.nama }}</h3>
+<p style="margin: 0; color: #CDD4DD">{{ d.kalimat }}</p>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Jumlah desa</dt><dd style="margin: 0; font-weight: 700">{{ d.desa }}</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Rata-rata cakupan per desa</dt><dd style="margin: 0; font-weight: 700">{{ d.rata }}</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Luas wilayah desa</dt><dd style="margin: 0; font-weight: 700">{{ d.luas }}</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #CDD4DD">Belum terjangkau</dt><dd style="margin: 0; font-weight: 700">{{ d.tanpa }}</dd></div>
+</dl>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="judul-desa" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
+<h2 id="judul-desa" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Skor prioritas per desa</h2>
+<p style="margin: 0; color: #B7C0CC">Skor = (1 − cakupan 4G) × luas desa, yaitu luas wilayah desa yang belum terjangkau. Sepuluh teratas ada di Papua Barat, Papua, dan Kalimantan.</p>
+</div>
+<img src="assets/img/sinyal4g.webp" alt="Grafik batang sepuluh desa dengan wilayah tanpa sinyal 4G terluas, dipimpin Malakuli di Fak Fak dengan 4.051 km persegi" style="width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid #2B3542">
+</section>
+
+<section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Yang saya pelajari</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Rata-rata bisa menipu</h3><p style="margin: 0; color: #CDD4DD">Desa yang belum terjangkau umumnya sangat luas. Rata-rata per desa menghitung desa kecil di Jawa dan desa seluas ribuan km² di Papua dengan bobot yang sama.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Akurasi 95% belum tentu bermakna</h3><p style="margin: 0; color: #CDD4DD">Model klasifikasi mencapai akurasi sekitar 95%, tetapi fiturnya memuat cakupan sinyal baik yang berkorelasi 0,87 dengan sumber label. Angka itu lebih mencerminkan kedekatan fitur dengan label daripada kemampuan memprediksi.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Skor perlu bobot penduduk</h3><p style="margin: 0; color: #CDD4DD">Skor prioritas hanya memakai luas, sehingga desa luas berpenduduk sedikit ikut terangkat. Bobot jumlah penduduk atau luas permukiman akan membuat urutannya lebih tepat untuk perencanaan.</p></div>
+</div>
+</div>
+</section>
+
+<section aria-label="Proyek berikutnya" style="border-top: 1px solid #232B36">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box">
+<a href="skripsi.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: #E9EDF2; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 26px 28px">
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A6B0BD; font-size: 15px">Proyek berikutnya</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Harga Pangan Saat MBG Berhenti dan Dibuka Lagi</span></span>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+</a>
+</div>
+</section>
+</main>
+</div>
+</template>
+<script src="assets/morphdom.min.js"></script>
+<script src="assets/dc.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cara: 'luas', urut: 'luas', semua: false, prov: 'Aceh' };
+  }
+  renderVals() {
+    const self = this;
+    const koma = function (x, d) { return x.toFixed(d).replace('.', ','); };
+    const tombol = function (on) { return { bg: on ? '#FFC53D' : 'transparent', fg: on ? '#0D1117' : '#CDD4DD' }; };
+
+    const metrik = {
+      desa: { angka: '90,7%', tercakup: 90.7, ket: 'rata-rata wilayah desa yang terjangkau 4G', jelas: 'Setiap desa dihitung sama, berapa pun luasnya. Dengan cara ini Indonesia tampak hampir merata terjangkau.' },
+      luas: { angka: '55,3%', tercakup: 55.3, ket: 'luas wilayah desa yang terjangkau 4G', jelas: 'Ditimbang dengan luas, sekitar 800 ribu dari 1,79 juta km² wilayah desa (45%) belum terjangkau. Desa yang belum terjangkau umumnya sangat luas.' }
+    };
+    const cara = [['desa', 'Rata-rata per desa'], ['luas', 'Menurut luas wilayah']].map(function (c) {
+      const on = c[0] === self.state.cara; const t = tombol(on);
+      return { label: c[1], on: on, bg: t.bg, fg: t.fg, pick: function () { self.setState({ cara: c[0] }); } };
+    });
+
+    // [provinsi, desa, rata-rata cakupan per desa %, luas km2, luas tanpa 4G km2, % wilayah tanpa 4G]
+    const P = [
+      ['Papua', 4190, 58.3, 256194, 211470, 82.5], ['Kalimantan Tengah', 1559, 78.7, 145472, 71683, 49.3],
+      ['Kalimantan Timur', 1029, 80.7, 119944, 69006, 57.5], ['Kalimantan Barat', 2122, 81.4, 146318, 67560, 46.2],
+      ['Papua Barat', 1817, 65.6, 96324, 63066, 65.5], ['Kalimantan Utara', 429, 54.8, 47835, 35136, 73.5],
+      ['Sulawesi Tengah', 2017, 75.0, 61393, 33234, 54.1], ['Maluku', 1182, 67.2, 43779, 28411, 64.9],
+      ['Aceh', 6497, 94.0, 56093, 27735, 49.4], ['Riau', 1851, 92.2, 89565, 24404, 27.2],
+      ['Sumatera Selatan', 3239, 95.8, 87086, 19773, 22.7], ['Maluku Utara', 1169, 68.8, 30844, 18297, 59.3],
+      ['Sumatera Barat', 1152, 88.2, 40861, 16761, 41.0], ['Sulawesi Tenggara', 2300, 86.8, 36070, 14609, 40.5],
+      ['Sumatera Utara', 6038, 94.2, 71706, 13476, 18.8], ['Jambi', 1548, 91.0, 47689, 13368, 28.0],
+      ['Sulawesi Selatan', 3039, 95.0, 45668, 12991, 28.4], ['Nusa Tenggara Timur', 3352, 91.3, 47686, 10102, 21.2],
+      ['Kalimantan Selatan', 2002, 97.0, 36514, 7979, 21.9], ['Sulawesi Barat', 648, 83.6, 16443, 7893, 48.0],
+      ['Bengkulu', 1510, 94.4, 19970, 7281, 36.5], ['Gorontalo', 749, 85.8, 12048, 6399, 53.1],
+      ['Nusa Tenggara Barat', 1138, 92.6, 20037, 6392, 31.9], ['Sulawesi Utara', 1821, 91.9, 14478, 4279, 29.6],
+      ['Lampung', 2629, 98.1, 33445, 2925, 8.7], ['Jawa Timur', 8502, 99.3, 48902, 2469, 5.0],
+      ['Kepulauan Riau', 413, 92.9, 8251, 996, 12.1], ['Kepulauan Bangka Belitung', 391, 98.2, 16722, 674, 4.0],
+      ['Jawa Barat', 5957, 99.5, 37584, 638, 1.7], ['Banten', 1556, 99.2, 9472, 609, 6.4],
+      ['Jawa Tengah', 8560, 99.7, 34899, 311, 0.9], ['Bali', 716, 99.1, 5710, 249, 4.4],
+      ['DKI Jakarta', 267, 99.8, 669, 2, 0.2], ['DI Yogyakarta', 438, 100.0, 3224, 0, 0.0]
+    ];
+    const kunci = this.state.urut === 'luas' ? 4 : 5;
+    const urutan = P.slice().sort(function (a, b) { return b[kunci] - a[kunci]; });
+    const maks = urutan[0][kunci];
+    const tampil = this.state.semua ? urutan : urutan.slice(0, 10);
+    const ribu = function (x) { return x >= 1000 ? Math.round(x / 1000).toLocaleString('id-ID') + ' ribu km²' : Math.round(x).toLocaleString('id-ID') + ' km²'; };
+    const provinsi = tampil.map(function (p) {
+      const on = p[0] === self.state.prov;
+      return {
+        nama: p[0], on: on, bd: on ? '#FFC53D' : '#2B3542', warna: on ? '#FFC53D' : '#5B8ED0',
+        lebar: Math.max(0.5, p[kunci] / maks * 100),
+        nilai: kunci === 4 ? ribu(p[4]) : koma(p[5], 1) + '%',
+        pick: function () { self.setState({ prov: p[0] }); }
+      };
+    });
+    const urut = [['luas', 'Luas tanpa 4G'], ['persen', 'Persen wilayah']].map(function (u) {
+      const on = u[0] === self.state.urut; const t = tombol(on);
+      return { label: u[1], on: on, bg: t.bg, fg: t.fg, pick: function () { self.setState({ urut: u[0] }); } };
+    });
+    let x = P.filter(function (p) { return p[0] === self.state.prov; })[0];
+    const selisih = x[5] - (100 - x[2]);
+    let kalimat;
+    if (selisih > 20) kalimat = 'Rata-rata desanya ' + koma(x[2], 1) + '% terjangkau, tetapi ' + koma(x[5], 1) + '% wilayahnya belum. Rata-rata per desa menutupi kesenjangan ini.';
+    else if (x[5] < 5) kalimat = 'Hampir seluruh wilayahnya sudah terjangkau 4G.';
+    else kalimat = koma(x[5], 1) + '% wilayah desanya belum terjangkau 4G, dengan rata-rata cakupan per desa ' + koma(x[2], 1) + '%.';
+    const d = { nama: x[0], kalimat: kalimat, desa: x[1].toLocaleString('id-ID'), rata: koma(x[2], 1) + '%', luas: Math.round(x[3]).toLocaleString('id-ID') + ' km²', tanpa: Math.round(x[4]).toLocaleString('id-ID') + ' km² (' + koma(x[5], 1) + '%)' };
+
+    return {
+      cara: cara, m: metrik[this.state.cara], urut: urut, provinsi: provinsi, d: d,
+      semua: this.state.semua, labelSemua: this.state.semua ? 'Tampilkan 10 teratas' : 'Tampilkan semua 34 provinsi',
+      toggleSemua: function () { self.setState({ semua: !self.state.semua }); }
+    };
+  }
+}
+window.Component = Component;
+</script>
+</body>
+</html>
