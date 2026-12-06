@@ -9,71 +9,72 @@
 <meta property="og:title" content="YouTube Sentiment on Indonesia’s Housing Renovation Program | Wisam Ahmada">
 <meta property="og:description" content="Sentiment analysis of 14,368 YouTube comments about Indonesia’s BSPS housing renovation program, broken down by topic and quarter.">
 <meta property="og:url" content="https://kiel0712.github.io/bsps.html">
-<meta name="theme-color" content="#0D1117">
+<meta name="theme-color" content="#F8F7F1">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0D1117}
-a{color:#FFC53D;text-underline-offset:3px}
-a:hover{color:#FFD873}
-a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3px}
-.pill:hover{border-color:#FFC53D}
+body{margin:0;background:#F8F7F1}
+a{color:#205D48;text-underline-offset:3px}
+a:hover{color:#194D3B}
+a:focus-visible,button:focus-visible{outline:2px solid #205D48;outline-offset:3px}
+.pill:hover{border-color:#205D48}
 .seg{transition:width .35s ease}
 .kolom{transition:height .3s ease,background-color .2s ease}
-.pilihan:hover{border-color:#FFC53D}
+.pilihan:hover{border-color:#205D48}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 
-.language-nav{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #3A4554;border-radius:999px;font:600 14px/1.2 'Plus Jakarta Sans',sans-serif}
-.language-nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:999px;color:#CDD4DD;text-decoration:none;white-space:nowrap}
-.language-nav a[aria-current="true"]{color:#0D1117;background:#FFC53D}
+.language-nav{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #A5B3A8;border-radius:999px;font:600 14px/1.2 'Plus Jakarta Sans',sans-serif}
+.language-nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:999px;color:#374840;text-decoration:none;white-space:nowrap}
+.language-nav a[aria-current="true"]{color:#F8F7F1;background:#205D48}
 .language-nav a:hover{color:#FFF;background:#323C48}
 </style>
 <style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
+<link rel="stylesheet" href="assets/portfolio.css?v=1">
 </head>
-<body>
+<body class="case-page">
 <div id="app">
-<div style="background: #0D1117; color: #E9EDF2; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+<div style="background: #F8F7F1; color: #202F2B; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
 
-<header style="border-bottom: 1px solid #232B36">
-<nav aria-label="Project navigation" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
-<a href="index.html" style="color: #E9EDF2; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0">
+<header style="border-bottom: 1px solid #CCD3C8">
+<nav class="case-nav" aria-label="Project navigation" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
+<a href="index.html" style="color: #202F2B; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>All projects</a>
 <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 15px; font-weight: 600">
-<a href="gempa.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Earthquakes</a>
-<a href="disperkim.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Disperkim</a>
-<a href="kurs.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Exchange rates</a>
-<a href="bsps.html" aria-current="page" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #FFC53D; color: #0D1117; border: 1px solid #FFC53D">BSPS</a>
-<a href="sinyal-4g.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">4G coverage</a>
-<a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Thesis</a>
+<a href="gempa.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">Earthquakes</a>
+<a href="disperkim.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">Disperkim</a>
+<a href="kurs.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">Exchange rates</a>
+<a href="bsps.html" aria-current="page" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #205D48; color: #F8F7F1; border: 1px solid #205D48">BSPS</a>
+<a href="sinyal-4g.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">4G coverage</a>
+<a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">Thesis</a>
 </div>
 <div class="language-nav" role="group" aria-label="Language"><a href="?lang=en" data-language="en" lang="en" hreflang="en" aria-current="true">English</a><a href="?lang=id" data-language="id" lang="id" hreflang="id">Bahasa Indonesia</a></div>
 </nav>
 </header>
 
 <main>
-<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
+<section class="case-intro" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Public opinion · Text analysis</p>
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #505F58">Public opinion · Text analysis</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">What do people criticize about Indonesia’s home renovation program?</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">I analyzed YouTube comments about Bantuan Stimulan Perumahan Swadaya (BSPS), Indonesia’s housing renovation assistance program. I wanted to know which parts people supported, what they complained about, and how that changed over time.</p>
+<p style="margin: 0; font-size: 19px; color: #505F58; max-width: 58ch">I analyzed YouTube comments about Bantuan Stimulan Perumahan Swadaya (BSPS), Indonesia’s housing renovation assistance program. I wanted to know which parts people supported, what they complained about, and how that changed over time.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
-<a href="https://github.com/KieL0712/Analisis-Sentimen-BSPS" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">View code</a>
+<a href="https://github.com/KieL0712/Analisis-Sentimen-BSPS" style="background: #205D48; color: #F8F7F1; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">View code</a>
 </div>
 </div>
 <dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
-<div><dt style="color: #A6B0BD; font-size: 14px">Tools</dt><dd style="margin: 0; font-weight: 600">Python, pandas, InSet sentiment lexicon, transformer model</dd></div>
-<div><dt style="color: #A6B0BD; font-size: 14px">Data</dt><dd style="margin: 0; font-weight: 600">YouTube comments, 2022–2026</dd></div>
-<div><dt style="color: #A6B0BD; font-size: 14px">Research aim</dt><dd style="margin: 0; font-weight: 600">Preparing the study for publication</dd></div>
+<div><dt style="color: #505F58; font-size: 14px">Tools</dt><dd style="margin: 0; font-weight: 600">Python, pandas, InSet sentiment lexicon, transformer model</dd></div>
+<div><dt style="color: #505F58; font-size: 14px">Data</dt><dd style="margin: 0; font-weight: 600">YouTube comments, 2022–2026</dd></div>
+<div><dt style="color: #505F58; font-size: 14px">Research aim</dt><dd style="margin: 0; font-weight: 600">Preparing the study for publication</dd></div>
 </dl>
 </section>
 
 <section aria-label="At a glance" style="max-width: 1240px; margin: 0 auto; padding: 8px 24px 24px; box-sizing: border-box">
-<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #2B3542; border-bottom: 1px solid #2B3542">
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">14,368</p><p style="margin: 0; color: #B7C0CC">comments collected</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">9,480</p><p style="margin: 0; color: #B7C0CC">comments assigned a sentiment label</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">8 topics</p><p style="margin: 0; color: #B7C0CC">tracked across the program</p></div>
-<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">10,896</p><p style="margin: 0; color: #B7C0CC">account names anonymized</p></div>
+<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #C8CFC4; border-bottom: 1px solid #C8CFC4">
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">14,368</p><p style="margin: 0; color: #505F58">comments collected</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">9,480</p><p style="margin: 0; color: #505F58">comments assigned a sentiment label</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">8 topics</p><p style="margin: 0; color: #505F58">tracked across the program</p></div>
+<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">10,896</p><p style="margin: 0; color: #505F58">account names anonymized</p></div>
 </div>
 </section>
 
@@ -81,242 +82,242 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
 <h2 id="judul-sebaran" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Supportive comments were more common. Critical comments drew more likes.</h2>
-<p style="margin: 0; color: #B7C0CC">Count every labeled comment once, or give more weight to comments that received more likes.</p>
+<p style="margin: 0; color: #505F58">Count every labeled comment once, or give more weight to comments that received more likes.</p>
 </div>
-<div role="group" aria-label="Counting method" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
+<div role="group" aria-label="Counting method" style="display: flex; gap: 4px; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 14px; padding: 4px">
 
-<button type="button" data-on-click="h0" aria-pressed="false" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: transparent; color: #CDD4DD">By comment</button>
+<button type="button" data-on-click="h0" aria-pressed="false" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: transparent; color: #374840">By comment</button>
 
-<button type="button" data-on-click="h1" aria-pressed="true" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: #FFC53D; color: #0D1117">Weighted by likes</button>
+<button type="button" data-on-click="h1" aria-pressed="true" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: #205D48; color: #F8F7F1">Weighted by likes</button>
 
 </div>
 </div>
-<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
-<div aria-hidden="true" style="display: flex; height: 44px; border-radius: 10px; overflow: hidden; gap: 2px; background: #151B23">
-<span class="seg" style="display: block; width: 45.8%; background: #5B8ED0"></span>
-<span class="seg" style="display: block; width: 7.6%; background: #586272"></span>
-<span class="seg" style="display: block; width: 46.6%; background: #DB8048"></span>
+<div style="background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<div aria-hidden="true" style="display: flex; height: 44px; border-radius: 10px; overflow: hidden; gap: 2px; background: #F0F1E9">
+<span class="seg" style="display: block; width: 45.8%; background: #3D70AA"></span>
+<span class="seg" style="display: block; width: 7.6%; background: #737D77"></span>
+<span class="seg" style="display: block; width: 46.6%; background: #B45C31"></span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px 48px">
-<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #5B8ED0; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">45.8%</p><p style="margin: 0; color: #B7C0CC">supportive</p></div></div>
-<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #586272; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">7.6%</p><p style="margin: 0; color: #B7C0CC">neutral</p></div></div>
-<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #DB8048; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">46.6%</p><p style="margin: 0; color: #B7C0CC">critical</p></div></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #3D70AA; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">45.8%</p><p style="margin: 0; color: #505F58">supportive</p></div></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #737D77; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">7.6%</p><p style="margin: 0; color: #505F58">neutral</p></div></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #B45C31; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">46.6%</p><p style="margin: 0; color: #505F58">critical</p></div></div>
 </div>
-<p style="margin: 0; color: #CDD4DD">Weighting by likes raises the share of criticism from 31.4% to 46.6%.</p>
+<p style="margin: 0; color: #374840">Weighting by likes raises the share of criticism from 31.4% to 46.6%.</p>
 </div>
 </section>
 
 <section aria-labelledby="judul-aspek" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
 <h2 id="judul-aspek" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Which topics drew criticism?</h2>
-<p style="margin: 0; color: #B7C0CC">Select a topic to see how many comments mentioned it and what share were critical.</p>
+<p style="margin: 0; color: #505F58">Select a topic to see how many comments mentioned it and what share were critical.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
 <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 
-<button type="button" class="pilihan" data-on-click="h2" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
-<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Corruption and integrity</span><span style="color: #A6B0BD; font-size: 15px">88% critical, 17 comments</span></span>
-<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 5.9%; background: #5B8ED0"></span><span style="display: block; width: 5.9%; background: #586272"></span><span style="display: block; width: 88.2%; background: #DB8048"></span></span>
+<button type="button" class="pilihan" data-on-click="h2" aria-pressed="false" style="font: inherit; color: #202F2B; text-align: left; cursor: pointer; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
+<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Corruption and integrity</span><span style="color: #505F58; font-size: 15px">88% critical, 17 comments</span></span>
+<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 5.9%; background: #3D70AA"></span><span style="display: block; width: 5.9%; background: #737D77"></span><span style="display: block; width: 88.2%; background: #B45C31"></span></span>
 </button>
 
-<button type="button" class="pilihan" data-on-click="h3" aria-pressed="true" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #FFC53D; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
-<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Credit, mortgages, and debt</span><span style="color: #A6B0BD; font-size: 15px">82% critical, 407 comments</span></span>
-<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 13.78621378621379%; background: #5B8ED0"></span><span style="display: block; width: 4.195804195804196%; background: #586272"></span><span style="display: block; width: 82.01798201798202%; background: #DB8048"></span></span>
+<button type="button" class="pilihan" data-on-click="h3" aria-pressed="true" style="font: inherit; color: #202F2B; text-align: left; cursor: pointer; background: #F0F1E9; border: 1px solid #205D48; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
+<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Credit, mortgages, and debt</span><span style="color: #505F58; font-size: 15px">82% critical, 407 comments</span></span>
+<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 13.78621378621379%; background: #3D70AA"></span><span style="display: block; width: 4.195804195804196%; background: #737D77"></span><span style="display: block; width: 82.01798201798202%; background: #B45C31"></span></span>
 </button>
 
-<button type="button" class="pilihan" data-on-click="h4" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
-<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Workers and contractors</span><span style="color: #A6B0BD; font-size: 15px">75% critical, 198 comments</span></span>
-<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 21.72172172172172%; background: #5B8ED0"></span><span style="display: block; width: 3.5035035035035036%; background: #586272"></span><span style="display: block; width: 74.77477477477478%; background: #DB8048"></span></span>
+<button type="button" class="pilihan" data-on-click="h4" aria-pressed="false" style="font: inherit; color: #202F2B; text-align: left; cursor: pointer; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
+<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Workers and contractors</span><span style="color: #505F58; font-size: 15px">75% critical, 198 comments</span></span>
+<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 21.72172172172172%; background: #3D70AA"></span><span style="display: block; width: 3.5035035035035036%; background: #737D77"></span><span style="display: block; width: 74.77477477477478%; background: #B45C31"></span></span>
 </button>
 
-<button type="button" class="pilihan" data-on-click="h5" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
-<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Construction quality</span><span style="color: #A6B0BD; font-size: 15px">74% critical, 211 comments</span></span>
-<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 21.8%; background: #5B8ED0"></span><span style="display: block; width: 3.8%; background: #586272"></span><span style="display: block; width: 74.4%; background: #DB8048"></span></span>
+<button type="button" class="pilihan" data-on-click="h5" aria-pressed="false" style="font: inherit; color: #202F2B; text-align: left; cursor: pointer; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
+<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Construction quality</span><span style="color: #505F58; font-size: 15px">74% critical, 211 comments</span></span>
+<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 21.8%; background: #3D70AA"></span><span style="display: block; width: 3.8%; background: #737D77"></span><span style="display: block; width: 74.4%; background: #B45C31"></span></span>
 </button>
 
-<button type="button" class="pilihan" data-on-click="h6" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
-<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Cost and affordability</span><span style="color: #A6B0BD; font-size: 15px">66% critical, 666 comments</span></span>
-<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 28.371628371628372%; background: #5B8ED0"></span><span style="display: block; width: 6.193806193806195%; background: #586272"></span><span style="display: block; width: 65.43456543456544%; background: #DB8048"></span></span>
+<button type="button" class="pilihan" data-on-click="h6" aria-pressed="false" style="font: inherit; color: #202F2B; text-align: left; cursor: pointer; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
+<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Cost and affordability</span><span style="color: #505F58; font-size: 15px">66% critical, 666 comments</span></span>
+<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 28.371628371628372%; background: #3D70AA"></span><span style="display: block; width: 6.193806193806195%; background: #737D77"></span><span style="display: block; width: 65.43456543456544%; background: #B45C31"></span></span>
 </button>
 
-<button type="button" class="pilihan" data-on-click="h7" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
-<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Process and bureaucracy</span><span style="color: #A6B0BD; font-size: 15px">54% critical, 184 comments</span></span>
-<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 38.6%; background: #5B8ED0"></span><span style="display: block; width: 7.1%; background: #586272"></span><span style="display: block; width: 54.29999999999999%; background: #DB8048"></span></span>
+<button type="button" class="pilihan" data-on-click="h7" aria-pressed="false" style="font: inherit; color: #202F2B; text-align: left; cursor: pointer; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
+<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Process and bureaucracy</span><span style="color: #505F58; font-size: 15px">54% critical, 184 comments</span></span>
+<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 38.6%; background: #3D70AA"></span><span style="display: block; width: 7.1%; background: #737D77"></span><span style="display: block; width: 54.29999999999999%; background: #B45C31"></span></span>
 </button>
 
-<button type="button" class="pilihan" data-on-click="h8" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
-<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Targeting and fairness</span><span style="color: #A6B0BD; font-size: 15px">52% critical, 400 comments</span></span>
-<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 47.047047047047045%; background: #5B8ED0"></span><span style="display: block; width: 1.201201201201201%; background: #586272"></span><span style="display: block; width: 51.751751751751755%; background: #DB8048"></span></span>
+<button type="button" class="pilihan" data-on-click="h8" aria-pressed="false" style="font: inherit; color: #202F2B; text-align: left; cursor: pointer; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
+<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Targeting and fairness</span><span style="color: #505F58; font-size: 15px">52% critical, 400 comments</span></span>
+<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 47.047047047047045%; background: #3D70AA"></span><span style="display: block; width: 1.201201201201201%; background: #737D77"></span><span style="display: block; width: 51.751751751751755%; background: #B45C31"></span></span>
 </button>
 
-<button type="button" class="pilihan" data-on-click="h9" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
-<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Program benefits</span><span style="color: #A6B0BD; font-size: 15px">14% critical, 836 comments</span></span>
-<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 81.5%; background: #5B8ED0"></span><span style="display: block; width: 5%; background: #586272"></span><span style="display: block; width: 13.5%; background: #DB8048"></span></span>
+<button type="button" class="pilihan" data-on-click="h9" aria-pressed="false" style="font: inherit; color: #202F2B; text-align: left; cursor: pointer; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
+<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Program benefits</span><span style="color: #505F58; font-size: 15px">14% critical, 836 comments</span></span>
+<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 81.5%; background: #3D70AA"></span><span style="display: block; width: 5%; background: #737D77"></span><span style="display: block; width: 13.5%; background: #B45C31"></span></span>
 </button>
 
 </div>
-<div style="flex: 1 1 320px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; color: #A6B0BD; font-size: 15px">Selected topic</p>
+<div style="flex: 1 1 320px; min-width: 0; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; color: #505F58; font-size: 15px">Selected topic</p>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Credit, mortgages, and debt</h3>
 <p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">+50.7 points</p>
-<p style="margin: 0; color: #CDD4DD">For this topic, the share of criticism is 50.7 percentage points above the overall share. 82.1% of 407 comments were critical.</p>
+<p style="margin: 0; color: #374840">For this topic, the share of criticism is 50.7 percentage points above the overall share. 82.1% of 407 comments were critical.</p>
 
 </div>
 </div>
-<p style="margin: 0; font-size: 15px; color: #A6B0BD">Blue indicates support, gray is neutral, and orange indicates criticism. I used a chi-square test to compare the share of criticism for each topic with the share across all labeled comments.</p>
+<p style="margin: 0; font-size: 15px; color: #505F58">Blue indicates support, gray is neutral, and orange indicates criticism. I used a chi-square test to compare the share of criticism for each topic with the share across all labeled comments.</p>
 </section>
 
 <section aria-labelledby="judul-tren" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
 <h2 id="judul-tren" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Since Q3 2023, at least 39% of labeled comments each quarter have been critical</h2>
-<p style="margin: 0; color: #B7C0CC">Select a quarter to see how many comments were labeled and how their sentiment breaks down.</p>
+<p style="margin: 0; color: #505F58">Select a quarter to see how many comments were labeled and how their sentiment breaks down.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
-<div style="flex: 999 1 600px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 24px 20px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+<div style="flex: 999 1 600px; min-width: 0; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 22px; padding: 24px 20px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
 <div style="position: relative; height: 260px; display: flex; align-items: flex-end; gap: 6px">
-<span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 160px; border-top: 1px dashed #A6B0BD"></span>
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 160px; border-top: 1px dashed #505F58"></span>
 
 <button type="button" data-on-click="h10" aria-pressed="false" aria-label="2022 Q2, 14.5% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
-<span class="kolom" style="display: block; width: 100%; height: 58px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
+<span class="kolom" style="display: block; width: 100%; height: 58px; background: #B45C31; border-radius: 6px 6px 0 0"></span>
 </button>
 
 <button type="button" data-on-click="h11" aria-pressed="false" aria-label="2022 Q3, 16.1% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
-<span class="kolom" style="display: block; width: 100%; height: 64px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
+<span class="kolom" style="display: block; width: 100%; height: 64px; background: #B45C31; border-radius: 6px 6px 0 0"></span>
 </button>
 
 <button type="button" data-on-click="h12" aria-pressed="false" aria-label="2022 Q4, 36.1% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
-<span class="kolom" style="display: block; width: 100%; height: 144px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
+<span class="kolom" style="display: block; width: 100%; height: 144px; background: #B45C31; border-radius: 6px 6px 0 0"></span>
 </button>
 
 <button type="button" data-on-click="h13" aria-pressed="false" aria-label="2023 Q1, 30.4% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
-<span class="kolom" style="display: block; width: 100%; height: 122px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
+<span class="kolom" style="display: block; width: 100%; height: 122px; background: #B45C31; border-radius: 6px 6px 0 0"></span>
 </button>
 
 <button type="button" data-on-click="h14" aria-pressed="false" aria-label="2023 Q2, 16.3% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
-<span class="kolom" style="display: block; width: 100%; height: 65px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
+<span class="kolom" style="display: block; width: 100%; height: 65px; background: #B45C31; border-radius: 6px 6px 0 0"></span>
 </button>
 
 <button type="button" data-on-click="h15" aria-pressed="true" aria-label="2023 Q3, 51.5% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
-<span class="kolom" style="display: block; width: 100%; height: 206px; background: #FFC53D; border-radius: 6px 6px 0 0"></span>
+<span class="kolom" style="display: block; width: 100%; height: 206px; background: #205D48; border-radius: 6px 6px 0 0"></span>
 </button>
 
 <button type="button" data-on-click="h16" aria-pressed="false" aria-label="2023 Q4, 44.9% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
-<span class="kolom" style="display: block; width: 100%; height: 180px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
+<span class="kolom" style="display: block; width: 100%; height: 180px; background: #B45C31; border-radius: 6px 6px 0 0"></span>
 </button>
 
 <button type="button" data-on-click="h17" aria-pressed="false" aria-label="2024 Q1, 56.3% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
-<span class="kolom" style="display: block; width: 100%; height: 225px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
+<span class="kolom" style="display: block; width: 100%; height: 225px; background: #B45C31; border-radius: 6px 6px 0 0"></span>
 </button>
 
 <button type="button" data-on-click="h18" aria-pressed="false" aria-label="2024 Q2, 49.4% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
-<span class="kolom" style="display: block; width: 100%; height: 198px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
+<span class="kolom" style="display: block; width: 100%; height: 198px; background: #B45C31; border-radius: 6px 6px 0 0"></span>
 </button>
 
 <button type="button" data-on-click="h19" aria-pressed="false" aria-label="2024 Q3, 48.9% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
-<span class="kolom" style="display: block; width: 100%; height: 196px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
+<span class="kolom" style="display: block; width: 100%; height: 196px; background: #B45C31; border-radius: 6px 6px 0 0"></span>
 </button>
 
 <button type="button" data-on-click="h20" aria-pressed="false" aria-label="2024 Q4, 50.2% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
-<span class="kolom" style="display: block; width: 100%; height: 201px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
+<span class="kolom" style="display: block; width: 100%; height: 201px; background: #B45C31; border-radius: 6px 6px 0 0"></span>
 </button>
 
 <button type="button" data-on-click="h21" aria-pressed="false" aria-label="2025 Q1, 45.6% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
-<span class="kolom" style="display: block; width: 100%; height: 182px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
+<span class="kolom" style="display: block; width: 100%; height: 182px; background: #B45C31; border-radius: 6px 6px 0 0"></span>
 </button>
 
 <button type="button" data-on-click="h22" aria-pressed="false" aria-label="2025 Q2, 41.3% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
-<span class="kolom" style="display: block; width: 100%; height: 165px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
+<span class="kolom" style="display: block; width: 100%; height: 165px; background: #B45C31; border-radius: 6px 6px 0 0"></span>
 </button>
 
 <button type="button" data-on-click="h23" aria-pressed="false" aria-label="2025 Q3, 42.2% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
-<span class="kolom" style="display: block; width: 100%; height: 169px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
+<span class="kolom" style="display: block; width: 100%; height: 169px; background: #B45C31; border-radius: 6px 6px 0 0"></span>
 </button>
 
 <button type="button" data-on-click="h24" aria-pressed="false" aria-label="2025 Q4, 49.5% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
-<span class="kolom" style="display: block; width: 100%; height: 198px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
+<span class="kolom" style="display: block; width: 100%; height: 198px; background: #B45C31; border-radius: 6px 6px 0 0"></span>
 </button>
 
 <button type="button" data-on-click="h25" aria-pressed="false" aria-label="2026 Q1, 49.1% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
-<span class="kolom" style="display: block; width: 100%; height: 196px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
+<span class="kolom" style="display: block; width: 100%; height: 196px; background: #B45C31; border-radius: 6px 6px 0 0"></span>
 </button>
 
 <button type="button" data-on-click="h26" aria-pressed="false" aria-label="2026 Q2, 39.9% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
-<span class="kolom" style="display: block; width: 100%; height: 160px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
+<span class="kolom" style="display: block; width: 100%; height: 160px; background: #B45C31; border-radius: 6px 6px 0 0"></span>
 </button>
 
 </div>
-<div aria-hidden="true" style="display: flex; gap: 6px; border-top: 1px solid #3A4554; padding-top: 6px">
+<div aria-hidden="true" style="display: flex; gap: 6px; border-top: 1px solid #A5B3A8; padding-top: 6px">
 
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden">2022</span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden">2022</span>
 
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden"></span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden"></span>
 
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden"></span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden"></span>
 
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden"></span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden"></span>
 
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden">2023</span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden">2023</span>
 
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden"></span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden"></span>
 
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden"></span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden"></span>
 
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden"></span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden"></span>
 
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden">2024</span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden">2024</span>
 
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden"></span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden"></span>
 
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden"></span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden"></span>
 
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden"></span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden"></span>
 
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden">2025</span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden">2025</span>
 
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden"></span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden"></span>
 
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden"></span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden"></span>
 
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden"></span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden"></span>
 
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden">2026</span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden">2026</span>
 
 </div>
 </div>
-<div style="flex: 1 1 300px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; color: #A6B0BD; font-size: 15px">Selected quarter</p>
+<div style="flex: 1 1 300px; min-width: 0; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; color: #505F58; font-size: 15px">Selected quarter</p>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1.1; font-weight: 800">2023 Q3</h3>
 <dl style="margin: 0; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Labeled comments</dt><dd style="margin: 0; font-weight: 700">324</dd></div>
-<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Supportive</dt><dd style="margin: 0; font-weight: 700">31.5%</dd></div>
-<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Neutral</dt><dd style="margin: 0; font-weight: 700">17.0%</dd></div>
-<div style="display: flex; justify-content: space-between"><dt style="color: #CDD4DD">Critical</dt><dd style="margin: 0; font-weight: 700">51.5%</dd></div>
+<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #CCD3C8; padding-bottom: 8px"><dt style="color: #374840">Labeled comments</dt><dd style="margin: 0; font-weight: 700">324</dd></div>
+<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #CCD3C8; padding-bottom: 8px"><dt style="color: #374840">Supportive</dt><dd style="margin: 0; font-weight: 700">31.5%</dd></div>
+<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #CCD3C8; padding-bottom: 8px"><dt style="color: #374840">Neutral</dt><dd style="margin: 0; font-weight: 700">17.0%</dd></div>
+<div style="display: flex; justify-content: space-between"><dt style="color: #374840">Critical</dt><dd style="margin: 0; font-weight: 700">51.5%</dd></div>
 </dl>
 
 </div>
 </div>
 </section>
 
-<section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
+<section aria-labelledby="judul-cerita" style="border-top: 1px solid #CCD3C8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">How I labeled the comments</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Reading comments in context</h3><p style="margin: 0; color: #CDD4DD">The first model often counted greetings, prayers, and praise for the video creator as support for the program. It also missed some sarcasm.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Classification steps</h3><p style="margin: 0; color: #CDD4DD">I marked off-topic comments as neutral and used rules to pick up sarcasm and complaints specific to BSPS. A sentiment lexicon scored the remaining comments. The transformer handled cases that were still ambiguous.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Adapting the sentiment lexicon</h3><p style="margin: 0; color: #CDD4DD">The InSet lexicon assigns negative scores to the Indonesian words “bedah” and “layak.” I adjusted those entries because the words also occur in ordinary phrases for home renovation and adequate housing.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #205D48; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Reading comments in context</h3><p style="margin: 0; color: #374840">The first model often counted greetings, prayers, and praise for the video creator as support for the program. It also missed some sarcasm.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #A5B3A8; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Classification steps</h3><p style="margin: 0; color: #374840">I marked off-topic comments as neutral and used rules to pick up sarcasm and complaints specific to BSPS. A sentiment lexicon scored the remaining comments. The transformer handled cases that were still ambiguous.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #A5B3A8; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Adapting the sentiment lexicon</h3><p style="margin: 0; color: #374840">The InSet lexicon assigns negative scores to the Indonesian words “bedah” and “layak.” I adjusted those entries because the words also occur in ordinary phrases for home renovation and adequate housing.</p></div>
 </div>
-<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Limitations</h3>
-<p style="margin: 0; color: #CDD4DD">The charts use model-generated labels. I used labels from a large language model as an initial reference and prepared a protocol for two human reviewers. The findings describe people who commented on these YouTube videos.</p>
+<p style="margin: 0; color: #374840">The charts use model-generated labels. I used labels from a large language model as an initial reference and prepared a protocol for two human reviewers. The findings describe people who commented on these YouTube videos.</p>
 </div>
 </div>
 </section>
 
-<section aria-label="Next project" style="border-top: 1px solid #232B36">
+<section class="case-next" aria-label="Next project" style="border-top: 1px solid #CCD3C8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box">
-<a href="sinyal-4g.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: #E9EDF2; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 26px 28px">
-<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A6B0BD; font-size: 15px">Next project</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Mapping 4G Gaps Across 81,826 Villages</span></span>
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+<a href="sinyal-4g.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: #202F2B; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 20px; padding: 26px 28px">
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #505F58; font-size: 15px">Next project</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Mapping 4G Gaps Across 81,826 Villages</span></span>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#205D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
 </a>
 </div>
 </section>
@@ -324,47 +325,47 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 </div>
 <template id="tpl">
-<div style="background: #0D1117; color: #E9EDF2; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+<div style="background: #F8F7F1; color: #202F2B; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
 
-<header style="border-bottom: 1px solid #232B36">
-<nav aria-label="Navigasi proyek" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
-<a href="index.html" style="color: #E9EDF2; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0">
+<header style="border-bottom: 1px solid #CCD3C8">
+<nav class="case-nav" aria-label="Navigasi proyek" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
+<a href="index.html" style="color: #202F2B; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Semua proyek</a>
 <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 15px; font-weight: 600">
-<a href="gempa.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Gempa</a>
-<a href="disperkim.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Disperkim</a>
-<a href="kurs.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Kurs</a>
-<a href="bsps.html" aria-current="page" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #FFC53D; color: #0D1117; border: 1px solid #FFC53D">BSPS</a>
-<a href="sinyal-4g.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Sinyal 4G</a>
-<a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Skripsi</a>
+<a href="gempa.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">Gempa</a>
+<a href="disperkim.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">Disperkim</a>
+<a href="kurs.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">Kurs</a>
+<a href="bsps.html" aria-current="page" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #205D48; color: #F8F7F1; border: 1px solid #205D48">BSPS</a>
+<a href="sinyal-4g.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">Sinyal 4G</a>
+<a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">Skripsi</a>
 </div>
 <div class="language-nav" role="group" aria-label="Bahasa"><a href="?lang=en" data-language="en" lang="en" hreflang="en">English</a><a href="?lang=id" data-language="id" lang="id" hreflang="id">Bahasa Indonesia</a></div>
 </nav>
 </header>
 
 <main>
-<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
+<section class="case-intro" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Opini publik, analisis teks</p>
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #505F58">Opini publik, analisis teks</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Apa yang paling sering dikritik dalam komentar tentang bedah rumah?</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Saya menganalisis komentar YouTube tentang Bantuan Stimulan Perumahan Swadaya (BSPS). Saya ingin tahu bagian mana dari program ini yang mendapat dukungan dan keluhan, serta bagaimana percakapannya berubah dari tahun ke tahun.</p>
+<p style="margin: 0; font-size: 19px; color: #505F58; max-width: 58ch">Saya menganalisis komentar YouTube tentang Bantuan Stimulan Perumahan Swadaya (BSPS). Saya ingin tahu bagian mana dari program ini yang mendapat dukungan dan keluhan, serta bagaimana percakapannya berubah dari tahun ke tahun.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
-<a href="https://github.com/KieL0712/Analisis-Sentimen-BSPS" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
+<a href="https://github.com/KieL0712/Analisis-Sentimen-BSPS" style="background: #205D48; color: #F8F7F1; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
 </div>
 </div>
 <dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
-<div><dt style="color: #A6B0BD; font-size: 14px">Perangkat</dt><dd style="margin: 0; font-weight: 600">Python, pandas, leksikon InSet, transformer</dd></div>
-<div><dt style="color: #A6B0BD; font-size: 14px">Data</dt><dd style="margin: 0; font-weight: 600">Komentar YouTube, 2022 sampai 2026</dd></div>
-<div><dt style="color: #A6B0BD; font-size: 14px">Tujuan</dt><dd style="margin: 0; font-weight: 600">Disiapkan untuk publikasi ilmiah</dd></div>
+<div><dt style="color: #505F58; font-size: 14px">Perangkat</dt><dd style="margin: 0; font-weight: 600">Python, pandas, leksikon InSet, transformer</dd></div>
+<div><dt style="color: #505F58; font-size: 14px">Data</dt><dd style="margin: 0; font-weight: 600">Komentar YouTube, 2022 sampai 2026</dd></div>
+<div><dt style="color: #505F58; font-size: 14px">Tujuan</dt><dd style="margin: 0; font-weight: 600">Disiapkan untuk publikasi ilmiah</dd></div>
 </dl>
 </section>
 
 <section aria-label="Angka kunci" style="max-width: 1240px; margin: 0 auto; padding: 8px 24px 24px; box-sizing: border-box">
-<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #2B3542; border-bottom: 1px solid #2B3542">
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">14.368</p><p style="margin: 0; color: #B7C0CC">komentar dikumpulkan</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">9.480</p><p style="margin: 0; color: #B7C0CC">komentar diberi label sentimen</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">8 aspek</p><p style="margin: 0; color: #B7C0CC">program yang dipetakan</p></div>
-<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">10.896</p><p style="margin: 0; color: #B7C0CC">nama akun disamarkan</p></div>
+<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #C8CFC4; border-bottom: 1px solid #C8CFC4">
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">14.368</p><p style="margin: 0; color: #505F58">komentar dikumpulkan</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">9.480</p><p style="margin: 0; color: #505F58">komentar diberi label sentimen</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">8 aspek</p><p style="margin: 0; color: #505F58">program yang dipetakan</p></div>
+<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">10.896</p><p style="margin: 0; color: #505F58">nama akun disamarkan</p></div>
 </div>
 </section>
 
@@ -372,109 +373,109 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
 <h2 id="judul-sebaran" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Komentar pendukung lebih banyak. Komentar kritis mendapat lebih banyak suka.</h2>
-<p style="margin: 0; color: #B7C0CC">Ada dua cara membaca grafik ini. Hitung setiap komentar satu kali, atau beri bobot lebih besar pada komentar yang mendapat lebih banyak tanda suka.</p>
+<p style="margin: 0; color: #505F58">Ada dua cara membaca grafik ini. Hitung setiap komentar satu kali, atau beri bobot lebih besar pada komentar yang mendapat lebih banyak tanda suka.</p>
 </div>
-<div role="group" aria-label="Cara menghitung" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
+<div role="group" aria-label="Cara menghitung" style="display: flex; gap: 4px; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 14px; padding: 4px">
 <sc-for list="{{ cara }}" as="c" hint-placeholder-count="2">
 <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.label }}</button>
 </sc-for>
 </div>
 </div>
-<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
-<div aria-hidden="true" style="display: flex; height: 44px; border-radius: 10px; overflow: hidden; gap: 2px; background: #151B23">
-<span class="seg" style="display: block; width: {{ s.pos }}%; background: #5B8ED0"></span>
-<span class="seg" style="display: block; width: {{ s.net }}%; background: #586272"></span>
-<span class="seg" style="display: block; width: {{ s.neg }}%; background: #DB8048"></span>
+<div style="background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<div aria-hidden="true" style="display: flex; height: 44px; border-radius: 10px; overflow: hidden; gap: 2px; background: #F0F1E9">
+<span class="seg" style="display: block; width: {{ s.pos }}%; background: #3D70AA"></span>
+<span class="seg" style="display: block; width: {{ s.net }}%; background: #737D77"></span>
+<span class="seg" style="display: block; width: {{ s.neg }}%; background: #B45C31"></span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px 48px">
-<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #5B8ED0; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">{{ s.posT }}</p><p style="margin: 0; color: #B7C0CC">mendukung</p></div></div>
-<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #586272; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">{{ s.netT }}</p><p style="margin: 0; color: #B7C0CC">netral</p></div></div>
-<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #DB8048; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">{{ s.negT }}</p><p style="margin: 0; color: #B7C0CC">mengkritik</p></div></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #3D70AA; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">{{ s.posT }}</p><p style="margin: 0; color: #505F58">mendukung</p></div></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #737D77; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">{{ s.netT }}</p><p style="margin: 0; color: #505F58">netral</p></div></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #B45C31; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">{{ s.negT }}</p><p style="margin: 0; color: #505F58">mengkritik</p></div></div>
 </div>
-<p style="margin: 0; color: #CDD4DD">{{ s.catatan }}</p>
+<p style="margin: 0; color: #374840">{{ s.catatan }}</p>
 </div>
 </section>
 
 <section aria-labelledby="judul-aspek" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
 <h2 id="judul-aspek" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Keluhan yang muncul di tiap aspek program</h2>
-<p style="margin: 0; color: #B7C0CC">Pilih satu aspek untuk melihat berapa banyak komentar yang membahasnya dan berapa persen yang bernada kritik.</p>
+<p style="margin: 0; color: #505F58">Pilih satu aspek untuk melihat berapa banyak komentar yang membahasnya dan berapa persen yang bernada kritik.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
 <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <sc-for list="{{ aspek }}" as="a" hint-placeholder-count="8">
-<button type="button" class="pilihan" onClick="{{ a.pick }}" aria-pressed="{{ a.on }}" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid {{ a.bd }}; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
-<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">{{ a.nama }}</span><span style="color: #A6B0BD; font-size: 15px">{{ a.negT }} mengkritik, {{ a.n }} komentar</span></span>
-<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: {{ a.pos }}%; background: #5B8ED0"></span><span style="display: block; width: {{ a.net }}%; background: #586272"></span><span style="display: block; width: {{ a.neg }}%; background: #DB8048"></span></span>
+<button type="button" class="pilihan" onClick="{{ a.pick }}" aria-pressed="{{ a.on }}" style="font: inherit; color: #202F2B; text-align: left; cursor: pointer; background: #F0F1E9; border: 1px solid {{ a.bd }}; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
+<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">{{ a.nama }}</span><span style="color: #505F58; font-size: 15px">{{ a.negT }} mengkritik, {{ a.n }} komentar</span></span>
+<span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: {{ a.pos }}%; background: #3D70AA"></span><span style="display: block; width: {{ a.net }}%; background: #737D77"></span><span style="display: block; width: {{ a.neg }}%; background: #B45C31"></span></span>
 </button>
 </sc-for>
 </div>
-<div style="flex: 1 1 320px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; color: #A6B0BD; font-size: 15px">Aspek terpilih</p>
+<div style="flex: 1 1 320px; min-width: 0; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; color: #505F58; font-size: 15px">Aspek terpilih</p>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">{{ dipilih.nama }}</h3>
 <p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">{{ dipilih.lift }}</p>
-<p style="margin: 0; color: #CDD4DD">{{ dipilih.kalimat }}</p>
-<sc-if value="{{ dipilih.kecil }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #FFC53D; font-size: 15px; font-weight: 600">Sampel kecil, baca dengan hati-hati.</p></sc-if>
+<p style="margin: 0; color: #374840">{{ dipilih.kalimat }}</p>
+<sc-if value="{{ dipilih.kecil }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #205D48; font-size: 15px; font-weight: 600">Sampel kecil, baca dengan hati-hati.</p></sc-if>
 </div>
 </div>
-<p style="margin: 0; font-size: 15px; color: #A6B0BD">Biru menandai dukungan, abu-abu netral, dan jingga kritik. Saya membandingkan porsi kritik tiap aspek dengan porsi kritik seluruh komentar berlabel menggunakan uji chi-kuadrat.</p>
+<p style="margin: 0; font-size: 15px; color: #505F58">Biru menandai dukungan, abu-abu netral, dan jingga kritik. Saya membandingkan porsi kritik tiap aspek dengan porsi kritik seluruh komentar berlabel menggunakan uji chi-kuadrat.</p>
 </section>
 
 <section aria-labelledby="judul-tren" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
 <h2 id="judul-tren" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Sejak kuartal III 2023, sedikitnya 39% komentar berlabel tiap kuartal bernada kritik</h2>
-<p style="margin: 0; color: #B7C0CC">Pilih kuartal untuk melihat jumlah komentar berlabel dan pembagian sentimennya.</p>
+<p style="margin: 0; color: #505F58">Pilih kuartal untuk melihat jumlah komentar berlabel dan pembagian sentimennya.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
-<div style="flex: 999 1 600px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 24px 20px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+<div style="flex: 999 1 600px; min-width: 0; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 22px; padding: 24px 20px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
 <div style="position: relative; height: 260px; display: flex; align-items: flex-end; gap: 6px">
-<span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: {{ garis }}px; border-top: 1px dashed #A6B0BD"></span>
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: {{ garis }}px; border-top: 1px dashed #505F58"></span>
 <sc-for list="{{ kuartal }}" as="q" hint-placeholder-count="17">
 <button type="button" onClick="{{ q.pick }}" aria-pressed="{{ q.on }}" aria-label="{{ q.aria }}" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: {{ q.tinggi }}px; background: {{ q.warna }}; border-radius: 6px 6px 0 0"></span>
 </button>
 </sc-for>
 </div>
-<div aria-hidden="true" style="display: flex; gap: 6px; border-top: 1px solid #3A4554; padding-top: 6px">
+<div aria-hidden="true" style="display: flex; gap: 6px; border-top: 1px solid #A5B3A8; padding-top: 6px">
 <sc-for list="{{ kuartal }}" as="q" hint-placeholder-count="17">
-<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #A6B0BD; white-space: nowrap; overflow: hidden">{{ q.tick }}</span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #505F58; white-space: nowrap; overflow: hidden">{{ q.tick }}</span>
 </sc-for>
 </div>
 </div>
-<div style="flex: 1 1 300px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; color: #A6B0BD; font-size: 15px">Kuartal terpilih</p>
+<div style="flex: 1 1 300px; min-width: 0; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; color: #505F58; font-size: 15px">Kuartal terpilih</p>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1.1; font-weight: 800">{{ q.label }}</h3>
 <dl style="margin: 0; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Komentar berlabel</dt><dd style="margin: 0; font-weight: 700">{{ q.total }}</dd></div>
-<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Mendukung</dt><dd style="margin: 0; font-weight: 700">{{ q.pos }}</dd></div>
-<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Netral</dt><dd style="margin: 0; font-weight: 700">{{ q.net }}</dd></div>
-<div style="display: flex; justify-content: space-between"><dt style="color: #CDD4DD">Mengkritik</dt><dd style="margin: 0; font-weight: 700">{{ q.neg }}</dd></div>
+<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #CCD3C8; padding-bottom: 8px"><dt style="color: #374840">Komentar berlabel</dt><dd style="margin: 0; font-weight: 700">{{ q.total }}</dd></div>
+<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #CCD3C8; padding-bottom: 8px"><dt style="color: #374840">Mendukung</dt><dd style="margin: 0; font-weight: 700">{{ q.pos }}</dd></div>
+<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #CCD3C8; padding-bottom: 8px"><dt style="color: #374840">Netral</dt><dd style="margin: 0; font-weight: 700">{{ q.net }}</dd></div>
+<div style="display: flex; justify-content: space-between"><dt style="color: #374840">Mengkritik</dt><dd style="margin: 0; font-weight: 700">{{ q.neg }}</dd></div>
 </dl>
-<sc-if value="{{ q.ramai }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #FFC53D; font-size: 15px; font-weight: 600">Kuartal paling ramai: sekitar 40% dari seluruh komentar berlabel.</p></sc-if>
+<sc-if value="{{ q.ramai }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #205D48; font-size: 15px; font-weight: 600">Kuartal paling ramai: sekitar 40% dari seluruh komentar berlabel.</p></sc-if>
 </div>
 </div>
 </section>
 
-<section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
+<section aria-labelledby="judul-cerita" style="border-top: 1px solid #CCD3C8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Cara saya memberi label komentar</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Membaca konteks komentar</h3><p style="margin: 0; color: #CDD4DD">Model awal sering menganggap salam, doa, atau pujian untuk pembuat video sebagai dukungan terhadap program. Model juga melewatkan sejumlah sindiran.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Urutan klasifikasi</h3><p style="margin: 0; color: #CDD4DD">Saya memberi label netral pada komentar di luar topik, lalu memakai aturan untuk mengenali sindiran dan keluhan khas BSPS. Sisanya dinilai dengan kamus sentimen. Model transformer menangani komentar yang masih ambigu.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Penyesuaian kamus sentimen</h3><p style="margin: 0; color: #CDD4DD">Di kamus InSet, kata “bedah” dan “layak” bernilai negatif. Saya menyesuaikan nilainya karena kata tersebut juga muncul dalam ungkapan seperti “bedah rumah” dan “rumah layak”.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #205D48; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Membaca konteks komentar</h3><p style="margin: 0; color: #374840">Model awal sering menganggap salam, doa, atau pujian untuk pembuat video sebagai dukungan terhadap program. Model juga melewatkan sejumlah sindiran.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #A5B3A8; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Urutan klasifikasi</h3><p style="margin: 0; color: #374840">Saya memberi label netral pada komentar di luar topik, lalu memakai aturan untuk mengenali sindiran dan keluhan khas BSPS. Sisanya dinilai dengan kamus sentimen. Model transformer menangani komentar yang masih ambigu.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #A5B3A8; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Penyesuaian kamus sentimen</h3><p style="margin: 0; color: #374840">Di kamus InSet, kata “bedah” dan “layak” bernilai negatif. Saya menyesuaikan nilainya karena kata tersebut juga muncul dalam ungkapan seperti “bedah rumah” dan “rumah layak”.</p></div>
 </div>
-<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Batasan</h3>
-<p style="margin: 0; color: #CDD4DD">Label pada grafik berasal dari model. Sebagai pembanding awal, saya memakai label dari model bahasa (LLM). Protokol untuk dua penilai manusia sudah disiapkan. Data ini menggambarkan komentar di YouTube dan hanya mencakup orang yang ikut berkomentar.</p>
+<p style="margin: 0; color: #374840">Label pada grafik berasal dari model. Sebagai pembanding awal, saya memakai label dari model bahasa (LLM). Protokol untuk dua penilai manusia sudah disiapkan. Data ini menggambarkan komentar di YouTube dan hanya mencakup orang yang ikut berkomentar.</p>
 </div>
 </div>
 </section>
 
-<section aria-label="Proyek berikutnya" style="border-top: 1px solid #232B36">
+<section class="case-next" aria-label="Proyek berikutnya" style="border-top: 1px solid #CCD3C8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box">
-<a href="sinyal-4g.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: #E9EDF2; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 26px 28px">
-<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A6B0BD; font-size: 15px">Proyek berikutnya</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Kesenjangan Sinyal 4G di 81 Ribu Desa</span></span>
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+<a href="sinyal-4g.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: #202F2B; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 20px; padding: 26px 28px">
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #505F58; font-size: 15px">Proyek berikutnya</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Kesenjangan Sinyal 4G di 81 Ribu Desa</span></span>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#205D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
 </a>
 </div>
 </section>
@@ -581,7 +582,7 @@ class Component extends DCLogic {
   renderVals() {
     const self = this;
     const koma = function (x, d) { return formatDecimal(x, d); };
-    const pilihan = function (on) { return { bg: on ? '#FFC53D' : 'transparent', fg: on ? '#0D1117' : '#CDD4DD' }; };
+    const pilihan = function (on) { return { bg: on ? '#205D48' : 'transparent', fg: on ? '#F8F7F1' : '#374840' }; };
 
     const sebaran = {
       komentar: { pos: 51.1, net: 17.5, neg: 31.4, catatan: tr('Setiap komentar berlabel dihitung satu kali, berapa pun jumlah sukanya.') },
@@ -607,7 +608,7 @@ class Component extends DCLogic {
     const aspek = dataAspek.map(function (a) {
       const on = a[0] === self.state.aspek;
       const tot = a[2] + a[3] + a[4];
-      return { nama: a[0], n: a[1].toLocaleString(tr('id-ID')), pos: a[2] / tot * 100, net: a[3] / tot * 100, neg: a[4] / tot * 100, negT: koma(a[4], 0) + '%', on: on, bd: on ? '#FFC53D' : '#2B3542', pick: function () { self.setState({ aspek: a[0] }); } };
+      return { nama: a[0], n: a[1].toLocaleString(tr('id-ID')), pos: a[2] / tot * 100, net: a[3] / tot * 100, neg: a[4] / tot * 100, negT: koma(a[4], 0) + '%', on: on, bd: on ? '#205D48' : '#C8CFC4', pick: function () { self.setState({ aspek: a[0] }); } };
     });
     const ap = dataAspek.filter(function (a) { return a[0] === self.state.aspek; })[0];
     const naik = ap[5] >= 0;
@@ -632,7 +633,7 @@ class Component extends DCLogic {
     const kuartal = dataQ.map(function (d, i) {
       const on = i === self.state.q;
       return {
-        tinggi: Math.round(d[4] / skalaMaks * tinggiMaks), warna: on ? '#FFC53D' : '#DB8048', on: on,
+        tinggi: Math.round(d[4] / skalaMaks * tinggiMaks), warna: on ? '#205D48' : '#B45C31', on: on,
         tick: i % 4 === 0 ? d[0].slice(0, 4) : '',
         aria: d[0] + ', ' + koma(d[4], 1) + tr('% mengkritik'),
         pick: function () { self.setState({ q: i }); }
