@@ -49,7 +49,7 @@ input[type=range]{accent-color:#FFC53D}
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Kebencanaan, data real-time</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Dashboard Gempa Bumi Indonesia</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Peta gempa di Indonesia dengan data BMKG dan USGS yang diperbarui otomatis tiap 5 menit, lengkap dengan analisis seismologi yang biasanya hanya ada di makalah.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Saya membuat peta untuk melihat catatan gempa BMKG dan USGS dalam satu tampilan. Saat memilih sebuah titik, saya bisa melihat kedalaman gempa, memperkirakan energinya, dan memeriksa gempa lain yang terjadi di dekatnya.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
 <a href="https://gempa-indonesia.streamlit.app" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Buka dashboard</a>
 <a href="https://github.com/KieL0712/Dashboard-Gempa-Indonesia" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
@@ -58,7 +58,7 @@ input[type=range]{accent-color:#FFC53D}
 <dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
 <div><dt style="color: #A6B0BD; font-size: 14px">Perangkat</dt><dd style="margin: 0; font-weight: 600">Python, Streamlit, Leaflet, pytest</dd></div>
 <div><dt style="color: #A6B0BD; font-size: 14px">Sumber data</dt><dd style="margin: 0; font-weight: 600">BMKG dan katalog USGS</dd></div>
-<div><dt style="color: #A6B0BD; font-size: 14px">Status</dt><dd style="margin: 0; font-weight: 600">Daring, terbuka untuk umum</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">Status</dt><dd style="margin: 0; font-weight: 600">Bisa diakses publik</dd></div>
 </dl>
 </section>
 
@@ -68,17 +68,17 @@ input[type=range]{accent-color:#FFC53D}
 
 <section aria-label="Angka kunci" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 24px; box-sizing: border-box">
 <div style="margin: 0; display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid #2B3542; border-bottom: 1px solid #2B3542">
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">5 menit</p><p style="margin: 0; color: #B7C0CC">jeda pembaruan data</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">2 sumber</p><p style="margin: 0; color: #B7C0CC">BMKG dan USGS digabung</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">6 tab</p><p style="margin: 0; color: #B7C0CC">analisis, dari ringkasan sampai unduh data</p></div>
-<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">24 jam</p><p style="margin: 0; color: #B7C0CC">sampai 1 tahun, rentang periode yang bisa dipilih</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">5 menit</p><p style="margin: 0; color: #B7C0CC">interval pembaruan data</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">2 sumber</p><p style="margin: 0; color: #B7C0CC">katalog gempa BMKG dan USGS</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">6 tab</p><p style="margin: 0; color: #B7C0CC">dari ringkasan gempa hingga unduhan data</p></div>
+<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">24 jam</p><p style="margin: 0; color: #B7C0CC">hingga 1 tahun data dalam satu tampilan</p></div>
 </div>
 </section>
 
 <section aria-labelledby="judul-kalkulator" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
-<h2 id="judul-kalkulator" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Coba sendiri: seberapa besar gempa M 6,0?</h2>
-<p style="margin: 0; color: #B7C0CC">Rumus yang sama dipakai di dashboard. Geser magnitudo atau pilih gempa yang pernah terjadi.</p>
+<h2 id="judul-kalkulator" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Berapa energi gempa M 6,0?</h2>
+<p style="margin: 0; color: #B7C0CC">Geser magnitudo untuk melihat perubahan energi dan radius pencarian gempa susulan. Anda juga bisa memilih salah satu contoh gempa di bawah.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
 <div style="flex: 999 1 560px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
@@ -116,14 +116,14 @@ input[type=range]{accent-color:#FFC53D}
 <span style="width: 10px; height: 10px; border-radius: 50%; background: #FFC53D"></span>
 </div>
 </div>
-<figcaption style="color: #CDD4DD; font-size: 15px">Lingkaran menunjukkan radius 53 km di sekitar episenter. Gempa di dalam radius dan rentang waktu ini disorot sebagai susulan di peta.</figcaption>
+<figcaption style="color: #CDD4DD; font-size: 15px">Lingkaran menunjukkan radius 53 km di sekitar episenter. Peta menyorot kejadian dalam batas jarak dan waktu ini sebagai kemungkinan gempa susulan.</figcaption>
 </figure>
 </div>
 </section>
 
 <section aria-labelledby="judul-fitur" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
-<h2 id="judul-fitur" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Apa saja yang bisa dilakukan</h2>
+<h2 id="judul-fitur" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Menjelajahi dashboard</h2>
 <div role="group" aria-label="Bagian dashboard" style="display: flex; flex-wrap: wrap; gap: 8px">
 
 <button type="button" data-on-click="h4" aria-pressed="true" style="font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border-radius: 12px; padding: 10px 18px; min-height: 44px; border: 1px solid #FFC53D; background: #FFC53D; color: #0D1117">Peta</button>
@@ -137,22 +137,22 @@ input[type=range]{accent-color:#FFC53D}
 
 <li style="flex: 1 1 340px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 16px; padding: 18px 20px; box-sizing: border-box">
 <p style="margin: 0 0 4px; font-weight: 700">Detail tiap gempa</p>
-<p style="margin: 0; color: #CDD4DD">Klik episenter untuk melihat magnitudo, kedalaman, provinsi, jarak ke daratan bila di laut, waktu WIB dan waktu setempat, serta kota terdekat.</p>
+<p style="margin: 0; color: #CDD4DD">Pilih titik pada peta untuk melihat kedalaman, magnitudo, provinsi, kota terdekat, dan waktu kejadian. Untuk gempa di laut, tersedia juga jarak ke daratan.</p>
 </li>
 
 <li style="flex: 1 1 340px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 16px; padding: 18px 20px; box-sizing: border-box">
 <p style="margin: 0 0 4px; font-weight: 700">Sorot gempa susulan</p>
-<p style="margin: 0; color: #CDD4DD">Gempa dalam jendela ruang dan waktu setelah gempa terpilih ditampilkan, sisanya diredupkan.</p>
+<p style="margin: 0; color: #CDD4DD">Peta menyorot kejadian yang masuk dalam batas jarak dan waktu setelah gempa pilihan.</p>
 </li>
 
 <li style="flex: 1 1 340px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 16px; padding: 18px 20px; box-sizing: border-box">
 <p style="margin: 0 0 4px; font-weight: 700">Putar ulang</p>
-<p style="margin: 0; color: #CDD4DD">Urutan gempa selama periode terpilih dimainkan di peta, bisa dijeda dan digeser.</p>
+<p style="margin: 0; color: #CDD4DD">Putar urutan kejadian untuk melihat sebaran gempa dari waktu ke waktu. Gunakan penggeser untuk kembali ke waktu tertentu.</p>
 </li>
 
 <li style="flex: 1 1 340px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 16px; padding: 18px 20px; box-sizing: border-box">
 <p style="margin: 0 0 4px; font-weight: 700">Lapisan peta</p>
-<p style="margin: 0; color: #CDD4DD">Batas lempeng tektonik, batas provinsi, peta kepadatan gempa, kota, dan peta detail OpenStreetMap.</p>
+<p style="margin: 0; color: #CDD4DD">Pilih lapisan batas lempeng, provinsi, kepadatan gempa, atau kota di atas peta OpenStreetMap.</p>
 </li>
 
 </ul>
@@ -161,15 +161,15 @@ input[type=range]{accent-color:#FFC53D}
 
 <section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Dari masalah ke hasil</h2>
+<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Bagaimana saya membuat peta ini</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Masalah</h3><p style="margin: 0; color: #CDD4DD">Data gempa BMKG dan USGS tersedia, tetapi terpisah, berupa tabel mentah, dan sulit dibaca tanpa latar belakang seismologi.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pendekatan</h3><p style="margin: 0; color: #CDD4DD">Kedua sumber diambil tiap 5 menit, episenter dipetakan ke provinsi, lalu energi, magnitudo kelengkapan, b-value, dan jendela gempa susulan dihitung dan ditampilkan dalam peta dan grafik yang bisa difilter.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Hasil</h3><p style="margin: 0; color: #CDD4DD">Dashboard publik yang bisa dibuka siapa saja. Uji otomatis berjalan di GitHub Actions setiap kali kode berubah.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Sumber data</h3><p style="margin: 0; color: #CDD4DD">BMKG dan USGS menerbitkan katalog gempa secara terpisah. Saya ingin melihat kejadian dari keduanya dalam satu peta dan membandingkan kedalamannya.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pengolahan</h3><p style="margin: 0; color: #CDD4DD">Setiap lima menit, aplikasi mengambil data terbaru dan mencocokkan lokasi gempa dengan provinsi. Dari data itu saya menghitung energi, magnitudo kelengkapan, b-value, serta batas jarak dan waktu untuk mencari kemungkinan gempa susulan.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Akses dan pengujian</h3><p style="margin: 0; color: #CDD4DD">Peta dan grafik dapat dibuka di browser. Setiap kali kode berubah, GitHub Actions menjalankan pengujian otomatis.</p></div>
 </div>
 <div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 19px">Detail teknis yang paling saya banggakan</h3>
-<p style="margin: 0; color: #CDD4DD">Analisis dihitung dua kali: di Python untuk data awal dan di JavaScript agar filter terasa instan di browser. Uji otomatis memastikan kedua implementasi memberi hasil yang sama, jadi angka di layar tidak berubah hanya karena pengguna menggeser filter.</p>
+<h3 style="margin: 0; font-size: 19px">Menjaga hasil Python dan JavaScript tetap konsisten</h3>
+<p style="margin: 0; color: #CDD4DD">Python menghitung angka saat data pertama kali dimuat. Ketika pengguna mengganti filter, JavaScript menghitung ulang di browser. Saya menulis tes untuk membandingkan hasil keduanya pada masukan yang sama.</p>
 </div>
 </div>
 </section>
@@ -208,7 +208,7 @@ input[type=range]{accent-color:#FFC53D}
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Kebencanaan, data real-time</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Dashboard Gempa Bumi Indonesia</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Peta gempa di Indonesia dengan data BMKG dan USGS yang diperbarui otomatis tiap 5 menit, lengkap dengan analisis seismologi yang biasanya hanya ada di makalah.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Saya membuat peta untuk melihat catatan gempa BMKG dan USGS dalam satu tampilan. Saat memilih sebuah titik, saya bisa melihat kedalaman gempa, memperkirakan energinya, dan memeriksa gempa lain yang terjadi di dekatnya.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
 <a href="https://gempa-indonesia.streamlit.app" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Buka dashboard</a>
 <a href="https://github.com/KieL0712/Dashboard-Gempa-Indonesia" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
@@ -217,7 +217,7 @@ input[type=range]{accent-color:#FFC53D}
 <dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
 <div><dt style="color: #A6B0BD; font-size: 14px">Perangkat</dt><dd style="margin: 0; font-weight: 600">Python, Streamlit, Leaflet, pytest</dd></div>
 <div><dt style="color: #A6B0BD; font-size: 14px">Sumber data</dt><dd style="margin: 0; font-weight: 600">BMKG dan katalog USGS</dd></div>
-<div><dt style="color: #A6B0BD; font-size: 14px">Status</dt><dd style="margin: 0; font-weight: 600">Daring, terbuka untuk umum</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">Status</dt><dd style="margin: 0; font-weight: 600">Bisa diakses publik</dd></div>
 </dl>
 </section>
 
@@ -227,17 +227,17 @@ input[type=range]{accent-color:#FFC53D}
 
 <section aria-label="Angka kunci" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 24px; box-sizing: border-box">
 <div style="margin: 0; display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid #2B3542; border-bottom: 1px solid #2B3542">
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">5 menit</p><p style="margin: 0; color: #B7C0CC">jeda pembaruan data</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">2 sumber</p><p style="margin: 0; color: #B7C0CC">BMKG dan USGS digabung</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">6 tab</p><p style="margin: 0; color: #B7C0CC">analisis, dari ringkasan sampai unduh data</p></div>
-<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">24 jam</p><p style="margin: 0; color: #B7C0CC">sampai 1 tahun, rentang periode yang bisa dipilih</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">5 menit</p><p style="margin: 0; color: #B7C0CC">interval pembaruan data</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">2 sumber</p><p style="margin: 0; color: #B7C0CC">katalog gempa BMKG dan USGS</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">6 tab</p><p style="margin: 0; color: #B7C0CC">dari ringkasan gempa hingga unduhan data</p></div>
+<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">24 jam</p><p style="margin: 0; color: #B7C0CC">hingga 1 tahun data dalam satu tampilan</p></div>
 </div>
 </section>
 
 <section aria-labelledby="judul-kalkulator" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
-<h2 id="judul-kalkulator" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Coba sendiri: seberapa besar gempa M {{ mTeks }}?</h2>
-<p style="margin: 0; color: #B7C0CC">Rumus yang sama dipakai di dashboard. Geser magnitudo atau pilih gempa yang pernah terjadi.</p>
+<h2 id="judul-kalkulator" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Berapa energi gempa M {{ mTeks }}?</h2>
+<p style="margin: 0; color: #B7C0CC">Geser magnitudo untuk melihat perubahan energi dan radius pencarian gempa susulan. Anda juga bisa memilih salah satu contoh gempa di bawah.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
 <div style="flex: 999 1 560px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
@@ -271,14 +271,14 @@ input[type=range]{accent-color:#FFC53D}
 <span style="width: 10px; height: 10px; border-radius: 50%; background: #FFC53D"></span>
 </div>
 </div>
-<figcaption style="color: #CDD4DD; font-size: 15px">Lingkaran menunjukkan radius {{ radius }} km di sekitar episenter. Gempa di dalam radius dan rentang waktu ini disorot sebagai susulan di peta.</figcaption>
+<figcaption style="color: #CDD4DD; font-size: 15px">Lingkaran menunjukkan radius {{ radius }} km di sekitar episenter. Peta menyorot kejadian dalam batas jarak dan waktu ini sebagai kemungkinan gempa susulan.</figcaption>
 </figure>
 </div>
 </section>
 
 <section aria-labelledby="judul-fitur" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
-<h2 id="judul-fitur" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Apa saja yang bisa dilakukan</h2>
+<h2 id="judul-fitur" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Menjelajahi dashboard</h2>
 <div role="group" aria-label="Bagian dashboard" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
 <button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border-radius: 12px; padding: 10px 18px; min-height: 44px; border: 1px solid {{ t.bd }}; background: {{ t.bg }}; color: {{ t.fg }}">{{ t.label }}</button>
@@ -297,15 +297,15 @@ input[type=range]{accent-color:#FFC53D}
 
 <section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Dari masalah ke hasil</h2>
+<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Bagaimana saya membuat peta ini</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Masalah</h3><p style="margin: 0; color: #CDD4DD">Data gempa BMKG dan USGS tersedia, tetapi terpisah, berupa tabel mentah, dan sulit dibaca tanpa latar belakang seismologi.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pendekatan</h3><p style="margin: 0; color: #CDD4DD">Kedua sumber diambil tiap 5 menit, episenter dipetakan ke provinsi, lalu energi, magnitudo kelengkapan, b-value, dan jendela gempa susulan dihitung dan ditampilkan dalam peta dan grafik yang bisa difilter.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Hasil</h3><p style="margin: 0; color: #CDD4DD">Dashboard publik yang bisa dibuka siapa saja. Uji otomatis berjalan di GitHub Actions setiap kali kode berubah.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Sumber data</h3><p style="margin: 0; color: #CDD4DD">BMKG dan USGS menerbitkan katalog gempa secara terpisah. Saya ingin melihat kejadian dari keduanya dalam satu peta dan membandingkan kedalamannya.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pengolahan</h3><p style="margin: 0; color: #CDD4DD">Setiap lima menit, aplikasi mengambil data terbaru dan mencocokkan lokasi gempa dengan provinsi. Dari data itu saya menghitung energi, magnitudo kelengkapan, b-value, serta batas jarak dan waktu untuk mencari kemungkinan gempa susulan.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Akses dan pengujian</h3><p style="margin: 0; color: #CDD4DD">Peta dan grafik dapat dibuka di browser. Setiap kali kode berubah, GitHub Actions menjalankan pengujian otomatis.</p></div>
 </div>
 <div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 19px">Detail teknis yang paling saya banggakan</h3>
-<p style="margin: 0; color: #CDD4DD">Analisis dihitung dua kali: di Python untuk data awal dan di JavaScript agar filter terasa instan di browser. Uji otomatis memastikan kedua implementasi memberi hasil yang sama, jadi angka di layar tidak berubah hanya karena pengguna menggeser filter.</p>
+<h3 style="margin: 0; font-size: 19px">Menjaga hasil Python dan JavaScript tetap konsisten</h3>
+<p style="margin: 0; color: #CDD4DD">Python menghitung angka saat data pertama kali dimuat. Ketika pengguna mengganti filter, JavaScript menghitung ulang di browser. Saya menulis tes untuk membandingkan hasil keduanya pada masukan yang sama.</p>
 </div>
 </div>
 </section>
@@ -358,23 +358,23 @@ class Component extends DCLogic {
 
     const isiFitur = {
       peta: [
-        { judul: 'Detail tiap gempa', isi: 'Klik episenter untuk melihat magnitudo, kedalaman, provinsi, jarak ke daratan bila di laut, waktu WIB dan waktu setempat, serta kota terdekat.' },
-        { judul: 'Sorot gempa susulan', isi: 'Gempa dalam jendela ruang dan waktu setelah gempa terpilih ditampilkan, sisanya diredupkan.' },
-        { judul: 'Putar ulang', isi: 'Urutan gempa selama periode terpilih dimainkan di peta, bisa dijeda dan digeser.' },
-        { judul: 'Lapisan peta', isi: 'Batas lempeng tektonik, batas provinsi, peta kepadatan gempa, kota, dan peta detail OpenStreetMap.' }
+        { judul: 'Detail tiap gempa', isi: 'Pilih titik pada peta untuk melihat kedalaman, magnitudo, provinsi, kota terdekat, dan waktu kejadian. Untuk gempa di laut, tersedia juga jarak ke daratan.' },
+        { judul: 'Sorot gempa susulan', isi: 'Peta menyorot kejadian yang masuk dalam batas jarak dan waktu setelah gempa pilihan.' },
+        { judul: 'Putar ulang', isi: 'Putar urutan kejadian untuk melihat sebaran gempa dari waktu ke waktu. Gunakan penggeser untuk kembali ke waktu tertentu.' },
+        { judul: 'Lapisan peta', isi: 'Pilih lapisan batas lempeng, provinsi, kepadatan gempa, atau kota di atas peta OpenStreetMap.' }
       ],
       panel: [
         { judul: 'Gempa terbaru BMKG', isi: 'Status potensi tsunami, laporan dirasakan (MMI), dan peta guncangan.' },
-        { judul: 'Filter yang langsung terasa', isi: 'Periode 24 jam sampai 1 tahun, magnitudo minimum, kelas kedalaman, kelompok pulau, dan pencarian lokasi. Peta, daftar, dan grafik ikut berubah.' },
-        { judul: 'Daftar yang terhubung ke peta', isi: 'Arahkan kursor ke item untuk menyorot titiknya; klik untuk membawa peta ke lokasi itu.' }
+        { judul: 'Filter lokasi dan waktu', isi: 'Pilih periode antara 24 jam dan satu tahun, lalu saring menurut magnitudo, kedalaman, atau wilayah. Filter yang sama berlaku pada peta, daftar, dan grafik.' },
+        { judul: 'Daftar yang terhubung ke peta', isi: 'Arahkan kursor ke satu kejadian untuk menyorot lokasinya. Klik untuk memusatkan peta pada titik itu.' }
       ],
       analisis: [
-        { judul: 'Ringkasan', isi: 'Magnitudo terhadap waktu, jumlah gempa per hari, dan jumlah per wilayah yang bisa diklik untuk memfilter.' },
-        { judul: 'Penampang kedalaman', isi: 'Kedalaman hiposenter terhadap bujur atau lintang, memperlihatkan lempeng yang menunjam.' },
+        { judul: 'Ringkasan', isi: 'Grafik menampilkan magnitudo dari waktu ke waktu, jumlah gempa harian, dan jumlah gempa per wilayah. Pilih wilayah untuk menyaring datanya.' },
+        { judul: 'Penampang kedalaman', isi: 'Grafik menunjukkan posisi pusat gempa di bawah permukaan menurut bujur atau lintang. Pola kedalamannya membantu melihat letak lempeng yang menunjam.' },
         { judul: 'Energi', isi: 'Energi kumulatif dalam ton TNT dan gempa penyumbang energi terbesar.' },
         { judul: 'Gutenberg-Richter', isi: 'Distribusi magnitudo-frekuensi, magnitudo kelengkapan (Mc), dan b-value.' },
         { judul: 'Kota terdekat', isi: 'Gempa dalam radius 100, 250, atau 500 km dari sebuah kota.' },
-        { judul: 'Data', isi: 'Tabel yang bisa diurutkan, unduh CSV atau GeoJSON.' }
+        { judul: 'Data', isi: 'Urutkan tabel atau unduh data sebagai CSV dan GeoJSON.' }
       ]
     };
     const namaTab = [['peta', 'Peta'], ['panel', 'Panel kiri'], ['analisis', 'Tab analisis']];
