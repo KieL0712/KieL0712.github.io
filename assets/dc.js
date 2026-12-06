@@ -9,6 +9,41 @@
   var SVG = 'http://www.w3.org/2000/svg';
   var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
 
+  // The published HTML is English. An explicit URL choice also works without storage.
+  var copyTag = document.getElementById('page-copy');
+  var copy = copyTag ? JSON.parse(copyTag.textContent) : null;
+  var explicit = new URLSearchParams(location.search).get('lang');
+  var language = 'en';
+  try {
+    if (localStorage.getItem('portfolio-language') === 'id') language = 'id';
+  } catch (_) { /* Private browsing may disable storage. */ }
+  if (explicit === 'en' || explicit === 'id') {
+    language = explicit;
+    try { localStorage.setItem('portfolio-language', language); } catch (_) {}
+  }
+
+  function translate(value) {
+    if (!copy || language === 'id') return value;
+    var key = value.trim();
+    return Object.prototype.hasOwnProperty.call(copy.en, key)
+      ? value.replace(key, function () { return copy.en[key]; })
+      : value;
+  }
+
+  window.tr = translate;
+  window.formatDecimal = function (number, digits) {
+    var formatted = number.toFixed(digits);
+    return language === 'id' ? formatted.replace('.', ',') : formatted;
+  };
+
+  if (copy) {
+    document.documentElement.lang = language;
+    document.title = translate(copy.title);
+    document.querySelector('meta[name="description"]').content = translate(copy.description);
+    document.querySelector('meta[property="og:title"]').content = document.title;
+    document.querySelector('meta[property="og:description"]').content = translate(copy.description);
+  }
+
   function lookup(path, scope) {
     path = path.trim();
     if (path === 'true') return true;
@@ -26,7 +61,7 @@
   }
 
   function build(node, scope, reg, svg) {
-    if (node.nodeType === 3) return [document.createTextNode(interp(node.nodeValue, scope))];
+    if (node.nodeType === 3) return [document.createTextNode(interp(translate(node.nodeValue), scope))];
     if (node.nodeType !== 1) return [];
     var tag = node.localName;
     var out = [];
@@ -48,6 +83,7 @@
     var el = inSvg ? document.createElementNS(SVG, tag) : document.createElement(tag);
     Array.prototype.forEach.call(node.attributes, function (a) {
       var name = a.name, val = a.value;
+      if (name === 'alt' || name === 'aria-label' || name === 'title') val = translate(val);
       if (name.indexOf('hint-') === 0) return;
       if (/^on[a-z]+$/.test(name)) {
         var fn = lookup(whole(val) || '', scope);
@@ -67,6 +103,18 @@
     node.childNodes.forEach(function (c) {
       build(c, scope, reg, inSvg).forEach(function (n) { el.appendChild(n); });
     });
+    if (copy && tag === 'a') {
+      var choice = el.getAttribute('data-language');
+      var href = el.getAttribute('href') || '';
+      if (choice) {
+        var destination = new URL(location.href);
+        destination.searchParams.set('lang', choice);
+        el.setAttribute('href', destination.search + destination.hash);
+        if (choice === language) el.setAttribute('aria-current', 'true');
+      } else if (language === 'id' && /^[\w-]+\.html(?:#|$)/.test(href)) {
+        el.setAttribute('href', href.replace('.html', '.html?lang=id'));
+      }
+    }
     if (tag === 'input' && el.hasAttribute('value')) el.value = el.getAttribute('value');
     return [el];
   }
