@@ -1,125 +1,37 @@
-:root {
-  --paper: #f8f7f1;
-  --surface: #f0f1e9;
-  --ink: #202f2b;
-  --green: #205d48;
-  --muted: #505f58;
-  --line: #c8cfc4;
-  --display: 'Baskervville', Georgia, serif;
-  --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+/* Shared finishing touches for the original dark portfolio. */
+:root { color-scheme: dark }
+#app { overflow-wrap: break-word }
+main h1, main h2 { text-wrap: balance }
+.kartu:focus-visible, .kartu:hover { border-color: #ffc53d !important }
+.kartu:focus-visible .buka, .kartu:hover .buka { text-decoration: underline; text-underline-offset: .25em }
+.kartu .buka { color: #ffc53d }
+.kartu img { object-fit: contain !important; object-position: center !important; background: #10151c !important }
+.profile-head { border-bottom: 1px solid #333b45; padding-bottom: 14px }
+.profile-grid a { text-underline-offset: .2em }
+@media (min-width: 900px) {
+  .kartu { display: grid !important; grid-template-columns: minmax(0,1.16fr) minmax(0,1fr); gap: clamp(22px,3vw,44px) !important }
+  .kartu img { aspect-ratio: 16 / 9 !important }
+  .kartu > div { padding: 4px 10px 4px 0 !important }
 }
-* { box-sizing: border-box }
-body { background: var(--paper); color: var(--ink) }
-a { text-underline-offset: .22em }
-a:hover { color: var(--green) }
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #b55526; outline-offset: 3px }
-header { background: var(--paper) }
-header nav { padding-block: 12px !important; gap: 10px 22px !important }
-header nav > a:first-child { letter-spacing: -.035em }
-.home-nav > a:first-child { font: 600 21px/1.15 var(--sans) !important }
-header nav a:hover { text-decoration: underline !important }
-.language-nav { background: transparent; border: 1px solid var(--line); border-radius: 5px; padding: 2px; gap: 1px }
-.language-nav a { border-radius: 3px; padding: 0 8px; min-height: 31px; color: var(--muted); font-size: 12px }
-.language-nav a[aria-current=true] { background: var(--green); color: white }
-.language-nav a:hover { background: #dfe8dc; color: var(--ink) }
-.home-hero { display: grid !important; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: clamp(30px,6vw,100px) !important; padding-block: clamp(42px,6vw,90px) !important }
-.home-hero h1, .case-intro h1, main h2 { font-family: var(--display) !important; font-weight: 400 !important; letter-spacing: -.045em !important; text-wrap: balance }
-.home-hero h1 { font-size: clamp(66px,7.7vw,112px) !important; line-height: .98 !important }
-.home-hero h1 span { font-style: italic }
-.home-hero h1 + p { max-width: 40ch !important; color: var(--muted); line-height: 1.55; text-wrap: pretty }
-.home-hero a:not(.profile-card a), .case-intro a, #kontak a, .home-nav a, .case-next a { border-radius: 5px !important }
-.profile-card { border: 0; border-radius: 5px; background: #1c3a32; color: #f8f7f1; box-shadow: none; padding: clamp(22px,2.6vw,33px) }
-.profile-head { align-items: center; margin-bottom: 18px }
-.profile-head h2 { font: 400 32px/1 var(--display) !important }
-.profile-location { color: #c1d4c8; font: 12px var(--mono) }
-.profile-tabs { gap: 1px; justify-content: space-between; background: transparent; padding: 0; border: 0; border-radius: 0; border-bottom: 1px solid #50695d }
-.profile-tabs button { flex: 0 1 auto; padding: 6px 3px; border-radius: 0; color: #ccdacf; font-size: 14px; border-bottom: 2px solid transparent }
-.profile-tabs button[aria-pressed=true] { background: transparent; border-color: #e6c778; color: #fff4c7 }
-.profile-tabs button:hover { background: #284b3d }
-.profile-degree { font: 500 clamp(23px,2.4vw,31px)/1.15 var(--sans) }
-.profile-university,.profile-interests { color: #c9dacf }
-.profile-stats { gap: 0; border-block: 1px solid #50695d; margin: 15px 0 }
-.profile-stats div,.profile-grid div { background: transparent; border: 0; border-radius: 0; padding: 10px 0 }
-.profile-stats div + div { padding-left: 18px; border-left: 1px solid #50695d }
-.profile-grid { gap: 8px 18px }
-.profile-grid div { border-bottom: 1px solid #50695d }
-.profile-stats dt,.profile-grid dt { color: #c5d6c9 }
-.profile-stats dd { font: 400 32px/1 var(--display); color: #ffedc4 }
-.profile-grid dd { color: white }
-.profile-grid a { color: #ffedc4 }
-.profile-status { color: #e3f2d8 }
-.profile-status::before { background: #c1e69d }
-.profile-interests { margin-top: 4px }
-#proyek > div { padding-top: 48px !important }
-#proyek > div > div:first-child { align-items: end }
-#judul-proyek,#judul-pengalaman,#judul-kontak { font-size: clamp(44px,5.6vw,78px) !important }
-.chip { border-radius: 4px !important; min-height: 37px !important; padding: 6px 12px !important; font-size: 14px !important }
-.chip:hover { border-color: var(--green) !important }
-.project-grid { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: clamp(20px,3vw,44px) !important; row-gap: 42px !important }
-.project-grid .kartu { display: grid !important; grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start !important; gap: 0 !important; min-width: 0; border: 0 !important; border-radius: 0 !important; padding: 0 !important; background: transparent !important; transform: none }
-.kartu .project-art { overflow: hidden; display: grid; align-items: center; padding: clamp(12px,2.2vw,32px); background: #e1e6da; aspect-ratio: 1.95; border-radius: 3px }
-.kartu:nth-child(3n+2) .project-art { background: #e7e0d2 }
-.kartu:nth-child(3n) .project-art { background: #dce5e7 }
-.project-art img { border: none !important; border-radius: 2px !important; width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: center !important; aspect-ratio: auto !important; min-height: 0; background: transparent !important; transition: transform .25s }
-.kartu:hover .project-art img { transform: scale(1.015) }
-.project-copy { padding: 18px 0 0 !important; gap: 10px !important }
-.project-copy > p:first-child,.case-intro > div > p:first-child { font: 500 12px/1.5 var(--mono) !important; color: var(--green) !important }
-.project-copy h3 { font: 400 clamp(26px,3vw,42px)/1.05 var(--display) !important; letter-spacing: -.035em !important }
-.project-copy > div:first-of-type > span:first-child { font: 600 21px/1.1 var(--sans) !important }
-.project-copy > div:first-of-type > span:last-child { font-size: 14px; max-width: none !important }
-.project-copy > p:not(:first-child) { font-size: 15px; max-width: 65ch }
-.project-copy > div:nth-of-type(2) span { border: 0 !important; border-radius: 0 !important; padding: 0 !important; color: var(--muted) !important; font-size: 12px !important }
-.project-copy > div:nth-of-type(2) span + span::before { content: '·'; margin-right: 6px }
-.buka { color: var(--green); font-size: 14px; margin-top: 3px }
-.kartu:hover .buka { text-decoration: underline }
-.project-grid .kartu:first-child,.project-grid .kartu:last-child:nth-child(even) { grid-column: 1 / -1; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); grid-template-rows: auto; align-items: center !important; gap: clamp(24px,4vw,60px) !important; padding-block: 4px 24px !important; border-bottom: 1px solid var(--line) !important }
-.project-grid .kartu:first-child .project-art,.project-grid .kartu:last-child:nth-child(even) .project-art { aspect-ratio: 1.65 }
-#pengalaman { background: #eeefe7 }
-#pengalaman > div > div:nth-child(2) > div { background: transparent !important; border: none !important; border-top: 1px solid var(--line) !important; border-radius: 0 !important; padding: 18px 0 4px !important }
-#kontak > div { padding-block: clamp(42px,7vw,86px) !important }
-.case-nav > div:not(.language-nav) { gap: 2px !important }
-.case-nav > div:not(.language-nav) > a { border: 0 !important; border-radius: 3px !important; padding: 6px 9px !important; font-size: 14px }
-.case-intro { display: grid !important; grid-template-columns: minmax(0,2.1fr) minmax(210px,.85fr); gap: clamp(25px,5vw,66px) !important; align-items: end !important; padding-block: clamp(50px,6.5vw,88px) 44px !important }
-.case-intro h1 { font-size: clamp(45px,5.5vw,80px) !important; line-height: .99 !important }
-.case-intro > dl { border-left: 2px solid #adbdae; padding: 3px 0 3px 22px }
-.case-intro dt { font: 12px/1.6 var(--mono) }
-.case-intro dd { margin-bottom: 7px !important }
-.case-page main > section[aria-labelledby] { border-top: 1px solid var(--line) }
-.case-page main > section h2 { font-size: clamp(31px,3.8vw,53px) !important; line-height: 1.05 !important }
-.case-page main button { border-radius: 6px !important }
-.case-page main > section img { border-radius: 4px !important }
-.case-page main [style*="border-radius: 22px"],.case-page main [style*="border-radius: 18px"] { border-radius: 6px !important }
-.case-page main [style*="border-radius: 14px"] { border-radius: 5px !important }
-.case-page main > section[aria-label] > div:has(> a) { max-width: 1240px }
-.case-next { background: #e6ecdf }
-.case-next a { background: transparent !important; border-color: var(--line) !important }
-.case-page input[type=range] { accent-color: var(--green) }
-@media(max-width:900px){.home-hero{gap:28px !important;grid-template-columns:minmax(0,1fr) minmax(0,.95fr)}.case-nav{justify-content:flex-start !important}}
-@media(max-width:760px){
-  .home-hero,.case-intro { grid-template-columns:1fr; gap:28px !important }
-  .case-intro > dl { display:grid !important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-left:0;border-top:1px solid var(--line);padding:13px 0 0 }
-  .project-grid { grid-template-columns:1fr }
-  .project-grid .kartu:first-child,.project-grid .kartu:last-child:nth-child(even){grid-template-columns:1fr;gap:0 !important;padding-bottom:16px !important}
-  .home-hero h1 { font-size:clamp(60px,11vw,84px) !important }
-  .case-nav > div:not(.language-nav){order:3;flex-basis:100%;flex-wrap:wrap !important}
-  .home-nav > div:not(.language-nav){order:3;flex-basis:100%;gap:4px 18px !important}
-  .case-nav .language-nav {margin-left:auto}
+@media (max-width: 760px) {
+  header nav { gap: 8px 16px !important }
+  header nav > div:not(.language-nav) { order: 3; flex-basis: 100% }
+  header nav .language-nav { margin-left: auto }
+  main > section:first-child { padding-block: 40px 32px !important; gap: 28px !important }
+  #proyek > div, #pengalaman > div, #kontak > div { padding-block: 48px !important }
+  .kartu { gap: 14px !important }
 }
-@media(max-width:470px){
-  header nav, main > section:not([id]) { padding-inline:16px !important }
-  .home-nav > div:not(.language-nav) {font-size:14px;gap:3px 13px !important}
-  .case-intro h1 {font-size:clamp(36px,9.4vw,46px) !important}
-  .language-nav a {font-size:11px}
-  .case-page main [style*="padding: 28px"] {padding:16px !important}
-  #proyek > div,#pengalaman > div,#kontak > div {padding-inline:16px !important}
+@media (max-width: 600px) {
+  .prov { display: grid !important; grid-template-columns: minmax(0,1fr) auto; gap: 6px 10px !important }
+  .prov > span:nth-child(2) { grid-row: 2; grid-column: 1 / -1; width: 100% }
+  .prov > span:last-child { font-size: 13px !important }
+  .uji { flex-wrap: wrap; gap: 4px 10px !important }
+  .uji span { white-space: normal !important }
+  section[aria-labelledby="judul-status"] a { flex-shrink: 1 !important; min-width: 0; max-width: 100% }
 }
-@media (prefers-reduced-motion: reduce){.project-art img{transition:none}.kartu:hover .project-art img{transform:none}}
-@media (max-width:600px) {
-  .case-page .prov { display:grid !important;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px !important }
-  .prov > span:nth-child(2) { grid-row:2;grid-column:1 / -1;width:100% }
-  .prov > span:last-child { font-size:13px !important }
-  .uji { flex-wrap:wrap;gap:3px 12px !important }
-  .uji span { white-space:normal !important }
-  section[aria-labelledby="judul-status"] a { max-width:100%;min-width:0;flex-shrink:1 !important }
+@media (max-width: 460px) {
+  header nav, main > section:not([id]), #proyek > div, #pengalaman > div, #kontak > div { padding-inline: 16px !important }
+  header nav > div:not(.language-nav) { gap: 4px 12px !important }
+  .language-nav a { font-size: 12px; padding-inline: 7px }
+  main [style*="padding: 28px"] { padding: 16px !important }
 }
