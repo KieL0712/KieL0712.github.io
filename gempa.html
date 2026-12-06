@@ -9,182 +9,183 @@
 <meta property="og:title" content="Indonesia Earthquake Dashboard | Wisam Ahmada">
 <meta property="og:description" content="A map of Indonesian earthquakes using BMKG and USGS data, updated every five minutes. Explore earthquake energy, b-values, and potential aftershocks.">
 <meta property="og:url" content="https://kiel0712.github.io/gempa.html">
-<meta name="theme-color" content="#0D1117">
+<meta name="theme-color" content="#F8F7F1">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0D1117}
-a{color:#FFC53D;text-underline-offset:3px}
-a:hover{color:#FFD873}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #FFC53D;outline-offset:3px}
-.pill:hover{border-color:#FFC53D}
+body{margin:0;background:#F8F7F1}
+a{color:#205D48;text-underline-offset:3px}
+a:hover{color:#194D3B}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #205D48;outline-offset:3px}
+.pill:hover{border-color:#205D48}
 .lingkar{transition:width .25s ease,height .25s ease}
-input[type=range]{accent-color:#FFC53D}
+input[type=range]{accent-color:#205D48}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 
-.language-nav{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #3A4554;border-radius:999px;font:600 14px/1.2 'Plus Jakarta Sans',sans-serif}
-.language-nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:999px;color:#CDD4DD;text-decoration:none;white-space:nowrap}
-.language-nav a[aria-current="true"]{color:#0D1117;background:#FFC53D}
+.language-nav{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #A5B3A8;border-radius:999px;font:600 14px/1.2 'Plus Jakarta Sans',sans-serif}
+.language-nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:999px;color:#374840;text-decoration:none;white-space:nowrap}
+.language-nav a[aria-current="true"]{color:#F8F7F1;background:#205D48}
 .language-nav a:hover{color:#FFF;background:#323C48}
 </style>
 <style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
+<link rel="stylesheet" href="assets/portfolio.css?v=1">
 </head>
-<body>
+<body class="case-page">
 <div id="app">
-<div style="background: #0D1117; color: #E9EDF2; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+<div style="background: #F8F7F1; color: #202F2B; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
 
-<header style="border-bottom: 1px solid #232B36">
-<nav aria-label="Project navigation" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
-<a href="index.html" style="color: #E9EDF2; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0">
+<header style="border-bottom: 1px solid #CCD3C8">
+<nav class="case-nav" aria-label="Project navigation" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
+<a href="index.html" style="color: #202F2B; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>All projects</a>
 <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 15px; font-weight: 600">
-<a href="gempa.html" aria-current="page" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #FFC53D; color: #0D1117; border: 1px solid #FFC53D">Earthquakes</a>
-<a href="disperkim.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Disperkim</a>
-<a href="kurs.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Exchange rates</a>
-<a href="bsps.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">BSPS</a>
-<a href="sinyal-4g.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">4G coverage</a>
-<a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Thesis</a>
+<a href="gempa.html" aria-current="page" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #205D48; color: #F8F7F1; border: 1px solid #205D48">Earthquakes</a>
+<a href="disperkim.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">Disperkim</a>
+<a href="kurs.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">Exchange rates</a>
+<a href="bsps.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">BSPS</a>
+<a href="sinyal-4g.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">4G coverage</a>
+<a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">Thesis</a>
 </div>
 <div class="language-nav" role="group" aria-label="Language"><a href="?lang=en" data-language="en" lang="en" hreflang="en" aria-current="true">English</a><a href="?lang=id" data-language="id" lang="id" hreflang="id">Bahasa Indonesia</a></div>
 </nav>
 </header>
 
 <main>
-<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
+<section class="case-intro" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Earthquakes · Live data</p>
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #505F58">Earthquakes · Live data</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Indonesia Earthquake Dashboard</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">I built this map to read earthquake records from Indonesia’s BMKG and the US Geological Survey side by side. Selecting an event shows its depth, estimated energy, and other earthquakes nearby.</p>
+<p style="margin: 0; font-size: 19px; color: #505F58; max-width: 58ch">I built this map to read earthquake records from Indonesia’s BMKG and the US Geological Survey side by side. Selecting an event shows its depth, estimated energy, and other earthquakes nearby.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
-<a href="https://gempa-indonesia.streamlit.app" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Open dashboard</a>
-<a href="https://github.com/KieL0712/Dashboard-Gempa-Indonesia" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">View code</a>
+<a href="https://gempa-indonesia.streamlit.app" style="background: #205D48; color: #F8F7F1; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Open dashboard</a>
+<a href="https://github.com/KieL0712/Dashboard-Gempa-Indonesia" style="color: #202F2B; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #A5B3A8; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">View code</a>
 </div>
 </div>
 <dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
-<div><dt style="color: #A6B0BD; font-size: 14px">Tools</dt><dd style="margin: 0; font-weight: 600">Python, Streamlit, Leaflet, pytest</dd></div>
-<div><dt style="color: #A6B0BD; font-size: 14px">Data sources</dt><dd style="margin: 0; font-weight: 600">BMKG and USGS earthquake catalogs</dd></div>
-<div><dt style="color: #A6B0BD; font-size: 14px">Status</dt><dd style="margin: 0; font-weight: 600">Publicly available</dd></div>
+<div><dt style="color: #505F58; font-size: 14px">Tools</dt><dd style="margin: 0; font-weight: 600">Python, Streamlit, Leaflet, pytest</dd></div>
+<div><dt style="color: #505F58; font-size: 14px">Data sources</dt><dd style="margin: 0; font-weight: 600">BMKG and USGS earthquake catalogs</dd></div>
+<div><dt style="color: #505F58; font-size: 14px">Status</dt><dd style="margin: 0; font-weight: 600">Publicly available</dd></div>
 </dl>
 </section>
 
 <section aria-label="Dashboard preview" style="max-width: 1240px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
-<img src="assets/img/gempa.webp" alt="Earthquake dashboard showing epicenters, the latest event, and analysis tabs" style="width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid #2B3542">
+<img src="assets/img/gempa.webp" alt="Earthquake dashboard showing epicenters, the latest event, and analysis tabs" style="width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid #C8CFC4">
 </section>
 
 <section aria-label="At a glance" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 24px; box-sizing: border-box">
-<div style="margin: 0; display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid #2B3542; border-bottom: 1px solid #2B3542">
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">5 min</p><p style="margin: 0; color: #B7C0CC">between data updates</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">2 sources</p><p style="margin: 0; color: #B7C0CC">BMKG and USGS catalogs</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">6 tabs</p><p style="margin: 0; color: #B7C0CC">from event summaries to data downloads</p></div>
-<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">24 hours</p><p style="margin: 0; color: #B7C0CC">to one year of events in a single view</p></div>
+<div style="margin: 0; display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid #C8CFC4; border-bottom: 1px solid #C8CFC4">
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">5 min</p><p style="margin: 0; color: #505F58">between data updates</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">2 sources</p><p style="margin: 0; color: #505F58">BMKG and USGS catalogs</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">6 tabs</p><p style="margin: 0; color: #505F58">from event summaries to data downloads</p></div>
+<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">24 hours</p><p style="margin: 0; color: #505F58">to one year of events in a single view</p></div>
 </div>
 </section>
 
 <section aria-labelledby="judul-kalkulator" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
 <h2 id="judul-kalkulator" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">How much energy does a magnitude 6.0 earthquake release?</h2>
-<p style="margin: 0; color: #B7C0CC">Move the slider to see how energy and the aftershock search radius change with magnitude, or choose a historical earthquake below.</p>
+<p style="margin: 0; color: #505F58">Move the slider to see how energy and the aftershock search radius change with magnitude, or choose a historical earthquake below.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
-<div style="flex: 999 1 560px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<div style="flex: 999 1 560px; min-width: 0; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <label for="magnitudo" style="font-weight: 600; display: flex; justify-content: space-between; gap: 12px"><span>Magnitude</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800; line-height: 1">M 6.0</span></label>
 <input id="magnitudo" type="range" min="4" max="9.2" step="0.1" value="6" data-on-change="h0" style="width: 100%; height: 32px; margin: 0; cursor: pointer">
-<div style="display: flex; justify-content: space-between; font-size: 14px; color: #A6B0BD"><span>M 4</span><span>M 9.2</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; color: #505F58"><span>M 4</span><span>M 9.2</span></div>
 </div>
 <div role="group" aria-label="Example earthquakes" style="display: flex; flex-wrap: wrap; gap: 8px">
 
-<button type="button" data-on-click="h1" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 8px 14px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Cianjur 2022, M 5.6</button>
+<button type="button" data-on-click="h1" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 8px 14px; min-height: 44px; border: 1px solid #A5B3A8; background: transparent; color: #202F2B">Cianjur 2022, M 5.6</button>
 
-<button type="button" data-on-click="h2" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 8px 14px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Palu 2018, M 7.4</button>
+<button type="button" data-on-click="h2" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 8px 14px; min-height: 44px; border: 1px solid #A5B3A8; background: transparent; color: #202F2B">Palu 2018, M 7.4</button>
 
-<button type="button" data-on-click="h3" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 8px 14px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Aceh 2004, M 9.1</button>
+<button type="button" data-on-click="h3" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 8px 14px; min-height: 44px; border: 1px solid #A5B3A8; background: transparent; color: #202F2B">Aceh 2004, M 9.1</button>
 
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px 32px; border-top: 1px solid #2B3542; padding-top: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px 32px; border-top: 1px solid #C8CFC4; padding-top: 20px">
 <div style="flex: 1 1 220px; min-width: 0">
-<p style="margin: 0; color: #A6B0BD; font-size: 15px">Estimated energy released</p>
+<p style="margin: 0; color: #505F58; font-size: 15px">Estimated energy released</p>
 <p style="margin: 2px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">15.1 thousand tons of TNT</p>
-<p style="margin: 6px 0 0; color: #CDD4DD">Roughly the energy of the Hiroshima bomb.</p>
+<p style="margin: 6px 0 0; color: #374840">Roughly the energy of the Hiroshima bomb.</p>
 </div>
 <div style="flex: 1 1 220px; min-width: 0">
-<p style="margin: 0; color: #A6B0BD; font-size: 15px">Aftershock search radius</p>
+<p style="margin: 0; color: #505F58; font-size: 15px">Aftershock search radius</p>
 <p style="margin: 2px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">53 km</p>
-<p style="margin: 6px 0 0; color: #CDD4DD">for 499 days (about 1.4 years) after the mainshock</p>
+<p style="margin: 6px 0 0; color: #374840">for 499 days (about 1.4 years) after the mainshock</p>
 </div>
 </div>
-<p style="margin: 0; font-size: 15px; color: #A6B0BD">I estimate energy using log₁₀ E = 1.5 M + 4.8 (Gutenberg and Richter, 1956) and convert it to tons of TNT. The aftershock window follows Gardner and Knopoff (1974). The Hiroshima comparison uses an estimate of 15,000 tons of TNT.</p>
+<p style="margin: 0; font-size: 15px; color: #505F58">I estimate energy using log₁₀ E = 1.5 M + 4.8 (Gutenberg and Richter, 1956) and convert it to tons of TNT. The aftershock window follows Gardner and Knopoff (1974). The Hiroshima comparison uses an estimate of 15,000 tons of TNT.</p>
 </div>
-<figure aria-label="Illustration of the aftershock search radius" style="flex: 1 1 320px; min-width: 0; margin: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<figure aria-label="Illustration of the aftershock search radius" style="flex: 1 1 320px; min-width: 0; margin: 0; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 22px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
 <div style="height: 300px; display: flex; align-items: center; justify-content: center; position: relative">
-<div class="lingkar" aria-hidden="true" style="width: 99px; height: 99px; border-radius: 50%; border: 2px solid #FFC53D; background: rgba(255,197,61,0.12); display: flex; align-items: center; justify-content: center">
-<span style="width: 10px; height: 10px; border-radius: 50%; background: #FFC53D"></span>
+<div class="lingkar" aria-hidden="true" style="width: 99px; height: 99px; border-radius: 50%; border: 2px solid #205D48; background: rgba(255,197,61,0.12); display: flex; align-items: center; justify-content: center">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #205D48"></span>
 </div>
 </div>
-<figcaption style="color: #CDD4DD; font-size: 15px">The circle extends 53 km from the epicenter. The map flags events within this distance and time window as possible aftershocks.</figcaption>
+<figcaption style="color: #374840; font-size: 15px">The circle extends 53 km from the epicenter. The map flags events within this distance and time window as possible aftershocks.</figcaption>
 </figure>
 </div>
 </section>
 
-<section aria-labelledby="judul-fitur" style="border-top: 1px solid #232B36">
+<section aria-labelledby="judul-fitur" style="border-top: 1px solid #CCD3C8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
 <h2 id="judul-fitur" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Explore the dashboard</h2>
 <div role="group" aria-label="Dashboard sections" style="display: flex; flex-wrap: wrap; gap: 8px">
 
-<button type="button" data-on-click="h4" aria-pressed="true" style="font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border-radius: 12px; padding: 10px 18px; min-height: 44px; border: 1px solid #FFC53D; background: #FFC53D; color: #0D1117">Map</button>
+<button type="button" data-on-click="h4" aria-pressed="true" style="font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border-radius: 12px; padding: 10px 18px; min-height: 44px; border: 1px solid #205D48; background: #205D48; color: #F8F7F1">Map</button>
 
-<button type="button" data-on-click="h5" aria-pressed="false" style="font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border-radius: 12px; padding: 10px 18px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Side panel</button>
+<button type="button" data-on-click="h5" aria-pressed="false" style="font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border-radius: 12px; padding: 10px 18px; min-height: 44px; border: 1px solid #A5B3A8; background: transparent; color: #202F2B">Side panel</button>
 
-<button type="button" data-on-click="h6" aria-pressed="false" style="font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border-radius: 12px; padding: 10px 18px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Analysis tabs</button>
+<button type="button" data-on-click="h6" aria-pressed="false" style="font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border-radius: 12px; padding: 10px 18px; min-height: 44px; border: 1px solid #A5B3A8; background: transparent; color: #202F2B">Analysis tabs</button>
 
 </div>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px">
 
-<li style="flex: 1 1 340px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 16px; padding: 18px 20px; box-sizing: border-box">
+<li style="flex: 1 1 340px; min-width: 0; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 16px; padding: 18px 20px; box-sizing: border-box">
 <p style="margin: 0 0 4px; font-weight: 700">Earthquake details</p>
-<p style="margin: 0; color: #CDD4DD">Select an epicenter to see its depth, magnitude, province, nearest city, and time. Offshore events also show the distance to land.</p>
+<p style="margin: 0; color: #374840">Select an epicenter to see its depth, magnitude, province, nearest city, and time. Offshore events also show the distance to land.</p>
 </li>
 
-<li style="flex: 1 1 340px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 16px; padding: 18px 20px; box-sizing: border-box">
+<li style="flex: 1 1 340px; min-width: 0; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 16px; padding: 18px 20px; box-sizing: border-box">
 <p style="margin: 0 0 4px; font-weight: 700">Potential aftershocks</p>
-<p style="margin: 0; color: #CDD4DD">The map highlights events within a defined distance and time after the earthquake you select.</p>
+<p style="margin: 0; color: #374840">The map highlights events within a defined distance and time after the earthquake you select.</p>
 </li>
 
-<li style="flex: 1 1 340px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 16px; padding: 18px 20px; box-sizing: border-box">
+<li style="flex: 1 1 340px; min-width: 0; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 16px; padding: 18px 20px; box-sizing: border-box">
 <p style="margin: 0 0 4px; font-weight: 700">Event playback</p>
-<p style="margin: 0; color: #CDD4DD">Play events in sequence to see how their locations change over time. Drag the slider to revisit a particular moment.</p>
+<p style="margin: 0; color: #374840">Play events in sequence to see how their locations change over time. Drag the slider to revisit a particular moment.</p>
 </li>
 
-<li style="flex: 1 1 340px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 16px; padding: 18px 20px; box-sizing: border-box">
+<li style="flex: 1 1 340px; min-width: 0; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 16px; padding: 18px 20px; box-sizing: border-box">
 <p style="margin: 0 0 4px; font-weight: 700">Map layers</p>
-<p style="margin: 0; color: #CDD4DD">Overlay plate boundaries, provinces, earthquake density, or cities on OpenStreetMap.</p>
+<p style="margin: 0; color: #374840">Overlay plate boundaries, provinces, earthquake density, or cities on OpenStreetMap.</p>
 </li>
 
 </ul>
 </div>
 </section>
 
-<section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
+<section aria-labelledby="judul-cerita" style="border-top: 1px solid #CCD3C8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">How I built the map</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Data sources</h3><p style="margin: 0; color: #CDD4DD">BMKG and USGS publish separate earthquake catalogs. I wanted to plot events from both sources together and compare their depths.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Processing the data</h3><p style="margin: 0; color: #CDD4DD">Every five minutes, the app fetches new records and matches each location to a province. I use the data to estimate energy, magnitude of completeness, b-values, and search windows for potential aftershocks.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Access and testing</h3><p style="margin: 0; color: #CDD4DD">The map and charts run in a browser. GitHub Actions runs the tests whenever the code changes.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #205D48; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Data sources</h3><p style="margin: 0; color: #374840">BMKG and USGS publish separate earthquake catalogs. I wanted to plot events from both sources together and compare their depths.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #A5B3A8; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Processing the data</h3><p style="margin: 0; color: #374840">Every five minutes, the app fetches new records and matches each location to a province. I use the data to estimate energy, magnitude of completeness, b-values, and search windows for potential aftershocks.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #A5B3A8; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Access and testing</h3><p style="margin: 0; color: #374840">The map and charts run in a browser. GitHub Actions runs the tests whenever the code changes.</p></div>
 </div>
-<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Checking that Python and JavaScript agree</h3>
-<p style="margin: 0; color: #CDD4DD">Python calculates the initial results. When someone changes a filter, JavaScript recalculates them in the browser. I wrote tests that pass the same inputs to both implementations and compare the outputs.</p>
+<p style="margin: 0; color: #374840">Python calculates the initial results. When someone changes a filter, JavaScript recalculates them in the browser. I wrote tests that pass the same inputs to both implementations and compare the outputs.</p>
 </div>
 </div>
 </section>
 
-<section aria-label="Next project" style="border-top: 1px solid #232B36">
+<section class="case-next" aria-label="Next project" style="border-top: 1px solid #CCD3C8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box">
-<a href="disperkim.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: #E9EDF2; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 26px 28px">
-<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A6B0BD; font-size: 15px">Next project</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Disperkim Document Tracker</span></span>
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+<a href="disperkim.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: #202F2B; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 20px; padding: 26px 28px">
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #505F58; font-size: 15px">Next project</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Disperkim Document Tracker</span></span>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#205D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
 </a>
 </div>
 </section>
@@ -192,98 +193,98 @@ input[type=range]{accent-color:#FFC53D}
 </div>
 </div>
 <template id="tpl">
-<div style="background: #0D1117; color: #E9EDF2; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+<div style="background: #F8F7F1; color: #202F2B; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
 
-<header style="border-bottom: 1px solid #232B36">
-<nav aria-label="Navigasi proyek" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
-<a href="index.html" style="color: #E9EDF2; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0">
+<header style="border-bottom: 1px solid #CCD3C8">
+<nav class="case-nav" aria-label="Navigasi proyek" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
+<a href="index.html" style="color: #202F2B; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Semua proyek</a>
 <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 15px; font-weight: 600">
-<a href="gempa.html" aria-current="page" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #FFC53D; color: #0D1117; border: 1px solid #FFC53D">Gempa</a>
-<a href="disperkim.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Disperkim</a>
-<a href="kurs.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Kurs</a>
-<a href="bsps.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">BSPS</a>
-<a href="sinyal-4g.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Sinyal 4G</a>
-<a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Skripsi</a>
+<a href="gempa.html" aria-current="page" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #205D48; color: #F8F7F1; border: 1px solid #205D48">Gempa</a>
+<a href="disperkim.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">Disperkim</a>
+<a href="kurs.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">Kurs</a>
+<a href="bsps.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">BSPS</a>
+<a href="sinyal-4g.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">Sinyal 4G</a>
+<a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #202F2B; border: 1px solid #A5B3A8">Skripsi</a>
 </div>
 <div class="language-nav" role="group" aria-label="Bahasa"><a href="?lang=en" data-language="en" lang="en" hreflang="en">English</a><a href="?lang=id" data-language="id" lang="id" hreflang="id">Bahasa Indonesia</a></div>
 </nav>
 </header>
 
 <main>
-<section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
+<section class="case-intro" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Kebencanaan, data real-time</p>
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #505F58">Kebencanaan, data real-time</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Dashboard Gempa Bumi Indonesia</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Saya membuat peta untuk melihat catatan gempa BMKG dan USGS dalam satu tampilan. Saat memilih sebuah titik, saya bisa melihat kedalaman gempa, memperkirakan energinya, dan memeriksa gempa lain yang terjadi di dekatnya.</p>
+<p style="margin: 0; font-size: 19px; color: #505F58; max-width: 58ch">Saya membuat peta untuk melihat catatan gempa BMKG dan USGS dalam satu tampilan. Saat memilih sebuah titik, saya bisa melihat kedalaman gempa, memperkirakan energinya, dan memeriksa gempa lain yang terjadi di dekatnya.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
-<a href="https://gempa-indonesia.streamlit.app" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Buka dashboard</a>
-<a href="https://github.com/KieL0712/Dashboard-Gempa-Indonesia" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
+<a href="https://gempa-indonesia.streamlit.app" style="background: #205D48; color: #F8F7F1; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Buka dashboard</a>
+<a href="https://github.com/KieL0712/Dashboard-Gempa-Indonesia" style="color: #202F2B; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #A5B3A8; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
 </div>
 </div>
 <dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
-<div><dt style="color: #A6B0BD; font-size: 14px">Perangkat</dt><dd style="margin: 0; font-weight: 600">Python, Streamlit, Leaflet, pytest</dd></div>
-<div><dt style="color: #A6B0BD; font-size: 14px">Sumber data</dt><dd style="margin: 0; font-weight: 600">BMKG dan katalog USGS</dd></div>
-<div><dt style="color: #A6B0BD; font-size: 14px">Status</dt><dd style="margin: 0; font-weight: 600">Bisa diakses publik</dd></div>
+<div><dt style="color: #505F58; font-size: 14px">Perangkat</dt><dd style="margin: 0; font-weight: 600">Python, Streamlit, Leaflet, pytest</dd></div>
+<div><dt style="color: #505F58; font-size: 14px">Sumber data</dt><dd style="margin: 0; font-weight: 600">BMKG dan katalog USGS</dd></div>
+<div><dt style="color: #505F58; font-size: 14px">Status</dt><dd style="margin: 0; font-weight: 600">Bisa diakses publik</dd></div>
 </dl>
 </section>
 
 <section aria-label="Tampilan dashboard" style="max-width: 1240px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
-<img src="assets/img/gempa.webp" alt="Tampilan Dashboard Gempa Bumi Indonesia: peta episenter, panel gempa terbaru, dan tab analisis" style="width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid #2B3542">
+<img src="assets/img/gempa.webp" alt="Tampilan Dashboard Gempa Bumi Indonesia: peta episenter, panel gempa terbaru, dan tab analisis" style="width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid #C8CFC4">
 </section>
 
 <section aria-label="Angka kunci" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 24px; box-sizing: border-box">
-<div style="margin: 0; display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid #2B3542; border-bottom: 1px solid #2B3542">
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">5 menit</p><p style="margin: 0; color: #B7C0CC">interval pembaruan data</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">2 sumber</p><p style="margin: 0; color: #B7C0CC">katalog gempa BMKG dan USGS</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">6 tab</p><p style="margin: 0; color: #B7C0CC">dari ringkasan gempa hingga unduhan data</p></div>
-<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">24 jam</p><p style="margin: 0; color: #B7C0CC">hingga 1 tahun data dalam satu tampilan</p></div>
+<div style="margin: 0; display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid #C8CFC4; border-bottom: 1px solid #C8CFC4">
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">5 menit</p><p style="margin: 0; color: #505F58">interval pembaruan data</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">2 sumber</p><p style="margin: 0; color: #505F58">katalog gempa BMKG dan USGS</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">6 tab</p><p style="margin: 0; color: #505F58">dari ringkasan gempa hingga unduhan data</p></div>
+<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">24 jam</p><p style="margin: 0; color: #505F58">hingga 1 tahun data dalam satu tampilan</p></div>
 </div>
 </section>
 
 <section aria-labelledby="judul-kalkulator" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
 <h2 id="judul-kalkulator" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Berapa energi gempa M {{ mTeks }}?</h2>
-<p style="margin: 0; color: #B7C0CC">Geser magnitudo untuk melihat perubahan energi dan radius pencarian gempa susulan. Anda juga bisa memilih salah satu contoh gempa di bawah.</p>
+<p style="margin: 0; color: #505F58">Geser magnitudo untuk melihat perubahan energi dan radius pencarian gempa susulan. Anda juga bisa memilih salah satu contoh gempa di bawah.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
-<div style="flex: 999 1 560px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<div style="flex: 999 1 560px; min-width: 0; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <label for="magnitudo" style="font-weight: 600; display: flex; justify-content: space-between; gap: 12px"><span>Magnitudo</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800; line-height: 1">M {{ mTeks }}</span></label>
 <input id="magnitudo" type="range" min="4" max="9.2" step="0.1" value="{{ m }}" onChange="{{ setM }}" style="width: 100%; height: 32px; margin: 0; cursor: pointer">
-<div style="display: flex; justify-content: space-between; font-size: 14px; color: #A6B0BD"><span>M 4</span><span>M 9,2</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; color: #505F58"><span>M 4</span><span>M 9,2</span></div>
 </div>
 <div role="group" aria-label="Contoh gempa" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{ contoh }}" as="c" hint-placeholder-count="3">
 <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 8px 14px; min-height: 44px; border: 1px solid {{ c.bd }}; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.label }}</button>
 </sc-for>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px 32px; border-top: 1px solid #2B3542; padding-top: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px 32px; border-top: 1px solid #C8CFC4; padding-top: 20px">
 <div style="flex: 1 1 220px; min-width: 0">
-<p style="margin: 0; color: #A6B0BD; font-size: 15px">Energi yang dilepas</p>
+<p style="margin: 0; color: #505F58; font-size: 15px">Energi yang dilepas</p>
 <p style="margin: 2px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">{{ energi }}</p>
-<p style="margin: 6px 0 0; color: #CDD4DD">{{ banding }}</p>
+<p style="margin: 6px 0 0; color: #374840">{{ banding }}</p>
 </div>
 <div style="flex: 1 1 220px; min-width: 0">
-<p style="margin: 0; color: #A6B0BD; font-size: 15px">Gempa susulan dicari dalam</p>
+<p style="margin: 0; color: #505F58; font-size: 15px">Gempa susulan dicari dalam</p>
 <p style="margin: 2px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">{{ radius }} km</p>
-<p style="margin: 6px 0 0; color: #CDD4DD">dan {{ durasi }} setelah gempa utama</p>
+<p style="margin: 6px 0 0; color: #374840">dan {{ durasi }} setelah gempa utama</p>
 </div>
 </div>
-<p style="margin: 0; font-size: 15px; color: #A6B0BD">Energi: log₁₀ E = 1,5 M + 4,8 (Gutenberg dan Richter, 1956), lalu dikonversi ke ton TNT. Jendela gempa susulan: Gardner dan Knopoff (1974). Bom Hiroshima dihitung sekitar 15 ribu ton TNT.</p>
+<p style="margin: 0; font-size: 15px; color: #505F58">Energi: log₁₀ E = 1,5 M + 4,8 (Gutenberg dan Richter, 1956), lalu dikonversi ke ton TNT. Jendela gempa susulan: Gardner dan Knopoff (1974). Bom Hiroshima dihitung sekitar 15 ribu ton TNT.</p>
 </div>
-<figure aria-label="Ilustrasi radius jendela gempa susulan" style="flex: 1 1 320px; min-width: 0; margin: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<figure aria-label="Ilustrasi radius jendela gempa susulan" style="flex: 1 1 320px; min-width: 0; margin: 0; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 22px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
 <div style="height: 300px; display: flex; align-items: center; justify-content: center; position: relative">
-<div class="lingkar" aria-hidden="true" style="width: {{ diameter }}px; height: {{ diameter }}px; border-radius: 50%; border: 2px solid #FFC53D; background: rgba(255,197,61,0.12); display: flex; align-items: center; justify-content: center">
-<span style="width: 10px; height: 10px; border-radius: 50%; background: #FFC53D"></span>
+<div class="lingkar" aria-hidden="true" style="width: {{ diameter }}px; height: {{ diameter }}px; border-radius: 50%; border: 2px solid #205D48; background: rgba(255,197,61,0.12); display: flex; align-items: center; justify-content: center">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #205D48"></span>
 </div>
 </div>
-<figcaption style="color: #CDD4DD; font-size: 15px">Lingkaran menunjukkan radius {{ radius }} km di sekitar episenter. Peta menyorot kejadian dalam batas jarak dan waktu ini sebagai kemungkinan gempa susulan.</figcaption>
+<figcaption style="color: #374840; font-size: 15px">Lingkaran menunjukkan radius {{ radius }} km di sekitar episenter. Peta menyorot kejadian dalam batas jarak dan waktu ini sebagai kemungkinan gempa susulan.</figcaption>
 </figure>
 </div>
 </section>
 
-<section aria-labelledby="judul-fitur" style="border-top: 1px solid #232B36">
+<section aria-labelledby="judul-fitur" style="border-top: 1px solid #CCD3C8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
 <h2 id="judul-fitur" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Menjelajahi dashboard</h2>
 <div role="group" aria-label="Bagian dashboard" style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -293,35 +294,35 @@ input[type=range]{accent-color:#FFC53D}
 </div>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px">
 <sc-for list="{{ fitur }}" as="x" hint-placeholder-count="4">
-<li style="flex: 1 1 340px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 16px; padding: 18px 20px; box-sizing: border-box">
+<li style="flex: 1 1 340px; min-width: 0; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 16px; padding: 18px 20px; box-sizing: border-box">
 <p style="margin: 0 0 4px; font-weight: 700">{{ x.judul }}</p>
-<p style="margin: 0; color: #CDD4DD">{{ x.isi }}</p>
+<p style="margin: 0; color: #374840">{{ x.isi }}</p>
 </li>
 </sc-for>
 </ul>
 </div>
 </section>
 
-<section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
+<section aria-labelledby="judul-cerita" style="border-top: 1px solid #CCD3C8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Bagaimana saya membuat peta ini</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Sumber data</h3><p style="margin: 0; color: #CDD4DD">BMKG dan USGS menerbitkan katalog gempa secara terpisah. Saya ingin melihat kejadian dari keduanya dalam satu peta dan membandingkan kedalamannya.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pengolahan</h3><p style="margin: 0; color: #CDD4DD">Setiap lima menit, aplikasi mengambil data terbaru dan mencocokkan lokasi gempa dengan provinsi. Dari data itu saya menghitung energi, magnitudo kelengkapan, b-value, serta batas jarak dan waktu untuk mencari kemungkinan gempa susulan.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Akses dan pengujian</h3><p style="margin: 0; color: #CDD4DD">Peta dan grafik dapat dibuka di browser. Setiap kali kode berubah, GitHub Actions menjalankan pengujian otomatis.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #205D48; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Sumber data</h3><p style="margin: 0; color: #374840">BMKG dan USGS menerbitkan katalog gempa secara terpisah. Saya ingin melihat kejadian dari keduanya dalam satu peta dan membandingkan kedalamannya.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #A5B3A8; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pengolahan</h3><p style="margin: 0; color: #374840">Setiap lima menit, aplikasi mengambil data terbaru dan mencocokkan lokasi gempa dengan provinsi. Dari data itu saya menghitung energi, magnitudo kelengkapan, b-value, serta batas jarak dan waktu untuk mencari kemungkinan gempa susulan.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #A5B3A8; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Akses dan pengujian</h3><p style="margin: 0; color: #374840">Peta dan grafik dapat dibuka di browser. Setiap kali kode berubah, GitHub Actions menjalankan pengujian otomatis.</p></div>
 </div>
-<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Menjaga hasil Python dan JavaScript tetap konsisten</h3>
-<p style="margin: 0; color: #CDD4DD">Python menghitung angka saat data pertama kali dimuat. Ketika pengguna mengganti filter, JavaScript menghitung ulang di browser. Saya menulis tes untuk membandingkan hasil keduanya pada masukan yang sama.</p>
+<p style="margin: 0; color: #374840">Python menghitung angka saat data pertama kali dimuat. Ketika pengguna mengganti filter, JavaScript menghitung ulang di browser. Saya menulis tes untuk membandingkan hasil keduanya pada masukan yang sama.</p>
 </div>
 </div>
 </section>
 
-<section aria-label="Proyek berikutnya" style="border-top: 1px solid #232B36">
+<section class="case-next" aria-label="Proyek berikutnya" style="border-top: 1px solid #CCD3C8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box">
-<a href="disperkim.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: #E9EDF2; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 26px 28px">
-<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A6B0BD; font-size: 15px">Proyek berikutnya</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Sistem Dokumen Dinas Disperkim</span></span>
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+<a href="disperkim.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: #202F2B; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 20px; padding: 26px 28px">
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #505F58; font-size: 15px">Proyek berikutnya</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Sistem Dokumen Dinas Disperkim</span></span>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#205D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
 </a>
 </div>
 </section>
@@ -466,7 +467,7 @@ class Component extends DCLogic {
     const daftarContoh = [[tr('Cianjur 2022, M 5,6'), 5.6], [tr('Palu 2018, M 7,4'), 7.4], [tr('Aceh 2004, M 9,1'), 9.1]];
     const contoh = daftarContoh.map(function (c) {
       const on = Math.abs(m - c[1]) < 0.05;
-      return { label: c[0], on: on, bg: on ? '#FFC53D' : 'transparent', fg: on ? '#0D1117' : '#E9EDF2', bd: on ? '#FFC53D' : '#3A4554', pick: function () { self.setState({ m: c[1] }); } };
+      return { label: c[0], on: on, bg: on ? '#205D48' : 'transparent', fg: on ? '#F8F7F1' : '#202F2B', bd: on ? '#205D48' : '#A5B3A8', pick: function () { self.setState({ m: c[1] }); } };
     });
 
     const isiFitur = {
@@ -494,7 +495,7 @@ class Component extends DCLogic {
     const aktif = this.state.tab;
     const tabs = namaTab.map(function (t) {
       const on = t[0] === aktif;
-      return { label: t[1], on: on, bg: on ? '#FFC53D' : 'transparent', fg: on ? '#0D1117' : '#E9EDF2', bd: on ? '#FFC53D' : '#3A4554', pick: function () { self.setState({ tab: t[0] }); } };
+      return { label: t[1], on: on, bg: on ? '#205D48' : 'transparent', fg: on ? '#F8F7F1' : '#202F2B', bd: on ? '#205D48' : '#A5B3A8', pick: function () { self.setState({ tab: t[0] }); } };
     });
 
     return {
