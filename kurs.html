@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bisakah Kurs Rupiah Diramal? | Wisam Ahmada</title>
+<title>Peramalan Kurs Rupiah terhadap Dolar AS | Wisam Ahmada</title>
 <meta name="description" content="Backtest empat model peramalan kurs USD/IDR melawan random walk, dengan uji Diebold-Mariano dan interval GARCH.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Bisakah Kurs Rupiah Diramal? | Wisam Ahmada">
+<meta property="og:title" content="Peramalan Kurs Rupiah terhadap Dolar AS | Wisam Ahmada">
 <meta property="og:description" content="Backtest empat model peramalan kurs USD/IDR melawan random walk, dengan uji Diebold-Mariano dan interval GARCH.">
 <meta property="og:url" content="https://kiel0712.github.io/kurs.html">
 <meta name="theme-color" content="#0D1117">
@@ -47,8 +47,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Ekonomi, deret waktu</p>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Bisakah kurs Rupiah diramal?</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Empat model peramalan USD/IDR diadu dengan tebakan paling sederhana: kurs besok sama dengan hari ini. Hasilnya dilaporkan apa adanya, termasuk saat model gagal.</p>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Seberapa akurat ramalan kurs rupiah?</h1>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Saya menguji empat model untuk meramal kurs rupiah terhadap dolar AS. Sebagai pembanding, saya memakai kurs terakhir sebagai ramalan untuk hari berikutnya. Patokan sederhana ini dikenal sebagai random walk.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
 <a href="https://github.com/KieL0712/Forecasting-Kurs-Rupiah/blob/main/reports/LAPORAN.md" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Baca laporan</a>
 <a href="https://github.com/KieL0712/Forecasting-Kurs-Rupiah" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
@@ -63,18 +63,18 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 
 <section aria-label="Angka kunci" style="max-width: 1240px; margin: 0 auto; padding: 8px 24px 24px; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; border-top: 1px solid #2B3542; border-bottom: 1px solid #2B3542">
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">5.547</p><p style="margin: 0; color: #B7C0CC">data kurs harian</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">750</p><p style="margin: 0; color: #B7C0CC">titik asal ramalan, sekitar 3 tahun uji</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">4 model</p><p style="margin: 0; color: #B7C0CC">melawan random walk</p></div>
-<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">0</p><p style="margin: 0; color: #B7C0CC">model yang menang secara signifikan</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">5.547</p><p style="margin: 0; color: #B7C0CC">pengamatan kurs harian</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">750</p><p style="margin: 0; color: #B7C0CC">tanggal pengujian selama sekitar tiga tahun</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">4 model</p><p style="margin: 0; color: #B7C0CC">dibandingkan dengan random walk</p></div>
+<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">0</p><p style="margin: 0; color: #B7C0CC">model yang terbukti lebih akurat dari pembanding</p></div>
 </div>
 </section>
 
 <section aria-labelledby="judul-uji" style="max-width: 1240px; margin: 0 auto; padding: 64px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
-<h2 id="judul-uji" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Pilih jarak ramalan</h2>
-<p style="margin: 0; color: #B7C0CC">Batang menunjukkan selisih galat (RMSE) tiap model terhadap random walk. Ke kiri berarti lebih akurat, ke kanan lebih buruk.</p>
+<h2 id="judul-uji" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Akurasi menurut jangka waktu ramalan</h2>
+<p style="margin: 0; color: #B7C0CC">Grafik membandingkan besar kesalahan ramalan (RMSE) tiap model dengan random walk. Batang di kiri nol berarti kesalahannya lebih kecil.</p>
 </div>
 <div role="group" aria-label="Jarak ramalan" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
 
@@ -88,7 +88,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 
 <div style="background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
-<p style="margin: 0; font-size: 19px; font-weight: 600; max-width: 70ch">Untuk ramalan 20 hari kerja ke depan, model terbaik (RW + drift) hanya 2,3% lebih akurat dari random walk, dan selisih itu tidak signifikan (p = 0,243).</p>
+<p style="margin: 0; font-size: 19px; font-weight: 600; max-width: 70ch">Untuk ramalan 20 hari kerja ke depan, RMSE terendah diperoleh RW + drift. Nilainya 2,3% di bawah random walk. Selisih ini tidak signifikan (p = 0,243).</p>
 <div style="display: flex; flex-direction: column; gap: 4px">
 <div style="display: flex; gap: 16px; align-items: flex-end; font-size: 14px; color: #A6B0BD">
 <span style="flex: 0 0 190px"></span>
@@ -145,12 +145,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 
 </div>
-<p style="margin: 0; font-size: 15px; color: #A6B0BD">Galat rata-rata random walk untuk jarak ini: Rp 258 (RMSE). Uji Diebold-Mariano dengan koreksi Harvey-Leybourne-Newbold dan ragam Newey-West.</p>
+<p style="margin: 0; font-size: 15px; color: #A6B0BD">RMSE random walk untuk periode ini sebesar Rp258. Saya memakai uji Diebold-Mariano dengan koreksi Harvey-Leybourne-Newbold dan ragam Newey-West.</p>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Seberapa jujur rentang ramalannya?</h3>
-<p style="margin: 0; color: #B7C0CC; max-width: 66ch">Interval 90% yang baik memuat kurs sebenarnya sekitar 90% dari waktu, tidak lebih sempit atau lebih lebar dari perlu. Garis putih adalah target 90%.</p>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Seberapa sering kurs aktual masuk dalam rentang ramalan?</h3>
+<p style="margin: 0; color: #B7C0CC; max-width: 66ch">Untuk interval 90%, harapannya sekitar 9 dari 10 kurs aktual jatuh di dalam rentang ramalan. Garis putih menandai target tersebut.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
 
 <div style="flex: 1 1 420px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
@@ -182,21 +182,21 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 
 </div>
-<p style="margin: 0; font-size: 15px; color: #A6B0BD">Interval score menghukum interval yang terlalu lebar dan yang meleset. Makin kecil makin baik.</p>
+<p style="margin: 0; font-size: 15px; color: #A6B0BD">Interval score mempertimbangkan lebar rentang dan seberapa jauh kurs aktual jatuh di luarnya. Skor yang lebih kecil menunjukkan hasil yang lebih baik.</p>
 </div>
 </section>
 
 <section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Dari pertanyaan ke jawaban</h2>
+<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Cara saya menguji model</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pertanyaan</h3><p style="margin: 0; color: #CDD4DD">Model peramalan sering dinilai tanpa pembanding sederhana. Apakah ada model yang lebih akurat daripada random walk, tolok ukur yang dalam literatur dikenal sulit dikalahkan untuk kurs?</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pendekatan</h3><p style="margin: 0; color: #CDD4DD">Backtest rolling-origin: jendela latih bergulir sekitar 5 tahun, parameter diestimasi ulang tiap 20 titik asal, ramalan 1, 5, dan 20 hari kerja. Akurasi diuji signifikansinya, bukan hanya dibandingkan angkanya.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Jawaban</h3><p style="margin: 0; color: #CDD4DD">Tidak ada model yang signifikan lebih akurat. Gradient boosting justru signifikan lebih buruk di ketiga jarak ramalan. Yang lebih bisa dipegang adalah rentang ramalannya: cakupan 90,7 sampai 93,2%, dekat dengan target 90%.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pertanyaan</h3><p style="margin: 0; color: #CDD4DD">Apakah pola pada data historis membantu meramal kurs lebih akurat dibandingkan memakai kurs terakhir?</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pendekatan</h3><p style="margin: 0; color: #CDD4DD">Pada setiap tanggal pengujian, saya melatih model dengan data sekitar lima tahun sebelumnya, lalu meramal 1, 5, dan 20 hari kerja ke depan. Saya memperbarui parameter setiap 20 tanggal pengujian dan memeriksa selisih akurasi dengan uji Diebold-Mariano.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Hasil pengujian</h3><p style="margin: 0; color: #CDD4DD">Dalam periode uji, belum ada model yang terbukti lebih akurat dari random walk. Kesalahan gradient boosting justru lebih besar secara signifikan pada ketiga jangka waktu. Untuk interval dengan target 90%, cakupan aktual berkisar antara 90,7% dan 93,2%.</p></div>
 </div>
 <div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Batasan</h3>
-<p style="margin: 0; color: #CDD4DD">Kurs USD/IDR di sini adalah kurs silang dari kurs referensi ECB, bukan JISDOR Bank Indonesia. Untuk jarak lebih dari sehari, ramalan dari titik asal yang berdekatan saling tumpang tindih; uji Diebold-Mariano sudah memperhitungkannya.</p>
+<p style="margin: 0; color: #CDD4DD">Saya menghitung kurs silang USD/IDR dari kurs referensi Bank Sentral Eropa (ECB). Untuk ramalan beberapa hari ke depan, periode pengujian bisa tumpang tindih. Saya memperhitungkannya dalam uji Diebold-Mariano.</p>
 </div>
 </div>
 </section>
@@ -234,8 +234,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Ekonomi, deret waktu</p>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Bisakah kurs Rupiah diramal?</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Empat model peramalan USD/IDR diadu dengan tebakan paling sederhana: kurs besok sama dengan hari ini. Hasilnya dilaporkan apa adanya, termasuk saat model gagal.</p>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Seberapa akurat ramalan kurs rupiah?</h1>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Saya menguji empat model untuk meramal kurs rupiah terhadap dolar AS. Sebagai pembanding, saya memakai kurs terakhir sebagai ramalan untuk hari berikutnya. Patokan sederhana ini dikenal sebagai random walk.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
 <a href="https://github.com/KieL0712/Forecasting-Kurs-Rupiah/blob/main/reports/LAPORAN.md" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Baca laporan</a>
 <a href="https://github.com/KieL0712/Forecasting-Kurs-Rupiah" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
@@ -250,18 +250,18 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 
 <section aria-label="Angka kunci" style="max-width: 1240px; margin: 0 auto; padding: 8px 24px 24px; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; border-top: 1px solid #2B3542; border-bottom: 1px solid #2B3542">
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">5.547</p><p style="margin: 0; color: #B7C0CC">data kurs harian</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">750</p><p style="margin: 0; color: #B7C0CC">titik asal ramalan, sekitar 3 tahun uji</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">4 model</p><p style="margin: 0; color: #B7C0CC">melawan random walk</p></div>
-<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">0</p><p style="margin: 0; color: #B7C0CC">model yang menang secara signifikan</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">5.547</p><p style="margin: 0; color: #B7C0CC">pengamatan kurs harian</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">750</p><p style="margin: 0; color: #B7C0CC">tanggal pengujian selama sekitar tiga tahun</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">4 model</p><p style="margin: 0; color: #B7C0CC">dibandingkan dengan random walk</p></div>
+<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">0</p><p style="margin: 0; color: #B7C0CC">model yang terbukti lebih akurat dari pembanding</p></div>
 </div>
 </section>
 
 <section aria-labelledby="judul-uji" style="max-width: 1240px; margin: 0 auto; padding: 64px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
-<h2 id="judul-uji" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Pilih jarak ramalan</h2>
-<p style="margin: 0; color: #B7C0CC">Batang menunjukkan selisih galat (RMSE) tiap model terhadap random walk. Ke kiri berarti lebih akurat, ke kanan lebih buruk.</p>
+<h2 id="judul-uji" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Akurasi menurut jangka waktu ramalan</h2>
+<p style="margin: 0; color: #B7C0CC">Grafik membandingkan besar kesalahan ramalan (RMSE) tiap model dengan random walk. Batang di kiri nol berarti kesalahannya lebih kecil.</p>
 </div>
 <div role="group" aria-label="Jarak ramalan" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
 <sc-for list="{{ horizon }}" as="h" hint-placeholder-count="3">
@@ -292,12 +292,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 </sc-for>
 </div>
-<p style="margin: 0; font-size: 15px; color: #A6B0BD">Galat rata-rata random walk untuk jarak ini: Rp {{ rmseRW }} (RMSE). Uji Diebold-Mariano dengan koreksi Harvey-Leybourne-Newbold dan ragam Newey-West.</p>
+<p style="margin: 0; font-size: 15px; color: #A6B0BD">RMSE random walk untuk periode ini sebesar Rp{{ rmseRW }}. Saya memakai uji Diebold-Mariano dengan koreksi Harvey-Leybourne-Newbold dan ragam Newey-West.</p>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Seberapa jujur rentang ramalannya?</h3>
-<p style="margin: 0; color: #B7C0CC; max-width: 66ch">Interval 90% yang baik memuat kurs sebenarnya sekitar 90% dari waktu, tidak lebih sempit atau lebih lebar dari perlu. Garis putih adalah target 90%.</p>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Seberapa sering kurs aktual masuk dalam rentang ramalan?</h3>
+<p style="margin: 0; color: #B7C0CC; max-width: 66ch">Untuk interval 90%, harapannya sekitar 9 dari 10 kurs aktual jatuh di dalam rentang ramalan. Garis putih menandai target tersebut.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
 <sc-for list="{{ interval }}" as="v" hint-placeholder-count="2">
 <div style="flex: 1 1 420px; min-width: 0; background: #151B23; border: 1px solid {{ v.bd }}; border-radius: 18px; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
@@ -315,21 +315,21 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 </sc-for>
 </div>
-<p style="margin: 0; font-size: 15px; color: #A6B0BD">Interval score menghukum interval yang terlalu lebar dan yang meleset. Makin kecil makin baik.</p>
+<p style="margin: 0; font-size: 15px; color: #A6B0BD">Interval score mempertimbangkan lebar rentang dan seberapa jauh kurs aktual jatuh di luarnya. Skor yang lebih kecil menunjukkan hasil yang lebih baik.</p>
 </div>
 </section>
 
 <section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Dari pertanyaan ke jawaban</h2>
+<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Cara saya menguji model</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pertanyaan</h3><p style="margin: 0; color: #CDD4DD">Model peramalan sering dinilai tanpa pembanding sederhana. Apakah ada model yang lebih akurat daripada random walk, tolok ukur yang dalam literatur dikenal sulit dikalahkan untuk kurs?</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pendekatan</h3><p style="margin: 0; color: #CDD4DD">Backtest rolling-origin: jendela latih bergulir sekitar 5 tahun, parameter diestimasi ulang tiap 20 titik asal, ramalan 1, 5, dan 20 hari kerja. Akurasi diuji signifikansinya, bukan hanya dibandingkan angkanya.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Jawaban</h3><p style="margin: 0; color: #CDD4DD">Tidak ada model yang signifikan lebih akurat. Gradient boosting justru signifikan lebih buruk di ketiga jarak ramalan. Yang lebih bisa dipegang adalah rentang ramalannya: cakupan 90,7 sampai 93,2%, dekat dengan target 90%.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pertanyaan</h3><p style="margin: 0; color: #CDD4DD">Apakah pola pada data historis membantu meramal kurs lebih akurat dibandingkan memakai kurs terakhir?</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pendekatan</h3><p style="margin: 0; color: #CDD4DD">Pada setiap tanggal pengujian, saya melatih model dengan data sekitar lima tahun sebelumnya, lalu meramal 1, 5, dan 20 hari kerja ke depan. Saya memperbarui parameter setiap 20 tanggal pengujian dan memeriksa selisih akurasi dengan uji Diebold-Mariano.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Hasil pengujian</h3><p style="margin: 0; color: #CDD4DD">Dalam periode uji, belum ada model yang terbukti lebih akurat dari random walk. Kesalahan gradient boosting justru lebih besar secara signifikan pada ketiga jangka waktu. Untuk interval dengan target 90%, cakupan aktual berkisar antara 90,7% dan 93,2%.</p></div>
 </div>
 <div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Batasan</h3>
-<p style="margin: 0; color: #CDD4DD">Kurs USD/IDR di sini adalah kurs silang dari kurs referensi ECB, bukan JISDOR Bank Indonesia. Untuk jarak lebih dari sehari, ramalan dari titik asal yang berdekatan saling tumpang tindih; uji Diebold-Mariano sudah memperhitungkannya.</p>
+<p style="margin: 0; color: #CDD4DD">Saya menghitung kurs silang USD/IDR dari kurs referensi Bank Sentral Eropa (ECB). Untuk ramalan beberapa hari ke depan, periode pengujian bisa tumpang tindih. Saya memperhitungkannya dalam uji Diebold-Mariano.</p>
 </div>
 </div>
 </section>
@@ -393,7 +393,7 @@ class Component extends DCLogic {
     const mb = d.model[terbaik];
     const jarak = h === 1 ? 'besok' : h + ' hari kerja ke depan';
     const kesimpulan = mb[1] < 1
-      ? 'Untuk ramalan ' + jarak + ', model terbaik (' + mb[0] + ') hanya ' + koma((1 - mb[1]) * 100, 1) + '% lebih akurat dari random walk, dan selisih itu tidak signifikan (' + pTeks(mb[2]) + ').'
+      ? 'Untuk ramalan ' + jarak + ', RMSE terendah diperoleh ' + mb[0] + '. Nilainya ' + koma((1 - mb[1]) * 100, 1) + '% di bawah random walk. Selisih ini tidak signifikan (' + pTeks(mb[2]) + ').'
       : 'Untuk ramalan ' + jarak + ', tidak ada model yang lebih akurat dari random walk.';
     const skorMin = Math.min(d.iv[0][3], d.iv[1][3]);
     const interval = d.iv.map(function (v) {
