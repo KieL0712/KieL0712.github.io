@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wisam Ahmada Tuqo Wahdana, Portofolio Sains Data</title>
-<meta name="description" content="Proyek dan pengalaman magang Wisam Ahmada, mahasiswa Sains Data Universitas Brawijaya. Lihat aplikasi arsip Disperkim Kota Batu, dashboard gempa, dan penelitian harga pangan.">
+<title>Wisam Ahmada Tuqo Wahdana | Data Science Portfolio</title>
+<meta name="description" content="Projects and experience from Wisam Ahmada, a Data Science student at Universitas Brawijaya. Explore an earthquake map, a city records app, and a study of food prices in East Java.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Wisam Ahmada Tuqo Wahdana, Portofolio Sains Data">
-<meta property="og:description" content="Proyek dan pengalaman magang Wisam Ahmada, mahasiswa Sains Data Universitas Brawijaya. Lihat aplikasi arsip Disperkim Kota Batu, dashboard gempa, dan penelitian harga pangan.">
+<meta property="og:title" content="Wisam Ahmada Tuqo Wahdana | Data Science Portfolio">
+<meta property="og:description" content="Projects and experience from Wisam Ahmada, a Data Science student at Universitas Brawijaya. Explore an earthquake map, a city records app, and a study of food prices in East Java.">
 <meta property="og:url" content="https://kiel0712.github.io/">
 <meta name="theme-color" content="#0D1117">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -24,6 +24,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 .chip{transition:background-color .15s ease, color .15s ease, border-color .15s ease}
 .chip:hover{border-color:#FFC53D}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+.language-nav{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #3A4554;border-radius:999px;font:600 14px/1.2 'Plus Jakarta Sans',sans-serif}
+.language-nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:999px;color:#CDD4DD;text-decoration:none;white-space:nowrap}
+.language-nav a[aria-current="true"]{color:#0D1117;background:#FFC53D}
+.language-nav a:hover{color:#FFF;background:#323C48}
 </style>
 <style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
 </head>
@@ -32,14 +37,15 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="background: #0D1117; color: #E9EDF2; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
 
 <header style="border-bottom: 1px solid #232B36">
-<nav aria-label="Navigasi utama" style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px">
+<nav aria-label="Main navigation" style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px">
 <a href="#atas" style="color: #E9EDF2; text-decoration: none; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em">wisam ahmada</a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; font-weight: 500">
-<a href="#proyek" style="color: #E9EDF2; text-decoration: none; padding: 10px 0">Proyek</a>
-<a href="#pengalaman" style="color: #E9EDF2; text-decoration: none; padding: 10px 0">Pengalaman</a>
-<a href="#kontak" style="color: #E9EDF2; text-decoration: none; padding: 10px 0">Kontak</a>
-<a href="cv/CV_ATS_Wisam_Ahmada.pdf" style="color: #0D1117; background: #FFC53D; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 10px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat CV</a>
+<a href="#proyek" style="color: #E9EDF2; text-decoration: none; padding: 10px 0">Projects</a>
+<a href="#pengalaman" style="color: #E9EDF2; text-decoration: none; padding: 10px 0">Experience</a>
+<a href="#kontak" style="color: #E9EDF2; text-decoration: none; padding: 10px 0">Contact</a>
+<a href="cv/CV_ATS_Wisam_Ahmada.pdf" style="color: #0D1117; background: #FFC53D; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 10px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">View CV</a>
 </div>
+<div class="language-nav" role="group" aria-label="Language"><a href="?lang=en" data-language="en" lang="en" hreflang="en" aria-current="true">English</a><a href="?lang=id" data-language="id" lang="id" hreflang="id">Bahasa Indonesia</a></div>
 </nav>
 </header>
 
@@ -47,37 +53,37 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px 64px; align-items: center">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(44px, 6.4vw, 84px); line-height: 0.98; font-weight: 800; letter-spacing: -0.035em">Halo, saya <span style="color: #FFC53D">Wisam.</span></h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 54ch">Saya mahasiswa semester tujuh Sains Data di Universitas Brawijaya. Saat magang di BPS Kota Malang, saya mendata UMKM langsung di lapangan. Di Disperkim Kota Batu, saya membuat aplikasi untuk mengecek laporan dari lima bidang. Sekarang saya mencari kesempatan magang di bidang data.</p>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(44px, 6.4vw, 84px); line-height: 0.98; font-weight: 800; letter-spacing: -0.035em">Hi, I’m <span style="color: #FFC53D">Wisam.</span></h1>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 54ch">I’m a seventh-semester Data Science student at Universitas Brawijaya in Malang. My current GPA is 3.6, and I’m especially interested in time series and data visualization.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="#proyek" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat proyek saya</a>
+<a href="#proyek" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Explore my projects</a>
 <a href="mailto:wisamahmada@gmail.com" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">wisamahmada@gmail.com</a>
 </div>
 </div>
 
 <aside aria-labelledby="judul-ringkas" style="flex: 1 1 360px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
-<h2 id="judul-ringkas" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Tentang saya</h2>
+<h2 id="judul-ringkas" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">About me</h2>
 
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px; background: #0D1117; border: 1px solid #2B3542; border-radius: 12px; padding: 4px">
 
-<button type="button" data-on-click="h0" aria-pressed="true" style="flex: 1 1 auto; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 0; border-radius: 9px; padding: 9px 12px; min-height: 40px; background: #FFC53D; color: #0D1117">Profil</button>
+<button type="button" data-on-click="h0" aria-pressed="true" style="flex: 1 1 auto; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 0; border-radius: 9px; padding: 9px 12px; min-height: 40px; background: #FFC53D; color: #0D1117">Profile</button>
 
-<button type="button" data-on-click="h1" aria-pressed="false" style="flex: 1 1 auto; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 0; border-radius: 9px; padding: 9px 12px; min-height: 40px; background: transparent; color: #CDD4DD">Keahlian</button>
+<button type="button" data-on-click="h1" aria-pressed="false" style="flex: 1 1 auto; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 0; border-radius: 9px; padding: 9px 12px; min-height: 40px; background: transparent; color: #CDD4DD">Skills</button>
 
-<button type="button" data-on-click="h2" aria-pressed="false" style="flex: 1 1 auto; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 0; border-radius: 9px; padding: 9px 12px; min-height: 40px; background: transparent; color: #CDD4DD">Pengalaman</button>
+<button type="button" data-on-click="h2" aria-pressed="false" style="flex: 1 1 auto; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 0; border-radius: 9px; padding: 9px 12px; min-height: 40px; background: transparent; color: #CDD4DD">Experience</button>
 
-<button type="button" data-on-click="h3" aria-pressed="false" style="flex: 1 1 auto; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 0; border-radius: 9px; padding: 9px 12px; min-height: 40px; background: transparent; color: #CDD4DD">Kontak</button>
+<button type="button" data-on-click="h3" aria-pressed="false" style="flex: 1 1 auto; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 0; border-radius: 9px; padding: 9px 12px; min-height: 40px; background: transparent; color: #CDD4DD">Contact</button>
 
 </div>
 <dl style="margin: 0; display: flex; flex-direction: column; gap: 14px">
 
 <div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid #232B36; padding-bottom: 12px">
-<dt style="font-size: 14px; color: #A6B0BD">Pendidikan</dt>
+<dt style="font-size: 14px; color: #A6B0BD">Education</dt>
 <dd style="margin: 0; font-weight: 600">
 
-<span>S1 Sains Data, Universitas Brawijaya, IPK 3,6</span>
+<span>Data Science, Universitas Brawijaya · GPA 3.6</span>
 </dd>
 </div>
 
@@ -85,23 +91,23 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <dt style="font-size: 14px; color: #A6B0BD">Status</dt>
 <dd style="margin: 0; font-weight: 600">
 
-<span>Semester 7, sedang mencari magang</span>
+<span>Semester 7 · Seeking an internship</span>
 </dd>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid #232B36; padding-bottom: 12px">
-<dt style="font-size: 14px; color: #A6B0BD">Domisili</dt>
+<dt style="font-size: 14px; color: #A6B0BD">Based in</dt>
 <dd style="margin: 0; font-weight: 600">
 
-<span>Malang, Jawa Timur</span>
+<span>Malang, East Java</span>
 </dd>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid #232B36; padding-bottom: 12px">
-<dt style="font-size: 14px; color: #A6B0BD">Bidang minat</dt>
+<dt style="font-size: 14px; color: #A6B0BD">Interests</dt>
 <dd style="margin: 0; font-weight: 600">
 
-<span>Analisis data, visualisasi, dan pengembangan aplikasi web.</span>
+<span>Data analysis, visualization, and web development.</span>
 </dd>
 </div>
 
@@ -113,24 +119,24 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 48px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
-<h2 id="judul-proyek" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">Proyek</h2>
-<p style="margin: 0; color: #B7C0CC">Beberapa proyek ini saya kerjakan saat kuliah dan magang. Pilih proyek untuk melihat data, cara saya mengolahnya, dan hasilnya.</p>
+<h2 id="judul-proyek" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">Projects</h2>
+<p style="margin: 0; color: #B7C0CC">These projects come from my coursework, research, and internships. Each page walks through the data I used, the choices I made, and what I found.</p>
 </div>
-<p style="margin: 0; color: #A6B0BD; font-size: 15px">Menampilkan 6 dari 6 proyek</p>
+<p style="margin: 0; color: #A6B0BD; font-size: 15px">Showing 6 of 6 projects</p>
 </div>
-<div role="group" aria-label="Saring proyek" style="display: flex; flex-wrap: wrap; gap: 8px">
+<div role="group" aria-label="Filter projects" style="display: flex; flex-wrap: wrap; gap: 8px">
 
-<button type="button" class="chip" data-on-click="h4" aria-pressed="true" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #FFC53D; background: #FFC53D; color: #0D1117">Semua <span style="opacity: 0.75; font-weight: 500">6</span></button>
+<button type="button" class="chip" data-on-click="h4" aria-pressed="true" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #FFC53D; background: #FFC53D; color: #0D1117">All <span style="opacity: 0.75; font-weight: 500">6</span></button>
 
 <button type="button" class="chip" data-on-click="h5" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Dashboard <span style="opacity: 0.75; font-weight: 500">2</span></button>
 
-<button type="button" class="chip" data-on-click="h6" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Aplikasi web <span style="opacity: 0.75; font-weight: 500">1</span></button>
+<button type="button" class="chip" data-on-click="h6" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Web apps <span style="opacity: 0.75; font-weight: 500">1</span></button>
 
-<button type="button" class="chip" data-on-click="h7" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Deret waktu <span style="opacity: 0.75; font-weight: 500">2</span></button>
+<button type="button" class="chip" data-on-click="h7" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Time series <span style="opacity: 0.75; font-weight: 500">2</span></button>
 
-<button type="button" class="chip" data-on-click="h8" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Analisis teks <span style="opacity: 0.75; font-weight: 500">1</span></button>
+<button type="button" class="chip" data-on-click="h8" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Text analysis <span style="opacity: 0.75; font-weight: 500">1</span></button>
 
-<button type="button" class="chip" data-on-click="h9" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Analisis wilayah <span style="opacity: 0.75; font-weight: 500">1</span></button>
+<button type="button" class="chip" data-on-click="h9" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Spatial analysis <span style="opacity: 0.75; font-weight: 500">1</span></button>
 
 <button type="button" class="chip" data-on-click="h10" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Machine learning <span style="opacity: 0.75; font-weight: 500">3</span></button>
 
@@ -138,15 +144,15 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="display: flex; flex-direction: column; gap: 18px">
 
 <a href="gempa.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
-<img src="assets/img/gempa.webp" alt="Tampilan Dashboard Gempa Bumi Indonesia" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
+<img src="assets/img/gempa.webp" alt="Screenshot of the Indonesian earthquake dashboard" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Kebencanaan, data real-time</p>
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Dashboard Gempa Bumi Indonesia</h3>
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Earthquakes · Live data</p>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Indonesia Earthquake Dashboard</h3>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px">
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">5 menit</span>
-<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">interval pembaruan data</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">5 min</span>
+<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">between data updates</span>
 </div>
-<p style="margin: 0; color: #CDD4DD">Saya menggabungkan catatan gempa BMKG dan USGS dalam satu peta. Pilih satu gempa untuk melihat kedalamannya dan kejadian lain di sekitarnya.</p>
+<p style="margin: 0; color: #CDD4DD">I brought BMKG and USGS earthquake records together on one map. Select an earthquake to see its depth and explore nearby events.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 
 <span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Dashboard</span>
@@ -158,129 +164,129 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Leaflet</span>
 
 </div>
-<span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">Buka studi kasus
+<span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">View project
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span>
 </div>
 </a>
 
 <a href="skripsi.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
-<img src="assets/img/skripsi.webp" alt="Diagram jendela analisis skripsi: sebelum libur, jeda MBG, dan sesudah sekolah mulai, untuk 2022 sampai 2026" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
+<img src="assets/img/skripsi.webp" alt="Timeline showing the periods before, during, and after the school break, 2022–2026" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Skripsi, kebijakan publik</p>
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Harga Pangan Jawa Timur Selama Jeda MBG</h3>
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Undergraduate thesis · Public policy</p>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Food Prices During East Java’s School Meal Break</h3>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px">
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">38</span>
-<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">kabupaten/kota di Jawa Timur</span>
+<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">cities and regencies in East Java</span>
 </div>
-<p style="margin: 0; color: #CDD4DD">Untuk skripsi, saya membandingkan harga lima komoditas saat libur sekolah 2026 dengan pola harga saat libur sekolah sebelum program Makan Bergizi Gratis berjalan.</p>
+<p style="margin: 0; color: #CDD4DD">For my thesis, I’m comparing prices for five foods during the 2026 school break with prices during earlier breaks, before Indonesia’s free school meal program began.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Statistika Bayesian</span>
+<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Bayesian statistics</span>
 
 <span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">PyMC</span>
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Deret waktu</span>
+<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Time series</span>
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Scraping</span>
+<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Web scraping</span>
 
 </div>
-<span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">Buka studi kasus
+<span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">View project
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span>
 </div>
 </a>
 
 <a href="disperkim.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
-<img src="assets/img/disperkim.webp" alt="Beranda Sistem Dokumen Dinas dengan data contoh" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
+<img src="assets/img/disperkim.webp" alt="Document tracker homepage with sample records" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Tata kelola dinas, aplikasi web</p>
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Sistem Dokumen Dinas Disperkim</h3>
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Local government · Web application</p>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Disperkim Document Tracker</h3>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px">
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">210</span>
-<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">laporan wajib dari lima bidang</span>
+<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">required reports across five divisions</span>
 </div>
-<p style="margin: 0; color: #CDD4DD">Saat magang di Kota Batu, saya membuat aplikasi agar staf bisa mengecek laporan yang belum masuk. Berkasnya tetap tersimpan di Google Drive dinas.</p>
+<p style="margin: 0; color: #CDD4DD">I built an app for Batu’s housing and settlement agency so staff could see which reports were missing. Their files stay in the agency’s Google Drive.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Aplikasi web</span>
+<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Web apps</span>
 
 <span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Node.js</span>
 
 <span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Google Drive API</span>
 
 </div>
-<span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">Buka studi kasus
+<span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">View project
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span>
 </div>
 </a>
 
 <a href="kurs.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
-<img src="assets/img/kurs.webp" alt="Grafik selisih galat tiap model terhadap random walk untuk ramalan 20 hari" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
+<img src="assets/img/kurs.webp" alt="Forecast errors for each model relative to a random walk at a 20-day horizon" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Ekonomi, deret waktu</p>
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Peramalan Kurs Rupiah terhadap Dolar AS</h3>
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Economics · Time series</p>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Forecasting the Rupiah Against the US Dollar</h3>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px">
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">750</span>
-<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">tanggal pengujian ramalan USD/IDR</span>
+<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">forecast dates tested</span>
 </div>
-<p style="margin: 0; color: #CDD4DD">Saya menguji empat model dengan satu patokan sederhana, yaitu kurs terakhir yang tersedia. Dalam pengujian ini, belum ada model yang terbukti lebih akurat dari patokan tersebut.</p>
+<p style="margin: 0; color: #CDD4DD">I compared four models with a simple benchmark: using the latest exchange rate as the forecast. None showed a statistically significant improvement over that benchmark.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Peramalan</span>
+<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Forecasting</span>
 
 <span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">statsmodels</span>
 
 <span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">scikit-learn</span>
 
 </div>
-<span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">Buka studi kasus
+<span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">View project
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span>
 </div>
 </a>
 
 <a href="bsps.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
-<img src="assets/img/bsps.webp" alt="Grafik porsi sentimen komentar BSPS per kuartal, 2022 sampai 2026" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
+<img src="assets/img/bsps.webp" alt="Share of critical BSPS comments by quarter, 2022–2026" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Opini publik, analisis teks</p>
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Sentimen Warganet terhadap Program BSPS</h3>
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Public opinion · Text analysis</p>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">What YouTube Comments Say About Indonesia’s Housing Renovation Program</h3>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px">
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">47%</span>
-<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">porsi kritik setelah dibobot menurut jumlah suka</span>
+<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">critical sentiment when weighted by likes</span>
 </div>
-<p style="margin: 0; color: #CDD4DD">Dari 14.368 komentar YouTube tentang program bedah rumah, saya menelusuri hal yang dipuji dan dikeluhkan, termasuk manfaat bantuan dan biaya yang harus ditanggung warga.</p>
+<p style="margin: 0; color: #CDD4DD">I looked at 14,368 YouTube comments to see what people praised or questioned about the program, from the value of the grant to the costs residents still had to cover.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Analisis teks</span>
+<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Text analysis</span>
 
 <span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">NLP</span>
 
 <span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Python</span>
 
 </div>
-<span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">Buka studi kasus
+<span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">View project
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span>
 </div>
 </a>
 
 <a href="sinyal-4g.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
-<img src="assets/img/sinyal4g.webp" alt="Grafik sepuluh desa dengan wilayah tanpa 4G terluas" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
+<img src="assets/img/sinyal4g.webp" alt="The ten villages with the largest areas without 4G service" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Infrastruktur digital, GEMASTIK XVIII</p>
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Kesenjangan Sinyal 4G di 81 Ribu Desa</h3>
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Digital infrastructure · GEMASTIK XVIII</p>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Mapping 4G Gaps Across 81,826 Villages</h3>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px">
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">45%</span>
-<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">luas wilayah desa yang belum terjangkau 4G</span>
+<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">of village land area without 4G</span>
 </div>
-<p style="margin: 0; color: #CDD4DD">Dalam tim GEMASTIK, saya menulis kode untuk membandingkan cakupan 4G berdasarkan luas wilayah. Rata-rata cakupan per desa mencapai 90,7%. Jika dihitung menurut luasnya, baru 55,3% wilayah yang terjangkau.</p>
+<p style="margin: 0; color: #CDD4DD">For GEMASTIK, I wrote the code to compare two measures of coverage. The average village had 90.7% coverage, yet 4G reached only 55.3% of the total area.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Analisis wilayah</span>
+<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Spatial analysis</span>
 
 <span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">scikit-learn</span>
 
 <span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">pandas</span>
 
 </div>
-<span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">Buka studi kasus
+<span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">View project
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span>
 </div>
 </a>
@@ -292,7 +298,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <section id="pengalaman" aria-labelledby="judul-pengalaman" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 72px">
 <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<h2 id="judul-pengalaman" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">Pengalaman</h2>
+<h2 id="judul-pengalaman" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">Experience</h2>
 <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
 
 <li style="display: flex; gap: 20px; padding-bottom: 28px">
@@ -303,11 +309,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px">
 <h3 style="margin: 0; font-size: 20px; font-weight: 700">Bappelitbangda Kota Batu</h3>
-<span style="color: #A6B0BD; font-size: 15px">Juni 2026</span>
+<span style="color: #A6B0BD; font-size: 15px">June 2026</span>
 </div>
-<p style="margin: 0; color: #FFC53D; font-weight: 600; font-size: 15px">Pengelola Data, magang</p>
+<p style="margin: 0; color: #FFC53D; font-weight: 600; font-size: 15px">Data Management Intern</p>
 <ul style="margin: 4px 0 0; padding-left: 18px; color: #CDD4DD; display: flex; flex-direction: column; gap: 6px">
-<li>Mengelola data sektoral Kota Batu untuk Satu Data Indonesia.</li><li>Ikut mengevaluasi program beberapa dinas di bawah supervisi Bappelitbangda dan Diskominfo Kota Batu.</li>
+<li>Managed Batu city datasets for Indonesia’s Satu Data initiative.</li><li>Helped evaluate city agency programs under the supervision of Bappelitbangda and Diskominfo Kota Batu.</li>
 </ul>
 </div>
 </li>
@@ -320,11 +326,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px">
 <h3 style="margin: 0; font-size: 20px; font-weight: 700">Disperkim Kota Batu</h3>
-<span style="color: #A6B0BD; font-size: 15px">Februari sampai Mei 2026</span>
+<span style="color: #A6B0BD; font-size: 15px">February–May 2026</span>
 </div>
-<p style="margin: 0; color: #FFC53D; font-weight: 600; font-size: 15px">Operator Satu Data, magang</p>
+<p style="margin: 0; color: #FFC53D; font-weight: 600; font-size: 15px">Satu Data Intern</p>
 <ul style="margin: 4px 0 0; padding-left: 18px; color: #CDD4DD; display: flex; flex-direction: column; gap: 6px">
-<li>Menyiapkan data dinas untuk Portal Satu Data Indonesia.</li><li>Menganalisis kinerja 71 instalasi pengolahan air limbah (IPAL) komunal menggunakan regresi linear berganda, random forest, dan pengelompokan K-Means.</li><li>Membuat aplikasi arsip agar staf bisa melihat laporan yang sudah masuk dan yang masih kurang.</li>
+<li>Prepared agency datasets for Indonesia’s Satu Data portal.</li><li>Analyzed the performance of 71 communal wastewater treatment plants using multiple linear regression, random forests, and K-means clustering.</li><li>Built a document tracker so staff could see which reports had arrived and which were still outstanding.</li>
 </ul>
 </div>
 </li>
@@ -337,11 +343,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px">
 <h3 style="margin: 0; font-size: 20px; font-weight: 700">BPS Kota Malang</h3>
-<span style="color: #A6B0BD; font-size: 15px">Juni sampai Juli 2025</span>
+<span style="color: #A6B0BD; font-size: 15px">June–July 2025</span>
 </div>
-<p style="margin: 0; color: #FFC53D; font-weight: 600; font-size: 15px">Petugas Pendataan Lapangan, magang</p>
+<p style="margin: 0; color: #FFC53D; font-weight: 600; font-size: 15px">Field Data Collection Intern</p>
 <ul style="margin: 4px 0 0; padding-left: 18px; color: #CDD4DD; display: flex; flex-direction: column; gap: 6px">
-<li>Mengumpulkan lebih dari 300 data UMKM melalui pendataan langsung di lapangan.</li><li>Membuat dashboard Power BI dari hasil pendataan dan menampilkannya di situs web untuk aparat desa dan warga.</li>
+<li>Collected more than 300 records on micro, small, and medium-sized businesses through field surveys.</li><li>Built a Power BI dashboard from the survey data and embedded it on a website for village officials and residents.</li>
 </ul>
 </div>
 </li>
@@ -350,22 +356,22 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 8px">
 <div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Lomba</h3>
-<p style="margin: 0; font-weight: 600">GEMASTIK XVIII, divisi Penambangan Data</p>
-<p style="margin: 0; color: #B7C0CC">Tim kami lolos ke babak kedua. Saya menulis kode untuk menghitung cakupan 4G dan mengurutkan 81.826 desa berdasarkan luas wilayah yang belum terjangkau. <a href="sinyal-4g.html">Lihat proyeknya</a></p>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Competition</h3>
+<p style="margin: 0; font-weight: 600">GEMASTIK XVIII · Data Mining</p>
+<p style="margin: 0; color: #B7C0CC">Our team reached the second round. I wrote the code to measure 4G coverage and rank 81,826 villages by the area still without service. <a href="sinyal-4g.html">Explore the 4G study</a></p>
 </div>
 <div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Pelatihan</h3>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Training</h3>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
 <li><span style="font-weight: 600">Data Analyst Bootcamp</span><br><span style="color: #A6B0BD; font-size: 15px">DSAREA</span></li>
 <li><span style="font-weight: 600">LLM-Based Tools &amp; Gemini API Integration for Data Scientists</span><br><span style="color: #A6B0BD; font-size: 15px">Hacktiv8</span></li>
-<li><span style="font-weight: 600">Bootcamp Data Analyst with Excel</span><br><span style="color: #A6B0BD; font-size: 15px">DQLab, sedang berjalan</span></li>
+<li><span style="font-weight: 600">Bootcamp Data Analyst with Excel</span><br><span style="color: #A6B0BD; font-size: 15px">DQLab, in progress</span></li>
 </ul>
 </div>
 <div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Pendidikan</h3>
-<p style="margin: 0; font-weight: 600">S1 Sains Data, Universitas Brawijaya</p>
-<p style="margin: 0; color: #A6B0BD">Angkatan 2023, semester 7, IPK 3,6</p>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Education</h3>
+<p style="margin: 0; font-weight: 600">Undergraduate Data Science program, Universitas Brawijaya</p>
+<p style="margin: 0; color: #A6B0BD">Class of 2023 · Semester 7 · GPA 3.6</p>
 </div>
 </div>
 </div>
@@ -373,19 +379,19 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 
 <section id="kontak" aria-labelledby="judul-kontak" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
-<h2 id="judul-kontak" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(38px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em; max-width: 16ch">Hubungi saya</h2>
+<h2 id="judul-kontak" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(38px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em; max-width: 16ch">Get in touch</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center">
 <a href="mailto:wisamahmada@gmail.com" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">wisamahmada@gmail.com</a>
 <a href="https://github.com/KieL0712" style="font-weight: 600">github.com/KieL0712</a>
 <a href="https://www.linkedin.com/in/wisam-ahmada0712" style="font-weight: 600">LinkedIn</a>
-<span style="color: #B7C0CC">Malang, Jawa Timur</span>
+<span style="color: #B7C0CC">Malang, East Java</span>
 </div>
 </div>
 </section>
 
 </main>
 <footer style="border-top: 1px solid #232B36">
-<p style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; box-sizing: border-box; font-size: 15px; color: #A6B0BD">Terakhir diperbarui Desember 2026.</p>
+<p style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; box-sizing: border-box; font-size: 15px; color: #A6B0BD">Last updated December 2026.</p>
 </footer>
 </div>
 </div>
@@ -401,6 +407,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <a href="#kontak" style="color: #E9EDF2; text-decoration: none; padding: 10px 0">Kontak</a>
 <a href="cv/CV_ATS_Wisam_Ahmada.pdf" style="color: #0D1117; background: #FFC53D; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 10px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat CV</a>
 </div>
+<div class="language-nav" role="group" aria-label="Bahasa"><a href="?lang=en" data-language="en" lang="en" hreflang="en">English</a><a href="?lang=id" data-language="id" lang="id" hreflang="id">Bahasa Indonesia</a></div>
 </nav>
 </header>
 
@@ -409,7 +416,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px 64px; align-items: center">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(44px, 6.4vw, 84px); line-height: 0.98; font-weight: 800; letter-spacing: -0.035em">Halo, saya <span style="color: #FFC53D">Wisam.</span></h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 54ch">Saya mahasiswa semester tujuh Sains Data di Universitas Brawijaya. Saat magang di BPS Kota Malang, saya mendata UMKM langsung di lapangan. Di Disperkim Kota Batu, saya membuat aplikasi untuk mengecek laporan dari lima bidang. Sekarang saya mencari kesempatan magang di bidang data.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 54ch">Saya mahasiswa semester tujuh Sains Data di Universitas Brawijaya, Malang, dengan IPK 3,6. Saya tertarik pada analisis deret waktu dan visualisasi data.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="#proyek" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat proyek saya</a>
 <a href="mailto:wisamahmada@gmail.com" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">wisamahmada@gmail.com</a>
@@ -546,8 +553,129 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </footer>
 </div>
 </template>
+<script type="application/json" id="page-copy">{
+  "title": "Wisam Ahmada Tuqo Wahdana, Portofolio Sains Data",
+  "description": "Proyek dan pengalaman magang Wisam Ahmada, mahasiswa Sains Data Universitas Brawijaya. Lihat aplikasi arsip Disperkim Kota Batu, dashboard gempa, dan penelitian harga pangan.",
+  "en": {
+    "Wisam Ahmada Tuqo Wahdana, Portofolio Sains Data": "Wisam Ahmada Tuqo Wahdana | Data Science Portfolio",
+    "Proyek dan pengalaman magang Wisam Ahmada, mahasiswa Sains Data Universitas Brawijaya. Lihat aplikasi arsip Disperkim Kota Batu, dashboard gempa, dan penelitian harga pangan.": "Projects and experience from Wisam Ahmada, a Data Science student at Universitas Brawijaya. Explore an earthquake map, a city records app, and a study of food prices in East Java.",
+    "Navigasi utama": "Main navigation",
+    "Proyek": "Projects",
+    "Pengalaman": "Experience",
+    "Kontak": "Contact",
+    "Lihat CV": "View CV",
+    "Halo, saya": "Hi, I’m",
+    "Lihat proyek saya": "Explore my projects",
+    "Tentang saya": "About me",
+    "Beberapa proyek ini saya kerjakan saat kuliah dan magang. Pilih proyek untuk melihat data, cara saya mengolahnya, dan hasilnya.": "These projects come from my coursework, research, and internships. Each page walks through the data I used, the choices I made, and what I found.",
+    "Menampilkan {{ jumlah }} dari {{ total }} proyek": "Showing {{ jumlah }} of {{ total }} projects",
+    "Saring proyek": "Filter projects",
+    "Buka studi kasus": "View project",
+    "Lomba": "Competition",
+    "GEMASTIK XVIII, divisi Penambangan Data": "GEMASTIK XVIII · Data Mining",
+    "Tim kami lolos ke babak kedua. Saya menulis kode untuk menghitung cakupan 4G dan mengurutkan 81.826 desa berdasarkan luas wilayah yang belum terjangkau.": "Our team reached the second round. I wrote the code to measure 4G coverage and rank 81,826 villages by the area still without service.",
+    "Lihat proyeknya": "Explore the 4G study",
+    "Pelatihan": "Training",
+    "DQLab, sedang berjalan": "DQLab, in progress",
+    "Pendidikan": "Education",
+    "S1 Sains Data, Universitas Brawijaya": "Undergraduate Data Science program, Universitas Brawijaya",
+    "Angkatan 2023, semester 7, IPK 3,6": "Class of 2023 · Semester 7 · GPA 3.6",
+    "Hubungi saya": "Get in touch",
+    "Malang, Jawa Timur": "Malang, East Java",
+    "Terakhir diperbarui Desember 2026.": "Last updated December 2026.",
+    "Tampilan Dashboard Gempa Bumi Indonesia": "Screenshot of the Indonesian earthquake dashboard",
+    "Kebencanaan, data real-time": "Earthquakes · Live data",
+    "Dashboard Gempa Bumi Indonesia": "Indonesia Earthquake Dashboard",
+    "5 menit": "5 min",
+    "interval pembaruan data": "between data updates",
+    "Saya menggabungkan catatan gempa BMKG dan USGS dalam satu peta. Pilih satu gempa untuk melihat kedalamannya dan kejadian lain di sekitarnya.": "I brought BMKG and USGS earthquake records together on one map. Select an earthquake to see its depth and explore nearby events.",
+    "Diagram jendela analisis skripsi: sebelum libur, jeda MBG, dan sesudah sekolah mulai, untuk 2022 sampai 2026": "Timeline showing the periods before, during, and after the school break, 2022–2026",
+    "Skripsi, kebijakan publik": "Undergraduate thesis · Public policy",
+    "Harga Pangan Jawa Timur Selama Jeda MBG": "Food Prices During East Java’s School Meal Break",
+    "kabupaten/kota di Jawa Timur": "cities and regencies in East Java",
+    "Untuk skripsi, saya membandingkan harga lima komoditas saat libur sekolah 2026 dengan pola harga saat libur sekolah sebelum program Makan Bergizi Gratis berjalan.": "For my thesis, I’m comparing prices for five foods during the 2026 school break with prices during earlier breaks, before Indonesia’s free school meal program began.",
+    "Statistika Bayesian": "Bayesian statistics",
+    "Deret waktu": "Time series",
+    "Scraping": "Web scraping",
+    "Beranda Sistem Dokumen Dinas dengan data contoh": "Document tracker homepage with sample records",
+    "Tata kelola dinas, aplikasi web": "Local government · Web application",
+    "Sistem Dokumen Dinas Disperkim": "Disperkim Document Tracker",
+    "laporan wajib dari lima bidang": "required reports across five divisions",
+    "Saat magang di Kota Batu, saya membuat aplikasi agar staf bisa mengecek laporan yang belum masuk. Berkasnya tetap tersimpan di Google Drive dinas.": "I built an app for Batu’s housing and settlement agency so staff could see which reports were missing. Their files stay in the agency’s Google Drive.",
+    "Aplikasi web": "Web apps",
+    "Grafik selisih galat tiap model terhadap random walk untuk ramalan 20 hari": "Forecast errors for each model relative to a random walk at a 20-day horizon",
+    "Ekonomi, deret waktu": "Economics · Time series",
+    "Peramalan Kurs Rupiah terhadap Dolar AS": "Forecasting the Rupiah Against the US Dollar",
+    "tanggal pengujian ramalan USD/IDR": "forecast dates tested",
+    "Saya menguji empat model dengan satu patokan sederhana, yaitu kurs terakhir yang tersedia. Dalam pengujian ini, belum ada model yang terbukti lebih akurat dari patokan tersebut.": "I compared four models with a simple benchmark: using the latest exchange rate as the forecast. None showed a statistically significant improvement over that benchmark.",
+    "Peramalan": "Forecasting",
+    "Grafik porsi sentimen komentar BSPS per kuartal, 2022 sampai 2026": "Share of critical BSPS comments by quarter, 2022–2026",
+    "Opini publik, analisis teks": "Public opinion · Text analysis",
+    "Sentimen Warganet terhadap Program BSPS": "What YouTube Comments Say About Indonesia’s Housing Renovation Program",
+    "porsi kritik setelah dibobot menurut jumlah suka": "critical sentiment when weighted by likes",
+    "Dari 14.368 komentar YouTube tentang program bedah rumah, saya menelusuri hal yang dipuji dan dikeluhkan, termasuk manfaat bantuan dan biaya yang harus ditanggung warga.": "I looked at 14,368 YouTube comments to see what people praised or questioned about the program, from the value of the grant to the costs residents still had to cover.",
+    "Analisis teks": "Text analysis",
+    "Grafik sepuluh desa dengan wilayah tanpa 4G terluas": "The ten villages with the largest areas without 4G service",
+    "Infrastruktur digital, GEMASTIK XVIII": "Digital infrastructure · GEMASTIK XVIII",
+    "Kesenjangan Sinyal 4G di 81 Ribu Desa": "Mapping 4G Gaps Across 81,826 Villages",
+    "luas wilayah desa yang belum terjangkau 4G": "of village land area without 4G",
+    "Dalam tim GEMASTIK, saya menulis kode untuk membandingkan cakupan 4G berdasarkan luas wilayah. Rata-rata cakupan per desa mencapai 90,7%. Jika dihitung menurut luasnya, baru 55,3% wilayah yang terjangkau.": "For GEMASTIK, I wrote the code to compare two measures of coverage. The average village had 90.7% coverage, yet 4G reached only 55.3% of the total area.",
+    "Analisis wilayah": "Spatial analysis",
+    "Semua": "All",
+    "S1 Sains Data, Universitas Brawijaya, IPK 3,6": "Data Science, Universitas Brawijaya · GPA 3.6",
+    "Semester 7, sedang mencari magang": "Semester 7 · Seeking an internship",
+    "Domisili": "Based in",
+    "Bidang minat": "Interests",
+    "Analisis data, visualisasi, dan pengembangan aplikasi web.": "Data analysis, visualization, and web development.",
+    "Analisis": "Analysis",
+    "Metode": "Methods",
+    "Statistika Bayesian, deret waktu, machine learning, analisis teks": "Bayesian statistics, time series, machine learning, text analysis",
+    "Visualisasi": "Visualization",
+    "Power BI, Streamlit, dashboard web": "Power BI, Streamlit, web dashboards",
+    "Aplikasi": "Development",
+    "Pengelola Data, Juni 2026": "Data Management Intern, June 2026",
+    "Operator Satu Data, Februari sampai Mei 2026": "Satu Data Intern, February–May 2026",
+    "Petugas Pendataan Lapangan, Juni sampai Juli 2025": "Field Data Collection Intern, June–July 2025",
+    "Babak 2, divisi Penambangan Data": "Second round, Data Mining division",
+    "CV saya (PDF)": "My CV (PDF)",
+    "Profil": "Profile",
+    "Keahlian": "Skills",
+    "Pengelola Data, magang": "Data Management Intern",
+    "Juni 2026": "June 2026",
+    "Mengelola data sektoral Kota Batu untuk Satu Data Indonesia.": "Managed Batu city datasets for Indonesia’s Satu Data initiative.",
+    "Ikut mengevaluasi program beberapa dinas di bawah supervisi Bappelitbangda dan Diskominfo Kota Batu.": "Helped evaluate city agency programs under the supervision of Bappelitbangda and Diskominfo Kota Batu.",
+    "Operator Satu Data, magang": "Satu Data Intern",
+    "Februari sampai Mei 2026": "February–May 2026",
+    "Menyiapkan data dinas untuk Portal Satu Data Indonesia.": "Prepared agency datasets for Indonesia’s Satu Data portal.",
+    "Menganalisis kinerja 71 instalasi pengolahan air limbah (IPAL) komunal menggunakan regresi linear berganda, random forest, dan pengelompokan K-Means.": "Analyzed the performance of 71 communal wastewater treatment plants using multiple linear regression, random forests, and K-means clustering.",
+    "Membuat aplikasi arsip agar staf bisa melihat laporan yang sudah masuk dan yang masih kurang.": "Built a document tracker so staff could see which reports had arrived and which were still outstanding.",
+    "Petugas Pendataan Lapangan, magang": "Field Data Collection Intern",
+    "Juni sampai Juli 2025": "June–July 2025",
+    "Mengumpulkan lebih dari 300 data UMKM melalui pendataan langsung di lapangan.": "Collected more than 300 records on micro, small, and medium-sized businesses through field surveys.",
+    "Membuat dashboard Power BI dari hasil pendataan dan menampilkannya di situs web untuk aparat desa dan warga.": "Built a Power BI dashboard from the survey data and embedded it on a website for village officials and residents.",
+    "Gempa": "Earthquakes",
+    "Kurs": "Exchange rates",
+    "Sinyal 4G": "4G coverage",
+    "Skripsi": "Thesis",
+    "hari": "days",
+    "Beranda": "Overview",
+    "20 hari": "20 days",
+    "poin": "points",
+    "terjangkau 4G": "covered by 4G",
+    "belum terjangkau": "outside coverage",
+    "Rata-rata cakupan per desa": "Average village coverage",
+    "Jawa Timur": "East Java",
+    "Rata-rata cakupan per desa mencapai": "Average coverage per village is",
+    "Jeda MBG": "Meal deliveries paused",
+    "Saya mahasiswa semester tujuh Sains Data di Universitas Brawijaya, Malang, dengan IPK 3,6. Saya tertarik pada analisis deret waktu dan visualisasi data.": "I’m a seventh-semester Data Science student at Universitas Brawijaya in Malang. My current GPA is 3.6, and I’m especially interested in time series and data visualization.",
+    "14.368": "14,368",
+    "55,3%": "55.3%",
+    "90,7%": "90.7%",
+    "Bahasa": "Language"
+  }
+}</script>
 <script src="assets/morphdom.min.js"></script>
-<script src="assets/dc.js"></script>
+<script src="assets/dc.js?v=2"></script>
 <script>
 class Component extends DCLogic {
   constructor(props) {
@@ -557,16 +685,16 @@ class Component extends DCLogic {
   renderVals() {
     const self = this;
     const proyek = [
-      { href: 'gempa.html', img: 'assets/img/gempa.webp', alt: 'Tampilan Dashboard Gempa Bumi Indonesia', kat: 'Kebencanaan, data real-time', judul: 'Dashboard Gempa Bumi Indonesia', angka: '5 menit', ket: 'interval pembaruan data', ringkas: 'Saya menggabungkan catatan gempa BMKG dan USGS dalam satu peta. Pilih satu gempa untuk melihat kedalamannya dan kejadian lain di sekitarnya.', tags: ['Dashboard', 'Python', 'Streamlit', 'Leaflet'], f: ['dashboard'] },
-      { href: 'skripsi.html', img: 'assets/img/skripsi.webp', alt: 'Diagram jendela analisis skripsi: sebelum libur, jeda MBG, dan sesudah sekolah mulai, untuk 2022 sampai 2026', kat: 'Skripsi, kebijakan publik', judul: 'Harga Pangan Jawa Timur Selama Jeda MBG', angka: '38', ket: 'kabupaten/kota di Jawa Timur', ringkas: 'Untuk skripsi, saya membandingkan harga lima komoditas saat libur sekolah 2026 dengan pola harga saat libur sekolah sebelum program Makan Bergizi Gratis berjalan.', tags: ['Statistika Bayesian', 'PyMC', 'Deret waktu', 'Scraping'], f: ['ramal'] },
-      { href: 'disperkim.html', img: 'assets/img/disperkim.webp', alt: 'Beranda Sistem Dokumen Dinas dengan data contoh', kat: 'Tata kelola dinas, aplikasi web', judul: 'Sistem Dokumen Dinas Disperkim', angka: '210', ket: 'laporan wajib dari lima bidang', ringkas: 'Saat magang di Kota Batu, saya membuat aplikasi agar staf bisa mengecek laporan yang belum masuk. Berkasnya tetap tersimpan di Google Drive dinas.', tags: ['Aplikasi web', 'Node.js', 'Google Drive API'], f: ['web', 'dashboard'] },
-      { href: 'kurs.html', img: 'assets/img/kurs.webp', alt: 'Grafik selisih galat tiap model terhadap random walk untuk ramalan 20 hari', kat: 'Ekonomi, deret waktu', judul: 'Peramalan Kurs Rupiah terhadap Dolar AS', angka: '750', ket: 'tanggal pengujian ramalan USD/IDR', ringkas: 'Saya menguji empat model dengan satu patokan sederhana, yaitu kurs terakhir yang tersedia. Dalam pengujian ini, belum ada model yang terbukti lebih akurat dari patokan tersebut.', tags: ['Peramalan', 'statsmodels', 'scikit-learn'], f: ['ramal', 'ml'] },
-      { href: 'bsps.html', img: 'assets/img/bsps.webp', alt: 'Grafik porsi sentimen komentar BSPS per kuartal, 2022 sampai 2026', kat: 'Opini publik, analisis teks', judul: 'Sentimen Warganet terhadap Program BSPS', angka: '47%', ket: 'porsi kritik setelah dibobot menurut jumlah suka', ringkas: 'Dari 14.368 komentar YouTube tentang program bedah rumah, saya menelusuri hal yang dipuji dan dikeluhkan, termasuk manfaat bantuan dan biaya yang harus ditanggung warga.', tags: ['Analisis teks', 'NLP', 'Python'], f: ['teks', 'ml'] },
-      { href: 'sinyal-4g.html', img: 'assets/img/sinyal4g.webp', alt: 'Grafik sepuluh desa dengan wilayah tanpa 4G terluas', kat: 'Infrastruktur digital, GEMASTIK XVIII', judul: 'Kesenjangan Sinyal 4G di 81 Ribu Desa', angka: '45%', ket: 'luas wilayah desa yang belum terjangkau 4G', ringkas: 'Dalam tim GEMASTIK, saya menulis kode untuk membandingkan cakupan 4G berdasarkan luas wilayah. Rata-rata cakupan per desa mencapai 90,7%. Jika dihitung menurut luasnya, baru 55,3% wilayah yang terjangkau.', tags: ['Analisis wilayah', 'scikit-learn', 'pandas'], f: ['wilayah', 'ml'] }
+      { href: 'gempa.html', img: 'assets/img/gempa.webp', alt: tr('Tampilan Dashboard Gempa Bumi Indonesia'), kat: tr('Kebencanaan, data real-time'), judul: tr('Dashboard Gempa Bumi Indonesia'), angka: tr('5 menit'), ket: tr('interval pembaruan data'), ringkas: tr('Saya menggabungkan catatan gempa BMKG dan USGS dalam satu peta. Pilih satu gempa untuk melihat kedalamannya dan kejadian lain di sekitarnya.'), tags: ['Dashboard', 'Python', 'Streamlit', 'Leaflet'], f: ['dashboard'] },
+      { href: 'skripsi.html', img: 'assets/img/skripsi.webp', alt: tr('Diagram jendela analisis skripsi: sebelum libur, jeda MBG, dan sesudah sekolah mulai, untuk 2022 sampai 2026'), kat: tr('Skripsi, kebijakan publik'), judul: tr('Harga Pangan Jawa Timur Selama Jeda MBG'), angka: '38', ket: tr('kabupaten/kota di Jawa Timur'), ringkas: tr('Untuk skripsi, saya membandingkan harga lima komoditas saat libur sekolah 2026 dengan pola harga saat libur sekolah sebelum program Makan Bergizi Gratis berjalan.'), tags: [tr('Statistika Bayesian'), 'PyMC', tr('Deret waktu'), tr('Scraping')], f: ['ramal'] },
+      { href: 'disperkim.html', img: 'assets/img/disperkim.webp', alt: tr('Beranda Sistem Dokumen Dinas dengan data contoh'), kat: tr('Tata kelola dinas, aplikasi web'), judul: tr('Sistem Dokumen Dinas Disperkim'), angka: '210', ket: tr('laporan wajib dari lima bidang'), ringkas: tr('Saat magang di Kota Batu, saya membuat aplikasi agar staf bisa mengecek laporan yang belum masuk. Berkasnya tetap tersimpan di Google Drive dinas.'), tags: [tr('Aplikasi web'), 'Node.js', 'Google Drive API'], f: ['web', 'dashboard'] },
+      { href: 'kurs.html', img: 'assets/img/kurs.webp', alt: tr('Grafik selisih galat tiap model terhadap random walk untuk ramalan 20 hari'), kat: tr('Ekonomi, deret waktu'), judul: tr('Peramalan Kurs Rupiah terhadap Dolar AS'), angka: '750', ket: tr('tanggal pengujian ramalan USD/IDR'), ringkas: tr('Saya menguji empat model dengan satu patokan sederhana, yaitu kurs terakhir yang tersedia. Dalam pengujian ini, belum ada model yang terbukti lebih akurat dari patokan tersebut.'), tags: [tr('Peramalan'), 'statsmodels', 'scikit-learn'], f: ['ramal', 'ml'] },
+      { href: 'bsps.html', img: 'assets/img/bsps.webp', alt: tr('Grafik porsi sentimen komentar BSPS per kuartal, 2022 sampai 2026'), kat: tr('Opini publik, analisis teks'), judul: tr('Sentimen Warganet terhadap Program BSPS'), angka: '47%', ket: tr('porsi kritik setelah dibobot menurut jumlah suka'), ringkas: tr('Dari 14.368 komentar YouTube tentang program bedah rumah, saya menelusuri hal yang dipuji dan dikeluhkan, termasuk manfaat bantuan dan biaya yang harus ditanggung warga.'), tags: [tr('Analisis teks'), 'NLP', 'Python'], f: ['teks', 'ml'] },
+      { href: 'sinyal-4g.html', img: 'assets/img/sinyal4g.webp', alt: tr('Grafik sepuluh desa dengan wilayah tanpa 4G terluas'), kat: tr('Infrastruktur digital, GEMASTIK XVIII'), judul: tr('Kesenjangan Sinyal 4G di 81 Ribu Desa'), angka: '45%', ket: tr('luas wilayah desa yang belum terjangkau 4G'), ringkas: tr('Dalam tim GEMASTIK, saya menulis kode untuk membandingkan cakupan 4G berdasarkan luas wilayah. Rata-rata cakupan per desa mencapai 90,7%. Jika dihitung menurut luasnya, baru 55,3% wilayah yang terjangkau.'), tags: [tr('Analisis wilayah'), 'scikit-learn', 'pandas'], f: ['wilayah', 'ml'] }
     ];
     const daftarFilter = [
-      ['semua', 'Semua'], ['dashboard', 'Dashboard'], ['web', 'Aplikasi web'], ['ramal', 'Deret waktu'],
-      ['teks', 'Analisis teks'], ['wilayah', 'Analisis wilayah'], ['ml', 'Machine learning']
+      ['semua', tr('Semua')], ['dashboard', 'Dashboard'], ['web', tr('Aplikasi web')], ['ramal', tr('Deret waktu')],
+      ['teks', tr('Analisis teks')], ['wilayah', tr('Analisis wilayah')], ['ml', 'Machine learning']
     ];
     const aktif = this.state.filter;
     const filters = daftarFilter.map(function (d) {
@@ -578,31 +706,31 @@ class Component extends DCLogic {
 
     const isiTab = {
       profil: [
-        { k: 'Pendidikan', v: 'S1 Sains Data, Universitas Brawijaya, IPK 3,6' },
-        { k: 'Status', v: 'Semester 7, sedang mencari magang' },
-        { k: 'Domisili', v: 'Malang, Jawa Timur' },
-        { k: 'Bidang minat', v: 'Analisis data, visualisasi, dan pengembangan aplikasi web.' }
+        { k: tr('Pendidikan'), v: tr('S1 Sains Data, Universitas Brawijaya, IPK 3,6') },
+        { k: 'Status', v: tr('Semester 7, sedang mencari magang') },
+        { k: tr('Domisili'), v: tr('Malang, Jawa Timur') },
+        { k: tr('Bidang minat'), v: tr('Analisis data, visualisasi, dan pengembangan aplikasi web.') }
       ],
       keahlian: [
-        { k: 'Analisis', v: 'Python: pandas, NumPy, scikit-learn, statsmodels, PyMC' },
-        { k: 'Metode', v: 'Statistika Bayesian, deret waktu, machine learning, analisis teks' },
-        { k: 'Visualisasi', v: 'Power BI, Streamlit, dashboard web' },
-        { k: 'Aplikasi', v: 'JavaScript, Node.js, Git, GitHub Actions' }
+        { k: tr('Analisis'), v: 'Python: pandas, NumPy, scikit-learn, statsmodels, PyMC' },
+        { k: tr('Metode'), v: tr('Statistika Bayesian, deret waktu, machine learning, analisis teks') },
+        { k: tr('Visualisasi'), v: tr('Power BI, Streamlit, dashboard web') },
+        { k: tr('Aplikasi'), v: 'JavaScript, Node.js, Git, GitHub Actions' }
       ],
       pengalaman: [
-        { k: 'Bappelitbangda Kota Batu', v: 'Pengelola Data, Juni 2026' },
-        { k: 'Disperkim Kota Batu', v: 'Operator Satu Data, Februari sampai Mei 2026' },
-        { k: 'BPS Kota Malang', v: 'Petugas Pendataan Lapangan, Juni sampai Juli 2025' },
-        { k: 'GEMASTIK XVIII', v: 'Babak 2, divisi Penambangan Data' }
+        { k: 'Bappelitbangda Kota Batu', v: tr('Pengelola Data, Juni 2026') },
+        { k: 'Disperkim Kota Batu', v: tr('Operator Satu Data, Februari sampai Mei 2026') },
+        { k: 'BPS Kota Malang', v: tr('Petugas Pendataan Lapangan, Juni sampai Juli 2025') },
+        { k: 'GEMASTIK XVIII', v: tr('Babak 2, divisi Penambangan Data') }
       ],
       kontak: [
         { k: 'Email', v: 'wisamahmada@gmail.com', href: 'mailto:wisamahmada@gmail.com' },
         { k: 'GitHub', v: 'github.com/KieL0712', href: 'https://github.com/KieL0712' },
         { k: 'LinkedIn', v: 'linkedin.com/in/wisam-ahmada0712', href: 'https://www.linkedin.com/in/wisam-ahmada0712' },
-        { k: 'CV', v: 'CV saya (PDF)', href: 'cv/CV_ATS_Wisam_Ahmada.pdf' }
+        { k: 'CV', v: tr('CV saya (PDF)'), href: 'cv/CV_ATS_Wisam_Ahmada.pdf' }
       ]
     };
-    const namaTab = [['profil', 'Profil'], ['keahlian', 'Keahlian'], ['pengalaman', 'Pengalaman'], ['kontak', 'Kontak']];
+    const namaTab = [['profil', tr('Profil')], ['keahlian', tr('Keahlian')], ['pengalaman', tr('Pengalaman')], ['kontak', tr('Kontak')]];
     const tabAktif = this.state.tab;
     const tabs = namaTab.map(function (t) {
       const on = t[0] === tabAktif;
@@ -613,9 +741,9 @@ class Component extends DCLogic {
     });
 
     const pengalaman = [
-      { org: 'Bappelitbangda Kota Batu', peran: 'Pengelola Data, magang', periode: 'Juni 2026', poin: ['Mengelola data sektoral Kota Batu untuk Satu Data Indonesia.', 'Ikut mengevaluasi program beberapa dinas di bawah supervisi Bappelitbangda dan Diskominfo Kota Batu.'] },
-      { org: 'Disperkim Kota Batu', peran: 'Operator Satu Data, magang', periode: 'Februari sampai Mei 2026', poin: ['Menyiapkan data dinas untuk Portal Satu Data Indonesia.', 'Menganalisis kinerja 71 instalasi pengolahan air limbah (IPAL) komunal menggunakan regresi linear berganda, random forest, dan pengelompokan K-Means.', 'Membuat aplikasi arsip agar staf bisa melihat laporan yang sudah masuk dan yang masih kurang.'] },
-      { org: 'BPS Kota Malang', peran: 'Petugas Pendataan Lapangan, magang', periode: 'Juni sampai Juli 2025', poin: ['Mengumpulkan lebih dari 300 data UMKM melalui pendataan langsung di lapangan.', 'Membuat dashboard Power BI dari hasil pendataan dan menampilkannya di situs web untuk aparat desa dan warga.'] }
+      { org: 'Bappelitbangda Kota Batu', peran: tr('Pengelola Data, magang'), periode: tr('Juni 2026'), poin: [tr('Mengelola data sektoral Kota Batu untuk Satu Data Indonesia.'), tr('Ikut mengevaluasi program beberapa dinas di bawah supervisi Bappelitbangda dan Diskominfo Kota Batu.')] },
+      { org: 'Disperkim Kota Batu', peran: tr('Operator Satu Data, magang'), periode: tr('Februari sampai Mei 2026'), poin: [tr('Menyiapkan data dinas untuk Portal Satu Data Indonesia.'), tr('Menganalisis kinerja 71 instalasi pengolahan air limbah (IPAL) komunal menggunakan regresi linear berganda, random forest, dan pengelompokan K-Means.'), tr('Membuat aplikasi arsip agar staf bisa melihat laporan yang sudah masuk dan yang masih kurang.')] },
+      { org: 'BPS Kota Malang', peran: tr('Petugas Pendataan Lapangan, magang'), periode: tr('Juni sampai Juli 2025'), poin: [tr('Mengumpulkan lebih dari 300 data UMKM melalui pendataan langsung di lapangan.'), tr('Membuat dashboard Power BI dari hasil pendataan dan menampilkannya di situs web untuk aparat desa dan warga.')] }
     ];
 
     return { filters: filters, tampil: tampil, jumlah: tampil.length, total: proyek.length, tabs: tabs, baris: baris, pengalaman: pengalaman };
