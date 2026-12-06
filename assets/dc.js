@@ -9,18 +9,10 @@
   var SVG = 'http://www.w3.org/2000/svg';
   var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
 
-  // The published HTML is English. An explicit URL choice also works without storage.
+  // Bare portfolio URLs always open in English. Indonesian navigation carries ?lang=id.
   var copyTag = document.getElementById('page-copy');
   var copy = copyTag ? JSON.parse(copyTag.textContent) : null;
-  var explicit = new URLSearchParams(location.search).get('lang');
-  var language = 'en';
-  try {
-    if (localStorage.getItem('portfolio-language') === 'id') language = 'id';
-  } catch (_) { /* Private browsing may disable storage. */ }
-  if (explicit === 'en' || explicit === 'id') {
-    language = explicit;
-    try { localStorage.setItem('portfolio-language', language); } catch (_) {}
-  }
+  var language = new URLSearchParams(location.search).get('lang') === 'id' ? 'id' : 'en';
 
   function translate(value) {
     if (!copy || language === 'id') return value;
