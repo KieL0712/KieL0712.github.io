@@ -9,25 +9,25 @@
 <meta property="og:title" content="Wisam Ahmada Tuqo Wahdana | Data Science Portfolio">
 <meta property="og:description" content="Projects and experience from Wisam Ahmada, a Data Science student at Universitas Brawijaya. Explore an earthquake map, a city records app, and a study of food prices in East Java.">
 <meta property="og:url" content="https://kiel0712.github.io/">
-<meta name="theme-color" content="#0D1117">
+<meta name="theme-color" content="#F8F7F1">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0D1117}
-a{color:#FFC53D;text-underline-offset:3px}
-a:hover{color:#FFD873}
-a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3px}
+body{margin:0;background:#F8F7F1}
+a{color:#205D48;text-underline-offset:3px}
+a:hover{color:#194D3B}
+a:focus-visible,button:focus-visible{outline:2px solid #205D48;outline-offset:3px}
 .kartu{transition:border-color .2s ease, transform .2s ease}
-.kartu:hover{border-color:#FFC53D;transform:translateY(-3px)}
-.kartu:hover .buka{color:#FFC53D}
+.kartu:hover{border-color:#205D48;transform:translateY(-3px)}
+.kartu:hover .buka{color:#205D48}
 .chip{transition:background-color .15s ease, color .15s ease, border-color .15s ease}
-.chip:hover{border-color:#FFC53D}
+.chip:hover{border-color:#205D48}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 
-.language-nav{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #3A4554;border-radius:999px;font:600 14px/1.2 'Plus Jakarta Sans',sans-serif}
-.language-nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:999px;color:#CDD4DD;text-decoration:none;white-space:nowrap}
-.language-nav a[aria-current="true"]{color:#0D1117;background:#FFC53D}
+.language-nav{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #A5B3A8;border-radius:999px;font:600 14px/1.2 'Plus Jakarta Sans',sans-serif}
+.language-nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:999px;color:#374840;text-decoration:none;white-space:nowrap}
+.language-nav a[aria-current="true"]{color:#F8F7F1;background:#205D48}
 .language-nav a:hover{color:#FFF;background:#323C48}
 
 .profile-card{flex:1 1 375px;min-width:0;box-sizing:border-box;padding:clamp(19px,3vw,30px);border:1px solid #3d4350;border-radius:22px;background:radial-gradient(ellipse at 100% 0%,#373324 0%,transparent 51%),#171d26;box-shadow:0 18px 48px #05080d55}
@@ -56,19 +56,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 @media(max-width:460px){.profile-tabs button{font-size:13px;padding:6px}.profile-grid{grid-template-columns:1fr}}
 </style>
 <style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
+<link rel="stylesheet" href="assets/portfolio.css?v=1">
 </head>
-<body>
+<body class="home-page">
 <div id="app">
-<div style="background: #0D1117; color: #E9EDF2; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+<div style="background: #F8F7F1; color: #202F2B; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
 
-<header style="border-bottom: 1px solid #232B36">
-<nav aria-label="Main navigation" style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px">
-<a href="#atas" style="color: #E9EDF2; text-decoration: none; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em">wisam ahmada</a>
+<header style="border-bottom: 1px solid #CCD3C8">
+<nav class="home-nav" aria-label="Main navigation" style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px">
+<a href="#atas" style="color: #202F2B; text-decoration: none; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em">wisam ahmada</a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; font-weight: 500">
-<a href="#proyek" style="color: #E9EDF2; text-decoration: none; padding: 10px 0">Projects</a>
-<a href="#pengalaman" style="color: #E9EDF2; text-decoration: none; padding: 10px 0">Experience</a>
-<a href="#kontak" style="color: #E9EDF2; text-decoration: none; padding: 10px 0">Contact</a>
-<a href="cv/CV_ATS_Wisam_Ahmada.pdf" style="color: #0D1117; background: #FFC53D; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 10px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">View CV</a>
+<a href="#proyek" style="color: #202F2B; text-decoration: none; padding: 10px 0">Projects</a>
+<a href="#pengalaman" style="color: #202F2B; text-decoration: none; padding: 10px 0">Experience</a>
+<a href="#kontak" style="color: #202F2B; text-decoration: none; padding: 10px 0">Contact</a>
+<a href="cv/CV_ATS_Wisam_Ahmada.pdf" style="color: #F8F7F1; background: #205D48; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 10px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">View CV</a>
 </div>
 <div class="language-nav" role="group" aria-label="Language"><a href="?lang=en" data-language="en" lang="en" hreflang="en" aria-current="true">English</a><a href="?lang=id" data-language="id" lang="id" hreflang="id">Bahasa Indonesia</a></div>
 </nav>
@@ -76,13 +77,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 
 <main id="atas">
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px 64px; align-items: center">
+<section class="home-hero" style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px 64px; align-items: center">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(44px, 6.4vw, 84px); line-height: 0.98; font-weight: 800; letter-spacing: -0.035em">Hi, I’m <span style="color: #FFC53D">Wisam.</span></h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 54ch">Data enthusiast.</p>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(44px, 6.4vw, 84px); line-height: 0.98; font-weight: 800; letter-spacing: -0.035em">Hi, I’m <span style="color: #205D48">Wisam.</span></h1>
+<p style="margin: 0; font-size: 19px; color: #505F58; max-width: 54ch">I’m a data enthusiast with a soft spot for maps. If a dataset has a location column, I’m probably plotting it.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="#proyek" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Explore my projects</a>
-<a href="mailto:wisamahmada@gmail.com" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">wisamahmada@gmail.com</a>
+<a href="#proyek" style="background: #205D48; color: #F8F7F1; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Explore my projects</a>
+<a href="mailto:wisamahmada@gmail.com" style="color: #202F2B; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #A5B3A8; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">wisamahmada@gmail.com</a>
 </div>
 </div>
 
@@ -104,53 +105,53 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </aside>
 </section>
 
-<section id="proyek" aria-labelledby="judul-proyek" style="border-top: 1px solid #232B36">
+<section id="proyek" aria-labelledby="judul-proyek" style="border-top: 1px solid #CCD3C8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 48px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
 <h2 id="judul-proyek" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">Projects</h2>
-<p style="margin: 0; color: #B7C0CC">These projects come from my coursework, research, and internships. Each page walks through the data I used, the choices I made, and what I found.</p>
+<p style="margin: 0; color: #505F58">These projects come from my coursework, research, and internships. Each page walks through the data I used, the choices I made, and what I found.</p>
 </div>
-<p style="margin: 0; color: #A6B0BD; font-size: 15px">Showing 6 of 6 projects</p>
+<p style="margin: 0; color: #505F58; font-size: 15px">Showing 6 of 6 projects</p>
 </div>
 <div role="group" aria-label="Filter projects" style="display: flex; flex-wrap: wrap; gap: 8px">
 
-<button type="button" class="chip" data-on-click="h4" aria-pressed="true" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #FFC53D; background: #FFC53D; color: #0D1117">All <span style="opacity: 0.75; font-weight: 500">6</span></button>
+<button type="button" class="chip" data-on-click="h4" aria-pressed="true" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #205D48; background: #205D48; color: #F8F7F1">All <span style="opacity: 0.75; font-weight: 500">6</span></button>
 
-<button type="button" class="chip" data-on-click="h5" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Dashboard <span style="opacity: 0.75; font-weight: 500">2</span></button>
+<button type="button" class="chip" data-on-click="h5" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #A5B3A8; background: transparent; color: #202F2B">Dashboard <span style="opacity: 0.75; font-weight: 500">2</span></button>
 
-<button type="button" class="chip" data-on-click="h6" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Web apps <span style="opacity: 0.75; font-weight: 500">1</span></button>
+<button type="button" class="chip" data-on-click="h6" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #A5B3A8; background: transparent; color: #202F2B">Web apps <span style="opacity: 0.75; font-weight: 500">1</span></button>
 
-<button type="button" class="chip" data-on-click="h7" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Time series <span style="opacity: 0.75; font-weight: 500">2</span></button>
+<button type="button" class="chip" data-on-click="h7" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #A5B3A8; background: transparent; color: #202F2B">Time series <span style="opacity: 0.75; font-weight: 500">2</span></button>
 
-<button type="button" class="chip" data-on-click="h8" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Text analysis <span style="opacity: 0.75; font-weight: 500">1</span></button>
+<button type="button" class="chip" data-on-click="h8" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #A5B3A8; background: transparent; color: #202F2B">Text analysis <span style="opacity: 0.75; font-weight: 500">1</span></button>
 
-<button type="button" class="chip" data-on-click="h9" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Spatial analysis <span style="opacity: 0.75; font-weight: 500">1</span></button>
+<button type="button" class="chip" data-on-click="h9" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #A5B3A8; background: transparent; color: #202F2B">Spatial analysis <span style="opacity: 0.75; font-weight: 500">1</span></button>
 
-<button type="button" class="chip" data-on-click="h10" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Machine learning <span style="opacity: 0.75; font-weight: 500">3</span></button>
+<button type="button" class="chip" data-on-click="h10" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #A5B3A8; background: transparent; color: #202F2B">Machine learning <span style="opacity: 0.75; font-weight: 500">3</span></button>
 
 </div>
-<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 18px" class="project-grid">
 
-<a href="gempa.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
-<img src="assets/img/gempa.webp" alt="Screenshot of the Indonesian earthquake dashboard" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Earthquakes · Live data</p>
+<a href="gempa.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #202F2B; text-decoration: none; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 22px; padding: 18px; box-sizing: border-box">
+<div class="project-art"><img src="assets/img/gempa.webp" alt="Screenshot of the Indonesian earthquake dashboard" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #F0F1E9; border: 1px solid #C8CFC4; box-sizing: border-box; display: block"></div>
+<div class="project-copy" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #505F58">Earthquakes · Live data</p>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Indonesia Earthquake Dashboard</h3>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px">
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">5 min</span>
-<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">between data updates</span>
+<span style="color: #505F58; max-width: 26ch; line-height: 1.35">between data updates</span>
 </div>
-<p style="margin: 0; color: #CDD4DD">I brought BMKG and USGS earthquake records together on one map. Select an earthquake to see its depth and explore nearby events.</p>
+<p style="margin: 0; color: #374840">I brought BMKG and USGS earthquake records together on one map. Select an earthquake to see its depth and explore nearby events.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Dashboard</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">Dashboard</span>
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Python</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">Python</span>
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Streamlit</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">Streamlit</span>
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Leaflet</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">Leaflet</span>
 
 </div>
 <span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">View project
@@ -158,25 +159,25 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 </a>
 
-<a href="skripsi.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
-<img src="assets/img/skripsi.webp" alt="Timeline showing the periods before, during, and after the school break, 2022–2026" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Undergraduate thesis · Public policy</p>
+<a href="skripsi.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #202F2B; text-decoration: none; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 22px; padding: 18px; box-sizing: border-box">
+<div class="project-art"><img src="assets/img/skripsi.webp" alt="Timeline showing the periods before, during, and after the school break, 2022–2026" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #F0F1E9; border: 1px solid #C8CFC4; box-sizing: border-box; display: block"></div>
+<div class="project-copy" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #505F58">Undergraduate thesis · Public policy</p>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Food Prices During East Java’s School Meal Break</h3>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px">
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">38</span>
-<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">cities and regencies in East Java</span>
+<span style="color: #505F58; max-width: 26ch; line-height: 1.35">cities and regencies in East Java</span>
 </div>
-<p style="margin: 0; color: #CDD4DD">For my thesis, I’m comparing prices for five foods during the 2026 school break with prices during earlier breaks, before Indonesia’s free school meal program began.</p>
+<p style="margin: 0; color: #374840">For my thesis, I’m comparing prices for five foods during the 2026 school break with prices during earlier breaks, before Indonesia’s free school meal program began.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Bayesian statistics</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">Bayesian statistics</span>
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">PyMC</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">PyMC</span>
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Time series</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">Time series</span>
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Web scraping</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">Web scraping</span>
 
 </div>
 <span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">View project
@@ -184,23 +185,23 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 </a>
 
-<a href="disperkim.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
-<img src="assets/img/disperkim.webp" alt="Document tracker homepage with sample records" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Local government · Web application</p>
+<a href="disperkim.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #202F2B; text-decoration: none; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 22px; padding: 18px; box-sizing: border-box">
+<div class="project-art"><img src="assets/img/disperkim.webp" alt="Document tracker homepage with sample records" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #F0F1E9; border: 1px solid #C8CFC4; box-sizing: border-box; display: block"></div>
+<div class="project-copy" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #505F58">Local government · Web application</p>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Disperkim Document Tracker</h3>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px">
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">210</span>
-<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">required reports across five divisions</span>
+<span style="color: #505F58; max-width: 26ch; line-height: 1.35">required reports across five divisions</span>
 </div>
-<p style="margin: 0; color: #CDD4DD">I built an app for Batu’s housing and settlement agency so staff could see which reports were missing. Their files stay in the agency’s Google Drive.</p>
+<p style="margin: 0; color: #374840">I built an app for Batu’s housing and settlement agency so staff could see which reports were missing. Their files stay in the agency’s Google Drive.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Web apps</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">Web apps</span>
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Node.js</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">Node.js</span>
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Google Drive API</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">Google Drive API</span>
 
 </div>
 <span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">View project
@@ -208,23 +209,23 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 </a>
 
-<a href="kurs.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
-<img src="assets/img/kurs.webp" alt="Forecast errors for each model relative to a random walk at a 20-day horizon" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Economics · Time series</p>
+<a href="kurs.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #202F2B; text-decoration: none; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 22px; padding: 18px; box-sizing: border-box">
+<div class="project-art"><img src="assets/img/kurs.webp" alt="Forecast errors for each model relative to a random walk at a 20-day horizon" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #F0F1E9; border: 1px solid #C8CFC4; box-sizing: border-box; display: block"></div>
+<div class="project-copy" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #505F58">Economics · Time series</p>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Forecasting the Rupiah Against the US Dollar</h3>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px">
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">750</span>
-<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">forecast dates tested</span>
+<span style="color: #505F58; max-width: 26ch; line-height: 1.35">forecast dates tested</span>
 </div>
-<p style="margin: 0; color: #CDD4DD">I compared four models with a simple benchmark: using the latest exchange rate as the forecast. None showed a statistically significant improvement over that benchmark.</p>
+<p style="margin: 0; color: #374840">I compared four models with a simple benchmark: using the latest exchange rate as the forecast. None showed a statistically significant improvement over that benchmark.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Forecasting</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">Forecasting</span>
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">statsmodels</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">statsmodels</span>
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">scikit-learn</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">scikit-learn</span>
 
 </div>
 <span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">View project
@@ -232,23 +233,23 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 </a>
 
-<a href="bsps.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
-<img src="assets/img/bsps.webp" alt="Share of critical BSPS comments by quarter, 2022–2026" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Public opinion · Text analysis</p>
+<a href="bsps.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #202F2B; text-decoration: none; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 22px; padding: 18px; box-sizing: border-box">
+<div class="project-art"><img src="assets/img/bsps.webp" alt="Share of critical BSPS comments by quarter, 2022–2026" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #F0F1E9; border: 1px solid #C8CFC4; box-sizing: border-box; display: block"></div>
+<div class="project-copy" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #505F58">Public opinion · Text analysis</p>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">What YouTube Comments Say About Indonesia’s Housing Renovation Program</h3>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px">
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">47%</span>
-<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">critical sentiment when weighted by likes</span>
+<span style="color: #505F58; max-width: 26ch; line-height: 1.35">critical sentiment when weighted by likes</span>
 </div>
-<p style="margin: 0; color: #CDD4DD">I looked at 14,368 YouTube comments to see what people praised or questioned about the program, from the value of the grant to the costs residents still had to cover.</p>
+<p style="margin: 0; color: #374840">I looked at 14,368 YouTube comments to see what people praised or questioned about the program, from the value of the grant to the costs residents still had to cover.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Text analysis</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">Text analysis</span>
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">NLP</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">NLP</span>
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Python</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">Python</span>
 
 </div>
 <span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">View project
@@ -256,23 +257,23 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 </a>
 
-<a href="sinyal-4g.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
-<img src="assets/img/sinyal4g.webp" alt="The ten villages with the largest areas without 4G service" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Digital infrastructure · GEMASTIK XVIII</p>
+<a href="sinyal-4g.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #202F2B; text-decoration: none; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 22px; padding: 18px; box-sizing: border-box">
+<div class="project-art"><img src="assets/img/sinyal4g.webp" alt="The ten villages with the largest areas without 4G service" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #F0F1E9; border: 1px solid #C8CFC4; box-sizing: border-box; display: block"></div>
+<div class="project-copy" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #505F58">Digital infrastructure · GEMASTIK XVIII</p>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Mapping 4G Gaps Across 81,826 Villages</h3>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px">
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">45%</span>
-<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">of village land area without 4G</span>
+<span style="color: #505F58; max-width: 26ch; line-height: 1.35">of village land area without 4G</span>
 </div>
-<p style="margin: 0; color: #CDD4DD">For GEMASTIK, I wrote the code to compare two measures of coverage. The average village had 90.7% coverage, yet 4G reached only 55.3% of the total area.</p>
+<p style="margin: 0; color: #374840">For GEMASTIK, I wrote the code to compare two measures of coverage. The average village had 90.7% coverage, yet 4G reached only 55.3% of the total area.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">Spatial analysis</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">Spatial analysis</span>
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">scikit-learn</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">scikit-learn</span>
 
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">pandas</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">pandas</span>
 
 </div>
 <span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">View project
@@ -284,7 +285,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 </section>
 
-<section id="pengalaman" aria-labelledby="judul-pengalaman" style="border-top: 1px solid #232B36">
+<section id="pengalaman" aria-labelledby="judul-pengalaman" style="border-top: 1px solid #CCD3C8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 72px">
 <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <h2 id="judul-pengalaman" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">Experience</h2>
@@ -292,16 +293,16 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 
 <li style="display: flex; gap: 20px; padding-bottom: 28px">
 <div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; padding-top: 8px">
-<span style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid #FFC53D; box-sizing: border-box; flex: 0 0 auto"></span>
-<span style="width: 2px; flex: 1 1 auto; background: #2B3542; margin-top: 6px"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid #205D48; box-sizing: border-box; flex: 0 0 auto"></span>
+<span style="width: 2px; flex: 1 1 auto; background: #C8CFC4; margin-top: 6px"></span>
 </div>
 <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px">
 <h3 style="margin: 0; font-size: 20px; font-weight: 700">Bappelitbangda Kota Batu</h3>
-<span style="color: #A6B0BD; font-size: 15px">June 2026</span>
+<span style="color: #505F58; font-size: 15px">June 2026</span>
 </div>
-<p style="margin: 0; color: #FFC53D; font-weight: 600; font-size: 15px">Data Management Intern</p>
-<ul style="margin: 4px 0 0; padding-left: 18px; color: #CDD4DD; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; color: #205D48; font-weight: 600; font-size: 15px">Data Management Intern</p>
+<ul style="margin: 4px 0 0; padding-left: 18px; color: #374840; display: flex; flex-direction: column; gap: 6px">
 <li>Managed Batu city datasets for Indonesia’s Satu Data initiative.</li><li>Helped evaluate city agency programs under the supervision of Bappelitbangda and Diskominfo Kota Batu.</li>
 </ul>
 </div>
@@ -309,16 +310,16 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 
 <li style="display: flex; gap: 20px; padding-bottom: 28px">
 <div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; padding-top: 8px">
-<span style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid #FFC53D; box-sizing: border-box; flex: 0 0 auto"></span>
-<span style="width: 2px; flex: 1 1 auto; background: #2B3542; margin-top: 6px"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid #205D48; box-sizing: border-box; flex: 0 0 auto"></span>
+<span style="width: 2px; flex: 1 1 auto; background: #C8CFC4; margin-top: 6px"></span>
 </div>
 <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px">
 <h3 style="margin: 0; font-size: 20px; font-weight: 700">Disperkim Kota Batu</h3>
-<span style="color: #A6B0BD; font-size: 15px">February–May 2026</span>
+<span style="color: #505F58; font-size: 15px">February–May 2026</span>
 </div>
-<p style="margin: 0; color: #FFC53D; font-weight: 600; font-size: 15px">Satu Data Intern</p>
-<ul style="margin: 4px 0 0; padding-left: 18px; color: #CDD4DD; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; color: #205D48; font-weight: 600; font-size: 15px">Satu Data Intern</p>
+<ul style="margin: 4px 0 0; padding-left: 18px; color: #374840; display: flex; flex-direction: column; gap: 6px">
 <li>Prepared agency datasets for Indonesia’s Satu Data portal.</li><li>Analyzed the performance of 71 communal wastewater treatment plants using multiple linear regression, random forests, and K-means clustering.</li><li>Built a document tracker so staff could see which reports had arrived and which were still outstanding.</li>
 </ul>
 </div>
@@ -326,16 +327,16 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 
 <li style="display: flex; gap: 20px; padding-bottom: 28px">
 <div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; padding-top: 8px">
-<span style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid #FFC53D; box-sizing: border-box; flex: 0 0 auto"></span>
-<span style="width: 2px; flex: 1 1 auto; background: #2B3542; margin-top: 6px"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid #205D48; box-sizing: border-box; flex: 0 0 auto"></span>
+<span style="width: 2px; flex: 1 1 auto; background: #C8CFC4; margin-top: 6px"></span>
 </div>
 <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px">
 <h3 style="margin: 0; font-size: 20px; font-weight: 700">BPS Kota Malang</h3>
-<span style="color: #A6B0BD; font-size: 15px">June–July 2025</span>
+<span style="color: #505F58; font-size: 15px">June–July 2025</span>
 </div>
-<p style="margin: 0; color: #FFC53D; font-weight: 600; font-size: 15px">Field Data Collection Intern</p>
-<ul style="margin: 4px 0 0; padding-left: 18px; color: #CDD4DD; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; color: #205D48; font-weight: 600; font-size: 15px">Field Data Collection Intern</p>
+<ul style="margin: 4px 0 0; padding-left: 18px; color: #374840; display: flex; flex-direction: column; gap: 6px">
 <li>Collected more than 300 records on micro, small, and medium-sized businesses through field surveys.</li><li>Built a Power BI dashboard from the survey data and embedded it on a website for village officials and residents.</li>
 </ul>
 </div>
@@ -344,57 +345,57 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </ol>
 </div>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 8px">
-<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<div style="background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Competition</h3>
 <p style="margin: 0; font-weight: 600">GEMASTIK XVIII · Data Mining</p>
-<p style="margin: 0; color: #B7C0CC">Our team reached the second round. I wrote the code to measure 4G coverage and rank 81,826 villages by the area still without service. <a href="sinyal-4g.html">Explore the 4G study</a></p>
+<p style="margin: 0; color: #505F58">Our team reached the second round. I wrote the code to measure 4G coverage and rank 81,826 villages by the area still without service. <a href="sinyal-4g.html">Explore the 4G study</a></p>
 </div>
-<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Training</h3>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
-<li><span style="font-weight: 600">Data Analyst Bootcamp</span><br><span style="color: #A6B0BD; font-size: 15px">DSAREA</span></li>
-<li><span style="font-weight: 600">LLM-Based Tools &amp; Gemini API Integration for Data Scientists</span><br><span style="color: #A6B0BD; font-size: 15px">Hacktiv8</span></li>
-<li><span style="font-weight: 600">Bootcamp Data Analyst with Excel</span><br><span style="color: #A6B0BD; font-size: 15px">DQLab, in progress</span></li>
+<li><span style="font-weight: 600">Data Analyst Bootcamp</span><br><span style="color: #505F58; font-size: 15px">DSAREA</span></li>
+<li><span style="font-weight: 600">LLM-Based Tools &amp; Gemini API Integration for Data Scientists</span><br><span style="color: #505F58; font-size: 15px">Hacktiv8</span></li>
+<li><span style="font-weight: 600">Bootcamp Data Analyst with Excel</span><br><span style="color: #505F58; font-size: 15px">DQLab, in progress</span></li>
 </ul>
 </div>
-<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
+<div style="background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Education</h3>
 <p style="margin: 0; font-weight: 600">Undergraduate Data Science program, Universitas Brawijaya</p>
-<p style="margin: 0; color: #A6B0BD">Class of 2023 · Semester 7 · GPA 3.6</p>
+<p style="margin: 0; color: #505F58">Class of 2023 · Semester 7 · GPA 3.6</p>
 </div>
 </div>
 </div>
 </section>
 
-<section id="kontak" aria-labelledby="judul-kontak" style="border-top: 1px solid #232B36">
+<section id="kontak" aria-labelledby="judul-kontak" style="border-top: 1px solid #CCD3C8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
 <h2 id="judul-kontak" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(38px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em; max-width: 16ch">Get in touch</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center">
-<a href="mailto:wisamahmada@gmail.com" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">wisamahmada@gmail.com</a>
+<a href="mailto:wisamahmada@gmail.com" style="background: #205D48; color: #F8F7F1; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">wisamahmada@gmail.com</a>
 <a href="https://github.com/KieL0712" style="font-weight: 600">github.com/KieL0712</a>
 <a href="https://www.linkedin.com/in/wisam-ahmada0712" style="font-weight: 600">LinkedIn</a>
-<span style="color: #B7C0CC">Malang, East Java</span>
+<span style="color: #505F58">Malang, East Java</span>
 </div>
 </div>
 </section>
 
 </main>
-<footer style="border-top: 1px solid #232B36">
-<p style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; box-sizing: border-box; font-size: 15px; color: #A6B0BD">Last updated December 2026.</p>
+<footer style="border-top: 1px solid #CCD3C8">
+<p style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; box-sizing: border-box; font-size: 15px; color: #505F58">Last updated December 2026.</p>
 </footer>
 </div>
 </div>
 <template id="tpl">
-<div style="background: #0D1117; color: #E9EDF2; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+<div style="background: #F8F7F1; color: #202F2B; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
 
-<header style="border-bottom: 1px solid #232B36">
-<nav aria-label="Navigasi utama" style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px">
-<a href="#atas" style="color: #E9EDF2; text-decoration: none; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em">wisam ahmada</a>
+<header style="border-bottom: 1px solid #CCD3C8">
+<nav class="home-nav" aria-label="Navigasi utama" style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px">
+<a href="#atas" style="color: #202F2B; text-decoration: none; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em">wisam ahmada</a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; font-weight: 500">
-<a href="#proyek" style="color: #E9EDF2; text-decoration: none; padding: 10px 0">Proyek</a>
-<a href="#pengalaman" style="color: #E9EDF2; text-decoration: none; padding: 10px 0">Pengalaman</a>
-<a href="#kontak" style="color: #E9EDF2; text-decoration: none; padding: 10px 0">Kontak</a>
-<a href="cv/CV_ATS_Wisam_Ahmada.pdf" style="color: #0D1117; background: #FFC53D; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 10px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat CV</a>
+<a href="#proyek" style="color: #202F2B; text-decoration: none; padding: 10px 0">Proyek</a>
+<a href="#pengalaman" style="color: #202F2B; text-decoration: none; padding: 10px 0">Pengalaman</a>
+<a href="#kontak" style="color: #202F2B; text-decoration: none; padding: 10px 0">Kontak</a>
+<a href="cv/CV_ATS_Wisam_Ahmada.pdf" style="color: #F8F7F1; background: #205D48; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 10px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat CV</a>
 </div>
 <div class="language-nav" role="group" aria-label="Bahasa"><a href="?lang=en" data-language="en" lang="en" hreflang="en">English</a><a href="?lang=id" data-language="id" lang="id" hreflang="id">Bahasa Indonesia</a></div>
 </nav>
@@ -402,13 +403,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 
 <main id="atas">
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px 64px; align-items: center">
+<section class="home-hero" style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px 64px; align-items: center">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(44px, 6.4vw, 84px); line-height: 0.98; font-weight: 800; letter-spacing: -0.035em">Halo, saya <span style="color: #FFC53D">Wisam.</span></h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 54ch">Senang ngulik data.</p>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(44px, 6.4vw, 84px); line-height: 0.98; font-weight: 800; letter-spacing: -0.035em">Halo, saya <span style="color: #205D48">Wisam.</span></h1>
+<p style="margin: 0; font-size: 19px; color: #505F58; max-width: 54ch">Saya suka melihat data dalam bentuk peta. Kadang pola yang sulit terlihat di tabel langsung kelihatan begitu titik-titiknya dipetakan.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="#proyek" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat proyek saya</a>
-<a href="mailto:wisamahmada@gmail.com" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">wisamahmada@gmail.com</a>
+<a href="#proyek" style="background: #205D48; color: #F8F7F1; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat proyek saya</a>
+<a href="mailto:wisamahmada@gmail.com" style="color: #202F2B; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #A5B3A8; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">wisamahmada@gmail.com</a>
 </div>
 </div>
 
@@ -437,35 +438,35 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </aside>
 </section>
 
-<section id="proyek" aria-labelledby="judul-proyek" style="border-top: 1px solid #232B36">
+<section id="proyek" aria-labelledby="judul-proyek" style="border-top: 1px solid #CCD3C8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 48px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
 <h2 id="judul-proyek" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">Proyek</h2>
-<p style="margin: 0; color: #B7C0CC">Beberapa proyek ini saya kerjakan saat kuliah dan magang. Pilih proyek untuk melihat data, cara saya mengolahnya, dan hasilnya.</p>
+<p style="margin: 0; color: #505F58">Beberapa proyek ini saya kerjakan saat kuliah dan magang. Pilih proyek untuk melihat data, cara saya mengolahnya, dan hasilnya.</p>
 </div>
-<p style="margin: 0; color: #A6B0BD; font-size: 15px">Menampilkan {{ jumlah }} dari {{ total }} proyek</p>
+<p style="margin: 0; color: #505F58; font-size: 15px">Menampilkan {{ jumlah }} dari {{ total }} proyek</p>
 </div>
 <div role="group" aria-label="Saring proyek" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{ filters }}" as="f" hint-placeholder-count="7">
 <button type="button" class="chip" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid {{ f.bd }}; background: {{ f.bg }}; color: {{ f.fg }}">{{ f.label }} <span style="opacity: 0.75; font-weight: 500">{{ f.n }}</span></button>
 </sc-for>
 </div>
-<div style="display: flex; flex-direction: column; gap: 18px">
+<div class="project-grid" style="display: flex; flex-direction: column; gap: 18px">
 <sc-for list="{{ tampil }}" as="p" hint-placeholder-count="5">
-<a href="{{ p.href }}" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
-<img src="{{ p.img }}" alt="{{ p.alt }}" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">{{ p.kat }}</p>
+<a href="{{ p.href }}" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #202F2B; text-decoration: none; background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 22px; padding: 18px; box-sizing: border-box">
+<div class="project-art"><img src="{{ p.img }}" alt="{{ p.alt }}" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #F0F1E9; border: 1px solid #C8CFC4; box-sizing: border-box; display: block"></div>
+<div class="project-copy" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #505F58">{{ p.kat }}</p>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">{{ p.judul }}</h3>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px">
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">{{ p.angka }}</span>
-<span style="color: #B7C0CC; max-width: 26ch; line-height: 1.35">{{ p.ket }}</span>
+<span style="color: #505F58; max-width: 26ch; line-height: 1.35">{{ p.ket }}</span>
 </div>
-<p style="margin: 0; color: #CDD4DD">{{ p.ringkas }}</p>
+<p style="margin: 0; color: #374840">{{ p.ringkas }}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 <sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="3">
-<span style="font-size: 14px; color: #CDD4DD; border: 1px solid #3A4554; border-radius: 999px; padding: 3px 11px">{{ t }}</span>
+<span style="font-size: 14px; color: #374840; border: 1px solid #A5B3A8; border-radius: 999px; padding: 3px 11px">{{ t }}</span>
 </sc-for>
 </div>
 <span class="buka" style="font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color .2s ease">Buka studi kasus
@@ -477,7 +478,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 </section>
 
-<section id="pengalaman" aria-labelledby="judul-pengalaman" style="border-top: 1px solid #232B36">
+<section id="pengalaman" aria-labelledby="judul-pengalaman" style="border-top: 1px solid #CCD3C8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 72px">
 <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <h2 id="judul-pengalaman" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">Pengalaman</h2>
@@ -485,16 +486,16 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <sc-for list="{{ pengalaman }}" as="e" hint-placeholder-count="3">
 <li style="display: flex; gap: 20px; padding-bottom: 28px">
 <div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; padding-top: 8px">
-<span style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid #FFC53D; box-sizing: border-box; flex: 0 0 auto"></span>
-<span style="width: 2px; flex: 1 1 auto; background: #2B3542; margin-top: 6px"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid #205D48; box-sizing: border-box; flex: 0 0 auto"></span>
+<span style="width: 2px; flex: 1 1 auto; background: #C8CFC4; margin-top: 6px"></span>
 </div>
 <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px">
 <h3 style="margin: 0; font-size: 20px; font-weight: 700">{{ e.org }}</h3>
-<span style="color: #A6B0BD; font-size: 15px">{{ e.periode }}</span>
+<span style="color: #505F58; font-size: 15px">{{ e.periode }}</span>
 </div>
-<p style="margin: 0; color: #FFC53D; font-weight: 600; font-size: 15px">{{ e.peran }}</p>
-<ul style="margin: 4px 0 0; padding-left: 18px; color: #CDD4DD; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; color: #205D48; font-weight: 600; font-size: 15px">{{ e.peran }}</p>
+<ul style="margin: 4px 0 0; padding-left: 18px; color: #374840; display: flex; flex-direction: column; gap: 6px">
 <sc-for list="{{ e.poin }}" as="x" hint-placeholder-count="2"><li>{{ x }}</li></sc-for>
 </ul>
 </div>
@@ -503,43 +504,43 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </ol>
 </div>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 8px">
-<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<div style="background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Lomba</h3>
 <p style="margin: 0; font-weight: 600">GEMASTIK XVIII, divisi Penambangan Data</p>
-<p style="margin: 0; color: #B7C0CC">Tim kami lolos ke babak kedua. Saya menulis kode untuk menghitung cakupan 4G dan mengurutkan 81.826 desa berdasarkan luas wilayah yang belum terjangkau. <a href="sinyal-4g.html">Lihat proyeknya</a></p>
+<p style="margin: 0; color: #505F58">Tim kami lolos ke babak kedua. Saya menulis kode untuk menghitung cakupan 4G dan mengurutkan 81.826 desa berdasarkan luas wilayah yang belum terjangkau. <a href="sinyal-4g.html">Lihat proyeknya</a></p>
 </div>
-<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Pelatihan</h3>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
-<li><span style="font-weight: 600">Data Analyst Bootcamp</span><br><span style="color: #A6B0BD; font-size: 15px">DSAREA</span></li>
-<li><span style="font-weight: 600">LLM-Based Tools &amp; Gemini API Integration for Data Scientists</span><br><span style="color: #A6B0BD; font-size: 15px">Hacktiv8</span></li>
-<li><span style="font-weight: 600">Bootcamp Data Analyst with Excel</span><br><span style="color: #A6B0BD; font-size: 15px">DQLab, sedang berjalan</span></li>
+<li><span style="font-weight: 600">Data Analyst Bootcamp</span><br><span style="color: #505F58; font-size: 15px">DSAREA</span></li>
+<li><span style="font-weight: 600">LLM-Based Tools &amp; Gemini API Integration for Data Scientists</span><br><span style="color: #505F58; font-size: 15px">Hacktiv8</span></li>
+<li><span style="font-weight: 600">Bootcamp Data Analyst with Excel</span><br><span style="color: #505F58; font-size: 15px">DQLab, sedang berjalan</span></li>
 </ul>
 </div>
-<div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
+<div style="background: #F0F1E9; border: 1px solid #C8CFC4; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Pendidikan</h3>
 <p style="margin: 0; font-weight: 600">S1 Sains Data, Universitas Brawijaya</p>
-<p style="margin: 0; color: #A6B0BD">Angkatan 2023, semester 7, IPK 3,6</p>
+<p style="margin: 0; color: #505F58">Angkatan 2023, semester 7, IPK 3,6</p>
 </div>
 </div>
 </div>
 </section>
 
-<section id="kontak" aria-labelledby="judul-kontak" style="border-top: 1px solid #232B36">
+<section id="kontak" aria-labelledby="judul-kontak" style="border-top: 1px solid #CCD3C8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
 <h2 id="judul-kontak" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(38px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em; max-width: 16ch">Hubungi saya</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center">
-<a href="mailto:wisamahmada@gmail.com" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">wisamahmada@gmail.com</a>
+<a href="mailto:wisamahmada@gmail.com" style="background: #205D48; color: #F8F7F1; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">wisamahmada@gmail.com</a>
 <a href="https://github.com/KieL0712" style="font-weight: 600">github.com/KieL0712</a>
 <a href="https://www.linkedin.com/in/wisam-ahmada0712" style="font-weight: 600">LinkedIn</a>
-<span style="color: #B7C0CC">Malang, Jawa Timur</span>
+<span style="color: #505F58">Malang, Jawa Timur</span>
 </div>
 </div>
 </section>
 
 </main>
-<footer style="border-top: 1px solid #232B36">
-<p style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; box-sizing: border-box; font-size: 15px; color: #A6B0BD">Terakhir diperbarui Desember 2026.</p>
+<footer style="border-top: 1px solid #CCD3C8">
+<p style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; box-sizing: border-box; font-size: 15px; color: #505F58">Terakhir diperbarui Desember 2026.</p>
 </footer>
 </div>
 </template>
@@ -661,7 +662,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
     "55,3%": "55.3%",
     "90,7%": "90.7%",
     "Bahasa": "Language",
-    "Senang ngulik data.": "Data enthusiast.",
+    "Saya suka melihat data dalam bentuk peta. Kadang pola yang sulit terlihat di tabel langsung kelihatan begitu titik-titiknya dipetakan.": "I’m a data enthusiast with a soft spot for maps. If a dataset has a location column, I’m probably plotting it.",
     "S1 Sains Data": "Data Science",
     "IPK": "GPA",
     "3,6": "3.6",
@@ -695,7 +696,7 @@ class Component extends DCLogic {
     const filters = daftarFilter.map(function (d) {
       const on = d[0] === aktif;
       const n = d[0] === 'semua' ? proyek.length : proyek.filter(function (p) { return p.f.indexOf(d[0]) >= 0; }).length;
-      return { label: d[1], n: n, on: on, bg: on ? '#FFC53D' : 'transparent', fg: on ? '#0D1117' : '#E9EDF2', bd: on ? '#FFC53D' : '#3A4554', pick: function () { self.setState({ filter: d[0] }); } };
+      return { label: d[1], n: n, on: on, bg: on ? '#205D48' : 'transparent', fg: on ? '#F8F7F1' : '#202F2B', bd: on ? '#205D48' : '#A5B3A8', pick: function () { self.setState({ filter: d[0] }); } };
     });
     const tampil = aktif === 'semua' ? proyek : proyek.filter(function (p) { return p.f.indexOf(aktif) >= 0; });
 
@@ -724,7 +725,7 @@ class Component extends DCLogic {
     const tabAktif = this.state.tab;
     const tabs = namaTab.map(function (t) {
       const on = t[0] === tabAktif;
-      return { label: t[1], on: on, bg: on ? '#FFC53D' : 'transparent', fg: on ? '#0D1117' : '#CDD4DD', pick: function () { self.setState({ tab: t[0] }); } };
+      return { label: t[1], on: on, bg: on ? '#205D48' : 'transparent', fg: on ? '#F8F7F1' : '#374840', pick: function () { self.setState({ tab: t[0] }); } };
     });
     const baris = isiTab[tabAktif].map(function (r) {
       return { k: r.k, v: r.v, href: r.href || '', isLink: !!r.href, isText: !r.href };
