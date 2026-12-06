@@ -49,7 +49,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Tata kelola dinas, aplikasi web</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Sistem Dokumen Dinas Disperkim</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Aplikasi web untuk arsip dokumen dan laporan wajib lima bidang di Disperkim Kota Batu, dengan penyimpanan di Google Drive dinas. Saya bangun dari nol selama magang.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Selama magang di Disperkim Kota Batu, saya membuat aplikasi untuk melacak laporan dari lima bidang. Staf bisa melihat laporan yang masih kurang tanpa membuka folder Google Drive satu per satu.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
 <a href="https://kiel0712.github.io/Dashboard-Disperkim/" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Coba demo</a>
 <a href="https://github.com/KieL0712/Dashboard-Disperkim" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
@@ -58,20 +58,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
 <div><dt style="color: #A6B0BD; font-size: 14px">Perangkat</dt><dd style="margin: 0; font-weight: 600">Node.js, Express, Google Drive API, PDFKit</dd></div>
 <div><dt style="color: #A6B0BD; font-size: 14px">Pengguna</dt><dd style="margin: 0; font-weight: 600">Admin dan operator tiap bidang</dd></div>
-<div><dt style="color: #A6B0BD; font-size: 14px">Demo</dt><dd style="margin: 0; font-weight: 600">Data contoh, masuk dengan sandi demo123</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">Demo</dt><dd style="margin: 0; font-weight: 600">Gunakan sandi demo123 untuk mencoba aplikasi.</dd></div>
 </dl>
 </section>
 
 <section aria-label="Tampilan aplikasi" style="max-width: 1240px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
 <img src="assets/img/disperkim.webp" alt="Beranda Sistem Dokumen Dinas: status laporan tiap bidang dan grafik unggahan bulanan, dengan data contoh" style="width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid #2B3542">
-<p style="margin: 0; font-size: 15px; color: #A6B0BD">Beranda versi demo. Angka dan nama berkas adalah data contoh, bukan data dinas.</p>
+<p style="margin: 0; font-size: 15px; color: #A6B0BD">Tampilan beranda dengan contoh laporan dan nama berkas fiktif.</p>
 </section>
 
 <section aria-labelledby="judul-akses" style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 60ch">
-<h2 id="judul-akses" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Siapa boleh melakukan apa</h2>
-<p style="margin: 0; color: #B7C0CC">Pilih peran. Batas ini diperiksa di server, jadi operator tidak bisa melewatinya walau mengubah tampilan di browser.</p>
+<h2 id="judul-akses" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Hak akses admin dan operator</h2>
+<p style="margin: 0; color: #B7C0CC">Pilih peran untuk melihat tugas yang bisa dilakukan. Aplikasi memeriksa izin setiap permintaan di server.</p>
 </div>
 <div role="group" aria-label="Pilih peran" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
 
@@ -169,8 +169,8 @@ Tidak boleh</span>
 
 <section aria-labelledby="judul-kuota" style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
-<h2 id="judul-kuota" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">210 laporan wajib, lima bidang</h2>
-<p style="margin: 0; color: #B7C0CC">Kuota yang dikonfigurasi di aplikasi. Klik sebuah bidang untuk melihat rinciannya per jenis laporan. Admin bisa mengubah kuota untuk tiap tahun.</p>
+<h2 id="judul-kuota" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Pembagian kuota 210 laporan</h2>
+<p style="margin: 0; color: #B7C0CC">Pilih bidang untuk melihat kuota tiap jenis laporan. Admin dapat menyesuaikan target setiap tahun.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
@@ -222,7 +222,7 @@ Tidak boleh</span>
 
 <section aria-labelledby="judul-fitur" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
-<h2 id="judul-fitur" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Fitur per bagian</h2>
+<h2 id="judul-fitur" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Fitur aplikasi</h2>
 <div role="group" aria-label="Bagian aplikasi" style="display: flex; flex-wrap: wrap; gap: 8px">
 
 <button type="button" data-on-click="h7" aria-pressed="true" style="font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border-radius: 12px; padding: 10px 18px; min-height: 44px; border: 1px solid #FFC53D; background: #FFC53D; color: #0D1117">Beranda</button>
@@ -236,11 +236,11 @@ Tidak boleh</span>
 </div>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px">
 
-<li style="flex: 1 1 340px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 16px; padding: 18px 20px; box-sizing: border-box; color: #CDD4DD">Satu kalimat status: sisa hari menuju tenggat, jumlah laporan yang sudah masuk, isi arsip, dan unggahan terakhir.</li>
+<li style="flex: 1 1 340px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 16px; padding: 18px 20px; box-sizing: border-box; color: #CDD4DD">Beranda menampilkan sisa waktu sebelum tenggat, jumlah laporan masuk, isi arsip, dan unggahan terakhir.</li>
 
-<li style="flex: 1 1 340px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 16px; padding: 18px 20px; box-sizing: border-box; color: #CDD4DD">Satu laci per bidang berisi kekurangan laporan per jenis, tiga unggahan terakhir, dan grafik unggahan bulanan dengan skala yang sama.</li>
+<li style="flex: 1 1 340px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 16px; padding: 18px 20px; box-sizing: border-box; color: #CDD4DD">Setiap bidang punya ringkasan laporan yang masih kurang, tiga unggahan terbaru, dan grafik bulanan. Skala grafiknya sama agar jumlah unggahan antarbidang mudah dibandingkan.</li>
 
-<li style="flex: 1 1 340px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 16px; padding: 18px 20px; box-sizing: border-box; color: #CDD4DD">Operator melihat semua bidang, tetapi tombol unggah hanya muncul di bidangnya sendiri.</li>
+<li style="flex: 1 1 340px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 16px; padding: 18px 20px; box-sizing: border-box; color: #CDD4DD">Operator dapat melihat progres semua bidang dan mengunggah berkas untuk bidangnya sendiri.</li>
 
 </ul>
 </div>
@@ -248,20 +248,20 @@ Tidak boleh</span>
 
 <section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Dari masalah ke hasil</h2>
+<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Mengapa saya membuat aplikasi ini</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Masalah</h3><p style="margin: 0; color: #CDD4DD">Laporan wajib lima bidang tersimpan di Google Drive dinas, tanpa cara cepat melihat bidang mana yang belum lengkap.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pendekatan</h3><p style="margin: 0; color: #CDD4DD">Aplikasi Node.js yang membuat folder Drive otomatis per bidang, sub-bidang, dan tahun, menghitung pemenuhan kuota per jenis laporan, dan membatasi akses operator di server.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Hasil</h3><p style="margin: 0; color: #CDD4DD">Kelengkapan seluruh bidang terlihat di satu halaman, rekap bisa dicetak ke PDF, dan setiap tindakan tercatat di log aktivitas.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Sebelum ada aplikasi</h3><p style="margin: 0; color: #CDD4DD">Kelima bidang sudah menyimpan laporan di Google Drive dinas. Untuk mengetahui laporan yang masih kurang, staf perlu memeriksa isi foldernya.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Yang saya kerjakan</h3><p style="margin: 0; color: #CDD4DD">Saya memakai Node.js untuk membuat folder di Drive sesuai bidang, subbidang, dan tahun. Aplikasi menghitung jumlah berkas yang masuk terhadap kuota tiap jenis laporan.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Hasilnya</h3><p style="margin: 0; color: #CDD4DD">Staf bisa mengecek kelengkapan laporan semua bidang di beranda dan mengunduh rekap PDF. Admin juga bisa melihat riwayat perubahan berkas.</p></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
 <div style="flex: 1 1 420px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 19px">Demo tanpa server</h3>
-<p style="margin: 0; color: #CDD4DD">Versi demo berjalan sepenuhnya di browser. Permintaan ke API dijawab oleh data contoh, dan GitHub Actions menerbitkan ulang demo ke GitHub Pages setiap kali kode berubah. Perekrut bisa mencoba aplikasi tanpa akses ke data dinas.</p>
+<h3 style="margin: 0; font-size: 19px">Cara mencoba demo</h3>
+<p style="margin: 0; color: #CDD4DD">Demo berjalan di browser dengan data contoh. Anda bisa mencoba alur unggah dan memeriksa rekap tanpa mengakses arsip dinas. GitHub Actions memperbarui demo saat kode berubah.</p>
 </div>
 <div style="flex: 1 1 420px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 19px">Diuji sebelum dipakai</h3>
-<p style="margin: 0; color: #CDD4DD">API diuji dengan black box testing: equivalence partitioning, boundary value analysis, dan decision table untuk aturan akses admin dan operator.</p>
+<h3 style="margin: 0; font-size: 19px">Pengujian API</h3>
+<p style="margin: 0; color: #CDD4DD">Saya menguji API dengan beberapa kelompok masukan dan nilai batas (equivalence partitioning dan boundary value analysis). Untuk hak akses, saya menggunakan tabel keputusan yang merinci tindakan admin dan operator.</p>
 </div>
 </div>
 </div>
@@ -270,7 +270,7 @@ Tidak boleh</span>
 <section aria-label="Proyek berikutnya" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box">
 <a href="kurs.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: #E9EDF2; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 26px 28px">
-<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A6B0BD; font-size: 15px">Proyek berikutnya</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Bisakah Kurs Rupiah Diramal?</span></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A6B0BD; font-size: 15px">Proyek berikutnya</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Peramalan Kurs Rupiah terhadap Dolar AS</span></span>
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
 </a>
 </div>
@@ -301,7 +301,7 @@ Tidak boleh</span>
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Tata kelola dinas, aplikasi web</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Sistem Dokumen Dinas Disperkim</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Aplikasi web untuk arsip dokumen dan laporan wajib lima bidang di Disperkim Kota Batu, dengan penyimpanan di Google Drive dinas. Saya bangun dari nol selama magang.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Selama magang di Disperkim Kota Batu, saya membuat aplikasi untuk melacak laporan dari lima bidang. Staf bisa melihat laporan yang masih kurang tanpa membuka folder Google Drive satu per satu.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
 <a href="https://kiel0712.github.io/Dashboard-Disperkim/" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Coba demo</a>
 <a href="https://github.com/KieL0712/Dashboard-Disperkim" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
@@ -310,20 +310,20 @@ Tidak boleh</span>
 <dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
 <div><dt style="color: #A6B0BD; font-size: 14px">Perangkat</dt><dd style="margin: 0; font-weight: 600">Node.js, Express, Google Drive API, PDFKit</dd></div>
 <div><dt style="color: #A6B0BD; font-size: 14px">Pengguna</dt><dd style="margin: 0; font-weight: 600">Admin dan operator tiap bidang</dd></div>
-<div><dt style="color: #A6B0BD; font-size: 14px">Demo</dt><dd style="margin: 0; font-weight: 600">Data contoh, masuk dengan sandi demo123</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">Demo</dt><dd style="margin: 0; font-weight: 600">Gunakan sandi demo123 untuk mencoba aplikasi.</dd></div>
 </dl>
 </section>
 
 <section aria-label="Tampilan aplikasi" style="max-width: 1240px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
 <img src="assets/img/disperkim.webp" alt="Beranda Sistem Dokumen Dinas: status laporan tiap bidang dan grafik unggahan bulanan, dengan data contoh" style="width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid #2B3542">
-<p style="margin: 0; font-size: 15px; color: #A6B0BD">Beranda versi demo. Angka dan nama berkas adalah data contoh, bukan data dinas.</p>
+<p style="margin: 0; font-size: 15px; color: #A6B0BD">Tampilan beranda dengan contoh laporan dan nama berkas fiktif.</p>
 </section>
 
 <section aria-labelledby="judul-akses" style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 60ch">
-<h2 id="judul-akses" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Siapa boleh melakukan apa</h2>
-<p style="margin: 0; color: #B7C0CC">Pilih peran. Batas ini diperiksa di server, jadi operator tidak bisa melewatinya walau mengubah tampilan di browser.</p>
+<h2 id="judul-akses" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Hak akses admin dan operator</h2>
+<p style="margin: 0; color: #B7C0CC">Pilih peran untuk melihat tugas yang bisa dilakukan. Aplikasi memeriksa izin setiap permintaan di server.</p>
 </div>
 <div role="group" aria-label="Pilih peran" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
 <sc-for list="{{ peran }}" as="r" hint-placeholder-count="2">
@@ -347,8 +347,8 @@ Tidak boleh</span>
 
 <section aria-labelledby="judul-kuota" style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
-<h2 id="judul-kuota" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">210 laporan wajib, lima bidang</h2>
-<p style="margin: 0; color: #B7C0CC">Kuota yang dikonfigurasi di aplikasi. Klik sebuah bidang untuk melihat rinciannya per jenis laporan. Admin bisa mengubah kuota untuk tiap tahun.</p>
+<h2 id="judul-kuota" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Pembagian kuota 210 laporan</h2>
+<p style="margin: 0; color: #B7C0CC">Pilih bidang untuk melihat kuota tiap jenis laporan. Admin dapat menyesuaikan target setiap tahun.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
@@ -374,7 +374,7 @@ Tidak boleh</span>
 
 <section aria-labelledby="judul-fitur" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
-<h2 id="judul-fitur" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Fitur per bagian</h2>
+<h2 id="judul-fitur" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Fitur aplikasi</h2>
 <div role="group" aria-label="Bagian aplikasi" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
 <button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; border-radius: 12px; padding: 10px 18px; min-height: 44px; border: 1px solid {{ t.bd }}; background: {{ t.bg }}; color: {{ t.fg }}">{{ t.label }}</button>
@@ -390,20 +390,20 @@ Tidak boleh</span>
 
 <section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Dari masalah ke hasil</h2>
+<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Mengapa saya membuat aplikasi ini</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Masalah</h3><p style="margin: 0; color: #CDD4DD">Laporan wajib lima bidang tersimpan di Google Drive dinas, tanpa cara cepat melihat bidang mana yang belum lengkap.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pendekatan</h3><p style="margin: 0; color: #CDD4DD">Aplikasi Node.js yang membuat folder Drive otomatis per bidang, sub-bidang, dan tahun, menghitung pemenuhan kuota per jenis laporan, dan membatasi akses operator di server.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Hasil</h3><p style="margin: 0; color: #CDD4DD">Kelengkapan seluruh bidang terlihat di satu halaman, rekap bisa dicetak ke PDF, dan setiap tindakan tercatat di log aktivitas.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Sebelum ada aplikasi</h3><p style="margin: 0; color: #CDD4DD">Kelima bidang sudah menyimpan laporan di Google Drive dinas. Untuk mengetahui laporan yang masih kurang, staf perlu memeriksa isi foldernya.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Yang saya kerjakan</h3><p style="margin: 0; color: #CDD4DD">Saya memakai Node.js untuk membuat folder di Drive sesuai bidang, subbidang, dan tahun. Aplikasi menghitung jumlah berkas yang masuk terhadap kuota tiap jenis laporan.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Hasilnya</h3><p style="margin: 0; color: #CDD4DD">Staf bisa mengecek kelengkapan laporan semua bidang di beranda dan mengunduh rekap PDF. Admin juga bisa melihat riwayat perubahan berkas.</p></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
 <div style="flex: 1 1 420px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 19px">Demo tanpa server</h3>
-<p style="margin: 0; color: #CDD4DD">Versi demo berjalan sepenuhnya di browser. Permintaan ke API dijawab oleh data contoh, dan GitHub Actions menerbitkan ulang demo ke GitHub Pages setiap kali kode berubah. Perekrut bisa mencoba aplikasi tanpa akses ke data dinas.</p>
+<h3 style="margin: 0; font-size: 19px">Cara mencoba demo</h3>
+<p style="margin: 0; color: #CDD4DD">Demo berjalan di browser dengan data contoh. Anda bisa mencoba alur unggah dan memeriksa rekap tanpa mengakses arsip dinas. GitHub Actions memperbarui demo saat kode berubah.</p>
 </div>
 <div style="flex: 1 1 420px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 19px">Diuji sebelum dipakai</h3>
-<p style="margin: 0; color: #CDD4DD">API diuji dengan black box testing: equivalence partitioning, boundary value analysis, dan decision table untuk aturan akses admin dan operator.</p>
+<h3 style="margin: 0; font-size: 19px">Pengujian API</h3>
+<p style="margin: 0; color: #CDD4DD">Saya menguji API dengan beberapa kelompok masukan dan nilai batas (equivalence partitioning dan boundary value analysis). Untuk hak akses, saya menggunakan tabel keputusan yang merinci tindakan admin dan operator.</p>
 </div>
 </div>
 </div>
@@ -412,7 +412,7 @@ Tidak boleh</span>
 <section aria-label="Proyek berikutnya" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box">
 <a href="kurs.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: #E9EDF2; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 26px 28px">
-<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A6B0BD; font-size: 15px">Proyek berikutnya</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Bisakah Kurs Rupiah Diramal?</span></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A6B0BD; font-size: 15px">Proyek berikutnya</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Peramalan Kurs Rupiah terhadap Dolar AS</span></span>
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
 </a>
 </div>
@@ -488,24 +488,24 @@ class Component extends DCLogic {
 
     const isiFitur = {
       beranda: [
-        'Satu kalimat status: sisa hari menuju tenggat, jumlah laporan yang sudah masuk, isi arsip, dan unggahan terakhir.',
-        'Satu laci per bidang berisi kekurangan laporan per jenis, tiga unggahan terakhir, dan grafik unggahan bulanan dengan skala yang sama.',
-        'Operator melihat semua bidang, tetapi tombol unggah hanya muncul di bidangnya sendiri.'
+        'Beranda menampilkan sisa waktu sebelum tenggat, jumlah laporan masuk, isi arsip, dan unggahan terakhir.',
+        'Setiap bidang punya ringkasan laporan yang masih kurang, tiga unggahan terbaru, dan grafik bulanan. Skala grafiknya sama agar jumlah unggahan antarbidang mudah dibandingkan.',
+        'Operator dapat melihat progres semua bidang dan mengunggah berkas untuk bidangnya sendiri.'
       ],
       arsip: [
-        'Folder Google Drive dibuat otomatis per bidang, sub-bidang, dan tahun.',
-        'Unggah, pratinjau, unduh, ganti nama, pindah folder, dan hapus dokumen.',
-        'Pencarian di semua folder dan pembersihan berkas ganda dalam satu folder.'
+        'Aplikasi membuat folder Google Drive untuk setiap bidang, subbidang, dan tahun.',
+        'Berkas bisa diunggah, dilihat, diunduh, diganti namanya, dipindahkan, atau dihapus sesuai hak akses.',
+        'Staf dapat mencari dokumen lintas folder dan membersihkan berkas ganda dalam satu folder.'
       ],
       laporan: [
-        'Jenis laporan dan kuota per bidang diatur admin, bisa berbeda tiap tahun. Kuota 0 berarti tanpa target.',
-        'Progres pemenuhan kuota per bidang dan per jenis laporan.',
-        'Rekap ke PDF: ringkasan, tabel per bidang dan jenis, serta daftar berkas.'
+        'Admin menentukan jenis dan kuota laporan tiap bidang setiap tahun. Kuota 0 dipakai untuk laporan tanpa target.',
+        'Jumlah laporan masuk dapat dibandingkan dengan kuotanya per bidang dan jenis laporan.',
+        'Rekap PDF memuat ringkasan, rincian tiap bidang dan jenis laporan, serta daftar berkas.'
       ],
       keamanan: [
-        'Dua peran dengan batas akses yang diperiksa di server.',
-        'Log aktivitas untuk login, unggah, hapus, ganti nama, pindah, ekspor PDF, dan perubahan pengguna.',
-        'Sesi berakhir otomatis setelah 8 jam. Tema gelap dan terang.'
+        'Server memeriksa hak akses admin dan operator untuk setiap tindakan.',
+        'Log mencatat waktu masuk, perubahan berkas dan akun, serta ekspor PDF.',
+        'Sesi berakhir otomatis setelah 8 jam. Pengguna bisa memilih tampilan terang atau gelap.'
       ]
     };
     const namaTab = [['beranda', 'Beranda'], ['arsip', 'Arsip dokumen'], ['laporan', 'Laporan wajib'], ['keamanan', 'Pengguna dan keamanan']];
