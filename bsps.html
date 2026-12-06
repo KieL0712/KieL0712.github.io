@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sentimen Warganet terhadap Program BSPS | Wisam Ahmada</title>
-<meta name="description" content="Analisis sentimen 14.368 komentar YouTube tentang program bedah rumah BSPS, per aspek dan per kuartal.">
+<title>YouTube Sentiment on Indonesia’s Housing Renovation Program | Wisam Ahmada</title>
+<meta name="description" content="Sentiment analysis of 14,368 YouTube comments about Indonesia’s BSPS housing renovation program, broken down by topic and quarter.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sentimen Warganet terhadap Program BSPS | Wisam Ahmada">
-<meta property="og:description" content="Analisis sentimen 14.368 komentar YouTube tentang program bedah rumah BSPS, per aspek dan per kuartal.">
+<meta property="og:title" content="YouTube Sentiment on Indonesia’s Housing Renovation Program | Wisam Ahmada">
+<meta property="og:description" content="Sentiment analysis of 14,368 YouTube comments about Indonesia’s BSPS housing renovation program, broken down by topic and quarter.">
 <meta property="og:url" content="https://kiel0712.github.io/bsps.html">
 <meta name="theme-color" content="#0D1117">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -23,6 +23,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 .kolom{transition:height .3s ease,background-color .2s ease}
 .pilihan:hover{border-color:#FFC53D}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+.language-nav{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #3A4554;border-radius:999px;font:600 14px/1.2 'Plus Jakarta Sans',sans-serif}
+.language-nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:999px;color:#CDD4DD;text-decoration:none;white-space:nowrap}
+.language-nav a[aria-current="true"]{color:#0D1117;background:#FFC53D}
+.language-nav a:hover{color:#FFF;background:#323C48}
 </style>
 <style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
 </head>
@@ -31,57 +36,58 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="background: #0D1117; color: #E9EDF2; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
 
 <header style="border-bottom: 1px solid #232B36">
-<nav aria-label="Navigasi proyek" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
+<nav aria-label="Project navigation" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
 <a href="index.html" style="color: #E9EDF2; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Semua proyek</a>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>All projects</a>
 <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 15px; font-weight: 600">
-<a href="gempa.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Gempa</a>
+<a href="gempa.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Earthquakes</a>
 <a href="disperkim.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Disperkim</a>
-<a href="kurs.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Kurs</a>
+<a href="kurs.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Exchange rates</a>
 <a href="bsps.html" aria-current="page" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #FFC53D; color: #0D1117; border: 1px solid #FFC53D">BSPS</a>
-<a href="sinyal-4g.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Sinyal 4G</a>
-<a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Skripsi</a>
+<a href="sinyal-4g.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">4G coverage</a>
+<a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Thesis</a>
 </div>
+<div class="language-nav" role="group" aria-label="Language"><a href="?lang=en" data-language="en" lang="en" hreflang="en" aria-current="true">English</a><a href="?lang=id" data-language="id" lang="id" hreflang="id">Bahasa Indonesia</a></div>
 </nav>
 </header>
 
 <main>
 <section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Opini publik, analisis teks</p>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Apa yang paling sering dikritik dalam komentar tentang bedah rumah?</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Saya menganalisis komentar YouTube tentang Bantuan Stimulan Perumahan Swadaya (BSPS). Saya ingin tahu bagian mana dari program ini yang mendapat dukungan dan keluhan, serta bagaimana percakapannya berubah dari tahun ke tahun.</p>
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Public opinion · Text analysis</p>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">What do people criticize about Indonesia’s home renovation program?</h1>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">I analyzed YouTube comments about Bantuan Stimulan Perumahan Swadaya (BSPS), Indonesia’s housing renovation assistance program. I wanted to know which parts people supported, what they complained about, and how that changed over time.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
-<a href="https://github.com/KieL0712/Analisis-Sentimen-BSPS" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
+<a href="https://github.com/KieL0712/Analisis-Sentimen-BSPS" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">View code</a>
 </div>
 </div>
 <dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
-<div><dt style="color: #A6B0BD; font-size: 14px">Perangkat</dt><dd style="margin: 0; font-weight: 600">Python, pandas, leksikon InSet, transformer</dd></div>
-<div><dt style="color: #A6B0BD; font-size: 14px">Data</dt><dd style="margin: 0; font-weight: 600">Komentar YouTube, 2022 sampai 2026</dd></div>
-<div><dt style="color: #A6B0BD; font-size: 14px">Tujuan</dt><dd style="margin: 0; font-weight: 600">Disiapkan untuk publikasi ilmiah</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">Tools</dt><dd style="margin: 0; font-weight: 600">Python, pandas, InSet sentiment lexicon, transformer model</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">Data</dt><dd style="margin: 0; font-weight: 600">YouTube comments, 2022–2026</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">Research aim</dt><dd style="margin: 0; font-weight: 600">Preparing the study for publication</dd></div>
 </dl>
 </section>
 
-<section aria-label="Angka kunci" style="max-width: 1240px; margin: 0 auto; padding: 8px 24px 24px; box-sizing: border-box">
+<section aria-label="At a glance" style="max-width: 1240px; margin: 0 auto; padding: 8px 24px 24px; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; border-top: 1px solid #2B3542; border-bottom: 1px solid #2B3542">
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">14.368</p><p style="margin: 0; color: #B7C0CC">komentar dikumpulkan</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">9.480</p><p style="margin: 0; color: #B7C0CC">komentar diberi label sentimen</p></div>
-<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">8 aspek</p><p style="margin: 0; color: #B7C0CC">program yang dipetakan</p></div>
-<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">10.896</p><p style="margin: 0; color: #B7C0CC">nama akun disamarkan</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">14,368</p><p style="margin: 0; color: #B7C0CC">comments collected</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">9,480</p><p style="margin: 0; color: #B7C0CC">comments assigned a sentiment label</p></div>
+<div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">8 topics</p><p style="margin: 0; color: #B7C0CC">tracked across the program</p></div>
+<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">10,896</p><p style="margin: 0; color: #B7C0CC">account names anonymized</p></div>
 </div>
 </section>
 
 <section aria-labelledby="judul-sebaran" style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
-<h2 id="judul-sebaran" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Komentar pendukung lebih banyak. Komentar kritis mendapat lebih banyak suka.</h2>
-<p style="margin: 0; color: #B7C0CC">Ada dua cara membaca grafik ini. Hitung setiap komentar satu kali, atau beri bobot lebih besar pada komentar yang mendapat lebih banyak tanda suka.</p>
+<h2 id="judul-sebaran" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Supportive comments were more common. Critical comments drew more likes.</h2>
+<p style="margin: 0; color: #B7C0CC">Count every labeled comment once, or give more weight to comments that received more likes.</p>
 </div>
-<div role="group" aria-label="Cara menghitung" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
+<div role="group" aria-label="Counting method" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
 
-<button type="button" data-on-click="h0" aria-pressed="false" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: transparent; color: #CDD4DD">Per komentar</button>
+<button type="button" data-on-click="h0" aria-pressed="false" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: transparent; color: #CDD4DD">By comment</button>
 
-<button type="button" data-on-click="h1" aria-pressed="true" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: #FFC53D; color: #0D1117">Menurut jumlah suka</button>
+<button type="button" data-on-click="h1" aria-pressed="true" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: #FFC53D; color: #0D1117">Weighted by likes</button>
 
 </div>
 </div>
@@ -92,149 +98,149 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <span class="seg" style="display: block; width: 46.6%; background: #DB8048"></span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px 48px">
-<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #5B8ED0; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">45,8%</p><p style="margin: 0; color: #B7C0CC">mendukung</p></div></div>
-<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #586272; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">7,6%</p><p style="margin: 0; color: #B7C0CC">netral</p></div></div>
-<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #DB8048; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">46,6%</p><p style="margin: 0; color: #B7C0CC">mengkritik</p></div></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #5B8ED0; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">45.8%</p><p style="margin: 0; color: #B7C0CC">supportive</p></div></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #586272; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">7.6%</p><p style="margin: 0; color: #B7C0CC">neutral</p></div></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: #DB8048; margin-top: 14px"></span><div><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800">46.6%</p><p style="margin: 0; color: #B7C0CC">critical</p></div></div>
 </div>
-<p style="margin: 0; color: #CDD4DD">Setelah dibobot berdasarkan jumlah suka, porsi kritik naik dari 31,4% menjadi 46,6%.</p>
+<p style="margin: 0; color: #CDD4DD">Weighting by likes raises the share of criticism from 31.4% to 46.6%.</p>
 </div>
 </section>
 
 <section aria-labelledby="judul-aspek" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
-<h2 id="judul-aspek" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Keluhan yang muncul di tiap aspek program</h2>
-<p style="margin: 0; color: #B7C0CC">Pilih satu aspek untuk melihat berapa banyak komentar yang membahasnya dan berapa persen yang bernada kritik.</p>
+<h2 id="judul-aspek" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Which topics drew criticism?</h2>
+<p style="margin: 0; color: #B7C0CC">Select a topic to see how many comments mentioned it and what share were critical.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
 <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 
 <button type="button" class="pilihan" data-on-click="h2" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
-<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Korupsi dan integritas</span><span style="color: #A6B0BD; font-size: 15px">88% mengkritik, 17 komentar</span></span>
+<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Corruption and integrity</span><span style="color: #A6B0BD; font-size: 15px">88% critical, 17 comments</span></span>
 <span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 5.9%; background: #5B8ED0"></span><span style="display: block; width: 5.9%; background: #586272"></span><span style="display: block; width: 88.2%; background: #DB8048"></span></span>
 </button>
 
 <button type="button" class="pilihan" data-on-click="h3" aria-pressed="true" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #FFC53D; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
-<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Kredit/KPR dan utang</span><span style="color: #A6B0BD; font-size: 15px">82% mengkritik, 407 komentar</span></span>
+<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Credit, mortgages, and debt</span><span style="color: #A6B0BD; font-size: 15px">82% critical, 407 comments</span></span>
 <span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 13.78621378621379%; background: #5B8ED0"></span><span style="display: block; width: 4.195804195804196%; background: #586272"></span><span style="display: block; width: 82.01798201798202%; background: #DB8048"></span></span>
 </button>
 
 <button type="button" class="pilihan" data-on-click="h4" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
-<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Tenaga kerja dan tukang</span><span style="color: #A6B0BD; font-size: 15px">75% mengkritik, 198 komentar</span></span>
+<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Workers and contractors</span><span style="color: #A6B0BD; font-size: 15px">75% critical, 198 comments</span></span>
 <span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 21.72172172172172%; background: #5B8ED0"></span><span style="display: block; width: 3.5035035035035036%; background: #586272"></span><span style="display: block; width: 74.77477477477478%; background: #DB8048"></span></span>
 </button>
 
 <button type="button" class="pilihan" data-on-click="h5" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
-<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Kualitas bangunan</span><span style="color: #A6B0BD; font-size: 15px">74% mengkritik, 211 komentar</span></span>
+<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Construction quality</span><span style="color: #A6B0BD; font-size: 15px">74% critical, 211 comments</span></span>
 <span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 21.8%; background: #5B8ED0"></span><span style="display: block; width: 3.8%; background: #586272"></span><span style="display: block; width: 74.4%; background: #DB8048"></span></span>
 </button>
 
 <button type="button" class="pilihan" data-on-click="h6" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
-<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Biaya dan keterjangkauan</span><span style="color: #A6B0BD; font-size: 15px">66% mengkritik, 666 komentar</span></span>
+<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Cost and affordability</span><span style="color: #A6B0BD; font-size: 15px">66% critical, 666 comments</span></span>
 <span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 28.371628371628372%; background: #5B8ED0"></span><span style="display: block; width: 6.193806193806195%; background: #586272"></span><span style="display: block; width: 65.43456543456544%; background: #DB8048"></span></span>
 </button>
 
 <button type="button" class="pilihan" data-on-click="h7" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
-<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Proses dan birokrasi</span><span style="color: #A6B0BD; font-size: 15px">54% mengkritik, 184 komentar</span></span>
+<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Process and bureaucracy</span><span style="color: #A6B0BD; font-size: 15px">54% critical, 184 comments</span></span>
 <span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 38.6%; background: #5B8ED0"></span><span style="display: block; width: 7.1%; background: #586272"></span><span style="display: block; width: 54.29999999999999%; background: #DB8048"></span></span>
 </button>
 
 <button type="button" class="pilihan" data-on-click="h8" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
-<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Sasaran dan keadilan</span><span style="color: #A6B0BD; font-size: 15px">52% mengkritik, 400 komentar</span></span>
+<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Targeting and fairness</span><span style="color: #A6B0BD; font-size: 15px">52% critical, 400 comments</span></span>
 <span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 47.047047047047045%; background: #5B8ED0"></span><span style="display: block; width: 1.201201201201201%; background: #586272"></span><span style="display: block; width: 51.751751751751755%; background: #DB8048"></span></span>
 </button>
 
 <button type="button" class="pilihan" data-on-click="h9" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 44px">
-<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Manfaat program</span><span style="color: #A6B0BD; font-size: 15px">14% mengkritik, 836 komentar</span></span>
+<span style="display: flex; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap"><span style="font-weight: 700">Program benefits</span><span style="color: #A6B0BD; font-size: 15px">14% critical, 836 comments</span></span>
 <span aria-hidden="true" style="display: flex; width: 100%; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden"><span style="display: block; width: 81.5%; background: #5B8ED0"></span><span style="display: block; width: 5%; background: #586272"></span><span style="display: block; width: 13.5%; background: #DB8048"></span></span>
 </button>
 
 </div>
 <div style="flex: 1 1 320px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; color: #A6B0BD; font-size: 15px">Aspek terpilih</p>
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Kredit/KPR dan utang</h3>
-<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">+50,7 poin</p>
-<p style="margin: 0; color: #CDD4DD">Pada aspek ini, porsi kritik 50,7 poin persentase di atas rata-rata. 82,1% dari 407 komentar bernada kritik.</p>
+<p style="margin: 0; color: #A6B0BD; font-size: 15px">Selected topic</p>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Credit, mortgages, and debt</h3>
+<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">+50.7 points</p>
+<p style="margin: 0; color: #CDD4DD">For this topic, the share of criticism is 50.7 percentage points above the overall share. 82.1% of 407 comments were critical.</p>
 
 </div>
 </div>
-<p style="margin: 0; font-size: 15px; color: #A6B0BD">Biru menandai dukungan, abu-abu netral, dan jingga kritik. Saya membandingkan porsi kritik tiap aspek dengan porsi kritik seluruh komentar berlabel menggunakan uji chi-kuadrat.</p>
+<p style="margin: 0; font-size: 15px; color: #A6B0BD">Blue indicates support, gray is neutral, and orange indicates criticism. I used a chi-square test to compare the share of criticism for each topic with the share across all labeled comments.</p>
 </section>
 
 <section aria-labelledby="judul-tren" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
-<h2 id="judul-tren" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Sejak kuartal III 2023, sedikitnya 39% komentar berlabel tiap kuartal bernada kritik</h2>
-<p style="margin: 0; color: #B7C0CC">Pilih kuartal untuk melihat jumlah komentar berlabel dan pembagian sentimennya.</p>
+<h2 id="judul-tren" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Since Q3 2023, at least 39% of labeled comments each quarter have been critical</h2>
+<p style="margin: 0; color: #B7C0CC">Select a quarter to see how many comments were labeled and how their sentiment breaks down.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
 <div style="flex: 999 1 600px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 24px 20px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
 <div style="position: relative; height: 260px; display: flex; align-items: flex-end; gap: 6px">
 <span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 160px; border-top: 1px dashed #A6B0BD"></span>
 
-<button type="button" data-on-click="h10" aria-pressed="false" aria-label="2022 Q2, 14,5% mengkritik" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
+<button type="button" data-on-click="h10" aria-pressed="false" aria-label="2022 Q2, 14.5% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: 58px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
 </button>
 
-<button type="button" data-on-click="h11" aria-pressed="false" aria-label="2022 Q3, 16,1% mengkritik" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
+<button type="button" data-on-click="h11" aria-pressed="false" aria-label="2022 Q3, 16.1% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: 64px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
 </button>
 
-<button type="button" data-on-click="h12" aria-pressed="false" aria-label="2022 Q4, 36,1% mengkritik" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
+<button type="button" data-on-click="h12" aria-pressed="false" aria-label="2022 Q4, 36.1% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: 144px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
 </button>
 
-<button type="button" data-on-click="h13" aria-pressed="false" aria-label="2023 Q1, 30,4% mengkritik" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
+<button type="button" data-on-click="h13" aria-pressed="false" aria-label="2023 Q1, 30.4% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: 122px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
 </button>
 
-<button type="button" data-on-click="h14" aria-pressed="false" aria-label="2023 Q2, 16,3% mengkritik" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
+<button type="button" data-on-click="h14" aria-pressed="false" aria-label="2023 Q2, 16.3% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: 65px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
 </button>
 
-<button type="button" data-on-click="h15" aria-pressed="true" aria-label="2023 Q3, 51,5% mengkritik" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
+<button type="button" data-on-click="h15" aria-pressed="true" aria-label="2023 Q3, 51.5% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: 206px; background: #FFC53D; border-radius: 6px 6px 0 0"></span>
 </button>
 
-<button type="button" data-on-click="h16" aria-pressed="false" aria-label="2023 Q4, 44,9% mengkritik" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
+<button type="button" data-on-click="h16" aria-pressed="false" aria-label="2023 Q4, 44.9% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: 180px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
 </button>
 
-<button type="button" data-on-click="h17" aria-pressed="false" aria-label="2024 Q1, 56,3% mengkritik" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
+<button type="button" data-on-click="h17" aria-pressed="false" aria-label="2024 Q1, 56.3% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: 225px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
 </button>
 
-<button type="button" data-on-click="h18" aria-pressed="false" aria-label="2024 Q2, 49,4% mengkritik" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
+<button type="button" data-on-click="h18" aria-pressed="false" aria-label="2024 Q2, 49.4% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: 198px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
 </button>
 
-<button type="button" data-on-click="h19" aria-pressed="false" aria-label="2024 Q3, 48,9% mengkritik" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
+<button type="button" data-on-click="h19" aria-pressed="false" aria-label="2024 Q3, 48.9% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: 196px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
 </button>
 
-<button type="button" data-on-click="h20" aria-pressed="false" aria-label="2024 Q4, 50,2% mengkritik" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
+<button type="button" data-on-click="h20" aria-pressed="false" aria-label="2024 Q4, 50.2% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: 201px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
 </button>
 
-<button type="button" data-on-click="h21" aria-pressed="false" aria-label="2025 Q1, 45,6% mengkritik" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
+<button type="button" data-on-click="h21" aria-pressed="false" aria-label="2025 Q1, 45.6% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: 182px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
 </button>
 
-<button type="button" data-on-click="h22" aria-pressed="false" aria-label="2025 Q2, 41,3% mengkritik" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
+<button type="button" data-on-click="h22" aria-pressed="false" aria-label="2025 Q2, 41.3% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: 165px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
 </button>
 
-<button type="button" data-on-click="h23" aria-pressed="false" aria-label="2025 Q3, 42,2% mengkritik" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
+<button type="button" data-on-click="h23" aria-pressed="false" aria-label="2025 Q3, 42.2% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: 169px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
 </button>
 
-<button type="button" data-on-click="h24" aria-pressed="false" aria-label="2025 Q4, 49,5% mengkritik" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
+<button type="button" data-on-click="h24" aria-pressed="false" aria-label="2025 Q4, 49.5% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: 198px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
 </button>
 
-<button type="button" data-on-click="h25" aria-pressed="false" aria-label="2026 Q1, 49,1% mengkritik" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
+<button type="button" data-on-click="h25" aria-pressed="false" aria-label="2026 Q1, 49.1% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: 196px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
 </button>
 
-<button type="button" data-on-click="h26" aria-pressed="false" aria-label="2026 Q2, 39,9% mengkritik" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
+<button type="button" data-on-click="h26" aria-pressed="false" aria-label="2026 Q2, 39.9% critical" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end">
 <span class="kolom" style="display: block; width: 100%; height: 160px; background: #DB8048; border-radius: 6px 6px 0 0"></span>
 </button>
 
@@ -278,13 +284,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 </div>
 <div style="flex: 1 1 300px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; color: #A6B0BD; font-size: 15px">Kuartal terpilih</p>
+<p style="margin: 0; color: #A6B0BD; font-size: 15px">Selected quarter</p>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1.1; font-weight: 800">2023 Q3</h3>
 <dl style="margin: 0; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Komentar berlabel</dt><dd style="margin: 0; font-weight: 700">324</dd></div>
-<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Mendukung</dt><dd style="margin: 0; font-weight: 700">31,5%</dd></div>
-<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Netral</dt><dd style="margin: 0; font-weight: 700">17,0%</dd></div>
-<div style="display: flex; justify-content: space-between"><dt style="color: #CDD4DD">Mengkritik</dt><dd style="margin: 0; font-weight: 700">51,5%</dd></div>
+<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Labeled comments</dt><dd style="margin: 0; font-weight: 700">324</dd></div>
+<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Supportive</dt><dd style="margin: 0; font-weight: 700">31.5%</dd></div>
+<div style="display: flex; justify-content: space-between; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Neutral</dt><dd style="margin: 0; font-weight: 700">17.0%</dd></div>
+<div style="display: flex; justify-content: space-between"><dt style="color: #CDD4DD">Critical</dt><dd style="margin: 0; font-weight: 700">51.5%</dd></div>
 </dl>
 
 </div>
@@ -293,23 +299,23 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 
 <section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Cara saya memberi label komentar</h2>
+<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">How I labeled the comments</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Membaca konteks komentar</h3><p style="margin: 0; color: #CDD4DD">Model awal sering menganggap salam, doa, atau pujian untuk pembuat video sebagai dukungan terhadap program. Model juga melewatkan sejumlah sindiran.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Urutan klasifikasi</h3><p style="margin: 0; color: #CDD4DD">Saya memberi label netral pada komentar di luar topik, lalu memakai aturan untuk mengenali sindiran dan keluhan khas BSPS. Sisanya dinilai dengan kamus sentimen. Model transformer menangani komentar yang masih ambigu.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Penyesuaian kamus sentimen</h3><p style="margin: 0; color: #CDD4DD">Di kamus InSet, kata “bedah” dan “layak” bernilai negatif. Saya menyesuaikan nilainya karena kata tersebut juga muncul dalam ungkapan seperti “bedah rumah” dan “rumah layak”.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Reading comments in context</h3><p style="margin: 0; color: #CDD4DD">The first model often counted greetings, prayers, and praise for the video creator as support for the program. It also missed some sarcasm.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Classification steps</h3><p style="margin: 0; color: #CDD4DD">I marked off-topic comments as neutral and used rules to pick up sarcasm and complaints specific to BSPS. A sentiment lexicon scored the remaining comments. The transformer handled cases that were still ambiguous.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Adapting the sentiment lexicon</h3><p style="margin: 0; color: #CDD4DD">The InSet lexicon assigns negative scores to the Indonesian words “bedah” and “layak.” I adjusted those entries because the words also occur in ordinary phrases for home renovation and adequate housing.</p></div>
 </div>
 <div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 19px">Batasan</h3>
-<p style="margin: 0; color: #CDD4DD">Label pada grafik berasal dari model. Sebagai pembanding awal, saya memakai label dari model bahasa (LLM). Protokol untuk dua penilai manusia sudah disiapkan. Data ini menggambarkan komentar di YouTube dan hanya mencakup orang yang ikut berkomentar.</p>
+<h3 style="margin: 0; font-size: 19px">Limitations</h3>
+<p style="margin: 0; color: #CDD4DD">The charts use model-generated labels. I used labels from a large language model as an initial reference and prepared a protocol for two human reviewers. The findings describe people who commented on these YouTube videos.</p>
 </div>
 </div>
 </section>
 
-<section aria-label="Proyek berikutnya" style="border-top: 1px solid #232B36">
+<section aria-label="Next project" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box">
 <a href="sinyal-4g.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: #E9EDF2; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 26px 28px">
-<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A6B0BD; font-size: 15px">Proyek berikutnya</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Kesenjangan Sinyal 4G di 81 Ribu Desa</span></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A6B0BD; font-size: 15px">Next project</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Mapping 4G Gaps Across 81,826 Villages</span></span>
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
 </a>
 </div>
@@ -332,6 +338,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <a href="sinyal-4g.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Sinyal 4G</a>
 <a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Skripsi</a>
 </div>
+<div class="language-nav" role="group" aria-label="Bahasa"><a href="?lang=en" data-language="en" lang="en" hreflang="en">English</a><a href="?lang=id" data-language="id" lang="id" hreflang="id">Bahasa Indonesia</a></div>
 </nav>
 </header>
 
@@ -474,24 +481,113 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </main>
 </div>
 </template>
+<script type="application/json" id="page-copy">{
+  "title": "Sentimen Warganet terhadap Program BSPS | Wisam Ahmada",
+  "description": "Analisis sentimen 14.368 komentar YouTube tentang program bedah rumah BSPS, per aspek dan per kuartal.",
+  "en": {
+    "Proyek": "Projects",
+    "Opini publik, analisis teks": "Public opinion · Text analysis",
+    "Kesenjangan Sinyal 4G di 81 Ribu Desa": "Mapping 4G Gaps Across 81,826 Villages",
+    "Semua": "All",
+    "Analisis": "Analysis",
+    "Navigasi proyek": "Project navigation",
+    "Semua proyek": "All projects",
+    "Gempa": "Earthquakes",
+    "Kurs": "Exchange rates",
+    "Sinyal 4G": "4G coverage",
+    "Skripsi": "Thesis",
+    "Lihat kode": "View code",
+    "Perangkat": "Tools",
+    "Angka kunci": "At a glance",
+    "Proyek berikutnya": "Next project",
+    "id-ID": "en-US",
+    "Perumahan": "Housing",
+    "Batasan": "Limitations",
+    "Sentimen Warganet terhadap Program BSPS | Wisam Ahmada": "YouTube Sentiment on Indonesia’s Housing Renovation Program | Wisam Ahmada",
+    "Analisis sentimen 14.368 komentar YouTube tentang program bedah rumah BSPS, per aspek dan per kuartal.": "Sentiment analysis of 14,368 YouTube comments about Indonesia’s BSPS housing renovation program, broken down by topic and quarter.",
+    "Apa yang paling sering dikritik dalam komentar tentang bedah rumah?": "What do people criticize about Indonesia’s home renovation program?",
+    "Saya menganalisis komentar YouTube tentang Bantuan Stimulan Perumahan Swadaya (BSPS). Saya ingin tahu bagian mana dari program ini yang mendapat dukungan dan keluhan, serta bagaimana percakapannya berubah dari tahun ke tahun.": "I analyzed YouTube comments about Bantuan Stimulan Perumahan Swadaya (BSPS), Indonesia’s housing renovation assistance program. I wanted to know which parts people supported, what they complained about, and how that changed over time.",
+    "Python, pandas, leksikon InSet, transformer": "Python, pandas, InSet sentiment lexicon, transformer model",
+    "Komentar YouTube, 2022 sampai 2026": "YouTube comments, 2022–2026",
+    "Tujuan": "Research aim",
+    "Disiapkan untuk publikasi ilmiah": "Preparing the study for publication",
+    "komentar dikumpulkan": "comments collected",
+    "komentar diberi label sentimen": "comments assigned a sentiment label",
+    "8 aspek": "8 topics",
+    "program yang dipetakan": "tracked across the program",
+    "nama akun disamarkan": "account names anonymized",
+    "Komentar pendukung lebih banyak. Komentar kritis mendapat lebih banyak suka.": "Supportive comments were more common. Critical comments drew more likes.",
+    "Ada dua cara membaca grafik ini. Hitung setiap komentar satu kali, atau beri bobot lebih besar pada komentar yang mendapat lebih banyak tanda suka.": "Count every labeled comment once, or give more weight to comments that received more likes.",
+    "Cara menghitung": "Counting method",
+    "mendukung": "supportive",
+    "netral": "neutral",
+    "mengkritik": "critical",
+    "Keluhan yang muncul di tiap aspek program": "Which topics drew criticism?",
+    "Pilih satu aspek untuk melihat berapa banyak komentar yang membahasnya dan berapa persen yang bernada kritik.": "Select a topic to see how many comments mentioned it and what share were critical.",
+    "{{ a.negT }} mengkritik, {{ a.n }} komentar": "{{ a.negT }} critical, {{ a.n }} comments",
+    "Aspek terpilih": "Selected topic",
+    "Sampel kecil, baca dengan hati-hati.": "Small sample. Interpret this figure with care.",
+    "Biru menandai dukungan, abu-abu netral, dan jingga kritik. Saya membandingkan porsi kritik tiap aspek dengan porsi kritik seluruh komentar berlabel menggunakan uji chi-kuadrat.": "Blue indicates support, gray is neutral, and orange indicates criticism. I used a chi-square test to compare the share of criticism for each topic with the share across all labeled comments.",
+    "Sejak kuartal III 2023, sedikitnya 39% komentar berlabel tiap kuartal bernada kritik": "Since Q3 2023, at least 39% of labeled comments each quarter have been critical",
+    "Pilih kuartal untuk melihat jumlah komentar berlabel dan pembagian sentimennya.": "Select a quarter to see how many comments were labeled and how their sentiment breaks down.",
+    "Kuartal terpilih": "Selected quarter",
+    "Komentar berlabel": "Labeled comments",
+    "Mendukung": "Supportive",
+    "Netral": "Neutral",
+    "Mengkritik": "Critical",
+    "Kuartal paling ramai: sekitar 40% dari seluruh komentar berlabel.": "Busiest quarter: about 40% of all labeled comments.",
+    "Cara saya memberi label komentar": "How I labeled the comments",
+    "Membaca konteks komentar": "Reading comments in context",
+    "Model awal sering menganggap salam, doa, atau pujian untuk pembuat video sebagai dukungan terhadap program. Model juga melewatkan sejumlah sindiran.": "The first model often counted greetings, prayers, and praise for the video creator as support for the program. It also missed some sarcasm.",
+    "Urutan klasifikasi": "Classification steps",
+    "Saya memberi label netral pada komentar di luar topik, lalu memakai aturan untuk mengenali sindiran dan keluhan khas BSPS. Sisanya dinilai dengan kamus sentimen. Model transformer menangani komentar yang masih ambigu.": "I marked off-topic comments as neutral and used rules to pick up sarcasm and complaints specific to BSPS. A sentiment lexicon scored the remaining comments. The transformer handled cases that were still ambiguous.",
+    "Penyesuaian kamus sentimen": "Adapting the sentiment lexicon",
+    "Di kamus InSet, kata “bedah” dan “layak” bernilai negatif. Saya menyesuaikan nilainya karena kata tersebut juga muncul dalam ungkapan seperti “bedah rumah” dan “rumah layak”.": "The InSet lexicon assigns negative scores to the Indonesian words “bedah” and “layak.” I adjusted those entries because the words also occur in ordinary phrases for home renovation and adequate housing.",
+    "Label pada grafik berasal dari model. Sebagai pembanding awal, saya memakai label dari model bahasa (LLM). Protokol untuk dua penilai manusia sudah disiapkan. Data ini menggambarkan komentar di YouTube dan hanya mencakup orang yang ikut berkomentar.": "The charts use model-generated labels. I used labels from a large language model as an initial reference and prepared a protocol for two human reviewers. The findings describe people who commented on these YouTube videos.",
+    "Kredit/KPR dan utang": "Credit, mortgages, and debt",
+    "Setiap komentar berlabel dihitung satu kali, berapa pun jumlah sukanya.": "Each labeled comment counts once, regardless of how many likes it received.",
+    "Setelah dibobot berdasarkan jumlah suka, porsi kritik naik dari 31,4% menjadi 46,6%.": "Weighting by likes raises the share of criticism from 31.4% to 46.6%.",
+    "Per komentar": "By comment",
+    "Menurut jumlah suka": "Weighted by likes",
+    "Korupsi dan integritas": "Corruption and integrity",
+    "Tenaga kerja dan tukang": "Workers and contractors",
+    "Kualitas bangunan": "Construction quality",
+    "Biaya dan keterjangkauan": "Cost and affordability",
+    "Proses dan birokrasi": "Process and bureaucracy",
+    "Sasaran dan keadilan": "Targeting and fairness",
+    "Manfaat program": "Program benefits",
+    "poin": "points",
+    "Pada aspek ini, porsi kritik": "For this topic, the share of criticism is",
+    "poin persentase di atas rata-rata.": "percentage points above the overall share.",
+    "% dari": "% of",
+    "komentar bernada kritik.": "comments were critical.",
+    "poin persentase di bawah rata-rata.": "percentage points below the overall share.",
+    "komentar mendukung.": "comments were supportive.",
+    "% mengkritik": "% critical",
+    "14.368": "14,368",
+    "9.480": "9,480",
+    "10.896": "10,896",
+    "Bahasa": "Language"
+  }
+}</script>
 <script src="assets/morphdom.min.js"></script>
-<script src="assets/dc.js"></script>
+<script src="assets/dc.js?v=2"></script>
 <script>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { cara: 'suka', aspek: 'Kredit/KPR dan utang', q: 5 };
+    this.state = { cara: 'suka', aspek: tr('Kredit/KPR dan utang'), q: 5 };
   }
   renderVals() {
     const self = this;
-    const koma = function (x, d) { return x.toFixed(d).replace('.', ','); };
+    const koma = function (x, d) { return formatDecimal(x, d); };
     const pilihan = function (on) { return { bg: on ? '#FFC53D' : 'transparent', fg: on ? '#0D1117' : '#CDD4DD' }; };
 
     const sebaran = {
-      komentar: { pos: 51.1, net: 17.5, neg: 31.4, catatan: 'Setiap komentar berlabel dihitung satu kali, berapa pun jumlah sukanya.' },
-      suka: { pos: 45.8, net: 7.6, neg: 46.6, catatan: 'Setelah dibobot berdasarkan jumlah suka, porsi kritik naik dari 31,4% menjadi 46,6%.' }
+      komentar: { pos: 51.1, net: 17.5, neg: 31.4, catatan: tr('Setiap komentar berlabel dihitung satu kali, berapa pun jumlah sukanya.') },
+      suka: { pos: 45.8, net: 7.6, neg: 46.6, catatan: tr('Setelah dibobot berdasarkan jumlah suka, porsi kritik naik dari 31,4% menjadi 46,6%.') }
     };
-    const cara = [['komentar', 'Per komentar'], ['suka', 'Menurut jumlah suka']].map(function (c) {
+    const cara = [['komentar', tr('Per komentar')], ['suka', tr('Menurut jumlah suka')]].map(function (c) {
       const on = c[0] === self.state.cara; const w = pilihan(on);
       return { label: c[1], on: on, bg: w.bg, fg: w.fg, pick: function () { self.setState({ cara: c[0] }); } };
     });
@@ -499,28 +595,28 @@ class Component extends DCLogic {
     const s = { pos: sb.pos, net: sb.net, neg: sb.neg, posT: koma(sb.pos, 1) + '%', netT: koma(sb.net, 1) + '%', negT: koma(sb.neg, 1) + '%', catatan: sb.catatan };
 
     const dataAspek = [
-      ['Korupsi dan integritas', 17, 5.9, 5.9, 88.2, 56.8],
-      ['Kredit/KPR dan utang', 407, 13.8, 4.2, 82.1, 50.7],
-      ['Tenaga kerja dan tukang', 198, 21.7, 3.5, 74.7, 43.3],
-      ['Kualitas bangunan', 211, 21.8, 3.8, 74.4, 43.0],
-      ['Biaya dan keterjangkauan', 666, 28.4, 6.2, 65.5, 34.1],
-      ['Proses dan birokrasi', 184, 38.6, 7.1, 54.3, 22.9],
-      ['Sasaran dan keadilan', 400, 47.0, 1.2, 51.7, 20.3],
-      ['Manfaat program', 836, 81.5, 5.0, 13.5, -17.9]
+      [tr('Korupsi dan integritas'), 17, 5.9, 5.9, 88.2, 56.8],
+      [tr('Kredit/KPR dan utang'), 407, 13.8, 4.2, 82.1, 50.7],
+      [tr('Tenaga kerja dan tukang'), 198, 21.7, 3.5, 74.7, 43.3],
+      [tr('Kualitas bangunan'), 211, 21.8, 3.8, 74.4, 43.0],
+      [tr('Biaya dan keterjangkauan'), 666, 28.4, 6.2, 65.5, 34.1],
+      [tr('Proses dan birokrasi'), 184, 38.6, 7.1, 54.3, 22.9],
+      [tr('Sasaran dan keadilan'), 400, 47.0, 1.2, 51.7, 20.3],
+      [tr('Manfaat program'), 836, 81.5, 5.0, 13.5, -17.9]
     ];
     const aspek = dataAspek.map(function (a) {
       const on = a[0] === self.state.aspek;
       const tot = a[2] + a[3] + a[4];
-      return { nama: a[0], n: a[1].toLocaleString('id-ID'), pos: a[2] / tot * 100, net: a[3] / tot * 100, neg: a[4] / tot * 100, negT: koma(a[4], 0) + '%', on: on, bd: on ? '#FFC53D' : '#2B3542', pick: function () { self.setState({ aspek: a[0] }); } };
+      return { nama: a[0], n: a[1].toLocaleString(tr('id-ID')), pos: a[2] / tot * 100, net: a[3] / tot * 100, neg: a[4] / tot * 100, negT: koma(a[4], 0) + '%', on: on, bd: on ? '#FFC53D' : '#2B3542', pick: function () { self.setState({ aspek: a[0] }); } };
     });
     const ap = dataAspek.filter(function (a) { return a[0] === self.state.aspek; })[0];
     const naik = ap[5] >= 0;
     const dipilih = {
       nama: ap[0],
-      lift: (naik ? '+' : '') + koma(ap[5], 1) + ' poin',
+      lift: (naik ? '+' : '') + koma(ap[5], 1) + tr(' poin'),
       kalimat: naik
-        ? 'Pada aspek ini, porsi kritik ' + koma(ap[5], 1) + ' poin persentase di atas rata-rata. ' + koma(ap[4], 1) + '% dari ' + ap[1].toLocaleString('id-ID') + ' komentar bernada kritik.'
-        : 'Pada aspek ini, porsi kritik ' + koma(-ap[5], 1) + ' poin persentase di bawah rata-rata. ' + koma(ap[2], 1) + '% dari ' + ap[1].toLocaleString('id-ID') + ' komentar mendukung.',
+        ? tr('Pada aspek ini, porsi kritik ') + koma(ap[5], 1) + tr(' poin persentase di atas rata-rata. ') + koma(ap[4], 1) + tr('% dari ') + ap[1].toLocaleString(tr('id-ID')) + tr(' komentar bernada kritik.')
+        : tr('Pada aspek ini, porsi kritik ') + koma(-ap[5], 1) + tr(' poin persentase di bawah rata-rata. ') + koma(ap[2], 1) + tr('% dari ') + ap[1].toLocaleString(tr('id-ID')) + tr(' komentar mendukung.'),
       kecil: ap[1] < 30
     };
 
@@ -538,12 +634,12 @@ class Component extends DCLogic {
       return {
         tinggi: Math.round(d[4] / skalaMaks * tinggiMaks), warna: on ? '#FFC53D' : '#DB8048', on: on,
         tick: i % 4 === 0 ? d[0].slice(0, 4) : '',
-        aria: d[0] + ', ' + koma(d[4], 1) + '% mengkritik',
+        aria: d[0] + ', ' + koma(d[4], 1) + tr('% mengkritik'),
         pick: function () { self.setState({ q: i }); }
       };
     });
     const dq = dataQ[this.state.q];
-    const q = { label: dq[0], total: dq[1].toLocaleString('id-ID'), pos: koma(dq[2], 1) + '%', net: koma(dq[3], 1) + '%', neg: koma(dq[4], 1) + '%', ramai: dq[1] > 3000 };
+    const q = { label: dq[0], total: dq[1].toLocaleString(tr('id-ID')), pos: koma(dq[2], 1) + '%', net: koma(dq[3], 1) + '%', neg: koma(dq[4], 1) + '%', ramai: dq[1] > 3000 };
 
     return { cara: cara, s: s, aspek: aspek, dipilih: dipilih, kuartal: kuartal, q: q, garis: Math.round(39.9 / skalaMaks * tinggiMaks) };
   }
