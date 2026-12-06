@@ -29,6 +29,31 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 .language-nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:999px;color:#CDD4DD;text-decoration:none;white-space:nowrap}
 .language-nav a[aria-current="true"]{color:#0D1117;background:#FFC53D}
 .language-nav a:hover{color:#FFF;background:#323C48}
+
+.profile-card{flex:1 1 375px;min-width:0;box-sizing:border-box;padding:clamp(19px,3vw,30px);border:1px solid #3d4350;border-radius:22px;background:radial-gradient(ellipse at 100% 0%,#373324 0%,transparent 51%),#171d26;box-shadow:0 18px 48px #05080d55}
+.profile-head,.profile-status{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.profile-head{justify-content:space-between;margin-bottom:19px}
+.profile-head h2,.profile-degree,.profile-stats dd{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.035em}
+.profile-head h2{font-size:25px;line-height:1.15;margin:0}
+.profile-location{font-size:13px;color:#c3cad2}
+.profile-tabs{display:flex;flex-wrap:wrap;gap:3px;padding:4px;border:1px solid #39404a;background:#10151c;border-radius:12px}
+.profile-tabs button{flex:1 1 auto;border:0;border-radius:8px;min-height:38px;padding:6px 8px;background:transparent;color:#c4cbd3;line-height:1.3;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.profile-tabs button:hover{background:#2a313d;color:#fff}
+.profile-tabs button[aria-pressed=true]{background:#ffc53d;color:#131619}
+.profile-body{padding-top:23px}
+.profile-degree{font-size:clamp(24px,3vw,34px);line-height:1.06;margin:0 0 6px}
+.profile-university{margin:0;color:#c5cdd7;font-size:15px}
+.profile-stats,.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:17px 0}
+.profile-stats div,.profile-grid div{box-sizing:border-box;padding:13px 15px;border:1px solid #343e4b;border-radius:13px;background:#101721}
+.profile-stats dt,.profile-grid dt{font-size:13px;color:#b9c5d3}
+.profile-stats dd{margin:3px 0 0;font-size:30px;line-height:1.1;color:#ffce5e;font-weight:700}
+.profile-status{font-size:14px;color:#b9eac9;font-weight:600}
+.profile-status::before{content:"";width:8px;height:8px;background:#7bdba2;border-radius:50%}
+.profile-interests{margin:8px 0 0;font-size:14px;color:#bfc8d2}
+.profile-grid{margin:0}
+.profile-grid dd{font-size:15px;font-weight:600;line-height:1.45;margin:4px 0 0;overflow-wrap:anywhere}
+.profile-grid a{color:#ffcf66}
+@media(max-width:460px){.profile-tabs button{font-size:13px;padding:6px}.profile-grid{grid-template-columns:1fr}}
 </style>
 <style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
 </head>
@@ -54,64 +79,28 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px 64px; align-items: center">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(44px, 6.4vw, 84px); line-height: 0.98; font-weight: 800; letter-spacing: -0.035em">Hi, I’m <span style="color: #FFC53D">Wisam.</span></h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 54ch">I like working with maps and time series. Lately, I’ve been studying food prices during school holidays in East Java and mapping gaps in 4G coverage across Indonesian villages.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 54ch">Data enthusiast.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="#proyek" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Explore my projects</a>
 <a href="mailto:wisamahmada@gmail.com" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">wisamahmada@gmail.com</a>
 </div>
 </div>
 
-<aside aria-labelledby="judul-ringkas" style="flex: 1 1 360px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
-<h2 id="judul-ringkas" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">About me</h2>
+<aside aria-labelledby="judul-ringkas" class="profile-card">
+<div class="profile-head"><h2 id="judul-ringkas">About me</h2><span class="profile-location">Malang, East Java</span></div>
+<div aria-label="About me" role="group" class="profile-tabs">
+<button type="button" data-on-click="h0" aria-pressed="true">Profile</button><button type="button" data-on-click="h1" aria-pressed="false">Skills</button><button type="button" data-on-click="h2" aria-pressed="false">Experience</button><button type="button" data-on-click="h3" aria-pressed="false">Contact</button>
+</div>
+<div class="profile-body">
+
+<h3 class="profile-degree">Data Science</h3>
+<p class="profile-university">Universitas Brawijaya</p>
+<dl class="profile-stats"><div><dt>GPA</dt><dd>3.6</dd></div><div><dt>Semester</dt><dd>7</dd></div></dl>
+<span class="profile-status">Open to internships</span>
+<p class="profile-interests">Data analysis, visualization, and web apps.</p>
+
 
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; background: #0D1117; border: 1px solid #2B3542; border-radius: 12px; padding: 4px">
-
-<button type="button" data-on-click="h0" aria-pressed="true" style="flex: 1 1 auto; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 0; border-radius: 9px; padding: 9px 12px; min-height: 40px; background: #FFC53D; color: #0D1117">Profile</button>
-
-<button type="button" data-on-click="h1" aria-pressed="false" style="flex: 1 1 auto; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 0; border-radius: 9px; padding: 9px 12px; min-height: 40px; background: transparent; color: #CDD4DD">Skills</button>
-
-<button type="button" data-on-click="h2" aria-pressed="false" style="flex: 1 1 auto; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 0; border-radius: 9px; padding: 9px 12px; min-height: 40px; background: transparent; color: #CDD4DD">Experience</button>
-
-<button type="button" data-on-click="h3" aria-pressed="false" style="flex: 1 1 auto; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 0; border-radius: 9px; padding: 9px 12px; min-height: 40px; background: transparent; color: #CDD4DD">Contact</button>
-
-</div>
-<dl style="margin: 0; display: flex; flex-direction: column; gap: 14px">
-
-<div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid #232B36; padding-bottom: 12px">
-<dt style="font-size: 14px; color: #A6B0BD">Education</dt>
-<dd style="margin: 0; font-weight: 600">
-
-<span>Data Science, Universitas Brawijaya · GPA 3.6</span>
-</dd>
-</div>
-
-<div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid #232B36; padding-bottom: 12px">
-<dt style="font-size: 14px; color: #A6B0BD">Status</dt>
-<dd style="margin: 0; font-weight: 600">
-
-<span>Semester 7 · Seeking an internship</span>
-</dd>
-</div>
-
-<div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid #232B36; padding-bottom: 12px">
-<dt style="font-size: 14px; color: #A6B0BD">Based in</dt>
-<dd style="margin: 0; font-weight: 600">
-
-<span>Malang, East Java</span>
-</dd>
-</div>
-
-<div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid #232B36; padding-bottom: 12px">
-<dt style="font-size: 14px; color: #A6B0BD">Interests</dt>
-<dd style="margin: 0; font-weight: 600">
-
-<span>Data analysis, visualization, and web development.</span>
-</dd>
-</div>
-
-</dl>
 </aside>
 </section>
 
@@ -416,34 +405,35 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px 64px; align-items: center">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(44px, 6.4vw, 84px); line-height: 0.98; font-weight: 800; letter-spacing: -0.035em">Halo, saya <span style="color: #FFC53D">Wisam.</span></h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 54ch">Saya suka mengolah data deret waktu dan membuat peta. Belakangan ini saya meneliti harga pangan di Jawa Timur saat libur sekolah dan memetakan wilayah desa di Indonesia yang belum terjangkau 4G.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 54ch">Senang ngulik data.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="#proyek" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat proyek saya</a>
 <a href="mailto:wisamahmada@gmail.com" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">wisamahmada@gmail.com</a>
 </div>
 </div>
 
-<aside aria-labelledby="judul-ringkas" style="flex: 1 1 360px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
-<h2 id="judul-ringkas" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Tentang saya</h2>
-
+<aside class="profile-card" aria-labelledby="judul-ringkas">
+<div class="profile-head"><h2 id="judul-ringkas">Tentang saya</h2><span class="profile-location">Malang, Jawa Timur</span></div>
+<div class="profile-tabs" role="group" aria-label="Tentang saya">
+<sc-for list="{{ tabs }}" as="t"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}">{{ t.label }}</button></sc-for>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; background: #0D1117; border: 1px solid #2B3542; border-radius: 12px; padding: 4px">
-<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
-<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="flex: 1 1 auto; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 0; border-radius: 9px; padding: 9px 12px; min-height: 40px; background: {{ t.bg }}; color: {{ t.fg }}">{{ t.label }}</button>
-</sc-for>
-</div>
-<dl style="margin: 0; display: flex; flex-direction: column; gap: 14px">
-<sc-for list="{{ baris }}" as="r" hint-placeholder-count="4">
-<div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid #232B36; padding-bottom: 12px">
-<dt style="font-size: 14px; color: #A6B0BD">{{ r.k }}</dt>
-<dd style="margin: 0; font-weight: 600">
-<sc-if value="{{ r.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ r.href }}">{{ r.v }}</a></sc-if>
-<sc-if value="{{ r.isText }}" hint-placeholder-val="{{ true }}"><span>{{ r.v }}</span></sc-if>
-</dd>
-</div>
-</sc-for>
+<div class="profile-body">
+<sc-if value="{{ profileOpen }}">
+<h3 class="profile-degree">S1 Sains Data</h3>
+<p class="profile-university">Universitas Brawijaya</p>
+<dl class="profile-stats"><div><dt>IPK</dt><dd>3,6</dd></div><div><dt>Semester</dt><dd>7</dd></div></dl>
+<span class="profile-status">Terbuka untuk magang</span>
+<p class="profile-interests">Analisis data, visualisasi, dan aplikasi web.</p>
+</sc-if>
+<sc-if value="{{ detailsOpen }}">
+<dl class="profile-grid">
+<sc-for list="{{ baris }}" as="r"><div><dt>{{ r.k }}</dt><dd>
+<sc-if value="{{ r.isLink }}"><a href="{{ r.href }}">{{ r.v }}</a></sc-if>
+<sc-if value="{{ r.isText }}"><span>{{ r.v }}</span></sc-if>
+</dd></div></sc-for>
 </dl>
+</sc-if>
+</div>
 </aside>
 </section>
 
@@ -667,15 +657,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
     "Jawa Timur": "East Java",
     "Rata-rata cakupan per desa mencapai": "Average coverage per village is",
     "Jeda MBG": "Meal deliveries paused",
-    "Saya suka mengolah data deret waktu dan membuat peta. Belakangan ini saya meneliti harga pangan di Jawa Timur saat libur sekolah dan memetakan wilayah desa di Indonesia yang belum terjangkau 4G.": "I like working with maps and time series. Lately, I’ve been studying food prices during school holidays in East Java and mapping gaps in 4G coverage across Indonesian villages.",
     "14.368": "14,368",
     "55,3%": "55.3%",
     "90,7%": "90.7%",
-    "Bahasa": "Language"
+    "Bahasa": "Language",
+    "Senang ngulik data.": "Data enthusiast.",
+    "S1 Sains Data": "Data Science",
+    "IPK": "GPA",
+    "3,6": "3.6",
+    "Terbuka untuk magang": "Open to internships",
+    "Analisis data, visualisasi, dan aplikasi web.": "Data analysis, visualization, and web apps."
   }
 }</script>
 <script src="assets/morphdom.min.js"></script>
-<script src="assets/dc.js?v=2"></script>
+<script src="assets/dc.js?v=3"></script>
 <script>
 class Component extends DCLogic {
   constructor(props) {
@@ -705,12 +700,7 @@ class Component extends DCLogic {
     const tampil = aktif === 'semua' ? proyek : proyek.filter(function (p) { return p.f.indexOf(aktif) >= 0; });
 
     const isiTab = {
-      profil: [
-        { k: tr('Pendidikan'), v: tr('S1 Sains Data, Universitas Brawijaya, IPK 3,6') },
-        { k: 'Status', v: tr('Semester 7, sedang mencari magang') },
-        { k: tr('Domisili'), v: tr('Malang, Jawa Timur') },
-        { k: tr('Bidang minat'), v: tr('Analisis data, visualisasi, dan pengembangan aplikasi web.') }
-      ],
+      profil: [],
       keahlian: [
         { k: tr('Analisis'), v: 'Python: pandas, NumPy, scikit-learn, statsmodels, PyMC' },
         { k: tr('Metode'), v: tr('Statistika Bayesian, deret waktu, machine learning, analisis teks') },
@@ -746,7 +736,7 @@ class Component extends DCLogic {
       { org: 'BPS Kota Malang', peran: tr('Petugas Pendataan Lapangan, magang'), periode: tr('Juni sampai Juli 2025'), poin: [tr('Mengumpulkan lebih dari 300 data UMKM melalui pendataan langsung di lapangan.'), tr('Membuat dashboard Power BI dari hasil pendataan dan menampilkannya di situs web untuk aparat desa dan warga.')] }
     ];
 
-    return { filters: filters, tampil: tampil, jumlah: tampil.length, total: proyek.length, tabs: tabs, baris: baris, pengalaman: pengalaman };
+    return { filters: filters, tampil: tampil, jumlah: tampil.length, total: proyek.length, tabs: tabs, profileOpen: tabAktif === 'profil', detailsOpen: tabAktif !== 'profil', baris: baris, pengalaman: pengalaman };
   }
 }
 window.Component = Component;
