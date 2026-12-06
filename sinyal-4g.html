@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kesenjangan Sinyal 4G di 81 Ribu Desa | Wisam Ahmada</title>
-<meta name="description" content="Analisis cakupan 4G di 81.826 desa untuk GEMASTIK XVIII: rata-rata tinggi menyembunyikan wilayah luas yang belum terjangkau.">
+<title>Mapping 4G Gaps Across 81,826 Villages | Wisam Ahmada</title>
+<meta name="description" content="A GEMASTIK XVIII study of 4G coverage across 81,826 Indonesian villages, comparing average village coverage with the share of land reached.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kesenjangan Sinyal 4G di 81 Ribu Desa | Wisam Ahmada">
-<meta property="og:description" content="Analisis cakupan 4G di 81.826 desa untuk GEMASTIK XVIII: rata-rata tinggi menyembunyikan wilayah luas yang belum terjangkau.">
+<meta property="og:title" content="Mapping 4G Gaps Across 81,826 Villages | Wisam Ahmada">
+<meta property="og:description" content="A GEMASTIK XVIII study of 4G coverage across 81,826 Indonesian villages, comparing average village coverage with the share of land reached.">
 <meta property="og:url" content="https://kiel0712.github.io/sinyal-4g.html">
 <meta name="theme-color" content="#0D1117">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -22,6 +22,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 .isi{transition:width .4s ease}
 .prov:hover{border-color:#FFC53D}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+.language-nav{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #3A4554;border-radius:999px;font:600 14px/1.2 'Plus Jakarta Sans',sans-serif}
+.language-nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:999px;color:#CDD4DD;text-decoration:none;white-space:nowrap}
+.language-nav a[aria-current="true"]{color:#0D1117;background:#FFC53D}
+.language-nav a:hover{color:#FFF;background:#323C48}
 </style>
 <style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
 </head>
@@ -30,79 +35,80 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="background: #0D1117; color: #E9EDF2; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
 
 <header style="border-bottom: 1px solid #232B36">
-<nav aria-label="Navigasi proyek" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
+<nav aria-label="Project navigation" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
 <a href="index.html" style="color: #E9EDF2; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Semua proyek</a>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>All projects</a>
 <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 15px; font-weight: 600">
-<a href="gempa.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Gempa</a>
+<a href="gempa.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Earthquakes</a>
 <a href="disperkim.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Disperkim</a>
-<a href="kurs.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Kurs</a>
+<a href="kurs.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Exchange rates</a>
 <a href="bsps.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">BSPS</a>
-<a href="sinyal-4g.html" aria-current="page" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #FFC53D; color: #0D1117; border: 1px solid #FFC53D">Sinyal 4G</a>
-<a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Skripsi</a>
+<a href="sinyal-4g.html" aria-current="page" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #FFC53D; color: #0D1117; border: 1px solid #FFC53D">4G coverage</a>
+<a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Thesis</a>
 </div>
+<div class="language-nav" role="group" aria-label="Language"><a href="?lang=en" data-language="en" lang="en" hreflang="en" aria-current="true">English</a><a href="?lang=id" data-language="id" lang="id" hreflang="id">Bahasa Indonesia</a></div>
 </nav>
 </header>
 
 <main>
 <section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Infrastruktur digital, GEMASTIK XVIII</p>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Berapa luas wilayah desa yang belum terjangkau 4G?</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Dalam tim GEMASTIK XVIII, saya menulis kode untuk memetakan cakupan 4G di 81.826 desa. Kami membandingkan rata-rata cakupan per desa dengan total luas wilayah yang benar-benar terjangkau.</p>
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Digital infrastructure · GEMASTIK XVIII</p>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">How much village land is still outside 4G coverage?</h1>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">For GEMASTIK XVIII, I wrote the code to map 4G coverage in 81,826 Indonesian villages. Our team compared average coverage per village with the total land area the network reached.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
-<a href="https://github.com/KieL0712/GEMASTIK-XVIII-Pemerataan-4G" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
+<a href="https://github.com/KieL0712/GEMASTIK-XVIII-Pemerataan-4G" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">View code</a>
 </div>
 </div>
 <dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
-<div><dt style="color: #A6B0BD; font-size: 14px">Perangkat</dt><dd style="margin: 0; font-weight: 600">Python, pandas, scikit-learn</dd></div>
-<div><dt style="color: #A6B0BD; font-size: 14px">Cakupan data</dt><dd style="margin: 0; font-weight: 600">515 kabupaten/kota, 34 provinsi</dd></div>
-<div><dt style="color: #A6B0BD; font-size: 14px">Peran di tim</dt><dd style="margin: 0; font-weight: 600">Menulis kode dan menyusun algoritma analisis</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">Tools</dt><dd style="margin: 0; font-weight: 600">Python, pandas, scikit-learn</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">Dataset coverage</dt><dd style="margin: 0; font-weight: 600">515 cities and regencies across 34 provinces</dd></div>
+<div><dt style="color: #A6B0BD; font-size: 14px">My role on the team</dt><dd style="margin: 0; font-weight: 600">Wrote the code and designed the analysis</dd></div>
 </dl>
 </section>
 
 <section aria-labelledby="judul-cara" style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
-<h2 id="judul-cara" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Cakupan 4G menurut desa dan luas wilayah</h2>
-<p style="margin: 0; color: #B7C0CC">Pilih cara menghitung untuk melihat mengapa hasilnya bisa berbeda.</p>
+<h2 id="judul-cara" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Two ways to measure 4G coverage</h2>
+<p style="margin: 0; color: #B7C0CC">Switch between the two measures to see how the denominator changes the result.</p>
 </div>
-<div role="group" aria-label="Cara menghitung" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
+<div role="group" aria-label="Counting method" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
 
-<button type="button" data-on-click="h0" aria-pressed="false" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: transparent; color: #CDD4DD">Rata-rata per desa</button>
+<button type="button" data-on-click="h0" aria-pressed="false" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: transparent; color: #CDD4DD">Average per village</button>
 
-<button type="button" data-on-click="h1" aria-pressed="true" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: #FFC53D; color: #0D1117">Menurut luas wilayah</button>
+<button type="button" data-on-click="h1" aria-pressed="true" style="font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px; background: #FFC53D; color: #0D1117">By land area</button>
 
 </div>
 </div>
 <div style="background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px">
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(64px, 9vw, 112px); line-height: 0.95; font-weight: 800; letter-spacing: -0.04em">55,3%</span>
-<span style="font-size: 20px; color: #CDD4DD; max-width: 28ch">luas wilayah desa yang terjangkau 4G</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(64px, 9vw, 112px); line-height: 0.95; font-weight: 800; letter-spacing: -0.04em">55.3%</span>
+<span style="font-size: 20px; color: #CDD4DD; max-width: 28ch">of village land area covered by 4G</span>
 </div>
 <div aria-hidden="true" style="display: flex; height: 22px; border-radius: 8px; overflow: hidden; gap: 2px">
 <span class="isi" style="display: block; width: 55.3%; background: #5B8ED0"></span>
 <span class="isi" style="display: block; flex: 1 1 auto; background: #DB8048"></span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; color: #CDD4DD">
-<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #5B8ED0"></span>terjangkau 4G</span>
-<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #DB8048"></span>belum terjangkau</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #5B8ED0"></span>covered by 4G</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #DB8048"></span>outside coverage</span>
 </div>
-<p style="margin: 0; color: #CDD4DD; max-width: 72ch">Dari total 1,79 juta km² wilayah desa dalam data ini, sekitar 800 ribu km² belum terjangkau 4G. Wilayah tanpa sinyal banyak ditemukan di desa yang luas.</p>
+<p style="margin: 0; color: #CDD4DD; max-width: 72ch">Of the 1.79 million km² of village land in the dataset, about 800,000 km² lacked 4G. Large villages account for much of that uncovered area.</p>
 </div>
 </section>
 
 <section aria-labelledby="judul-prov" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
-<h2 id="judul-prov" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Cakupan tiap provinsi</h2>
-<p style="margin: 0; color: #B7C0CC">Urutkan provinsi berdasarkan luas atau persentase wilayah tanpa 4G, lalu pilih satu untuk melihat rinciannya.</p>
+<h2 id="judul-prov" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Coverage by province</h2>
+<p style="margin: 0; color: #B7C0CC">Rank provinces by the area or percentage of land without 4G, then select one for a closer look.</p>
 </div>
-<div role="group" aria-label="Urutkan" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
+<div role="group" aria-label="Sort by" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
 
-<button type="button" data-on-click="h2" aria-pressed="true" style="font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 16px; min-height: 44px; background: #FFC53D; color: #0D1117">Luas tanpa 4G</button>
+<button type="button" data-on-click="h2" aria-pressed="true" style="font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 16px; min-height: 44px; background: #FFC53D; color: #0D1117">Area without 4G</button>
 
-<button type="button" data-on-click="h3" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 16px; min-height: 44px; background: transparent; color: #CDD4DD">Persen wilayah</button>
+<button type="button" data-on-click="h3" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 16px; min-height: 44px; background: transparent; color: #CDD4DD">Percent of land</button>
 
 </div>
 </div>
@@ -112,74 +118,74 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <button type="button" class="prov" data-on-click="h4" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
 <span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Papua</span>
 <span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 100%; background: #5B8ED0; border-radius: 6px"></span></span>
-<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">211 ribu km²</span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">211 thousand km²</span>
 </button>
 
 <button type="button" class="prov" data-on-click="h5" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
-<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Kalimantan Tengah</span>
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Central Kalimantan</span>
 <span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 33.897479547926416%; background: #5B8ED0; border-radius: 6px"></span></span>
-<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">72 ribu km²</span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">72 thousand km²</span>
 </button>
 
 <button type="button" class="prov" data-on-click="h6" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
-<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Kalimantan Timur</span>
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">East Kalimantan</span>
 <span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 32.631578947368425%; background: #5B8ED0; border-radius: 6px"></span></span>
-<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">69 ribu km²</span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">69 thousand km²</span>
 </button>
 
 <button type="button" class="prov" data-on-click="h7" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
-<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Kalimantan Barat</span>
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">West Kalimantan</span>
 <span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 31.947794013335223%; background: #5B8ED0; border-radius: 6px"></span></span>
-<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">68 ribu km²</span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">68 thousand km²</span>
 </button>
 
 <button type="button" class="prov" data-on-click="h8" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
-<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Papua Barat</span>
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">West Papua</span>
 <span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 29.8226698822528%; background: #5B8ED0; border-radius: 6px"></span></span>
-<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">63 ribu km²</span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">63 thousand km²</span>
 </button>
 
 <button type="button" class="prov" data-on-click="h9" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
-<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Kalimantan Utara</span>
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">North Kalimantan</span>
 <span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 16.615122712441483%; background: #5B8ED0; border-radius: 6px"></span></span>
-<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">35 ribu km²</span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">35 thousand km²</span>
 </button>
 
 <button type="button" class="prov" data-on-click="h10" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
-<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Sulawesi Tengah</span>
+<span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Central Sulawesi</span>
 <span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 15.715704355227691%; background: #5B8ED0; border-radius: 6px"></span></span>
-<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">33 ribu km²</span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">33 thousand km²</span>
 </button>
 
 <button type="button" class="prov" data-on-click="h11" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
 <span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Maluku</span>
 <span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 13.435002600841727%; background: #5B8ED0; border-radius: 6px"></span></span>
-<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">28 ribu km²</span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">28 thousand km²</span>
 </button>
 
 <button type="button" class="prov" data-on-click="h12" aria-pressed="true" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #FFC53D; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
 <span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Aceh</span>
 <span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 13.11533550858278%; background: #FFC53D; border-radius: 6px"></span></span>
-<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">28 ribu km²</span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">28 thousand km²</span>
 </button>
 
 <button type="button" class="prov" data-on-click="h13" aria-pressed="false" style="font: inherit; color: #E9EDF2; text-align: left; cursor: pointer; background: #151B23; border: 1px solid #2B3542; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; min-height: 44px">
 <span style="flex: 0 0 200px; font-weight: 600; font-size: 16px">Riau</span>
 <span aria-hidden="true" style="flex: 1 1 auto; height: 12px; background: #232B36; border-radius: 6px; overflow: hidden"><span class="isi" style="display: block; height: 100%; width: 11.540171182673665%; background: #5B8ED0; border-radius: 6px"></span></span>
-<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">24 ribu km²</span>
+<span style="flex: 0 0 120px; text-align: right; font-weight: 700; font-size: 15px">24 thousand km²</span>
 </button>
 
-<button type="button" data-on-click="h14" aria-pressed="false" style="font: inherit; font-weight: 700; cursor: pointer; align-self: flex-start; margin-top: 6px; background: transparent; color: #E9EDF2; border: 1px solid #3A4554; border-radius: 12px; padding: 10px 18px; min-height: 44px">Tampilkan semua 34 provinsi</button>
+<button type="button" data-on-click="h14" aria-pressed="false" style="font: inherit; font-weight: 700; cursor: pointer; align-self: flex-start; margin-top: 6px; background: transparent; color: #E9EDF2; border: 1px solid #3A4554; border-radius: 12px; padding: 10px 18px; min-height: 44px">Show all 34 provinces</button>
 </div>
 <div style="flex: 1 1 320px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; color: #A6B0BD; font-size: 15px">Provinsi terpilih</p>
+<p style="margin: 0; color: #A6B0BD; font-size: 15px">Selected province</p>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Aceh</h3>
-<p style="margin: 0; color: #CDD4DD">Rata-rata cakupan per desa mencapai 94,0%. Jika dihitung menurut luas, 49,4% wilayah desa masih belum terjangkau.</p>
+<p style="margin: 0; color: #CDD4DD">Average coverage per village is 94.0%. By land area, 49.4% is still outside 4G coverage.</p>
 <dl style="margin: 0; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Jumlah desa</dt><dd style="margin: 0; font-weight: 700">6.497</dd></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Rata-rata cakupan per desa</dt><dd style="margin: 0; font-weight: 700">94,0%</dd></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Luas wilayah desa</dt><dd style="margin: 0; font-weight: 700">56.093 km²</dd></div>
-<div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #CDD4DD">Belum terjangkau</dt><dd style="margin: 0; font-weight: 700">27.735 km² (49,4%)</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Number of villages</dt><dd style="margin: 0; font-weight: 700">6,497</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Average village coverage</dt><dd style="margin: 0; font-weight: 700">94.0%</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #232B36; padding-bottom: 8px"><dt style="color: #CDD4DD">Total village land area</dt><dd style="margin: 0; font-weight: 700">56,093 km²</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #CDD4DD">Outside coverage</dt><dd style="margin: 0; font-weight: 700">27,735 km² (49.4%)</dd></div>
 </dl>
 </div>
 </div>
@@ -187,27 +193,27 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 
 <section aria-labelledby="judul-desa" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
-<h2 id="judul-desa" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Skor prioritas per desa</h2>
-<p style="margin: 0; color: #B7C0CC">Saya mengalikan luas tiap desa dengan proporsi wilayahnya yang belum mendapat 4G. Sepuluh desa dengan area tanpa sinyal terluas berada di Papua Barat, Papua, dan Kalimantan.</p>
+<h2 id="judul-desa" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Ranking villages by uncovered area</h2>
+<p style="margin: 0; color: #B7C0CC">I multiplied each village’s area by the share of its land without 4G. The ten villages with the largest gaps were in West Papua, Papua, and Kalimantan.</p>
 </div>
-<img src="assets/img/sinyal4g.webp" alt="Grafik batang sepuluh desa dengan wilayah tanpa sinyal 4G terluas, dipimpin Malakuli di Fak Fak dengan 4.051 km persegi" style="width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid #2B3542">
+<img src="assets/img/sinyal4g.webp" alt="The ten villages with the largest areas without 4G. Malakuli in Fak Fak ranks first at 4,051 square kilometers." style="width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid #2B3542">
 </section>
 
 <section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Menafsirkan hasil</h2>
+<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Interpreting the results</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Mengapa dua rata-ratanya berbeda</h3><p style="margin: 0; color: #CDD4DD">Dalam rata-rata per desa, satu desa kecil di Jawa mendapat bobot yang sama dengan desa seluas ribuan kilometer persegi di Papua. Perbedaan luas ini terlihat saat cakupan dihitung per kilometer persegi.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Mengapa saya memeriksa akurasi 95%</h3><p style="margin: 0; color: #CDD4DD">Model klasifikasi mencapai akurasi sekitar 95%. Saat saya memeriksa fiturnya, variabel cakupan sinyal baik berkorelasi 0,87 dengan variabel pembentuk label. Hubungan ini membatasi kesimpulan yang bisa ditarik dari angka akurasi.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Batas penggunaan skor</h3><p style="margin: 0; color: #CDD4DD">Urutan ini menunjukkan luas wilayah tanpa sinyal. Untuk memilih lokasi menara, perencana juga perlu tahu jumlah penduduk dan letak permukiman. Desa dengan area tanpa sinyal terluas bisa saja berpenduduk sedikit.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Why the averages differ</h3><p style="margin: 0; color: #CDD4DD">In a village-level average, a small village in Java counts just as much as one covering thousands of square kilometers in Papua. Measuring coverage by land area captures that difference in size.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Why I took a closer look at 95% accuracy</h3><p style="margin: 0; color: #CDD4DD">The classifier reached about 95% accuracy. One feature, the share of land with a good signal, had a correlation of 0.87 with the variable used to create the labels. That overlap limits what the accuracy figure tells us about predictive performance.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">What the ranking can tell us</h3><p style="margin: 0; color: #CDD4DD">The ranking measures how much land lacks service. Choosing a tower location also requires population and settlement data. The village with the largest coverage gap may have relatively few residents.</p></div>
 </div>
 </div>
 </section>
 
-<section aria-label="Proyek berikutnya" style="border-top: 1px solid #232B36">
+<section aria-label="Next project" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box">
 <a href="skripsi.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: #E9EDF2; background: #151B23; border: 1px solid #2B3542; border-radius: 20px; padding: 26px 28px">
-<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A6B0BD; font-size: 15px">Proyek berikutnya</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Harga Pangan Jawa Timur Selama Jeda MBG</span></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A6B0BD; font-size: 15px">Next project</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Food Prices During East Java’s School Meal Break</span></span>
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
 </a>
 </div>
@@ -230,6 +236,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <a href="sinyal-4g.html" aria-current="page" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #FFC53D; color: #0D1117; border: 1px solid #FFC53D">Sinyal 4G</a>
 <a href="skripsi.html" class="pill" style="text-decoration: none; padding: 8px 14px; border-radius: 999px; color: #E9EDF2; border: 1px solid #3A4554">Skripsi</a>
 </div>
+<div class="language-nav" role="group" aria-label="Bahasa"><a href="?lang=en" data-language="en" lang="en" hreflang="en">English</a><a href="?lang=id" data-language="id" lang="id" hreflang="id">Bahasa Indonesia</a></div>
 </nav>
 </header>
 
@@ -346,8 +353,106 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </main>
 </div>
 </template>
+<script type="application/json" id="page-copy">{
+  "title": "Kesenjangan Sinyal 4G di 81 Ribu Desa | Wisam Ahmada",
+  "description": "Analisis cakupan 4G di 81.826 desa untuk GEMASTIK XVIII: rata-rata tinggi menyembunyikan wilayah luas yang belum terjangkau.",
+  "en": {
+    "Proyek": "Projects",
+    "Harga Pangan Jawa Timur Selama Jeda MBG": "Food Prices During East Java’s School Meal Break",
+    "Infrastruktur digital, GEMASTIK XVIII": "Digital infrastructure · GEMASTIK XVIII",
+    "luas wilayah desa yang belum terjangkau 4G": "of village land area without 4G",
+    "Semua": "All",
+    "Navigasi proyek": "Project navigation",
+    "Semua proyek": "All projects",
+    "Gempa": "Earthquakes",
+    "Kurs": "Exchange rates",
+    "Sinyal 4G": "4G coverage",
+    "Skripsi": "Thesis",
+    "Lihat kode": "View code",
+    "Perangkat": "Tools",
+    "Proyek berikutnya": "Next project",
+    "id-ID": "en-US",
+    "Cakupan": "Coverage",
+    "Cara menghitung": "Counting method",
+    "poin": "points",
+    "Kesenjangan Sinyal 4G di 81 Ribu Desa | Wisam Ahmada": "Mapping 4G Gaps Across 81,826 Villages | Wisam Ahmada",
+    "Analisis cakupan 4G di 81.826 desa untuk GEMASTIK XVIII: rata-rata tinggi menyembunyikan wilayah luas yang belum terjangkau.": "A GEMASTIK XVIII study of 4G coverage across 81,826 Indonesian villages, comparing average village coverage with the share of land reached.",
+    "Berapa luas wilayah desa yang belum terjangkau 4G?": "How much village land is still outside 4G coverage?",
+    "Dalam tim GEMASTIK XVIII, saya menulis kode untuk memetakan cakupan 4G di 81.826 desa. Kami membandingkan rata-rata cakupan per desa dengan total luas wilayah yang benar-benar terjangkau.": "For GEMASTIK XVIII, I wrote the code to map 4G coverage in 81,826 Indonesian villages. Our team compared average coverage per village with the total land area the network reached.",
+    "Cakupan data": "Dataset coverage",
+    "515 kabupaten/kota, 34 provinsi": "515 cities and regencies across 34 provinces",
+    "Peran di tim": "My role on the team",
+    "Menulis kode dan menyusun algoritma analisis": "Wrote the code and designed the analysis",
+    "Cakupan 4G menurut desa dan luas wilayah": "Two ways to measure 4G coverage",
+    "Pilih cara menghitung untuk melihat mengapa hasilnya bisa berbeda.": "Switch between the two measures to see how the denominator changes the result.",
+    "terjangkau 4G": "covered by 4G",
+    "belum terjangkau": "outside coverage",
+    "Cakupan tiap provinsi": "Coverage by province",
+    "Urutkan provinsi berdasarkan luas atau persentase wilayah tanpa 4G, lalu pilih satu untuk melihat rinciannya.": "Rank provinces by the area or percentage of land without 4G, then select one for a closer look.",
+    "Urutkan": "Sort by",
+    "Provinsi terpilih": "Selected province",
+    "Jumlah desa": "Number of villages",
+    "Rata-rata cakupan per desa": "Average village coverage",
+    "Luas wilayah desa": "Total village land area",
+    "Belum terjangkau": "Outside coverage",
+    "Skor prioritas per desa": "Ranking villages by uncovered area",
+    "Saya mengalikan luas tiap desa dengan proporsi wilayahnya yang belum mendapat 4G. Sepuluh desa dengan area tanpa sinyal terluas berada di Papua Barat, Papua, dan Kalimantan.": "I multiplied each village’s area by the share of its land without 4G. The ten villages with the largest gaps were in West Papua, Papua, and Kalimantan.",
+    "Grafik batang sepuluh desa dengan wilayah tanpa sinyal 4G terluas, dipimpin Malakuli di Fak Fak dengan 4.051 km persegi": "The ten villages with the largest areas without 4G. Malakuli in Fak Fak ranks first at 4,051 square kilometers.",
+    "Menafsirkan hasil": "Interpreting the results",
+    "Mengapa dua rata-ratanya berbeda": "Why the averages differ",
+    "Dalam rata-rata per desa, satu desa kecil di Jawa mendapat bobot yang sama dengan desa seluas ribuan kilometer persegi di Papua. Perbedaan luas ini terlihat saat cakupan dihitung per kilometer persegi.": "In a village-level average, a small village in Java counts just as much as one covering thousands of square kilometers in Papua. Measuring coverage by land area captures that difference in size.",
+    "Mengapa saya memeriksa akurasi 95%": "Why I took a closer look at 95% accuracy",
+    "Model klasifikasi mencapai akurasi sekitar 95%. Saat saya memeriksa fiturnya, variabel cakupan sinyal baik berkorelasi 0,87 dengan variabel pembentuk label. Hubungan ini membatasi kesimpulan yang bisa ditarik dari angka akurasi.": "The classifier reached about 95% accuracy. One feature, the share of land with a good signal, had a correlation of 0.87 with the variable used to create the labels. That overlap limits what the accuracy figure tells us about predictive performance.",
+    "Batas penggunaan skor": "What the ranking can tell us",
+    "Urutan ini menunjukkan luas wilayah tanpa sinyal. Untuk memilih lokasi menara, perencana juga perlu tahu jumlah penduduk dan letak permukiman. Desa dengan area tanpa sinyal terluas bisa saja berpenduduk sedikit.": "The ranking measures how much land lacks service. Choosing a tower location also requires population and settlement data. The village with the largest coverage gap may have relatively few residents.",
+    "rata-rata wilayah desa yang terjangkau 4G": "average 4G coverage per village",
+    "Setiap desa mendapat bobot yang sama. Angka 90,7% adalah rata-rata cakupan di dalam desa yang tercatat.": "Each village counts equally. Across the villages in this dataset, average coverage was 90.7%.",
+    "luas wilayah desa yang terjangkau 4G": "of village land area covered by 4G",
+    "Dari total 1,79 juta km² wilayah desa dalam data ini, sekitar 800 ribu km² belum terjangkau 4G. Wilayah tanpa sinyal banyak ditemukan di desa yang luas.": "Of the 1.79 million km² of village land in the dataset, about 800,000 km² lacked 4G. Large villages account for much of that uncovered area.",
+    "Rata-rata per desa": "Average per village",
+    "Menurut luas wilayah": "By land area",
+    "Kalimantan Tengah": "Central Kalimantan",
+    "Kalimantan Timur": "East Kalimantan",
+    "Kalimantan Barat": "West Kalimantan",
+    "Papua Barat": "West Papua",
+    "Kalimantan Utara": "North Kalimantan",
+    "Sulawesi Tengah": "Central Sulawesi",
+    "Sumatera Selatan": "South Sumatra",
+    "Maluku Utara": "North Maluku",
+    "Sumatera Barat": "West Sumatra",
+    "Sulawesi Tenggara": "Southeast Sulawesi",
+    "Sumatera Utara": "North Sumatra",
+    "Sulawesi Selatan": "South Sulawesi",
+    "Nusa Tenggara Timur": "East Nusa Tenggara",
+    "Kalimantan Selatan": "South Kalimantan",
+    "Sulawesi Barat": "West Sulawesi",
+    "Nusa Tenggara Barat": "West Nusa Tenggara",
+    "Sulawesi Utara": "North Sulawesi",
+    "Jawa Timur": "East Java",
+    "Kepulauan Riau": "Riau Islands",
+    "Kepulauan Bangka Belitung": "Bangka Belitung Islands",
+    "Jawa Barat": "West Java",
+    "Jawa Tengah": "Central Java",
+    "DKI Jakarta": "Jakarta",
+    "DI Yogyakarta": "Yogyakarta",
+    "ribu km²": "thousand km²",
+    "Luas tanpa 4G": "Area without 4G",
+    "Persen wilayah": "Percent of land",
+    "Rata-rata cakupan per desa mencapai": "Average coverage per village is",
+    "%. Jika dihitung menurut luas,": "%. By land area,",
+    "% wilayah desa masih belum terjangkau.": "% is still outside 4G coverage.",
+    "Hampir seluruh wilayahnya sudah terjangkau 4G.": "Nearly all village land in this province has 4G coverage.",
+    "% wilayah desanya belum terjangkau 4G, dengan rata-rata cakupan per desa": "% of village land lacks 4G. Average coverage per village is",
+    "Tampilkan 10 teratas": "Show top 10",
+    "Tampilkan semua 34 provinsi": "Show all 34 provinces",
+    "Jeda MBG": "Meal deliveries paused",
+    "55,3%": "55.3%",
+    "90,7%": "90.7%",
+    "Bahasa": "Language"
+  }
+}</script>
 <script src="assets/morphdom.min.js"></script>
-<script src="assets/dc.js"></script>
+<script src="assets/dc.js?v=2"></script>
 <script>
 class Component extends DCLogic {
   constructor(props) {
@@ -356,43 +461,43 @@ class Component extends DCLogic {
   }
   renderVals() {
     const self = this;
-    const koma = function (x, d) { return x.toFixed(d).replace('.', ','); };
+    const koma = function (x, d) { return formatDecimal(x, d); };
     const tombol = function (on) { return { bg: on ? '#FFC53D' : 'transparent', fg: on ? '#0D1117' : '#CDD4DD' }; };
 
     const metrik = {
-      desa: { angka: '90,7%', tercakup: 90.7, ket: 'rata-rata wilayah desa yang terjangkau 4G', jelas: 'Setiap desa mendapat bobot yang sama. Angka 90,7% adalah rata-rata cakupan di dalam desa yang tercatat.' },
-      luas: { angka: '55,3%', tercakup: 55.3, ket: 'luas wilayah desa yang terjangkau 4G', jelas: 'Dari total 1,79 juta km² wilayah desa dalam data ini, sekitar 800 ribu km² belum terjangkau 4G. Wilayah tanpa sinyal banyak ditemukan di desa yang luas.' }
+      desa: { angka: tr('90,7%'), tercakup: 90.7, ket: tr('rata-rata wilayah desa yang terjangkau 4G'), jelas: tr('Setiap desa mendapat bobot yang sama. Angka 90,7% adalah rata-rata cakupan di dalam desa yang tercatat.') },
+      luas: { angka: tr('55,3%'), tercakup: 55.3, ket: tr('luas wilayah desa yang terjangkau 4G'), jelas: tr('Dari total 1,79 juta km² wilayah desa dalam data ini, sekitar 800 ribu km² belum terjangkau 4G. Wilayah tanpa sinyal banyak ditemukan di desa yang luas.') }
     };
-    const cara = [['desa', 'Rata-rata per desa'], ['luas', 'Menurut luas wilayah']].map(function (c) {
+    const cara = [['desa', tr('Rata-rata per desa')], ['luas', tr('Menurut luas wilayah')]].map(function (c) {
       const on = c[0] === self.state.cara; const t = tombol(on);
       return { label: c[1], on: on, bg: t.bg, fg: t.fg, pick: function () { self.setState({ cara: c[0] }); } };
     });
 
     // [provinsi, desa, rata-rata cakupan per desa %, luas km2, luas tanpa 4G km2, % wilayah tanpa 4G]
     const P = [
-      ['Papua', 4190, 58.3, 256194, 211470, 82.5], ['Kalimantan Tengah', 1559, 78.7, 145472, 71683, 49.3],
-      ['Kalimantan Timur', 1029, 80.7, 119944, 69006, 57.5], ['Kalimantan Barat', 2122, 81.4, 146318, 67560, 46.2],
-      ['Papua Barat', 1817, 65.6, 96324, 63066, 65.5], ['Kalimantan Utara', 429, 54.8, 47835, 35136, 73.5],
-      ['Sulawesi Tengah', 2017, 75.0, 61393, 33234, 54.1], ['Maluku', 1182, 67.2, 43779, 28411, 64.9],
+      ['Papua', 4190, 58.3, 256194, 211470, 82.5], [tr('Kalimantan Tengah'), 1559, 78.7, 145472, 71683, 49.3],
+      [tr('Kalimantan Timur'), 1029, 80.7, 119944, 69006, 57.5], [tr('Kalimantan Barat'), 2122, 81.4, 146318, 67560, 46.2],
+      [tr('Papua Barat'), 1817, 65.6, 96324, 63066, 65.5], [tr('Kalimantan Utara'), 429, 54.8, 47835, 35136, 73.5],
+      [tr('Sulawesi Tengah'), 2017, 75.0, 61393, 33234, 54.1], ['Maluku', 1182, 67.2, 43779, 28411, 64.9],
       ['Aceh', 6497, 94.0, 56093, 27735, 49.4], ['Riau', 1851, 92.2, 89565, 24404, 27.2],
-      ['Sumatera Selatan', 3239, 95.8, 87086, 19773, 22.7], ['Maluku Utara', 1169, 68.8, 30844, 18297, 59.3],
-      ['Sumatera Barat', 1152, 88.2, 40861, 16761, 41.0], ['Sulawesi Tenggara', 2300, 86.8, 36070, 14609, 40.5],
-      ['Sumatera Utara', 6038, 94.2, 71706, 13476, 18.8], ['Jambi', 1548, 91.0, 47689, 13368, 28.0],
-      ['Sulawesi Selatan', 3039, 95.0, 45668, 12991, 28.4], ['Nusa Tenggara Timur', 3352, 91.3, 47686, 10102, 21.2],
-      ['Kalimantan Selatan', 2002, 97.0, 36514, 7979, 21.9], ['Sulawesi Barat', 648, 83.6, 16443, 7893, 48.0],
+      [tr('Sumatera Selatan'), 3239, 95.8, 87086, 19773, 22.7], [tr('Maluku Utara'), 1169, 68.8, 30844, 18297, 59.3],
+      [tr('Sumatera Barat'), 1152, 88.2, 40861, 16761, 41.0], [tr('Sulawesi Tenggara'), 2300, 86.8, 36070, 14609, 40.5],
+      [tr('Sumatera Utara'), 6038, 94.2, 71706, 13476, 18.8], ['Jambi', 1548, 91.0, 47689, 13368, 28.0],
+      [tr('Sulawesi Selatan'), 3039, 95.0, 45668, 12991, 28.4], [tr('Nusa Tenggara Timur'), 3352, 91.3, 47686, 10102, 21.2],
+      [tr('Kalimantan Selatan'), 2002, 97.0, 36514, 7979, 21.9], [tr('Sulawesi Barat'), 648, 83.6, 16443, 7893, 48.0],
       ['Bengkulu', 1510, 94.4, 19970, 7281, 36.5], ['Gorontalo', 749, 85.8, 12048, 6399, 53.1],
-      ['Nusa Tenggara Barat', 1138, 92.6, 20037, 6392, 31.9], ['Sulawesi Utara', 1821, 91.9, 14478, 4279, 29.6],
-      ['Lampung', 2629, 98.1, 33445, 2925, 8.7], ['Jawa Timur', 8502, 99.3, 48902, 2469, 5.0],
-      ['Kepulauan Riau', 413, 92.9, 8251, 996, 12.1], ['Kepulauan Bangka Belitung', 391, 98.2, 16722, 674, 4.0],
-      ['Jawa Barat', 5957, 99.5, 37584, 638, 1.7], ['Banten', 1556, 99.2, 9472, 609, 6.4],
-      ['Jawa Tengah', 8560, 99.7, 34899, 311, 0.9], ['Bali', 716, 99.1, 5710, 249, 4.4],
-      ['DKI Jakarta', 267, 99.8, 669, 2, 0.2], ['DI Yogyakarta', 438, 100.0, 3224, 0, 0.0]
+      [tr('Nusa Tenggara Barat'), 1138, 92.6, 20037, 6392, 31.9], [tr('Sulawesi Utara'), 1821, 91.9, 14478, 4279, 29.6],
+      ['Lampung', 2629, 98.1, 33445, 2925, 8.7], [tr('Jawa Timur'), 8502, 99.3, 48902, 2469, 5.0],
+      [tr('Kepulauan Riau'), 413, 92.9, 8251, 996, 12.1], [tr('Kepulauan Bangka Belitung'), 391, 98.2, 16722, 674, 4.0],
+      [tr('Jawa Barat'), 5957, 99.5, 37584, 638, 1.7], ['Banten', 1556, 99.2, 9472, 609, 6.4],
+      [tr('Jawa Tengah'), 8560, 99.7, 34899, 311, 0.9], ['Bali', 716, 99.1, 5710, 249, 4.4],
+      [tr('DKI Jakarta'), 267, 99.8, 669, 2, 0.2], [tr('DI Yogyakarta'), 438, 100.0, 3224, 0, 0.0]
     ];
     const kunci = this.state.urut === 'luas' ? 4 : 5;
     const urutan = P.slice().sort(function (a, b) { return b[kunci] - a[kunci]; });
     const maks = urutan[0][kunci];
     const tampil = this.state.semua ? urutan : urutan.slice(0, 10);
-    const ribu = function (x) { return x >= 1000 ? Math.round(x / 1000).toLocaleString('id-ID') + ' ribu km²' : Math.round(x).toLocaleString('id-ID') + ' km²'; };
+    const ribu = function (x) { return x >= 1000 ? Math.round(x / 1000).toLocaleString(tr('id-ID')) + tr(' ribu km²') : Math.round(x).toLocaleString(tr('id-ID')) + ' km²'; };
     const provinsi = tampil.map(function (p) {
       const on = p[0] === self.state.prov;
       return {
@@ -402,21 +507,21 @@ class Component extends DCLogic {
         pick: function () { self.setState({ prov: p[0] }); }
       };
     });
-    const urut = [['luas', 'Luas tanpa 4G'], ['persen', 'Persen wilayah']].map(function (u) {
+    const urut = [['luas', tr('Luas tanpa 4G')], ['persen', tr('Persen wilayah')]].map(function (u) {
       const on = u[0] === self.state.urut; const t = tombol(on);
       return { label: u[1], on: on, bg: t.bg, fg: t.fg, pick: function () { self.setState({ urut: u[0] }); } };
     });
     let x = P.filter(function (p) { return p[0] === self.state.prov; })[0];
     const selisih = x[5] - (100 - x[2]);
     let kalimat;
-    if (selisih > 20) kalimat = 'Rata-rata cakupan per desa mencapai ' + koma(x[2], 1) + '%. Jika dihitung menurut luas, ' + koma(x[5], 1) + '% wilayah desa masih belum terjangkau.';
-    else if (x[5] < 5) kalimat = 'Hampir seluruh wilayahnya sudah terjangkau 4G.';
-    else kalimat = koma(x[5], 1) + '% wilayah desanya belum terjangkau 4G, dengan rata-rata cakupan per desa ' + koma(x[2], 1) + '%.';
-    const d = { nama: x[0], kalimat: kalimat, desa: x[1].toLocaleString('id-ID'), rata: koma(x[2], 1) + '%', luas: Math.round(x[3]).toLocaleString('id-ID') + ' km²', tanpa: Math.round(x[4]).toLocaleString('id-ID') + ' km² (' + koma(x[5], 1) + '%)' };
+    if (selisih > 20) kalimat = tr('Rata-rata cakupan per desa mencapai ') + koma(x[2], 1) + tr('%. Jika dihitung menurut luas, ') + koma(x[5], 1) + tr('% wilayah desa masih belum terjangkau.');
+    else if (x[5] < 5) kalimat = tr('Hampir seluruh wilayahnya sudah terjangkau 4G.');
+    else kalimat = koma(x[5], 1) + tr('% wilayah desanya belum terjangkau 4G, dengan rata-rata cakupan per desa ') + koma(x[2], 1) + '%.';
+    const d = { nama: x[0], kalimat: kalimat, desa: x[1].toLocaleString(tr('id-ID')), rata: koma(x[2], 1) + '%', luas: Math.round(x[3]).toLocaleString(tr('id-ID')) + ' km²', tanpa: Math.round(x[4]).toLocaleString(tr('id-ID')) + ' km² (' + koma(x[5], 1) + '%)' };
 
     return {
       cara: cara, m: metrik[this.state.cara], urut: urut, provinsi: provinsi, d: d,
-      semua: this.state.semua, labelSemua: this.state.semua ? 'Tampilkan 10 teratas' : 'Tampilkan semua 34 provinsi',
+      semua: this.state.semua, labelSemua: this.state.semua ? tr('Tampilkan 10 teratas') : tr('Tampilkan semua 34 provinsi'),
       toggleSemua: function () { self.setState({ semua: !self.state.semua }); }
     };
   }
