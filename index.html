@@ -187,6 +187,26 @@ body, #app > div { background: var(--ink) !important; color: var(--paper) !impor
 
 #app .intro { max-width: 1240px; margin: auto; padding-inline: 24px; align-items: center; box-sizing: border-box; }
 #app .language-nav a[aria-current="true"] { background: var(--amber); color: var(--ink); }
+.project-search {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .75rem;
+}
+.project-query {
+  box-sizing: border-box; display: flex; flex: 1 1 18rem; max-width: 34rem;
+  min-width: 0; align-items: center; gap: .75rem; padding: 0 1rem;
+  background: var(--surface); color: var(--amber); border: 1px solid #535b59; border-radius: .85rem;
+}
+.project-query:focus-within { outline: 2px solid var(--amber); outline-offset: 2px; }
+.project-query svg { width: 1.15rem; height: 1.15rem; flex: none; }
+.project-query input {
+  background: transparent; border: 0; color: var(--paper); font: inherit;
+  min-height: 46px; min-width: 0; width: 100%; outline: none;
+}
+.project-query input::placeholder { color: var(--muted); opacity: 1; }
+.search-reset {
+  min-height: 44px; padding: .45rem .65rem; background: transparent; border: 0;
+  color: var(--amber); font: inherit; text-decoration: underline; text-underline-offset: .25em; cursor: pointer;
+}
+.search-empty { margin: 0; padding: 1.25rem; border: 1px dashed var(--line); border-radius: .85rem; color: var(--muted); }
 .view-choices { display: flex; align-items: center; gap: .3rem; }
 .view-choices button { cursor: pointer; border: 1px solid var(--line); color: var(--muted); background: transparent; border-radius: .55rem; min-height: 40px; padding: .4rem .85rem; font: inherit; font-size: .85rem; }
 .view-choices button[aria-pressed="true"] { background: #26302d; color: var(--paper); border-color: #657367; }
@@ -785,11 +805,19 @@ html:not(.has-preview) .quick-open { display: none; }
 </div>
 <p aria-live="polite" style="margin: 0; color: #A6B0BD; font-size: 15px">Menampilkan {{ jumlah }} dari {{ total }} proyek</p>
 </div>
+<div class="project-search" role="search" aria-label="Cari proyek">
+  <label class="project-query">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+    <input id="project-query" type="search" value="{{ query }}" onChange="{{ searchProjects }}" aria-label="Cari proyek" placeholder="{{ searchHint }}" autocomplete="off">
+  </label>
+  <sc-if value="{{ canReset }}"><button class="search-reset" type="button" onClick="{{ resetProjects }}">Atur ulang</button></sc-if>
+</div>
 <div role="group" aria-label="Saring proyek" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{ filters }}" as="f" hint-placeholder-count="7">
 <button type="button" class="chip" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid {{ f.bd }}; background: {{ f.bg }}; color: {{ f.fg }}">{{ f.label }} <span style="opacity: 0.75; font-weight: 500">{{ f.n }}</span></button>
 </sc-for>
 </div>
+<sc-if value="{{ noProjects }}"><p class="search-empty">Tidak ada proyek yang cocok. Coba kata kunci lain atau atur ulang pencarian dan filter.</p></sc-if>
 <div class="work-grid" data-view="{{ view }}">
 <sc-for list="{{ tampil }}" as="p" hint-placeholder-count="5">
 <article class="case-entry">
@@ -911,6 +939,10 @@ html:not(.has-preview) .quick-open { display: none; }
   "title": "Wisam Ahmada Tuqo Wahdana, Portofolio Sains Data",
   "description": "Proyek dan pengalaman magang Wisam Ahmada, mahasiswa Sains Data Universitas Brawijaya. Lihat aplikasi arsip Disperkim Kota Batu, dashboard gempa, dan penelitian harga pangan.",
   "en": {
+    "Cari proyek": "Search projects",
+    "Cari topik atau teknologi": "Search by topic or technology",
+    "Atur ulang": "Reset",
+    "Tidak ada proyek yang cocok. Coba kata kunci lain atau atur ulang pencarian dan filter.": "No matching projects. Try another keyword or reset the search and filters.",
     "Lihat ringkasan": "Quick view",
     "Hubungi saya": "Get in touch",
     "Kegiatan sehari-hari di Bappelitbangda": "A Typical Workday at Bappelitbangda",
@@ -1059,7 +1091,7 @@ html:not(.has-preview) .quick-open { display: none; }
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { filter: 'semua', tab: 'profil', view: 'gallery' };
+    this.state = { query: '', filter: 'semua', tab: 'profil', view: 'gallery' };
   }
   renderVals() {
     const self = this;
@@ -1075,13 +1107,20 @@ class Component extends DCLogic {
       ['semua', tr('Semua')], ['dashboard', 'Dashboard'], ['web', tr('Aplikasi web')], ['ramal', tr('Deret waktu')],
       ['teks', tr('Analisis teks')], ['wilayah', tr('Analisis wilayah')], ['ml', 'Machine learning']
     ];
+    const query = this.state.query;
+    const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const matches = proyek.filter(project => {
+      const categories = daftarFilter.filter(([key]) => project.f.includes(key)).map(([, name]) => name);
+      const text = [project.judul, project.kat, project.ringkas, project.ket, ...project.tags, ...categories].join(' ').toLowerCase();
+      return words.every(word => text.includes(word));
+    });
     const aktif = this.state.filter;
     const filters = daftarFilter.map(function (d) {
       const on = d[0] === aktif;
-      const n = d[0] === 'semua' ? proyek.length : proyek.filter(function (p) { return p.f.indexOf(d[0]) >= 0; }).length;
+      const n = d[0] === 'semua' ? matches.length : matches.filter(function (p) { return p.f.indexOf(d[0]) >= 0; }).length;
       return { label: d[1], n: n, on: on, bg: on ? '#FFC53D' : 'transparent', fg: on ? '#0D1117' : '#E9EDF2', bd: on ? '#FFC53D' : '#3A4554', pick: function () { self.setState({ filter: d[0] }); } };
     });
-    const tampil = aktif === 'semua' ? proyek : proyek.filter(function (p) { return p.f.indexOf(aktif) >= 0; });
+    const tampil = aktif === 'semua' ? matches : matches.filter(function (p) { return p.f.indexOf(aktif) >= 0; });
 
     const isiTab = {
       profil: [],
@@ -1130,6 +1169,17 @@ class Component extends DCLogic {
     ];
 
     return {
+      query,
+      searchHint: tr('Cari topik atau teknologi'),
+      searchProjects: event => {
+        if (event.target.value !== this.state.query) this.setState({ query: event.target.value });
+      },
+      resetProjects: () => {
+        this.setState({ query: '', filter: 'semua' });
+        document.getElementById('project-query').focus();
+      },
+      canReset: query.length > 0 || aktif !== 'semua',
+      noProjects: tampil.length === 0,
       view: this.state.view,
       galleryView: this.state.view === 'gallery', listView: this.state.view === 'list',
       chooseGallery: () => this.setState({ view: 'gallery' }),
