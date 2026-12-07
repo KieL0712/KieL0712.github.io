@@ -115,6 +115,44 @@ body, #app > div { background: var(--ink) !important; color: var(--paper) !impor
 #app section[id] { border-color: var(--line) !important; }
 #app main h2 { letter-spacing: -.05em !important; }
 #app #proyek > div, #app #pengalaman > div, #app #kontak > div { padding-block: clamp(3rem,6vw,5rem) !important; }
+
+#kontak { border-top: 1px solid var(--line); }
+.contact-inner {
+  max-width: 1240px; margin: auto; padding-inline: 24px; box-sizing: border-box;
+  display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+  align-items: center; gap: clamp(2rem,6vw,6rem);
+}
+.contact-inner h2 {
+  margin: 0; font: 700 clamp(2.6rem,5.6vw,4.75rem)/1.03 "Bricolage Grotesque",sans-serif;
+}
+.contact-place { margin: 1rem 0 0; color: var(--muted); display: flex; align-items: center; gap: .5rem; }
+.contact-place svg { width: 1em; height: 1em; color: var(--amber); }
+.contact-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+.contact-link {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center;
+  gap: .8rem; padding: 1rem; border: 1px solid var(--line); border-radius: 1rem;
+  background: var(--surface); color: var(--paper); text-decoration: none;
+}
+.contact-email { grid-column: 1 / -1; background: #27251f; border-color: #594c32; }
+.contact-icon {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
+  border-radius: .7rem; background: #22292c;
+}
+.contact-email .contact-icon { background: var(--amber); color: var(--ink); }
+.contact-icon svg { width: 1.3rem; height: 1.3rem; }
+.contact-label { display: grid; gap: .18rem; overflow-wrap: anywhere; line-height: 1.4; }
+.contact-label strong { font-size: 1rem; }
+.contact-label small { color: var(--muted); font-size: .82rem; }
+.contact-arrow { color: var(--amber); font-size: 1.15rem; line-height: 1; }
+.contact-link:is(:hover,:focus-visible) { border-color: var(--amber); color: var(--paper); }
+.contact-link:is(:hover,:focus-visible) strong { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 900px) {
+  .contact-inner { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 600px) {
+  .contact-links { grid-template-columns: minmax(0,1fr); }
+}
+
 .work-grid { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 1.25rem !important; }
 #app .kartu {
   display: flex !important; flex-direction: column; align-items: stretch !important; justify-content: start;
@@ -337,7 +375,7 @@ html:not(.has-preview) .quick-open { display: none; }
   <div class="intro-copy">
     <p class="intro-kicker">Data Science · Universitas Brawijaya</p>
     <h1 id="intro-title">Wisam <em>Ahmada.</em></h1>
-    <p class="intro-bio">I use data to map earthquakes, test currency forecasts, and study public policy.</p>
+    <p class="intro-bio">I’m a data enthusiast with a particular interest in data analysis and visualization.</p>
     <div class="intro-actions">
       <a class="intro-primary" href="#proyek">Explore my projects</a>
       <a class="intro-secondary" href="#kontak">Get in touch</a>
@@ -649,16 +687,30 @@ html:not(.has-preview) .quick-open { display: none; }
 </div>
 </section>
 
-<section id="kontak" aria-labelledby="judul-kontak" style="border-top: 1px solid #232B36">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
-<h2 id="judul-kontak" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(38px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em; max-width: 16ch">Get in touch</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center">
-<a href="mailto:wisamahmada@gmail.com" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">wisamahmada@gmail.com</a>
-<a href="https://github.com/KieL0712" style="font-weight: 600">github.com/KieL0712</a>
-<a href="https://www.linkedin.com/in/wisam-ahmada0712" style="font-weight: 600">LinkedIn</a>
-<span style="color: #B7C0CC">Malang, East Java</span>
-</div>
-</div>
+<section id="kontak" aria-labelledby="judul-kontak">
+  <div class="contact-inner">
+    <div>
+      <h2 id="judul-kontak">Get in touch</h2>
+      <p class="contact-place"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Malang, East Java</span></p>
+    </div>
+    <div class="contact-links">
+      <a class="contact-link contact-email" href="mailto:wisamahmada@gmail.com">
+        <span class="contact-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
+        <span class="contact-label"><strong>Email</strong><small>wisamahmada@gmail.com</small></span>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="contact-link" href="https://github.com/KieL0712">
+        <span class="contact-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297a12 12 0 0 0-3.793 23.386c.6.112.82-.258.82-.577v-2.234c-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.334-1.756-1.334-1.756-1.09-.746.083-.731.083-.731 1.205.085 1.839 1.237 1.839 1.237 1.071 1.835 2.809 1.305 3.494.998.108-.776.419-1.305.762-1.605-2.665-.304-5.466-1.332-5.466-5.93 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.323 3.3 1.23a11.49 11.49 0 0 1 6.006 0c2.291-1.553 3.297-1.23 3.297-1.23.655 1.652.244 2.873.12 3.176.77.84 1.234 1.91 1.234 3.22 0 4.61-2.805 5.624-5.476 5.921.43.372.814 1.103.814 2.222v3.293c0 .322.216.694.825.576A12 12 0 0 0 12 .297Z"/></svg></span>
+        <span class="contact-label"><strong>GitHub</strong><small>KieL0712</small></span>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/wisam-ahmada0712">
+        <span class="contact-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45H16.9v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.61 0 4.27 2.38 4.27 5.47v6.27ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.78C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.78 24h20.44c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg></span>
+        <span class="contact-label"><strong>LinkedIn</strong><small>Wisam Ahmada</small></span>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
 </section>
 
 </main>
@@ -689,7 +741,7 @@ html:not(.has-preview) .quick-open { display: none; }
   <div class="intro-copy">
     <p class="intro-kicker">Sains Data · Universitas Brawijaya</p>
     <h1 id="intro-title">Wisam <em>Ahmada.</em></h1>
-    <p class="intro-bio">Saya menggunakan data untuk memetakan gempa, menguji ramalan kurs, dan memahami kebijakan publik.</p>
+    <p class="intro-bio">Saya tertarik dengan dunia data, terutama analisis dan visualisasi data.</p>
     <div class="intro-actions">
       <a class="intro-primary" href="#proyek">Lihat proyek saya</a>
       <a class="intro-secondary" href="#kontak">Hubungi saya</a>
@@ -817,16 +869,30 @@ html:not(.has-preview) .quick-open { display: none; }
 </div>
 </section>
 
-<section id="kontak" aria-labelledby="judul-kontak" style="border-top: 1px solid #232B36">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
-<h2 id="judul-kontak" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(38px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em; max-width: 16ch">Hubungi saya</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center">
-<a href="mailto:wisamahmada@gmail.com" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">wisamahmada@gmail.com</a>
-<a href="https://github.com/KieL0712" style="font-weight: 600">github.com/KieL0712</a>
-<a href="https://www.linkedin.com/in/wisam-ahmada0712" style="font-weight: 600">LinkedIn</a>
-<span style="color: #B7C0CC">Malang, Jawa Timur</span>
-</div>
-</div>
+<section id="kontak" aria-labelledby="judul-kontak">
+  <div class="contact-inner">
+    <div>
+      <h2 id="judul-kontak">Hubungi saya</h2>
+      <p class="contact-place"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Malang, Jawa Timur</span></p>
+    </div>
+    <div class="contact-links">
+      <a class="contact-link contact-email" href="mailto:wisamahmada@gmail.com">
+        <span class="contact-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
+        <span class="contact-label"><strong>Email</strong><small>wisamahmada@gmail.com</small></span>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="contact-link" href="https://github.com/KieL0712">
+        <span class="contact-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297a12 12 0 0 0-3.793 23.386c.6.112.82-.258.82-.577v-2.234c-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.334-1.756-1.334-1.756-1.09-.746.083-.731.083-.731 1.205.085 1.839 1.237 1.839 1.237 1.071 1.835 2.809 1.305 3.494.998.108-.776.419-1.305.762-1.605-2.665-.304-5.466-1.332-5.466-5.93 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.323 3.3 1.23a11.49 11.49 0 0 1 6.006 0c2.291-1.553 3.297-1.23 3.297-1.23.655 1.652.244 2.873.12 3.176.77.84 1.234 1.91 1.234 3.22 0 4.61-2.805 5.624-5.476 5.921.43.372.814 1.103.814 2.222v3.293c0 .322.216.694.825.576A12 12 0 0 0 12 .297Z"/></svg></span>
+        <span class="contact-label"><strong>GitHub</strong><small>KieL0712</small></span>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/wisam-ahmada0712">
+        <span class="contact-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45H16.9v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.61 0 4.27 2.38 4.27 5.47v6.27ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.78C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.78 24h20.44c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg></span>
+        <span class="contact-label"><strong>LinkedIn</strong><small>Wisam Ahmada</small></span>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
 </section>
 
 </main>
@@ -847,7 +913,6 @@ html:not(.has-preview) .quick-open { display: none; }
   "en": {
     "Lihat ringkasan": "Quick view",
     "Hubungi saya": "Get in touch",
-    "Saya menggunakan data untuk memetakan gempa, menguji ramalan kurs, dan memahami kebijakan publik.": "I use data to map earthquakes, test currency forecasts, and study public policy.",
     "Kegiatan sehari-hari di Bappelitbangda": "A Typical Workday at Bappelitbangda",
     "Penyerahan laporan evaluasi di SDN Tulungrejo 02": "Monitoring and Evaluation Report Handover at SDN Tulungrejo 02",
     "Kunjungan lapangan ke UPT IPAL Komunal Kota Batu": "Field Visit to UPT IPAL Komunal Kota Batu",
