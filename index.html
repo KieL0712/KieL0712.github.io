@@ -90,7 +90,7 @@ body, #app > div { background: var(--ink) !important; color: var(--paper) !impor
   padding-block: clamp(3.5rem, 6.8vw, 7rem) !important;
 }
 .intro-copy { display: grid; align-content: center; gap: 1.5rem; min-width: 0; }
-.intro-kicker, .signal-kicker, .signal-index {
+.intro-kicker {
   font: 600 .71rem/1.5 var(--mono); letter-spacing: .11em; text-transform: uppercase;
 }
 .intro-kicker { margin: 0; display: flex; align-items: center; gap: .7rem; color: var(--muted); }
@@ -105,56 +105,11 @@ body, #app > div { background: var(--ink) !important; color: var(--paper) !impor
 }
 .intro-bio { margin: 0; max-width: 38ch; color: #c9cecc; font-size: clamp(1rem, 1.4vw, 1.18rem); }
 .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.25rem; }
-.intro-actions a, .signal-foot a { display: inline-flex; align-items: center; gap: .7em; min-height: 44px; font-weight: 700; }
+.intro-actions a { display: inline-flex; align-items: center; gap: .7em; min-height: 44px; font-weight: 700; }
 .intro-primary { background: var(--amber); color: var(--ink); padding: .2rem 1.25rem; border-radius: 999px; text-decoration: none; }
 .intro-primary:hover { background: #ffe6ae; color: var(--ink); }
 .intro-secondary { color: var(--paper); text-decoration-color: #767d7c; text-underline-offset: .3em; }
 .intro-primary::after { content: "↓"; }
-.signal-card {
-  min-width: 0; overflow: hidden; position: relative; isolation: isolate;
-  border: 1px solid #47483d; border-radius: 1.4rem;
-  background: radial-gradient(ellipse at 48% 48%, #29302c 0, #161d1b 48%, #131819 80%);
-  box-shadow: 0 18px 65px #0004;
-}
-.signal-head, .signal-foot { display: flex; justify-content: space-between; align-items: center; gap: .5rem 1rem; }
-.signal-head { padding: 1.1rem 1.4rem 0; }
-.signal-kicker { color: #d9d5c3; margin: 0; }
-.signal-index { color: #a3afaa; }
-.signal-plot {
-  display: grid; place-items: center; position: relative; overflow: hidden;
-  background-image: linear-gradient(#b9c7ab0c 1px,transparent 1px),linear-gradient(90deg,#b9c7ab0c 1px,transparent 1px);
-  background-size: 24px 24px; margin: .85rem 0 0; padding-block: .25rem;
-}
-.signal-plot::before, .signal-plot::after {
-  content: ""; position: absolute; width: 100%; height: 1px; background: #b9c7ab26;
-}
-.signal-plot::after { width: 1px; height: 100%; }
-.signal-dial {
-  position: relative; z-index: 1; width: clamp(11rem,17vw,15.25rem); aspect-ratio: 1;
-  border-radius: 50%; display: grid; place-items: center; border: 1px solid #5c6250;
-  background: radial-gradient(circle at 48% 40%,#242d28,#131917 78%);
-  box-shadow: 0 0 0 .55rem #b6b78f0a, 0 0 0 .6rem #adb19a20;
-}
-.signal-dial::before, .signal-dial::after {
-  content: ""; position: absolute; border-radius: 50%; pointer-events: none;
-}
-.signal-dial::before {
-  inset: 4%; background: repeating-conic-gradient(from -.4deg, #abae94 0 .65deg, transparent .65deg 6deg);
-  mask: radial-gradient(closest-side,transparent 93%,black 94%);
-}
-.signal-dial::after {
-  inset: 11%; background: conic-gradient(from 0deg,var(--amber) 0 var(--coverage),#414841 var(--coverage) 100%);
-  mask: radial-gradient(closest-side,transparent 89%,black 90%);
-}
-.signal-value { display: grid; text-align: center; gap: .2rem; }
-.signal-value strong { color: var(--paper); font: 650 clamp(2.25rem,4.25vw,3.45rem)/1 "Bricolage Grotesque",sans-serif; letter-spacing: -.07em; font-variant-numeric: tabular-nums; }
-.signal-caption { color: #c3cbbf; font: .73rem/1.3 var(--mono); }
-.signal-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; padding: .9rem .7rem; }
-.signal-controls button { cursor: pointer; border: 1px solid #4a534b; color: #d9dfd7; background: #19211d; padding: .48rem .9rem; border-radius: 100px; font-family: inherit; font-size: .78rem; font-weight: 600; line-height: 1.4; min-height: 38px; }
-.signal-controls button[aria-pressed="true"] { color: #151910; background: var(--amber); border-color: var(--amber); }
-.signal-foot { padding: .3rem 1.4rem; border-top: 1px solid #3a4139; }
-.signal-foot small { font: .72rem/1.4 var(--mono); color: var(--muted); }
-.signal-foot a { color: var(--paper); font-size: .85rem; text-underline-offset: .3em; }
 #app .profile-card { border: 1px solid var(--line); border-radius: 1.2rem; background: var(--surface); }
 #app .profile-tabs button[aria-pressed="true"] { background: var(--amber); color: var(--ink); }
 #app section[id] { border-color: var(--line) !important; }
@@ -175,31 +130,25 @@ body, #app > div { background: var(--ink) !important; color: var(--paper) !impor
 #app .kartu .buka { margin-top: auto; padding-top: .4rem; color: var(--amber); }
 #app .chip[aria-pressed="true"] { background: var(--amber) !important; border-color: var(--amber) !important; }
 #app .profile-card { margin-block: 0 2rem; width: auto; max-width: none; box-sizing: border-box; }
-@media (min-width: 860px) {
-  #app .profile-card { display: grid; grid-template-columns: minmax(11rem,.6fr) minmax(0,1.4fr); gap: .7rem 2rem; }
-  #app .profile-head { grid-column: 1; align-self: end; flex-wrap: wrap; }
-  #app .profile-tabs { grid-column: 1; align-self: start; }
-  #app .profile-body { grid-column: 2; grid-row: 1 / span 2; min-height: 0; border-left: 1px solid var(--line); padding-left: 2rem; }
-}
+
 @media (max-width: 780px) {
   #app .intro { grid-template-columns: 1fr; gap: 2rem !important; padding-block: 2.8rem !important; }
   .intro-copy { gap: 1.1rem; }
-  .signal-dial { width: 11.75rem; }
+
   .work-grid { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 420px) {
-  .signal-head, .signal-foot { padding-inline: .85rem; }
-  .signal-head { gap: .35rem; } .signal-index { font-size: .59rem; }
+
+
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   #app .kartu:is(:hover,:focus-visible) { transform: none; }
 }
-@property --coverage { syntax: "<percentage>"; inherits: true; initial-value: 55.3%; }
-.signal-dial { transition: --coverage .55s ease; }
+
+
 #app .intro { max-width: 1240px; margin: auto; padding-inline: 24px; align-items: center; box-sizing: border-box; }
 #app .language-nav a[aria-current="true"] { background: var(--amber); color: var(--ink); }
-#app .about-wrap { max-width: 1240px; margin: auto; padding: 3rem 24px 1rem; box-sizing: border-box; }
 .view-choices { display: flex; align-items: center; gap: .3rem; }
 .view-choices button { cursor: pointer; border: 1px solid var(--line); color: var(--muted); background: transparent; border-radius: .55rem; min-height: 40px; padding: .4rem .85rem; font: inherit; font-size: .85rem; }
 .view-choices button[aria-pressed="true"] { background: #26302d; color: var(--paper); border-color: #657367; }
@@ -209,8 +158,160 @@ body, #app > div { background: var(--ink) !important; color: var(--paper) !impor
 #app .work-grid[data-view="list"] .kartu > div { gap: .3rem !important; justify-content: center; }
 #app .work-grid[data-view="list"] .kartu h3 { font-size: clamp(1.05rem,2vw,1.6rem) !important; }
 #app .work-grid[data-view="list"] .kartu > div > :is(div,p:not(:first-child),.buka) { display: none !important; }
-html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
-@media (prefers-reduced-motion: reduce) { .signal-dial { transition: none; } }
+html:not(.interactive) :is(.view-choices,.profile-tabs) { display: none; }
+
+</style>
+<style>
+/* Profile and project interactions on the portfolio homepage. */
+html { scroll-padding-top: 6.5rem; }
+#app header {
+  position: sticky; top: 0; z-index: 8; background: rgb(12 16 18 / 94%);
+  backdrop-filter: blur(18px); border-color: #343a37 !important;
+}
+#app nav { min-height: 66px; padding-block: 10px !important; }
+#app nav a[href^="#"][aria-current="location"] { color: var(--amber) !important; }
+#app .intro {
+  position: relative; isolation: isolate; gap: clamp(2rem,6vw,6rem) !important;
+  grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); padding-block: clamp(3rem,6vw,6.5rem) !important;
+}
+.intro::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: 0; background: radial-gradient(ellipse at 83% 39%,#d5a64f14,transparent 53%);
+}
+.intro-copy h1 { font-size: clamp(4.3rem, 7.5vw, 7.5rem); line-height: .86; }
+.intro-copy h1 em { margin-left: .2em; margin-block: .04em .1em; font-size: 1.12em; }
+.intro-bio { max-width: 40ch; line-height: 1.65; }
+.intro-actions a, .preview-link { transition: transform .2s ease, background .2s ease; }
+.intro-actions a:hover, .preview-link:hover { transform: translateY(-2px); }
+.intro-primary::after { display: inline-block; transition: transform .2s ease; }
+.intro-primary:hover::after { transform: translateY(3px); }
+#app .profile-card {
+  display: block; position: relative; margin: 0; padding: 0; min-width: 0; overflow: hidden;
+  background: linear-gradient(145deg,#222523,#171c1d 55%,#14191b);
+  border: 1px solid #4c4d43; border-radius: 22px;
+  box-shadow: 0 24px 64px -32px #000c, inset 0 1px #f6e4af10;
+}
+#app .profile-cover {
+  display: flex; justify-content: space-between; align-items: end; position: relative;
+  isolation: isolate; overflow: hidden; gap: 1rem; padding: 1.45rem 1.6rem;
+  border-bottom: 1px solid #5b5745; min-height: 98px;
+  background: radial-gradient(ellipse at 74% 16%,#6a5833 0,transparent 68%),#252922;
+}
+.profile-cover::before {
+  content: ""; position: absolute; z-index: -1; inset: -65% -24%;
+  background: repeating-radial-gradient(ellipse at 80% 83%,transparent 0 5px,#e8c57858 5.6px 6.25px,transparent 6.8px 9px);
+  transform: translate(var(--px,0px),var(--py,0px)) rotate(-16deg) scale(1.05);
+  mask-image: linear-gradient(105deg,transparent 16%,#0004 36%,black 74%);
+  transition: transform .3s ease-out;
+}
+.profile-cover h2 { margin: 0; font: 550 clamp(2.25rem,3vw,3.25rem)/1 Georgia,serif; font-style: italic; color: #fff5db; }
+.profile-location { display: inline-flex; align-items: center; gap: .4rem; margin-top: .55rem; color: #e3dfcf; font: .76rem/1.4 var(--mono); }
+.profile-location::before { content: ""; width: .42rem; height: .42rem; border: 1px solid #ffd277; border-radius: 50%; }
+.portrait { display: grid; flex: none; place-items: center; position: relative; width: clamp(76px,8vw,108px); aspect-ratio: 1; overflow: hidden; border: 2px solid #f1d794; border-radius: 50%; background: #48473b; box-shadow: 0 0 0 5px #12170f33; }
+.portrait span, .portrait img { grid-area: 1 / 1; }
+.portrait span { color: var(--amber); font: italic 2.2rem Georgia,serif; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) sepia(.17); }
+#app .profile-tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .15rem; margin: .9rem 1.15rem 0; border-color: #3b403a; background: #101513; border-radius: 999px; }
+#app .profile-tabs button { min-width: 0; padding: .5rem .15rem; min-height: 40px; font-size: clamp(.71rem,1vw,.86rem); border-radius: 999px; }
+#app .profile-tabs button[aria-pressed="true"] { color: #181a13; background: var(--amber); }
+#app .profile-body { box-sizing: border-box; min-height: 208px; padding: 1.15rem 1.5rem 1.3rem; border: 0; touch-action: pan-y; }
+.profile-degree { font-size: 1.55rem; }
+.profile-stats { display: flex; gap: 1.4rem; margin: .8rem 0; }
+.profile-stats div { display: flex; flex-direction: row-reverse; align-items: baseline; gap: .4rem; padding: 0; background: transparent; border: 0; }
+.profile-stats dd { font-size: 1.75rem; }
+.profile-interests { margin-top: .3rem; }
+.profile-grid { gap: .65rem .95rem; }
+.profile-grid div { border: 0; border-top: 1px solid #42453d; background: none; border-radius: 0; padding: .45rem 0 0; }
+.profile-grid dd { font-size: .87rem; }
+.case-entry { min-width: 0; position: relative; display: grid; }
+#app .case-entry .kartu { height: 100%; }
+.quick-open {
+  position: absolute; right: .85rem; top: .85rem; z-index: 1;
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 40px;
+  border: 1px solid #ece4cb65; border-radius: 999px; background: rgb(15 19 20 / 95%); color: #fff6dc;
+  padding: .45rem .85rem; font: 650 .8rem/1.3 system-ui,sans-serif; cursor: pointer;
+}
+.quick-open::before { content: "⤢"; font: 1rem/1 system-ui,sans-serif; }
+.quick-open:hover, .quick-open:focus-visible { background: var(--amber); color: #0c1012; }
+#app .work-grid[data-view="list"] .case-entry { grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .5rem; }
+.work-grid[data-view="list"] .quick-open { position: static; }
+#app .kartu img { transition: filter .3s ease; }
+#app .case-entry:hover .kartu img { filter: saturate(1.1) brightness(1.03); }
+html:not(.interactive) :is(.quick-open,.profile-tabs) { display: none; }
+.preview-dialog {
+  box-sizing: border-box; width: min(830px,calc(100% - 2rem)); max-height: min(90dvh,920px); overflow: auto;
+  margin: auto; padding: 0; color: var(--paper); border: 1px solid #575a4e; border-radius: 1.25rem;
+  background: #171c1d; box-shadow: 0 30px 120px #000b; overscroll-behavior: contain;
+  font: 1rem/1.55 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+.preview-dialog::backdrop { background: #06090bd9; backdrop-filter: blur(10px); }
+html:has(.preview-dialog[open]) { overflow: hidden; }
+.preview-tools, .preview-bottom { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.preview-tools { padding: .65rem 1rem; background: #171c1d; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 1; }
+.preview-count, .preview-label { font: 600 .73rem/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--amber); }
+.preview-dialog button { background: #242b2b; color: var(--paper); border: 1px solid #49504d; border-radius: 50%; min-width: 42px; min-height: 42px; font: 1.2rem/1 system-ui,sans-serif; cursor: pointer; }
+.preview-dialog button:hover { border-color: var(--amber); color: var(--amber); }
+.preview-dialog button:disabled { opacity: .35; cursor: default; }
+.preview-photo { width: 100%; height: clamp(9rem,35vh,20rem); object-fit: contain; background: #0f1416; display: block; }
+.preview-desc { padding: 1.2rem clamp(1.1rem,4vw,2.2rem); }
+.preview-desc h2 { font: 650 clamp(1.6rem,3.8vw,2.55rem)/1.12 'Bricolage Grotesque',sans-serif; letter-spacing: -.047em; margin: .45rem 0; }
+.preview-desc p { color: #c4ccca; margin: .65rem 0 1.3rem; }
+.preview-bottom { border-top: 1px solid var(--line); padding-top: .9rem; }
+.preview-link { display: inline-flex; min-height: 42px; align-items: center; gap: .6rem; padding: 0 .95rem; border-radius: 999px; background: var(--amber); color: var(--ink); text-decoration: none; font-weight: 700; }
+.preview-link:hover { color: var(--ink); background: #ffe2a5; }
+.preview-bottom div { display: flex; gap: .4rem; }
+@media (min-width: 1000px) {
+  #app .intro { min-height: min(690px,calc(85vh - 4rem)); }
+}
+@media (max-width: 780px) {
+  #app .intro { grid-template-columns: minmax(0,1fr); }
+  #app header { position: relative; } html { scroll-padding-top: 1rem; }
+  #app .profile-cover { min-height: 86px; }
+  .intro-copy h1 { font-size: clamp(3.9rem,13vw,5.8rem); }
+  #app .profile-body { min-height: 190px; }
+}
+@media (max-width: 480px) {
+  #app .profile-cover { padding: 1rem 1.15rem; }
+  #app .profile-tabs { margin-inline: .65rem; }
+  #app .profile-body { padding: 1rem 1.1rem; }
+  .profile-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #app .work-grid[data-view="list"] .kartu { grid-template-columns: minmax(0,1fr); }
+  #app .work-grid[data-view="list"] .kartu img { display: none; }
+  .preview-dialog { width: calc(100% - 1rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes portfolio-enter { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+  .intro-copy > *, .profile-card, .preview-dialog[open] { animation: portfolio-enter .45s both; }
+  .intro-copy h1 { animation-delay: .05s; }
+  .intro-bio { animation-delay: .11s; }
+  .intro-actions, .profile-card { animation-delay: .16s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0s !important; transition-duration: 0s !important; }
+  .intro-actions a:hover, .preview-link:hover, .intro-primary:hover::after { transform: none; }
+}
+html:not(.has-preview) .quick-open { display: none; }
+.intro::after {
+  content: ""; position: absolute; pointer-events: none; z-index: -1;
+  inset: 5% 0 0; opacity: .76; background: var(--ribbon) center bottom / 100% 100% no-repeat;
+  transform: translate(var(--px,0px),var(--py,0px)); transition: transform .38s ease-out;
+}
+@media(max-width:780px) { .intro::after { inset: 0 0 50%; opacity: .5; } }
+.job-film {
+  display: flex; overflow-x: auto; gap: .6rem; padding: .5rem .15rem .6rem; margin-top: .2rem;
+  scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #746447 #171c1d;
+}
+.job-shot { flex: 0 0 clamp(7rem,18vw,9.5rem); color: var(--paper); text-decoration: none; scroll-snap-align: start; }
+.job-shot img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: .65rem; border: 1px solid #45493f; box-sizing: border-box; transition: border-color .2s ease,filter .2s ease; }
+.job-shot:is(:hover,:focus-visible) img { border-color: var(--amber); filter: brightness(1.08); }
+.job-shot span { display: block; padding: .4rem .1rem 0; font-size: .73rem; line-height: 1.4; color: #c8ceca; }
+.preview-dialog[data-mode="photo"] .preview-photo { height: min(54dvh,510px); }
+.preview-dialog[data-mode="photo"] :is(.preview-link,.preview-summary) { display: none; }
+.preview-dialog[data-mode="photo"] .preview-bottom { justify-content: flex-end; margin-top: .7rem; }
+.preview-dialog[data-mode="photo"] h2 { font-size: clamp(1.15rem,2.7vw,1.7rem); }
+.preview-photo { touch-action: pan-y; }
+
+.intro { --ribbon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20400%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%3E%3Cstop%20stop-color%3D%22%239c7740%22%20stop-opacity%3D%22.02%22%2F%3E%3Cstop%20offset%3D%22.32%22%20stop-color%3D%22%23be9252%22%20stop-opacity%3D%22.09%22%2F%3E%3Cstop%20offset%3D%22.52%22%20stop-color%3D%22%23e5bb70%22%20stop-opacity%3D%22.48%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cdac68%22%20stop-opacity%3D%22.09%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20stroke%3D%22url%28%23a%29%22%20stroke-width%3D%221%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M-10%20270%20C180%20350%20240%2080%20420%20180%20S625%20415%20810%20200%20S1040%2097%201210%20150%22%2F%3E%3Cpath%20d%3D%22M-10%20272%20C180%20353%20240%2085%20420%20184%20S625%20412%20810%20198%20S1040%20102%201210%20154%22%2F%3E%3Cpath%20d%3D%22M-10%20274%20C180%20356%20240%2090%20420%20188%20S625%20409%20810%20196%20S1040%20107%201210%20158%22%2F%3E%3Cpath%20d%3D%22M-10%20276%20C180%20359%20240%2095%20420%20192%20S625%20406%20810%20194%20S1040%20112%201210%20162%22%2F%3E%3Cpath%20d%3D%22M-10%20278%20C180%20362%20240%20100%20420%20196%20S625%20403%20810%20192%20S1040%20117%201210%20166%22%2F%3E%3Cpath%20d%3D%22M-10%20280%20C180%20365%20240%20105%20420%20200%20S625%20400%20810%20190%20S1040%20122%201210%20170%22%2F%3E%3Cpath%20d%3D%22M-10%20282%20C180%20368%20240%20110%20420%20204%20S625%20397%20810%20188%20S1040%20127%201210%20174%22%2F%3E%3Cpath%20d%3D%22M-10%20284%20C180%20371%20240%20115%20420%20208%20S625%20394%20810%20186%20S1040%20132%201210%20178%22%2F%3E%3Cpath%20d%3D%22M-10%20286%20C180%20374%20240%20120%20420%20212%20S625%20391%20810%20184%20S1040%20137%201210%20182%22%2F%3E%3Cpath%20d%3D%22M-10%20288%20C180%20377%20240%20125%20420%20216%20S625%20388%20810%20182%20S1040%20142%201210%20186%22%2F%3E%3Cpath%20d%3D%22M-10%20290%20C180%20380%20240%20130%20420%20220%20S625%20385%20810%20180%20S1040%20147%201210%20190%22%2F%3E%3Cpath%20d%3D%22M-10%20292%20C180%20383%20240%20135%20420%20224%20S625%20382%20810%20178%20S1040%20152%201210%20194%22%2F%3E%3Cpath%20d%3D%22M-10%20294%20C180%20386%20240%20140%20420%20228%20S625%20379%20810%20176%20S1040%20157%201210%20198%22%2F%3E%3Cpath%20d%3D%22M-10%20296%20C180%20389%20240%20145%20420%20232%20S625%20376%20810%20174%20S1040%20162%201210%20202%22%2F%3E%3Cpath%20d%3D%22M-10%20298%20C180%20392%20240%20150%20420%20236%20S625%20373%20810%20172%20S1040%20167%201210%20206%22%2F%3E%3Cpath%20d%3D%22M-10%20300%20C180%20395%20240%20155%20420%20240%20S625%20370%20810%20170%20S1040%20172%201210%20210%22%2F%3E%3Cpath%20d%3D%22M-10%20302%20C180%20398%20240%20160%20420%20244%20S625%20367%20810%20168%20S1040%20177%201210%20214%22%2F%3E%3Cpath%20d%3D%22M-10%20304%20C180%20401%20240%20165%20420%20248%20S625%20364%20810%20166%20S1040%20182%201210%20218%22%2F%3E%3Cpath%20d%3D%22M-10%20306%20C180%20404%20240%20170%20420%20252%20S625%20361%20810%20164%20S1040%20187%201210%20222%22%2F%3E%3Cpath%20d%3D%22M-10%20308%20C180%20407%20240%20175%20420%20256%20S625%20358%20810%20162%20S1040%20192%201210%20226%22%2F%3E%3Cpath%20d%3D%22M-10%20310%20C180%20410%20240%20180%20420%20260%20S625%20355%20810%20160%20S1040%20197%201210%20230%22%2F%3E%3Cpath%20d%3D%22M-10%20312%20C180%20413%20240%20185%20420%20264%20S625%20352%20810%20158%20S1040%20202%201210%20234%22%2F%3E%3Cpath%20d%3D%22M-10%20314%20C180%20416%20240%20190%20420%20268%20S625%20349%20810%20156%20S1040%20207%201210%20238%22%2F%3E%3Cpath%20d%3D%22M-10%20316%20C180%20419%20240%20195%20420%20272%20S625%20346%20810%20154%20S1040%20212%201210%20242%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
 </style>
 </head>
 <body>
@@ -235,28 +336,29 @@ html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
 <section class="intro" aria-labelledby="intro-title">
   <div class="intro-copy">
     <p class="intro-kicker">Data Science · Universitas Brawijaya</p>
-    <h1 id="intro-title">Hi, I’m <em>Wisam.</em></h1>
-    <p class="intro-bio">I’m a data enthusiast with a particular interest in data analysis and visualization.</p>
+    <h1 id="intro-title">Wisam <em>Ahmada.</em></h1>
+    <p class="intro-bio">I use data to map earthquakes, test currency forecasts, and study public policy.</p>
     <div class="intro-actions">
       <a class="intro-primary" href="#proyek">Explore my projects</a>
-      <a class="intro-secondary" href="#tentang">About me</a>
+      <a class="intro-secondary" href="#kontak">Get in touch</a>
     </div>
   </div>
-  <section class="signal-card" aria-label="4G coverage study">
-    <div class="signal-head"><p class="signal-kicker">GEMASTIK XVIII</p><span class="signal-index">Indonesia · 4G</span></div>
-    <div class="signal-plot">
-      <div class="signal-dial" style="--coverage: 55.3%">
-        <div class="signal-value" aria-live="polite" aria-atomic="true">
-          <strong>55.3%</strong><span class="signal-caption">of land covered</span>
-        </div>
-      </div>
-    </div>
-    <div class="signal-controls" role="group" aria-label="4G coverage measure">
-      <button type="button" aria-pressed="true">Land area</button>
-      <button type="button" aria-pressed="false">Village average</button>
-    </div>
-    <div class="signal-foot"><small>81,826 villages</small><a href="sinyal-4g.html">Explore the 4G study</a></div>
-  </section>
+  <aside id="tentang" aria-labelledby="judul-ringkas" class="profile-card">
+<div class="profile-cover"><div><h2 id="judul-ringkas">About me</h2><span class="profile-location">Malang, East Java</span></div><div class="portrait"><span aria-hidden="true">W.</span><img src="https://avatars.githubusercontent.com/u/144715694?v=4&amp;size=240" alt="Wisam Ahmada" width="108" height="108"></div></div>
+<div aria-label="About me" role="group" class="profile-tabs">
+<button type="button" data-on-click="h0" aria-pressed="true">Profile</button><button type="button" data-on-click="h1" aria-pressed="false">Skills</button><button type="button" data-on-click="h2" aria-pressed="false">Experience</button><button type="button" data-on-click="h3" aria-pressed="false">Contact</button>
+</div>
+<div class="profile-body">
+
+<h3 class="profile-degree">Data Science</h3>
+<p class="profile-university">Universitas Brawijaya</p>
+<dl class="profile-stats"><div><dt>GPA</dt><dd>3.6</dd></div><div><dt>Semester</dt><dd>7</dd></div></dl>
+<span class="profile-status">Open to internships</span>
+<p class="profile-interests">Data analysis, visualization, and web apps.</p>
+
+
+</div>
+</aside>
 </section>
 
 <section id="proyek" aria-labelledby="judul-proyek" style="border-top: 1px solid #232B36">
@@ -288,6 +390,7 @@ html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
 </div>
 <div class="work-grid" data-view="gallery">
 
+<article class="case-entry">
 <a href="gempa.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
 <img src="assets/img/gempa.webp" alt="Screenshot of the Indonesian earthquake dashboard" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
@@ -313,7 +416,10 @@ html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span>
 </div>
 </a>
+<button type="button" class="quick-open" aria-haspopup="dialog">Quick view</button>
+</article>
 
+<article class="case-entry">
 <a href="skripsi.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
 <img src="assets/img/skripsi.webp" alt="Timeline showing the periods before, during, and after the school break, 2022–2026" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
@@ -339,7 +445,10 @@ html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span>
 </div>
 </a>
+<button type="button" class="quick-open" aria-haspopup="dialog">Quick view</button>
+</article>
 
+<article class="case-entry">
 <a href="disperkim.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
 <img src="assets/img/disperkim.webp" alt="Document tracker homepage with sample records" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
@@ -363,7 +472,10 @@ html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span>
 </div>
 </a>
+<button type="button" class="quick-open" aria-haspopup="dialog">Quick view</button>
+</article>
 
+<article class="case-entry">
 <a href="kurs.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
 <img src="assets/img/kurs.webp" alt="Forecast errors for each model relative to a random walk at a 20-day horizon" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
@@ -387,7 +499,10 @@ html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span>
 </div>
 </a>
+<button type="button" class="quick-open" aria-haspopup="dialog">Quick view</button>
+</article>
 
+<article class="case-entry">
 <a href="bsps.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
 <img src="assets/img/bsps.webp" alt="Share of critical BSPS comments by quarter, 2022–2026" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
@@ -411,7 +526,10 @@ html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span>
 </div>
 </a>
+<button type="button" class="quick-open" aria-haspopup="dialog">Quick view</button>
+</article>
 
+<article class="case-entry">
 <a href="sinyal-4g.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
 <img src="assets/img/sinyal4g.webp" alt="The ten villages with the largest areas without 4G service" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
@@ -435,29 +553,14 @@ html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span>
 </div>
 </a>
+<button type="button" class="quick-open" aria-haspopup="dialog">Quick view</button>
+</article>
 
 </div>
 </div>
 </section>
 
-<div class="about-wrap" id="tentang">
-<aside aria-labelledby="judul-ringkas" class="profile-card">
-<div class="profile-head"><h2 id="judul-ringkas">About me</h2><span class="profile-location">Malang, East Java</span></div>
-<div aria-label="About me" role="group" class="profile-tabs">
-<button type="button" data-on-click="h0" aria-pressed="true">Profile</button><button type="button" data-on-click="h1" aria-pressed="false">Skills</button><button type="button" data-on-click="h2" aria-pressed="false">Experience</button><button type="button" data-on-click="h3" aria-pressed="false">Contact</button>
-</div>
-<div class="profile-body">
 
-<h3 class="profile-degree">Data Science</h3>
-<p class="profile-university">Universitas Brawijaya</p>
-<dl class="profile-stats"><div><dt>GPA</dt><dd>3.6</dd></div><div><dt>Semester</dt><dd>7</dd></div></dl>
-<span class="profile-status">Open to internships</span>
-<p class="profile-interests">Data analysis, visualization, and web apps.</p>
-
-
-</div>
-</aside>
-</div>
 <section id="pengalaman" aria-labelledby="judul-pengalaman" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 72px">
 <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
@@ -478,6 +581,8 @@ html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
 <ul style="margin: 4px 0 0; padding-left: 18px; color: #CDD4DD; display: flex; flex-direction: column; gap: 6px">
 <li>Managed Batu city datasets for Indonesia’s Satu Data initiative.</li><li>Helped evaluate city agency programs under the supervision of Bappelitbangda and Diskominfo Kota Batu.</li>
 </ul>
+<div class="job-film"><a class="job-shot" href="assets/img/1796602672942.jpeg"><img loading="lazy" decoding="async" src="assets/img/1796602672942.jpeg" alt="A Typical Workday at Bappelitbangda"><span aria-hidden="true">A Typical Workday at Bappelitbangda</span></a>
+<a class="job-shot" href="assets/img/1796602674745%20%281%29.jpeg"><img loading="lazy" decoding="async" src="assets/img/1796602674745%20%281%29.jpeg" alt="Monitoring and Evaluation Report Handover at SDN Tulungrejo 02"><span aria-hidden="true">Monitoring and Evaluation Report Handover at SDN Tulungrejo 02</span></a></div>
 </div>
 </li>
 
@@ -495,6 +600,8 @@ html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
 <ul style="margin: 4px 0 0; padding-left: 18px; color: #CDD4DD; display: flex; flex-direction: column; gap: 6px">
 <li>Prepared agency datasets for Indonesia’s Satu Data portal.</li><li>Analyzed the performance of 71 communal wastewater treatment plants using multiple linear regression, random forests, and K-means clustering.</li><li>Built a document tracker so staff could see which reports had arrived and which were still outstanding.</li>
 </ul>
+<div class="job-film"><a class="job-shot" href="assets/img/1796602295633.jpeg"><img loading="lazy" decoding="async" src="assets/img/1796602295633.jpeg" alt="Field Visit to UPT IPAL Komunal Kota Batu"><span aria-hidden="true">Field Visit to UPT IPAL Komunal Kota Batu</span></a>
+<a class="job-shot" href="assets/img/1796602295914.jpeg"><img loading="lazy" decoding="async" src="assets/img/1796602295914.jpeg" alt="Data Validation with Division Heads"><span aria-hidden="true">Data Validation with Division Heads</span></a></div>
 </div>
 </li>
 
@@ -512,6 +619,8 @@ html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
 <ul style="margin: 4px 0 0; padding-left: 18px; color: #CDD4DD; display: flex; flex-direction: column; gap: 6px">
 <li>Collected more than 300 records on micro, small, and medium-sized businesses through field surveys.</li><li>Built a Power BI dashboard from the survey data and embedded it on a website for village officials and residents.</li>
 </ul>
+<div class="job-film"><a class="job-shot" href="assets/img/1796603174340.jpeg"><img loading="lazy" decoding="async" src="assets/img/1796603174340.jpeg" alt="Field Interviews with UMKM Owners in Tlogomas"><span aria-hidden="true">Field Interviews with UMKM Owners in Tlogomas</span></a>
+<a class="job-shot" href="assets/img/1796603174454.jpeg"><img loading="lazy" decoding="async" src="assets/img/1796603174454.jpeg" alt="Presenting Our Findings to Tlogomas Officials"><span aria-hidden="true">Presenting Our Findings to Tlogomas Officials</span></a></div>
 </div>
 </li>
 
@@ -579,28 +688,36 @@ html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
 <section class="intro" aria-labelledby="intro-title">
   <div class="intro-copy">
     <p class="intro-kicker">Sains Data · Universitas Brawijaya</p>
-    <h1 id="intro-title">Halo, saya <em>Wisam.</em></h1>
-    <p class="intro-bio">Saya tertarik dengan dunia data, terutama analisis dan visualisasi data.</p>
+    <h1 id="intro-title">Wisam <em>Ahmada.</em></h1>
+    <p class="intro-bio">Saya menggunakan data untuk memetakan gempa, menguji ramalan kurs, dan memahami kebijakan publik.</p>
     <div class="intro-actions">
       <a class="intro-primary" href="#proyek">Lihat proyek saya</a>
-      <a class="intro-secondary" href="#tentang">Tentang saya</a>
+      <a class="intro-secondary" href="#kontak">Hubungi saya</a>
     </div>
   </div>
-  <section class="signal-card" aria-label="Studi cakupan 4G">
-    <div class="signal-head"><p class="signal-kicker">GEMASTIK XVIII</p><span class="signal-index">Indonesia · 4G</span></div>
-    <div class="signal-plot">
-      <div class="signal-dial" style="--coverage: {{ coverage }}%">
-        <div class="signal-value" aria-live="polite" aria-atomic="true">
-          <strong>{{ percentLabel }}</strong><span class="signal-caption">{{ measureLabel }}</span>
-        </div>
-      </div>
-    </div>
-    <div class="signal-controls" role="group" aria-label="Ukuran cakupan 4G">
-      <button type="button" aria-pressed="{{ byArea }}" onClick="{{ chooseArea }}">Luas wilayah</button>
-      <button type="button" aria-pressed="{{ byVillage }}" onClick="{{ chooseVillage }}">Rata-rata desa</button>
-    </div>
-    <div class="signal-foot"><small>81.826 desa</small><a href="sinyal-4g.html">Lihat studi 4G</a></div>
-  </section>
+  <aside id="tentang" class="profile-card" aria-labelledby="judul-ringkas">
+<div class="profile-cover"><div><h2 id="judul-ringkas">Tentang saya</h2><span class="profile-location">Malang, Jawa Timur</span></div><div class="portrait"><span aria-hidden="true">W.</span><img src="https://avatars.githubusercontent.com/u/144715694?v=4&amp;size=240" alt="Wisam Ahmada" width="108" height="108"></div></div>
+<div class="profile-tabs" role="group" aria-label="Tentang saya">
+<sc-for list="{{ tabs }}" as="t"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}">{{ t.label }}</button></sc-for>
+</div>
+<div class="profile-body">
+<sc-if value="{{ profileOpen }}">
+<h3 class="profile-degree">S1 Sains Data</h3>
+<p class="profile-university">Universitas Brawijaya</p>
+<dl class="profile-stats"><div><dt>IPK</dt><dd>3,6</dd></div><div><dt>Semester</dt><dd>7</dd></div></dl>
+<span class="profile-status">Terbuka untuk magang</span>
+<p class="profile-interests">Analisis data, visualisasi, dan aplikasi web.</p>
+</sc-if>
+<sc-if value="{{ detailsOpen }}">
+<dl class="profile-grid">
+<sc-for list="{{ baris }}" as="r"><div><dt>{{ r.k }}</dt><dd>
+<sc-if value="{{ r.isLink }}"><a href="{{ r.href }}">{{ r.v }}</a></sc-if>
+<sc-if value="{{ r.isText }}"><span>{{ r.v }}</span></sc-if>
+</dd></div></sc-for>
+</dl>
+</sc-if>
+</div>
+</aside>
 </section>
 
 <section id="proyek" aria-labelledby="judul-proyek" style="border-top: 1px solid #232B36">
@@ -623,6 +740,7 @@ html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
 </div>
 <div class="work-grid" data-view="{{ view }}">
 <sc-for list="{{ tampil }}" as="p" hint-placeholder-count="5">
+<article class="case-entry">
 <a href="{{ p.href }}" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
 <img src="{{ p.img }}" alt="{{ p.alt }}" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 6px 6px 0">
@@ -642,36 +760,14 @@ html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span>
 </div>
 </a>
+<button type="button" class="quick-open" aria-haspopup="dialog">Lihat ringkasan</button>
+</article>
 </sc-for>
 </div>
 </div>
 </section>
 
-<div class="about-wrap" id="tentang">
-<aside class="profile-card" aria-labelledby="judul-ringkas">
-<div class="profile-head"><h2 id="judul-ringkas">Tentang saya</h2><span class="profile-location">Malang, Jawa Timur</span></div>
-<div class="profile-tabs" role="group" aria-label="Tentang saya">
-<sc-for list="{{ tabs }}" as="t"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}">{{ t.label }}</button></sc-for>
-</div>
-<div class="profile-body">
-<sc-if value="{{ profileOpen }}">
-<h3 class="profile-degree">S1 Sains Data</h3>
-<p class="profile-university">Universitas Brawijaya</p>
-<dl class="profile-stats"><div><dt>IPK</dt><dd>3,6</dd></div><div><dt>Semester</dt><dd>7</dd></div></dl>
-<span class="profile-status">Terbuka untuk magang</span>
-<p class="profile-interests">Analisis data, visualisasi, dan aplikasi web.</p>
-</sc-if>
-<sc-if value="{{ detailsOpen }}">
-<dl class="profile-grid">
-<sc-for list="{{ baris }}" as="r"><div><dt>{{ r.k }}</dt><dd>
-<sc-if value="{{ r.isLink }}"><a href="{{ r.href }}">{{ r.v }}</a></sc-if>
-<sc-if value="{{ r.isText }}"><span>{{ r.v }}</span></sc-if>
-</dd></div></sc-for>
-</dl>
-</sc-if>
-</div>
-</aside>
-</div>
+
 <section id="pengalaman" aria-labelledby="judul-pengalaman" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 72px">
 <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
@@ -692,6 +788,7 @@ html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
 <ul style="margin: 4px 0 0; padding-left: 18px; color: #CDD4DD; display: flex; flex-direction: column; gap: 6px">
 <sc-for list="{{ e.poin }}" as="x" hint-placeholder-count="2"><li>{{ x }}</li></sc-for>
 </ul>
+<div class="job-film"><sc-for list="{{ e.photos }}" as="photo"><a class="job-shot" href="{{ photo.src }}"><img loading="lazy" decoding="async" src="{{ photo.src }}" alt="{{ photo.caption }}"><span aria-hidden="true">{{ photo.caption }}</span></a></sc-for></div>
 </div>
 </li>
 </sc-for>
@@ -738,10 +835,25 @@ html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
 </footer>
 </div>
 </template>
+<dialog class="preview-dialog" aria-labelledby="preview-title">
+<div class="preview-tools"><span class="preview-count"></span><button type="button" class="preview-close" aria-label="Close">×</button></div>
+<img class="preview-photo" alt="">
+<div class="preview-desc"><span class="preview-label"></span><h2 id="preview-title" aria-live="polite"></h2><p class="preview-summary"></p>
+<div class="preview-bottom"><a class="preview-link"></a><div><button class="preview-prev" type="button">←</button><button class="preview-next" type="button">→</button></div></div>
+</div></dialog>
 <script type="application/json" id="page-copy">{
   "title": "Wisam Ahmada Tuqo Wahdana, Portofolio Sains Data",
   "description": "Proyek dan pengalaman magang Wisam Ahmada, mahasiswa Sains Data Universitas Brawijaya. Lihat aplikasi arsip Disperkim Kota Batu, dashboard gempa, dan penelitian harga pangan.",
   "en": {
+    "Lihat ringkasan": "Quick view",
+    "Hubungi saya": "Get in touch",
+    "Saya menggunakan data untuk memetakan gempa, menguji ramalan kurs, dan memahami kebijakan publik.": "I use data to map earthquakes, test currency forecasts, and study public policy.",
+    "Kegiatan sehari-hari di Bappelitbangda": "A Typical Workday at Bappelitbangda",
+    "Penyerahan laporan evaluasi di SDN Tulungrejo 02": "Monitoring and Evaluation Report Handover at SDN Tulungrejo 02",
+    "Kunjungan lapangan ke UPT IPAL Komunal Kota Batu": "Field Visit to UPT IPAL Komunal Kota Batu",
+    "Validasi data bersama kepala bidang": "Data Validation with Division Heads",
+    "Wawancara lapangan dengan pelaku UMKM Tlogomas": "Field Interviews with UMKM Owners in Tlogomas",
+    "Presentasi hasil pendataan kepada perangkat Tlogomas": "Presenting Our Findings to Tlogomas Officials",
     "Sains Data · Universitas Brawijaya": "Data Science · Universitas Brawijaya",
     "Studi cakupan 4G": "4G coverage study",
     "Ukuran cakupan 4G": "4G coverage measure",
@@ -882,7 +994,7 @@ html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { filter: 'semua', tab: 'profil', coverageMode: 'area', view: 'gallery' };
+    this.state = { filter: 'semua', tab: 'profil', view: 'gallery' };
   }
   renderVals() {
     const self = this;
@@ -938,19 +1050,21 @@ class Component extends DCLogic {
     });
 
     const pengalaman = [
-      { org: 'Bappelitbangda Kota Batu', peran: tr('Pengelola Data, magang'), periode: tr('Juni 2026'), poin: [tr('Mengelola data sektoral Kota Batu untuk Satu Data Indonesia.'), tr('Ikut mengevaluasi program beberapa dinas di bawah supervisi Bappelitbangda dan Diskominfo Kota Batu.')] },
-      { org: 'Disperkim Kota Batu', peran: tr('Operator Satu Data, magang'), periode: tr('Februari sampai Mei 2026'), poin: [tr('Menyiapkan data dinas untuk Portal Satu Data Indonesia.'), tr('Menganalisis kinerja 71 instalasi pengolahan air limbah (IPAL) komunal menggunakan regresi linear berganda, random forest, dan pengelompokan K-Means.'), tr('Membuat aplikasi arsip agar staf bisa melihat laporan yang sudah masuk dan yang masih kurang.')] },
-      { org: 'BPS Kota Malang', peran: tr('Petugas Pendataan Lapangan, magang'), periode: tr('Juni sampai Juli 2025'), poin: [tr('Mengumpulkan lebih dari 300 data UMKM melalui pendataan langsung di lapangan.'), tr('Membuat dashboard Power BI dari hasil pendataan dan menampilkannya di situs web untuk aparat desa dan warga.')] }
+      { org: 'Bappelitbangda Kota Batu', photos: [
+        { src: "assets/img/1796602672942.jpeg", caption: tr("Kegiatan sehari-hari di Bappelitbangda") },
+        { src: "assets/img/1796602674745%20%281%29.jpeg", caption: tr("Penyerahan laporan evaluasi di SDN Tulungrejo 02") }
+      ], peran: tr('Pengelola Data, magang'), periode: tr('Juni 2026'), poin: [tr('Mengelola data sektoral Kota Batu untuk Satu Data Indonesia.'), tr('Ikut mengevaluasi program beberapa dinas di bawah supervisi Bappelitbangda dan Diskominfo Kota Batu.')] },
+      { org: 'Disperkim Kota Batu', photos: [
+        { src: "assets/img/1796602295633.jpeg", caption: tr("Kunjungan lapangan ke UPT IPAL Komunal Kota Batu") },
+        { src: "assets/img/1796602295914.jpeg", caption: tr("Validasi data bersama kepala bidang") }
+      ], peran: tr('Operator Satu Data, magang'), periode: tr('Februari sampai Mei 2026'), poin: [tr('Menyiapkan data dinas untuk Portal Satu Data Indonesia.'), tr('Menganalisis kinerja 71 instalasi pengolahan air limbah (IPAL) komunal menggunakan regresi linear berganda, random forest, dan pengelompokan K-Means.'), tr('Membuat aplikasi arsip agar staf bisa melihat laporan yang sudah masuk dan yang masih kurang.')] },
+      { org: 'BPS Kota Malang', photos: [
+        { src: "assets/img/1796603174340.jpeg", caption: tr("Wawancara lapangan dengan pelaku UMKM Tlogomas") },
+        { src: "assets/img/1796603174454.jpeg", caption: tr("Presentasi hasil pendataan kepada perangkat Tlogomas") }
+      ], peran: tr('Petugas Pendataan Lapangan, magang'), periode: tr('Juni sampai Juli 2025'), poin: [tr('Mengumpulkan lebih dari 300 data UMKM melalui pendataan langsung di lapangan.'), tr('Membuat dashboard Power BI dari hasil pendataan dan menampilkannya di situs web untuk aparat desa dan warga.')] }
     ];
 
-    const byArea = this.state.coverageMode === 'area';
-    const coverage = byArea ? 55.3 : 90.7;
     return {
-      coverage, byArea, byVillage: !byArea,
-      percentLabel: formatDecimal(coverage, 1) + '%',
-      measureLabel: byArea ? tr('luas terjangkau 4G') : tr('rata-rata cakupan desa'),
-      chooseArea: () => this.setState({ coverageMode: 'area' }),
-      chooseVillage: () => this.setState({ coverageMode: 'village' }),
       view: this.state.view,
       galleryView: this.state.view === 'gallery', listView: this.state.view === 'list',
       chooseGallery: () => this.setState({ view: 'gallery' }),
@@ -960,9 +1074,142 @@ class Component extends DCLogic {
 }
 window.Component = Component;
 document.addEventListener('DOMContentLoaded', () => {
-  if (document.querySelector('#app .signal-controls [data-on-click]')) {
-    document.documentElement.classList.add('interactive');
+  const root = document.getElementById('app');
+  const tabs = root.querySelector('.profile-tabs');
+  if (!tabs?.querySelector('[data-on-click]')) return;
+  document.documentElement.classList.add('interactive');
+  const profile = root.querySelector('.profile-card');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = matchMedia('(pointer: fine)');
+  function enter(element) {
+    if (!reduced.matches) element?.animate([{ opacity: .55, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 210, easing: 'ease-out' });
   }
+  function selectRelative(step, focus = false) {
+    const buttons = [...tabs.querySelectorAll('button')];
+    const current = buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true');
+    const next = buttons[(current + step + buttons.length) % buttons.length];
+    next.click();
+    if (focus) next.focus();
+  }
+  tabs.addEventListener('keydown', event => {
+    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    selectRelative(event.key === 'ArrowRight' ? 1 : -1, true);
+  });
+  root.addEventListener('click', event => {
+    if (event.target.closest('.profile-tabs button')) enter(profile.querySelector('.profile-body'));
+    if (event.target.closest('.chip,.view-choices button')) enter(root.querySelector('.work-grid'));
+  });
+  let startPoint = null;
+  profile.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch' && !event.target.closest('a,button')) startPoint = [event.clientX, event.clientY];
+  });
+  profile.addEventListener('pointercancel', () => { startPoint = null; });
+  profile.addEventListener('pointerup', event => {
+    if (!startPoint) return;
+    const dx = event.clientX - startPoint[0], dy = event.clientY - startPoint[1];
+    startPoint = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) selectRelative(dx < 0 ? 1 : -1);
+  });
+  const hero = root.querySelector('.intro');
+  function moveLight(x, y) {
+    document.documentElement.style.setProperty('--px', x + 'px');
+    document.documentElement.style.setProperty('--py', y + 'px');
+  }
+  hero.addEventListener('pointermove', event => {
+    if (reduced.matches || !fine.matches) return;
+    const bounds = hero.getBoundingClientRect();
+    moveLight(((event.clientX - bounds.left) / bounds.width - .5) * 24, ((event.clientY - bounds.top) / bounds.height - .5) * 18);
+  });
+  hero.addEventListener('pointerleave', () => moveLight(0, 0));
+
+  const navLinks = [...root.querySelectorAll('nav a[href^="#"]')];
+  const sections = navLinks.map(link => document.querySelector(link.hash));
+  let scheduled = false;
+  function markLocation() {
+    let index = 0;
+    sections.forEach((section,i) => { if (section && section.getBoundingClientRect().top <= innerHeight * .33) index = i; });
+    if (document.documentElement.scrollHeight - innerHeight - scrollY < 5) index = sections.length - 1;
+    navLinks.forEach((link,i) => {
+      if (i === index) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+    scheduled = false;
+  }
+  function scheduleLocation() { if (!scheduled) { scheduled = true; requestAnimationFrame(markLocation); } }
+  addEventListener('scroll', scheduleLocation, { passive: true });
+  addEventListener('resize', scheduleLocation);
+  root.addEventListener('click', scheduleLocation);
+  markLocation();
+
+  const dialog = document.querySelector('.preview-dialog');
+  if (!dialog.showModal) return;
+  document.documentElement.classList.add('has-preview');
+  const label = (id, en) => document.documentElement.lang === 'id' ? id : en;
+  const close = dialog.querySelector('.preview-close');
+  const prev = dialog.querySelector('.preview-prev');
+  const next = dialog.querySelector('.preview-next');
+  const openLink = dialog.querySelector('.preview-link');
+  const photo = dialog.querySelector('.preview-photo');
+  close.setAttribute('aria-label',label('Tutup pratinjau','Close preview'));
+  prev.setAttribute('aria-label',label('Proyek sebelumnya','Previous project'));
+  next.setAttribute('aria-label',label('Proyek berikutnya','Next project'));
+  openLink.textContent = label('Buka studi kasus ↗','Read case study ↗');
+  let cards = [], position = 0, photoMode = false;
+  function showProject(index) {
+    position = (index + cards.length) % cards.length;
+    const card = cards[position];
+    const picture = card.querySelector('img');
+    const details = card.querySelector(':scope > div');
+    photo.src = picture.currentSrc || picture.src;
+    photo.alt = picture.alt;
+    const org = photoMode ? card.closest('li').querySelector('h3').textContent : '';
+    dialog.dataset.mode = photoMode ? 'photo' : 'project';
+    dialog.querySelector('.preview-count').textContent = (photoMode ? label('Foto','Photo') : label('Pratinjau','Preview')) + '  ·  ' + (position + 1) + ' / ' + cards.length;
+    dialog.querySelector('.preview-label').textContent = photoMode ? org : details.querySelector('p').textContent;
+    dialog.querySelector('h2').textContent = photoMode ? picture.alt : details.querySelector('h3').textContent;
+    dialog.querySelector('.preview-summary').textContent = photoMode ? '' : details.querySelector('p:nth-of-type(2)').textContent;
+    openLink.href = card.href;
+    prev.setAttribute('aria-label', photoMode ? label('Foto sebelumnya','Previous photo') : label('Proyek sebelumnya','Previous project'));
+    next.setAttribute('aria-label', photoMode ? label('Foto berikutnya','Next photo') : label('Proyek berikutnya','Next project'));
+    prev.disabled = next.disabled = cards.length < 2;
+    dialog.scrollTop = 0;
+    enter(dialog.querySelector('.preview-desc'));
+  }
+  root.addEventListener('click', event => {
+    const trigger = event.target.closest('.quick-open,.job-shot');
+    if (!trigger) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    photoMode = trigger.matches('.job-shot');
+    cards = photoMode ? [...trigger.closest('.job-film').querySelectorAll('.job-shot')] : [...root.querySelectorAll('.work-grid .kartu')];
+    showProject(cards.indexOf(photoMode ? trigger : trigger.closest('.case-entry').querySelector('.kartu')));
+    dialog.showModal();
+    close.focus({ preventScroll: true });
+  });
+  prev.addEventListener('click', () => showProject(position - 1));
+  next.addEventListener('click', () => showProject(position + 1));
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+  let photoTouch = null;
+  photo.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') photoTouch = [event.clientX,event.clientY];
+  });
+  photo.addEventListener('pointercancel', () => { photoTouch = null; });
+  photo.addEventListener('pointerup', event => {
+    if (!photoTouch) return;
+    const dx = event.clientX - photoTouch[0], dy = event.clientY - photoTouch[1];
+    photoTouch = null;
+    if (cards.length > 1 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) showProject(position + (dx < 0 ? 1 : -1));
+  });
+  dialog.addEventListener('keydown', event => {
+    if (cards.length < 2 || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault(); showProject(position + (event.key === 'ArrowRight' ? 1 : -1));
+  });
 });
 </script>
 </body>
