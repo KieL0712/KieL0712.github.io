@@ -9,7 +9,7 @@
 <meta property="og:title" content="Wisam Ahmada Tuqo Wahdana | Data Science Portfolio">
 <meta property="og:description" content="Projects and experience from Wisam Ahmada, a Data Science student at Universitas Brawijaya. Explore an earthquake map, a city records app, and a study of food prices in East Java.">
 <meta property="og:url" content="https://kiel0712.github.io/">
-<meta name="theme-color" content="#0D1117">
+<meta name="theme-color" content="#0c1012">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -57,6 +57,161 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </style>
 <style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
 <link rel="stylesheet" href="assets/portfolio.css?v=dark-1">
+<style>
+/* Homepage art direction. Project detail pages keep their own data displays. */
+:root {
+  --ink: #0c1012;
+  --surface: #151a1d;
+  --paper: #f4f1e8;
+  --muted: #b0b8b8;
+  --amber: #ffd277;
+  --line: #343b3d;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body, #app > div { background: var(--ink) !important; color: var(--paper) !important; }
+#app header {
+  position: relative; z-index: 2; background: var(--ink);
+  border-bottom: 1px solid var(--line) !important;
+}
+#app nav { min-height: 76px; }
+#app nav > a:first-child { display: inline-flex; align-items: center; gap: .65rem; }
+#app nav > a:first-child::before {
+  content: ""; display: inline-block; width: 1.5rem; height: 1.5rem;
+  background: repeating-linear-gradient(115deg, transparent 0 3px, var(--amber) 3px 6px);
+  border-radius: 50%;
+}
+#app nav a[href$=".pdf"] { background: var(--paper) !important; border-radius: 100px !important; }
+#app nav a:hover { text-decoration: underline !important; text-underline-offset: .3em; }
+#app .language-nav a[aria-current="page"] { background: var(--amber); color: var(--ink); }
+#app .intro {
+  display: grid !important; grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr);
+  gap: clamp(2rem, 5vw, 5rem) !important;
+  padding-block: clamp(3.5rem, 6.8vw, 7rem) !important;
+}
+.intro-copy { display: grid; align-content: center; gap: 1.5rem; min-width: 0; }
+.intro-kicker, .signal-kicker, .signal-index {
+  font: 600 .71rem/1.5 var(--mono); letter-spacing: .11em; text-transform: uppercase;
+}
+.intro-kicker { margin: 0; display: flex; align-items: center; gap: .7rem; color: var(--muted); }
+.intro-kicker::before { content: ""; width: 2rem; height: 1px; background: var(--amber); }
+.intro-copy h1 {
+  margin: 0; color: var(--paper); font: 650 clamp(3.4rem, 6.2vw, 6rem)/.99 "Bricolage Grotesque", sans-serif;
+  letter-spacing: -.067em;
+}
+.intro-copy h1 em {
+  display: block; color: var(--amber); font: italic 500 1.22em/.94 Georgia, "Times New Roman", serif;
+  letter-spacing: -.068em;
+}
+.intro-bio { margin: 0; max-width: 38ch; color: #c9cecc; font-size: clamp(1rem, 1.4vw, 1.18rem); }
+.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.25rem; }
+.intro-actions a, .signal-foot a { display: inline-flex; align-items: center; gap: .7em; min-height: 44px; font-weight: 700; }
+.intro-primary { background: var(--amber); color: var(--ink); padding: .2rem 1.25rem; border-radius: 999px; text-decoration: none; }
+.intro-primary:hover { background: #ffe6ae; color: var(--ink); }
+.intro-secondary { color: var(--paper); text-decoration-color: #767d7c; text-underline-offset: .3em; }
+.intro-primary::after { content: "↓"; }
+.signal-card {
+  min-width: 0; overflow: hidden; position: relative; isolation: isolate;
+  border: 1px solid #47483d; border-radius: 1.4rem;
+  background: radial-gradient(ellipse at 48% 48%, #29302c 0, #161d1b 48%, #131819 80%);
+  box-shadow: 0 18px 65px #0004;
+}
+.signal-head, .signal-foot { display: flex; justify-content: space-between; align-items: center; gap: .5rem 1rem; }
+.signal-head { padding: 1.1rem 1.4rem 0; }
+.signal-kicker { color: #d9d5c3; margin: 0; }
+.signal-index { color: #a3afaa; }
+.signal-plot {
+  display: grid; place-items: center; position: relative; overflow: hidden;
+  background-image: linear-gradient(#b9c7ab0c 1px,transparent 1px),linear-gradient(90deg,#b9c7ab0c 1px,transparent 1px);
+  background-size: 24px 24px; margin: .85rem 0 0; padding-block: .25rem;
+}
+.signal-plot::before, .signal-plot::after {
+  content: ""; position: absolute; width: 100%; height: 1px; background: #b9c7ab26;
+}
+.signal-plot::after { width: 1px; height: 100%; }
+.signal-dial {
+  position: relative; z-index: 1; width: clamp(11rem,17vw,15.25rem); aspect-ratio: 1;
+  border-radius: 50%; display: grid; place-items: center; border: 1px solid #5c6250;
+  background: radial-gradient(circle at 48% 40%,#242d28,#131917 78%);
+  box-shadow: 0 0 0 .55rem #b6b78f0a, 0 0 0 .6rem #adb19a20;
+}
+.signal-dial::before, .signal-dial::after {
+  content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+}
+.signal-dial::before {
+  inset: 4%; background: repeating-conic-gradient(from -.4deg, #abae94 0 .65deg, transparent .65deg 6deg);
+  mask: radial-gradient(closest-side,transparent 93%,black 94%);
+}
+.signal-dial::after {
+  inset: 11%; background: conic-gradient(from 0deg,var(--amber) 0 var(--coverage),#414841 var(--coverage) 100%);
+  mask: radial-gradient(closest-side,transparent 89%,black 90%);
+}
+.signal-value { display: grid; text-align: center; gap: .2rem; }
+.signal-value strong { color: var(--paper); font: 650 clamp(2.25rem,4.25vw,3.45rem)/1 "Bricolage Grotesque",sans-serif; letter-spacing: -.07em; font-variant-numeric: tabular-nums; }
+.signal-caption { color: #c3cbbf; font: .73rem/1.3 var(--mono); }
+.signal-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; padding: .9rem .7rem; }
+.signal-controls button { cursor: pointer; border: 1px solid #4a534b; color: #d9dfd7; background: #19211d; padding: .48rem .9rem; border-radius: 100px; font-family: inherit; font-size: .78rem; font-weight: 600; line-height: 1.4; min-height: 38px; }
+.signal-controls button[aria-pressed="true"] { color: #151910; background: var(--amber); border-color: var(--amber); }
+.signal-foot { padding: .3rem 1.4rem; border-top: 1px solid #3a4139; }
+.signal-foot small { font: .72rem/1.4 var(--mono); color: var(--muted); }
+.signal-foot a { color: var(--paper); font-size: .85rem; text-underline-offset: .3em; }
+#app .profile-card { border: 1px solid var(--line); border-radius: 1.2rem; background: var(--surface); }
+#app .profile-tabs button[aria-pressed="true"] { background: var(--amber); color: var(--ink); }
+#app section[id] { border-color: var(--line) !important; }
+#app main h2 { letter-spacing: -.05em !important; }
+#app #proyek > div, #app #pengalaman > div, #app #kontak > div { padding-block: clamp(3rem,6vw,5rem) !important; }
+.work-grid { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 1.25rem !important; }
+#app .kartu {
+  display: flex !important; flex-direction: column; align-items: stretch !important; justify-content: start;
+  gap: 0 !important; padding: 0 !important; overflow: hidden; background: var(--surface) !important;
+  border: 1px solid var(--line) !important; border-radius: 1.15rem !important;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+#app .kartu:is(:hover,:focus-visible) { border-color: #dcb35f !important; box-shadow: 0 14px 32px #0004; transform: translateY(-3px); }
+#app .kartu img { flex: none !important; aspect-ratio: 16/9 !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; background: #101518 !important; }
+#app .kartu > div { flex: 1 1 auto !important; padding: clamp(1.15rem,2.5vw,2rem) !important; gap: .8rem !important; }
+#app .kartu > div > p:first-child { font: 600 .72rem/1.5 var(--mono) !important; letter-spacing: .065em; text-transform: uppercase; color: var(--amber) !important; }
+#app .kartu > div > div:first-of-type > span:first-child { font-size: 2.2rem !important; color: #f4dfaa; }
+#app .kartu .buka { margin-top: auto; padding-top: .4rem; color: var(--amber); }
+#app .chip[aria-pressed="true"] { background: var(--amber) !important; border-color: var(--amber) !important; }
+#app .profile-card { margin-block: 0 2rem; width: auto; max-width: none; box-sizing: border-box; }
+@media (min-width: 860px) {
+  #app .profile-card { display: grid; grid-template-columns: minmax(11rem,.6fr) minmax(0,1.4fr); gap: .7rem 2rem; }
+  #app .profile-head { grid-column: 1; align-self: end; flex-wrap: wrap; }
+  #app .profile-tabs { grid-column: 1; align-self: start; }
+  #app .profile-body { grid-column: 2; grid-row: 1 / span 2; min-height: 0; border-left: 1px solid var(--line); padding-left: 2rem; }
+}
+@media (max-width: 780px) {
+  #app .intro { grid-template-columns: 1fr; gap: 2rem !important; padding-block: 2.8rem !important; }
+  .intro-copy { gap: 1.1rem; }
+  .signal-dial { width: 11.75rem; }
+  .work-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 420px) {
+  .signal-head, .signal-foot { padding-inline: .85rem; }
+  .signal-head { gap: .35rem; } .signal-index { font-size: .59rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #app .kartu:is(:hover,:focus-visible) { transform: none; }
+}
+@property --coverage { syntax: "<percentage>"; inherits: true; initial-value: 55.3%; }
+.signal-dial { transition: --coverage .55s ease; }
+#app .intro { max-width: 1240px; margin: auto; padding-inline: 24px; align-items: center; box-sizing: border-box; }
+#app .language-nav a[aria-current="true"] { background: var(--amber); color: var(--ink); }
+#app .about-wrap { max-width: 1240px; margin: auto; padding: 3rem 24px 1rem; box-sizing: border-box; }
+.view-choices { display: flex; align-items: center; gap: .3rem; }
+.view-choices button { cursor: pointer; border: 1px solid var(--line); color: var(--muted); background: transparent; border-radius: .55rem; min-height: 40px; padding: .4rem .85rem; font: inherit; font-size: .85rem; }
+.view-choices button[aria-pressed="true"] { background: #26302d; color: var(--paper); border-color: #657367; }
+#app .work-grid[data-view="list"] { grid-template-columns: minmax(0,1fr); gap: .6rem !important; }
+#app .work-grid[data-view="list"] .kartu { display: grid !important; grid-template-columns: clamp(5rem,17vw,12rem) minmax(0,1fr); }
+#app .work-grid[data-view="list"] .kartu img { align-self: center; }
+#app .work-grid[data-view="list"] .kartu > div { gap: .3rem !important; justify-content: center; }
+#app .work-grid[data-view="list"] .kartu h3 { font-size: clamp(1.05rem,2vw,1.6rem) !important; }
+#app .work-grid[data-view="list"] .kartu > div > :is(div,p:not(:first-child),.buka) { display: none !important; }
+html:not(.interactive) :is(.view-choices,.signal-controls) { display: none; }
+@media (prefers-reduced-motion: reduce) { .signal-dial { transition: none; } }
+</style>
 </head>
 <body>
 <div id="app">
@@ -77,32 +232,31 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 
 <main id="atas">
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px 64px; align-items: center">
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(44px, 6.4vw, 84px); line-height: 0.98; font-weight: 800; letter-spacing: -0.035em">Hi, I’m <span style="color: #FFC53D">Wisam.</span></h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 54ch">I’m a data enthusiast with a particular interest in data analysis and visualization.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="#proyek" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Explore my projects</a>
-<a href="mailto:wisamahmada@gmail.com" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">wisamahmada@gmail.com</a>
-</div>
-</div>
-
-<aside aria-labelledby="judul-ringkas" class="profile-card">
-<div class="profile-head"><h2 id="judul-ringkas">About me</h2><span class="profile-location">Malang, East Java</span></div>
-<div aria-label="About me" role="group" class="profile-tabs">
-<button type="button" data-on-click="h0" aria-pressed="true">Profile</button><button type="button" data-on-click="h1" aria-pressed="false">Skills</button><button type="button" data-on-click="h2" aria-pressed="false">Experience</button><button type="button" data-on-click="h3" aria-pressed="false">Contact</button>
-</div>
-<div class="profile-body">
-
-<h3 class="profile-degree">Data Science</h3>
-<p class="profile-university">Universitas Brawijaya</p>
-<dl class="profile-stats"><div><dt>GPA</dt><dd>3.6</dd></div><div><dt>Semester</dt><dd>7</dd></div></dl>
-<span class="profile-status">Open to internships</span>
-<p class="profile-interests">Data analysis, visualization, and web apps.</p>
-
-
-</div>
-</aside>
+<section class="intro" aria-labelledby="intro-title">
+  <div class="intro-copy">
+    <p class="intro-kicker">Data Science · Universitas Brawijaya</p>
+    <h1 id="intro-title">Hi, I’m <em>Wisam.</em></h1>
+    <p class="intro-bio">I’m a data enthusiast with a particular interest in data analysis and visualization.</p>
+    <div class="intro-actions">
+      <a class="intro-primary" href="#proyek">Explore my projects</a>
+      <a class="intro-secondary" href="#tentang">About me</a>
+    </div>
+  </div>
+  <section class="signal-card" aria-label="4G coverage study">
+    <div class="signal-head"><p class="signal-kicker">GEMASTIK XVIII</p><span class="signal-index">Indonesia · 4G</span></div>
+    <div class="signal-plot">
+      <div class="signal-dial" style="--coverage: 55.3%">
+        <div class="signal-value" aria-live="polite" aria-atomic="true">
+          <strong>55.3%</strong><span class="signal-caption">of land covered</span>
+        </div>
+      </div>
+    </div>
+    <div class="signal-controls" role="group" aria-label="4G coverage measure">
+      <button type="button" aria-pressed="true">Land area</button>
+      <button type="button" aria-pressed="false">Village average</button>
+    </div>
+    <div class="signal-foot"><small>81,826 villages</small><a href="sinyal-4g.html">Explore the 4G study</a></div>
+  </section>
 </section>
 
 <section id="proyek" aria-labelledby="judul-proyek" style="border-top: 1px solid #232B36">
@@ -112,7 +266,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <h2 id="judul-proyek" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">Projects</h2>
 <p style="margin: 0; color: #B7C0CC">These projects come from my coursework, research, and internships. Each page walks through the data I used, the choices I made, and what I found.</p>
 </div>
-<p style="margin: 0; color: #A6B0BD; font-size: 15px">Showing 6 of 6 projects</p>
+<div class="view-choices" role="group" aria-label="Project layout"><button type="button" aria-pressed="true">Gallery</button><button type="button" aria-pressed="false">List</button></div>
+<p aria-live="polite" style="margin: 0; color: #A6B0BD; font-size: 15px">Showing 6 of 6 projects</p>
 </div>
 <div role="group" aria-label="Filter projects" style="display: flex; flex-wrap: wrap; gap: 8px">
 
@@ -131,7 +286,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <button type="button" class="chip" data-on-click="h10" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid #3A4554; background: transparent; color: #E9EDF2">Machine learning <span style="opacity: 0.75; font-weight: 500">3</span></button>
 
 </div>
-<div style="display: flex; flex-direction: column; gap: 18px">
+<div class="work-grid" data-view="gallery">
 
 <a href="gempa.html" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
 <img src="assets/img/gempa.webp" alt="Screenshot of the Indonesian earthquake dashboard" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
@@ -285,6 +440,24 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 </section>
 
+<div class="about-wrap" id="tentang">
+<aside aria-labelledby="judul-ringkas" class="profile-card">
+<div class="profile-head"><h2 id="judul-ringkas">About me</h2><span class="profile-location">Malang, East Java</span></div>
+<div aria-label="About me" role="group" class="profile-tabs">
+<button type="button" data-on-click="h0" aria-pressed="true">Profile</button><button type="button" data-on-click="h1" aria-pressed="false">Skills</button><button type="button" data-on-click="h2" aria-pressed="false">Experience</button><button type="button" data-on-click="h3" aria-pressed="false">Contact</button>
+</div>
+<div class="profile-body">
+
+<h3 class="profile-degree">Data Science</h3>
+<p class="profile-university">Universitas Brawijaya</p>
+<dl class="profile-stats"><div><dt>GPA</dt><dd>3.6</dd></div><div><dt>Semester</dt><dd>7</dd></div></dl>
+<span class="profile-status">Open to internships</span>
+<p class="profile-interests">Data analysis, visualization, and web apps.</p>
+
+
+</div>
+</aside>
+</div>
 <section id="pengalaman" aria-labelledby="judul-pengalaman" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 72px">
 <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
@@ -403,39 +576,31 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 
 <main id="atas">
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px 64px; align-items: center">
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(44px, 6.4vw, 84px); line-height: 0.98; font-weight: 800; letter-spacing: -0.035em">Halo, saya <span style="color: #FFC53D">Wisam.</span></h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 54ch">Saya tertarik dengan dunia data, terutama analisis dan visualisasi data.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="#proyek" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat proyek saya</a>
-<a href="mailto:wisamahmada@gmail.com" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">wisamahmada@gmail.com</a>
-</div>
-</div>
-
-<aside class="profile-card" aria-labelledby="judul-ringkas">
-<div class="profile-head"><h2 id="judul-ringkas">Tentang saya</h2><span class="profile-location">Malang, Jawa Timur</span></div>
-<div class="profile-tabs" role="group" aria-label="Tentang saya">
-<sc-for list="{{ tabs }}" as="t"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}">{{ t.label }}</button></sc-for>
-</div>
-<div class="profile-body">
-<sc-if value="{{ profileOpen }}">
-<h3 class="profile-degree">S1 Sains Data</h3>
-<p class="profile-university">Universitas Brawijaya</p>
-<dl class="profile-stats"><div><dt>IPK</dt><dd>3,6</dd></div><div><dt>Semester</dt><dd>7</dd></div></dl>
-<span class="profile-status">Terbuka untuk magang</span>
-<p class="profile-interests">Analisis data, visualisasi, dan aplikasi web.</p>
-</sc-if>
-<sc-if value="{{ detailsOpen }}">
-<dl class="profile-grid">
-<sc-for list="{{ baris }}" as="r"><div><dt>{{ r.k }}</dt><dd>
-<sc-if value="{{ r.isLink }}"><a href="{{ r.href }}">{{ r.v }}</a></sc-if>
-<sc-if value="{{ r.isText }}"><span>{{ r.v }}</span></sc-if>
-</dd></div></sc-for>
-</dl>
-</sc-if>
-</div>
-</aside>
+<section class="intro" aria-labelledby="intro-title">
+  <div class="intro-copy">
+    <p class="intro-kicker">Sains Data · Universitas Brawijaya</p>
+    <h1 id="intro-title">Halo, saya <em>Wisam.</em></h1>
+    <p class="intro-bio">Saya tertarik dengan dunia data, terutama analisis dan visualisasi data.</p>
+    <div class="intro-actions">
+      <a class="intro-primary" href="#proyek">Lihat proyek saya</a>
+      <a class="intro-secondary" href="#tentang">Tentang saya</a>
+    </div>
+  </div>
+  <section class="signal-card" aria-label="Studi cakupan 4G">
+    <div class="signal-head"><p class="signal-kicker">GEMASTIK XVIII</p><span class="signal-index">Indonesia · 4G</span></div>
+    <div class="signal-plot">
+      <div class="signal-dial" style="--coverage: {{ coverage }}%">
+        <div class="signal-value" aria-live="polite" aria-atomic="true">
+          <strong>{{ percentLabel }}</strong><span class="signal-caption">{{ measureLabel }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="signal-controls" role="group" aria-label="Ukuran cakupan 4G">
+      <button type="button" aria-pressed="{{ byArea }}" onClick="{{ chooseArea }}">Luas wilayah</button>
+      <button type="button" aria-pressed="{{ byVillage }}" onClick="{{ chooseVillage }}">Rata-rata desa</button>
+    </div>
+    <div class="signal-foot"><small>81.826 desa</small><a href="sinyal-4g.html">Lihat studi 4G</a></div>
+  </section>
 </section>
 
 <section id="proyek" aria-labelledby="judul-proyek" style="border-top: 1px solid #232B36">
@@ -445,14 +610,18 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <h2 id="judul-proyek" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">Proyek</h2>
 <p style="margin: 0; color: #B7C0CC">Beberapa proyek ini saya kerjakan saat kuliah dan magang. Pilih proyek untuk melihat data, cara saya mengolahnya, dan hasilnya.</p>
 </div>
-<p style="margin: 0; color: #A6B0BD; font-size: 15px">Menampilkan {{ jumlah }} dari {{ total }} proyek</p>
+<div class="view-choices" role="group" aria-label="Tampilan proyek">
+<button type="button" onClick="{{ chooseGallery }}" aria-pressed="{{ galleryView }}">Galeri</button>
+<button type="button" onClick="{{ chooseList }}" aria-pressed="{{ listView }}">Daftar</button>
+</div>
+<p aria-live="polite" style="margin: 0; color: #A6B0BD; font-size: 15px">Menampilkan {{ jumlah }} dari {{ total }} proyek</p>
 </div>
 <div role="group" aria-label="Saring proyek" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{ filters }}" as="f" hint-placeholder-count="7">
 <button type="button" class="chip" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid {{ f.bd }}; background: {{ f.bg }}; color: {{ f.fg }}">{{ f.label }} <span style="opacity: 0.75; font-weight: 500">{{ f.n }}</span></button>
 </sc-for>
 </div>
-<div style="display: flex; flex-direction: column; gap: 18px">
+<div class="work-grid" data-view="{{ view }}">
 <sc-for list="{{ tampil }}" as="p" hint-placeholder-count="5">
 <a href="{{ p.href }}" class="kartu" style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; color: #E9EDF2; text-decoration: none; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 18px; box-sizing: border-box">
 <img src="{{ p.img }}" alt="{{ p.alt }}" style="flex: 1 1 420px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; background: #151B23; border: 1px solid #2B3542; box-sizing: border-box; display: block">
@@ -478,6 +647,31 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 </section>
 
+<div class="about-wrap" id="tentang">
+<aside class="profile-card" aria-labelledby="judul-ringkas">
+<div class="profile-head"><h2 id="judul-ringkas">Tentang saya</h2><span class="profile-location">Malang, Jawa Timur</span></div>
+<div class="profile-tabs" role="group" aria-label="Tentang saya">
+<sc-for list="{{ tabs }}" as="t"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}">{{ t.label }}</button></sc-for>
+</div>
+<div class="profile-body">
+<sc-if value="{{ profileOpen }}">
+<h3 class="profile-degree">S1 Sains Data</h3>
+<p class="profile-university">Universitas Brawijaya</p>
+<dl class="profile-stats"><div><dt>IPK</dt><dd>3,6</dd></div><div><dt>Semester</dt><dd>7</dd></div></dl>
+<span class="profile-status">Terbuka untuk magang</span>
+<p class="profile-interests">Analisis data, visualisasi, dan aplikasi web.</p>
+</sc-if>
+<sc-if value="{{ detailsOpen }}">
+<dl class="profile-grid">
+<sc-for list="{{ baris }}" as="r"><div><dt>{{ r.k }}</dt><dd>
+<sc-if value="{{ r.isLink }}"><a href="{{ r.href }}">{{ r.v }}</a></sc-if>
+<sc-if value="{{ r.isText }}"><span>{{ r.v }}</span></sc-if>
+</dd></div></sc-for>
+</dl>
+</sc-if>
+</div>
+</aside>
+</div>
 <section id="pengalaman" aria-labelledby="judul-pengalaman" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 72px">
 <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
@@ -548,6 +742,18 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
   "title": "Wisam Ahmada Tuqo Wahdana, Portofolio Sains Data",
   "description": "Proyek dan pengalaman magang Wisam Ahmada, mahasiswa Sains Data Universitas Brawijaya. Lihat aplikasi arsip Disperkim Kota Batu, dashboard gempa, dan penelitian harga pangan.",
   "en": {
+    "Sains Data · Universitas Brawijaya": "Data Science · Universitas Brawijaya",
+    "Studi cakupan 4G": "4G coverage study",
+    "Ukuran cakupan 4G": "4G coverage measure",
+    "Luas wilayah": "Land area",
+    "Rata-rata desa": "Village average",
+    "luas terjangkau 4G": "of land covered",
+    "rata-rata cakupan desa": "average village coverage",
+    "81.826 desa": "81,826 villages",
+    "Lihat studi 4G": "Explore the 4G study",
+    "Tampilan proyek": "Project layout",
+    "Galeri": "Gallery",
+    "Daftar": "List",
     "Wisam Ahmada Tuqo Wahdana, Portofolio Sains Data": "Wisam Ahmada Tuqo Wahdana | Data Science Portfolio",
     "Proyek dan pengalaman magang Wisam Ahmada, mahasiswa Sains Data Universitas Brawijaya. Lihat aplikasi arsip Disperkim Kota Batu, dashboard gempa, dan penelitian harga pangan.": "Projects and experience from Wisam Ahmada, a Data Science student at Universitas Brawijaya. Explore an earthquake map, a city records app, and a study of food prices in East Java.",
     "Navigasi utama": "Main navigation",
@@ -676,7 +882,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { filter: 'semua', tab: 'profil' };
+    this.state = { filter: 'semua', tab: 'profil', coverageMode: 'area', view: 'gallery' };
   }
   renderVals() {
     const self = this;
@@ -737,10 +943,27 @@ class Component extends DCLogic {
       { org: 'BPS Kota Malang', peran: tr('Petugas Pendataan Lapangan, magang'), periode: tr('Juni sampai Juli 2025'), poin: [tr('Mengumpulkan lebih dari 300 data UMKM melalui pendataan langsung di lapangan.'), tr('Membuat dashboard Power BI dari hasil pendataan dan menampilkannya di situs web untuk aparat desa dan warga.')] }
     ];
 
-    return { filters: filters, tampil: tampil, jumlah: tampil.length, total: proyek.length, tabs: tabs, profileOpen: tabAktif === 'profil', detailsOpen: tabAktif !== 'profil', baris: baris, pengalaman: pengalaman };
+    const byArea = this.state.coverageMode === 'area';
+    const coverage = byArea ? 55.3 : 90.7;
+    return {
+      coverage, byArea, byVillage: !byArea,
+      percentLabel: formatDecimal(coverage, 1) + '%',
+      measureLabel: byArea ? tr('luas terjangkau 4G') : tr('rata-rata cakupan desa'),
+      chooseArea: () => this.setState({ coverageMode: 'area' }),
+      chooseVillage: () => this.setState({ coverageMode: 'village' }),
+      view: this.state.view,
+      galleryView: this.state.view === 'gallery', listView: this.state.view === 'list',
+      chooseGallery: () => this.setState({ view: 'gallery' }),
+      chooseList: () => this.setState({ view: 'list' }),
+      filters: filters, tampil: tampil, jumlah: tampil.length, total: proyek.length, tabs: tabs, profileOpen: tabAktif === 'profil', detailsOpen: tabAktif !== 'profil', baris: baris, pengalaman: pengalaman };
   }
 }
 window.Component = Component;
+document.addEventListener('DOMContentLoaded', () => {
+  if (document.querySelector('#app .signal-controls [data-on-click]')) {
+    document.documentElement.classList.add('interactive');
+  }
+});
 </script>
 </body>
 </html>
