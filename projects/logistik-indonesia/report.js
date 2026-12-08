@@ -12,7 +12,7 @@ const signed=(v,n=1)=>(v>0?'+':v<0?'−':'')+f(Math.abs(v),n);
 if(indo){
   document.documentElement.lang='id';
   document.title='Keterlambatan kiriman dari Jakarta | Wisam Ahmada';
-  const desc='Studi kasus First Logistics dengan 6.242 kiriman domestik. Bandingkan volume, ketepatan waktu, keluhan, dan skenario perbaikan.';
+  const desc='Dari 6.242 kiriman First Logistics asal Jakarta pada 2023, sebanyak 1.225 terlambat. Lihat perbandingan antarbulan dan laporan pelanggan di WhatsApp dan Instagram.';
   document.querySelector('meta[name="description"]').content=desc;
   document.querySelector('meta[property="og:description"]').content=desc;
   document.querySelector('meta[property="og:title"]').content=document.title;

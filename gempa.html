@@ -57,7 +57,7 @@ input[type=range]{accent-color:#FFC53D}
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Earthquakes · Live data</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Indonesia Earthquake Dashboard</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">I built this map to read earthquake records from Indonesia’s BMKG and the US Geological Survey side by side. Selecting an event shows its depth, estimated energy, and other earthquakes nearby.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Each dot is an earthquake record. Select one to see its depth and estimated energy, then look for nearby earthquakes in the days that followed.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
 <a href="https://gempa-indonesia.streamlit.app" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Open dashboard</a>
 <a href="https://github.com/KieL0712/Dashboard-Gempa-Indonesia" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">View code</a>
@@ -86,7 +86,7 @@ input[type=range]{accent-color:#FFC53D}
 <section aria-labelledby="judul-kalkulator" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
 <h2 id="judul-kalkulator" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">How much energy does a magnitude 6.0 earthquake release?</h2>
-<p style="margin: 0; color: #B7C0CC">Move the slider to see how energy and the aftershock search radius change with magnitude, or choose a historical earthquake below.</p>
+<p style="margin: 0; color: #B7C0CC">Raise the magnitude by one and watch the energy estimate in tons of TNT. The Cianjur, Palu, and Aceh buttons set the slider to the magnitude of each earthquake.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
 <div style="flex: 999 1 560px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
@@ -171,13 +171,13 @@ input[type=range]{accent-color:#FFC53D}
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">How I built the map</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Data sources</h3><p style="margin: 0; color: #CDD4DD">BMKG and USGS publish separate earthquake catalogs. I wanted to plot events from both sources together and compare their depths.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Processing the data</h3><p style="margin: 0; color: #CDD4DD">Every five minutes, the app fetches new records and matches each location to a province. I use the data to estimate energy, magnitude of completeness, b-values, and search windows for potential aftershocks.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Access and testing</h3><p style="margin: 0; color: #CDD4DD">The map and charts run in a browser. GitHub Actions runs the tests whenever the code changes.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Data sources</h3><p style="margin: 0; color: #CDD4DD">BMKG lists recent earthquakes and reports of shaking felt on the ground. The USGS catalog lets me look further back at earthquakes in the same area.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Processing the data</h3><p style="margin: 0; color: #CDD4DD">Every five minutes the app fetches new records and checks their coordinates against provincial boundaries. Magnitude gives an energy estimate for each event. Across the catalog, the magnitude distribution lets me estimate the completeness threshold and the b-value.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Access and testing</h3><p style="margin: 0; color: #CDD4DD">The dashboard opens from the link above. GitHub Actions tests the calculations behind the map and charts whenever the code changes.</p></div>
 </div>
 <div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Checking that Python and JavaScript agree</h3>
-<p style="margin: 0; color: #CDD4DD">Python calculates the initial results. When someone changes a filter, JavaScript recalculates them in the browser. I wrote tests that pass the same inputs to both implementations and compare the outputs.</p>
+<p style="margin: 0; color: #CDD4DD">Python calculates the figures when the map first loads. JavaScript recalculates them when a filter changes. My tests give both versions the same earthquake records and compare their answers.</p>
 </div>
 </div>
 </section>
@@ -218,7 +218,7 @@ input[type=range]{accent-color:#FFC53D}
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Kebencanaan, data real-time</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Dashboard Gempa Bumi Indonesia</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Saya membuat peta untuk melihat catatan gempa BMKG dan USGS dalam satu tampilan. Saat memilih sebuah titik, saya bisa melihat kedalaman gempa, memperkirakan energinya, dan memeriksa gempa lain yang terjadi di dekatnya.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Di peta ini, satu titik mewakili satu catatan gempa. Pilih titik untuk melihat kedalaman dan perkiraan energinya, lalu periksa apakah ada gempa lain di dekatnya dalam beberapa hari berikutnya.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
 <a href="https://gempa-indonesia.streamlit.app" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Buka dashboard</a>
 <a href="https://github.com/KieL0712/Dashboard-Gempa-Indonesia" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
@@ -247,7 +247,7 @@ input[type=range]{accent-color:#FFC53D}
 <section aria-labelledby="judul-kalkulator" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
 <h2 id="judul-kalkulator" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Berapa energi gempa M {{ mTeks }}?</h2>
-<p style="margin: 0; color: #B7C0CC">Geser magnitudo untuk melihat perubahan energi dan radius pencarian gempa susulan. Anda juga bisa memilih salah satu contoh gempa di bawah.</p>
+<p style="margin: 0; color: #B7C0CC">Naikkan magnitudo satu angka dan perhatikan perubahan energi dalam ton TNT. Tombol Cianjur, Palu, dan Aceh mengatur penggeser ke magnitudo gempa tersebut.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
 <div style="flex: 999 1 560px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
@@ -309,13 +309,13 @@ input[type=range]{accent-color:#FFC53D}
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Bagaimana saya membuat peta ini</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Sumber data</h3><p style="margin: 0; color: #CDD4DD">BMKG dan USGS menerbitkan katalog gempa secara terpisah. Saya ingin melihat kejadian dari keduanya dalam satu peta dan membandingkan kedalamannya.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pengolahan</h3><p style="margin: 0; color: #CDD4DD">Setiap lima menit, aplikasi mengambil data terbaru dan mencocokkan lokasi gempa dengan provinsi. Dari data itu saya menghitung energi, magnitudo kelengkapan, b-value, serta batas jarak dan waktu untuk mencari kemungkinan gempa susulan.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Akses dan pengujian</h3><p style="margin: 0; color: #CDD4DD">Peta dan grafik dapat dibuka di browser. Setiap kali kode berubah, GitHub Actions menjalankan pengujian otomatis.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Sumber data</h3><p style="margin: 0; color: #CDD4DD">BMKG menyediakan daftar gempa terbaru dan laporan guncangan yang dirasakan warga. Katalog USGS memberi rentang waktu yang lebih panjang untuk menelusuri gempa di wilayah yang sama.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pengolahan</h3><p style="margin: 0; color: #CDD4DD">Aplikasi mengambil data baru setiap lima menit dan mencocokkan koordinat gempa dengan peta provinsi. Magnitudo dipakai untuk memperkirakan energi tiap kejadian. Dari sebaran magnitudo dalam katalog, saya menghitung batas kelengkapan data dan b-value.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Akses dan pengujian</h3><p style="margin: 0; color: #CDD4DD">Dashboard bisa dibuka langsung lewat tautan di atas. Setiap kali kode berubah, GitHub Actions menguji perhitungan yang dipakai peta dan grafik.</p></div>
 </div>
 <div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Menjaga hasil Python dan JavaScript tetap konsisten</h3>
-<p style="margin: 0; color: #CDD4DD">Python menghitung angka saat data pertama kali dimuat. Ketika pengguna mengganti filter, JavaScript menghitung ulang di browser. Saya menulis tes untuk membandingkan hasil keduanya pada masukan yang sama.</p>
+<p style="margin: 0; color: #CDD4DD">Saat peta pertama dibuka, Python menghitung hasilnya. Setelah filter diganti, JavaScript mengambil alih. Tes saya memberi keduanya data gempa yang sama dan membandingkan hasilnya.</p>
 </div>
 </div>
 </section>
@@ -352,7 +352,7 @@ input[type=range]{accent-color:#FFC53D}
     "Kurs": "Exchange rates",
     "Sinyal 4G": "4G coverage",
     "Skripsi": "Thesis",
-    "Saya membuat peta untuk melihat catatan gempa BMKG dan USGS dalam satu tampilan. Saat memilih sebuah titik, saya bisa melihat kedalaman gempa, memperkirakan energinya, dan memeriksa gempa lain yang terjadi di dekatnya.": "I built this map to read earthquake records from Indonesia’s BMKG and the US Geological Survey side by side. Selecting an event shows its depth, estimated energy, and other earthquakes nearby.",
+    "Di peta ini, satu titik mewakili satu catatan gempa. Pilih titik untuk melihat kedalaman dan perkiraan energinya, lalu periksa apakah ada gempa lain di dekatnya dalam beberapa hari berikutnya.": "Each dot is an earthquake record. Select one to see its depth and estimated energy, then look for nearby earthquakes in the days that followed.",
     "Buka dashboard": "Open dashboard",
     "Lihat kode": "View code",
     "Perangkat": "Tools",
@@ -369,7 +369,7 @@ input[type=range]{accent-color:#FFC53D}
     "24 jam": "24 hours",
     "hingga 1 tahun data dalam satu tampilan": "to one year of events in a single view",
     "Berapa energi gempa M {{ mTeks }}?": "How much energy does a magnitude {{ mTeks }} earthquake release?",
-    "Geser magnitudo untuk melihat perubahan energi dan radius pencarian gempa susulan. Anda juga bisa memilih salah satu contoh gempa di bawah.": "Move the slider to see how energy and the aftershock search radius change with magnitude, or choose a historical earthquake below.",
+    "Naikkan magnitudo satu angka dan perhatikan perubahan energi dalam ton TNT. Tombol Cianjur, Palu, dan Aceh mengatur penggeser ke magnitudo gempa tersebut.": "Raise the magnitude by one and watch the energy estimate in tons of TNT. The Cianjur, Palu, and Aceh buttons set the slider to the magnitude of each earthquake.",
     "Magnitudo": "Magnitude",
     "M 9,2": "M 9.2",
     "Contoh gempa": "Example earthquakes",
@@ -382,13 +382,13 @@ input[type=range]{accent-color:#FFC53D}
     "Menjelajahi dashboard": "Explore the dashboard",
     "Bagian dashboard": "Dashboard sections",
     "Bagaimana saya membuat peta ini": "How I built the map",
-    "BMKG dan USGS menerbitkan katalog gempa secara terpisah. Saya ingin melihat kejadian dari keduanya dalam satu peta dan membandingkan kedalamannya.": "BMKG and USGS publish separate earthquake catalogs. I wanted to plot events from both sources together and compare their depths.",
+    "BMKG menyediakan daftar gempa terbaru dan laporan guncangan yang dirasakan warga. Katalog USGS memberi rentang waktu yang lebih panjang untuk menelusuri gempa di wilayah yang sama.": "BMKG lists recent earthquakes and reports of shaking felt on the ground. The USGS catalog lets me look further back at earthquakes in the same area.",
     "Pengolahan": "Processing the data",
-    "Setiap lima menit, aplikasi mengambil data terbaru dan mencocokkan lokasi gempa dengan provinsi. Dari data itu saya menghitung energi, magnitudo kelengkapan, b-value, serta batas jarak dan waktu untuk mencari kemungkinan gempa susulan.": "Every five minutes, the app fetches new records and matches each location to a province. I use the data to estimate energy, magnitude of completeness, b-values, and search windows for potential aftershocks.",
+    "Aplikasi mengambil data baru setiap lima menit dan mencocokkan koordinat gempa dengan peta provinsi. Magnitudo dipakai untuk memperkirakan energi tiap kejadian. Dari sebaran magnitudo dalam katalog, saya menghitung batas kelengkapan data dan b-value.": "Every five minutes the app fetches new records and checks their coordinates against provincial boundaries. Magnitude gives an energy estimate for each event. Across the catalog, the magnitude distribution lets me estimate the completeness threshold and the b-value.",
     "Akses dan pengujian": "Access and testing",
-    "Peta dan grafik dapat dibuka di browser. Setiap kali kode berubah, GitHub Actions menjalankan pengujian otomatis.": "The map and charts run in a browser. GitHub Actions runs the tests whenever the code changes.",
+    "Dashboard bisa dibuka langsung lewat tautan di atas. Setiap kali kode berubah, GitHub Actions menguji perhitungan yang dipakai peta dan grafik.": "The dashboard opens from the link above. GitHub Actions tests the calculations behind the map and charts whenever the code changes.",
     "Menjaga hasil Python dan JavaScript tetap konsisten": "Checking that Python and JavaScript agree",
-    "Python menghitung angka saat data pertama kali dimuat. Ketika pengguna mengganti filter, JavaScript menghitung ulang di browser. Saya menulis tes untuk membandingkan hasil keduanya pada masukan yang sama.": "Python calculates the initial results. When someone changes a filter, JavaScript recalculates them in the browser. I wrote tests that pass the same inputs to both implementations and compare the outputs.",
+    "Saat peta pertama dibuka, Python menghitung hasilnya. Setelah filter diganti, JavaScript mengambil alih. Tes saya memberi keduanya data gempa yang sama dan membandingkan hasilnya.": "Python calculates the figures when the map first loads. JavaScript recalculates them when a filter changes. My tests give both versions the same earthquake records and compare their answers.",
     "Proyek berikutnya": "Next project",
     "miliar ton TNT": "billion tons of TNT",
     "juta ton TNT": "million tons of TNT",

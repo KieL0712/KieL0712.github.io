@@ -57,7 +57,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Digital infrastructure · GEMASTIK XVIII</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">How much village land is still outside 4G coverage?</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">For GEMASTIK XVIII, I wrote the code to map 4G coverage in 81,826 Indonesian villages. Our team compared average coverage per village with the total land area the network reached.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">In Malakuli, Fakfak, about 4,051 km² of village land lacked 4G. For our GEMASTIK XVIII team, I wrote the code to calculate that area for 81,826 villages and rank them by the size of the gap.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
 <a href="https://github.com/KieL0712/GEMASTIK-XVIII-Pemerataan-4G" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">View code</a>
 </div>
@@ -73,7 +73,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
 <h2 id="judul-cara" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Two ways to measure 4G coverage</h2>
-<p style="margin: 0; color: #B7C0CC">Switch between the two measures to see how the denominator changes the result.</p>
+<p style="margin: 0; color: #B7C0CC">Switch between giving each village equal weight and giving each square kilometer equal weight.</p>
 </div>
 <div role="group" aria-label="Counting method" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
 
@@ -205,9 +205,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Interpreting the results</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Why the averages differ</h3><p style="margin: 0; color: #CDD4DD">In a village-level average, a small village in Java counts just as much as one covering thousands of square kilometers in Papua. Measuring coverage by land area captures that difference in size.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Why I took a closer look at 95% accuracy</h3><p style="margin: 0; color: #CDD4DD">The classifier reached about 95% accuracy. One feature, the share of land with a good signal, had a correlation of 0.87 with the variable used to create the labels. That overlap limits what the accuracy figure tells us about predictive performance.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">What the ranking can tell us</h3><p style="margin: 0; color: #CDD4DD">The ranking measures how much land lacks service. Choosing a tower location also requires population and settlement data. The village with the largest coverage gap may have relatively few residents.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Why the averages differ</h3><p style="margin: 0; color: #CDD4DD">In the village average, Malakuli counts once, just like a village covering only a few square kilometers. In the land-area calculation, Malakuli alone contributes about 4,051 km² without 4G.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Why I took a closer look at 95% accuracy</h3><p style="margin: 0; color: #CDD4DD">I defined low coverage from the share of village land receiving 4G. One model input, the share with good-quality 4G, had a correlation of 0.87 with that measure. That close relationship helps explain the roughly 95% classification accuracy.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">What the ranking can tell us</h3><p style="margin: 0; color: #CDD4DD">The ranking locates large gaps in coverage. Choosing a tower site would also require settlement maps and population counts for those areas.</p></div>
 </div>
 </div>
 </section>
@@ -248,7 +248,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Infrastruktur digital, GEMASTIK XVIII</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Berapa luas wilayah desa yang belum terjangkau 4G?</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Dalam tim GEMASTIK XVIII, saya menulis kode untuk memetakan cakupan 4G di 81.826 desa. Kami membandingkan rata-rata cakupan per desa dengan total luas wilayah yang benar-benar terjangkau.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Di Malakuli, Kabupaten Fakfak, sekitar 4.051 km² wilayah desa belum terjangkau 4G. Dalam tim GEMASTIK XVIII, saya menulis kode untuk menghitung luas seperti ini bagi 81.826 desa dan mengurutkannya dari yang terluas.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
 <a href="https://github.com/KieL0712/GEMASTIK-XVIII-Pemerataan-4G" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
 </div>
@@ -264,7 +264,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
 <h2 id="judul-cara" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Cakupan 4G menurut desa dan luas wilayah</h2>
-<p style="margin: 0; color: #B7C0CC">Pilih cara menghitung untuk melihat mengapa hasilnya bisa berbeda.</p>
+<p style="margin: 0; color: #B7C0CC">Bandingkan hasil ketika setiap desa mendapat bobot yang sama dengan hasil ketika setiap kilometer persegi mendapat bobot yang sama.</p>
 </div>
 <div role="group" aria-label="Cara menghitung" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
 <sc-for list="{{ cara }}" as="c" hint-placeholder-count="2">
@@ -338,9 +338,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Menafsirkan hasil</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Mengapa dua rata-ratanya berbeda</h3><p style="margin: 0; color: #CDD4DD">Dalam rata-rata per desa, satu desa kecil di Jawa mendapat bobot yang sama dengan desa seluas ribuan kilometer persegi di Papua. Perbedaan luas ini terlihat saat cakupan dihitung per kilometer persegi.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Mengapa saya memeriksa akurasi 95%</h3><p style="margin: 0; color: #CDD4DD">Model klasifikasi mencapai akurasi sekitar 95%. Saat saya memeriksa fiturnya, variabel cakupan sinyal baik berkorelasi 0,87 dengan variabel pembentuk label. Hubungan ini membatasi kesimpulan yang bisa ditarik dari angka akurasi.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Batas penggunaan skor</h3><p style="margin: 0; color: #CDD4DD">Urutan ini menunjukkan luas wilayah tanpa sinyal. Untuk memilih lokasi menara, perencana juga perlu tahu jumlah penduduk dan letak permukiman. Desa dengan area tanpa sinyal terluas bisa saja berpenduduk sedikit.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Mengapa dua rata-ratanya berbeda</h3><p style="margin: 0; color: #CDD4DD">Dalam rata-rata per desa, Malakuli dihitung satu kali, sama seperti desa yang luasnya hanya beberapa kilometer persegi. Jika dihitung menurut luas, celah 4G di Malakuli saja menyumbang sekitar 4.051 km².</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Mengapa saya memeriksa akurasi 95%</h3><p style="margin: 0; color: #CDD4DD">Saya mendefinisikan desa dengan cakupan rendah dari persentase wilayah yang mendapat 4G. Salah satu masukan model, cakupan 4G berkualitas baik, berkorelasi 0,87 dengan ukuran itu. Akurasi sekitar 95% perlu dibaca dengan mempertimbangkan kedekatan kedua ukuran tersebut.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Batas penggunaan skor</h3><p style="margin: 0; color: #CDD4DD">Urutan desa ini berguna untuk mencari celah sinyal yang luas. Untuk menentukan lokasi menara, masih diperlukan peta permukiman dan jumlah penduduk di area tersebut.</p></div>
 </div>
 </div>
 </section>
@@ -382,13 +382,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
     "Kesenjangan Sinyal 4G di 81 Ribu Desa | Wisam Ahmada": "Mapping 4G Gaps Across 81,826 Villages | Wisam Ahmada",
     "Analisis cakupan 4G di 81.826 desa untuk GEMASTIK XVIII: rata-rata tinggi menyembunyikan wilayah luas yang belum terjangkau.": "A GEMASTIK XVIII study of 4G coverage across 81,826 Indonesian villages, comparing average village coverage with the share of land reached.",
     "Berapa luas wilayah desa yang belum terjangkau 4G?": "How much village land is still outside 4G coverage?",
-    "Dalam tim GEMASTIK XVIII, saya menulis kode untuk memetakan cakupan 4G di 81.826 desa. Kami membandingkan rata-rata cakupan per desa dengan total luas wilayah yang benar-benar terjangkau.": "For GEMASTIK XVIII, I wrote the code to map 4G coverage in 81,826 Indonesian villages. Our team compared average coverage per village with the total land area the network reached.",
+    "Di Malakuli, Kabupaten Fakfak, sekitar 4.051 km² wilayah desa belum terjangkau 4G. Dalam tim GEMASTIK XVIII, saya menulis kode untuk menghitung luas seperti ini bagi 81.826 desa dan mengurutkannya dari yang terluas.": "In Malakuli, Fakfak, about 4,051 km² of village land lacked 4G. For our GEMASTIK XVIII team, I wrote the code to calculate that area for 81,826 villages and rank them by the size of the gap.",
     "Cakupan data": "Dataset coverage",
     "515 kabupaten/kota, 34 provinsi": "515 cities and regencies across 34 provinces",
     "Peran di tim": "My role on the team",
     "Menulis kode dan menyusun algoritma analisis": "Wrote the code and designed the analysis",
     "Cakupan 4G menurut desa dan luas wilayah": "Two ways to measure 4G coverage",
-    "Pilih cara menghitung untuk melihat mengapa hasilnya bisa berbeda.": "Switch between the two measures to see how the denominator changes the result.",
+    "Bandingkan hasil ketika setiap desa mendapat bobot yang sama dengan hasil ketika setiap kilometer persegi mendapat bobot yang sama.": "Switch between giving each village equal weight and giving each square kilometer equal weight.",
     "terjangkau 4G": "covered by 4G",
     "belum terjangkau": "outside coverage",
     "Cakupan tiap provinsi": "Coverage by province",
@@ -404,11 +404,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
     "Grafik batang sepuluh desa dengan wilayah tanpa sinyal 4G terluas, dipimpin Malakuli di Fak Fak dengan 4.051 km persegi": "The ten villages with the largest areas without 4G. Malakuli in Fak Fak ranks first at 4,051 square kilometers.",
     "Menafsirkan hasil": "Interpreting the results",
     "Mengapa dua rata-ratanya berbeda": "Why the averages differ",
-    "Dalam rata-rata per desa, satu desa kecil di Jawa mendapat bobot yang sama dengan desa seluas ribuan kilometer persegi di Papua. Perbedaan luas ini terlihat saat cakupan dihitung per kilometer persegi.": "In a village-level average, a small village in Java counts just as much as one covering thousands of square kilometers in Papua. Measuring coverage by land area captures that difference in size.",
+    "Dalam rata-rata per desa, Malakuli dihitung satu kali, sama seperti desa yang luasnya hanya beberapa kilometer persegi. Jika dihitung menurut luas, celah 4G di Malakuli saja menyumbang sekitar 4.051 km².": "In the village average, Malakuli counts once, just like a village covering only a few square kilometers. In the land-area calculation, Malakuli alone contributes about 4,051 km² without 4G.",
     "Mengapa saya memeriksa akurasi 95%": "Why I took a closer look at 95% accuracy",
-    "Model klasifikasi mencapai akurasi sekitar 95%. Saat saya memeriksa fiturnya, variabel cakupan sinyal baik berkorelasi 0,87 dengan variabel pembentuk label. Hubungan ini membatasi kesimpulan yang bisa ditarik dari angka akurasi.": "The classifier reached about 95% accuracy. One feature, the share of land with a good signal, had a correlation of 0.87 with the variable used to create the labels. That overlap limits what the accuracy figure tells us about predictive performance.",
+    "Saya mendefinisikan desa dengan cakupan rendah dari persentase wilayah yang mendapat 4G. Salah satu masukan model, cakupan 4G berkualitas baik, berkorelasi 0,87 dengan ukuran itu. Akurasi sekitar 95% perlu dibaca dengan mempertimbangkan kedekatan kedua ukuran tersebut.": "I defined low coverage from the share of village land receiving 4G. One model input, the share with good-quality 4G, had a correlation of 0.87 with that measure. That close relationship helps explain the roughly 95% classification accuracy.",
     "Batas penggunaan skor": "What the ranking can tell us",
-    "Urutan ini menunjukkan luas wilayah tanpa sinyal. Untuk memilih lokasi menara, perencana juga perlu tahu jumlah penduduk dan letak permukiman. Desa dengan area tanpa sinyal terluas bisa saja berpenduduk sedikit.": "The ranking measures how much land lacks service. Choosing a tower location also requires population and settlement data. The village with the largest coverage gap may have relatively few residents.",
+    "Urutan desa ini berguna untuk mencari celah sinyal yang luas. Untuk menentukan lokasi menara, masih diperlukan peta permukiman dan jumlah penduduk di area tersebut.": "The ranking locates large gaps in coverage. Choosing a tower site would also require settlement maps and population counts for those areas.",
     "rata-rata wilayah desa yang terjangkau 4G": "average 4G coverage per village",
     "Setiap desa mendapat bobot yang sama. Angka 90,7% adalah rata-rata cakupan di dalam desa yang tercatat.": "Each village counts equally. Across the villages in this dataset, average coverage was 90.7%.",
     "luas wilayah desa yang terjangkau 4G": "of village land area covered by 4G",

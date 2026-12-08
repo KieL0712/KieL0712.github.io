@@ -57,7 +57,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Undergraduate thesis · Public policy</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">What happened to food prices when school meals paused in East Java?</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 60ch">Indonesia’s free school meal program (Makan Bergizi Gratis, or MBG) paused during the 2026 school holidays. I’m studying prices for five foods around the restart of school and meal deliveries, using school breaks before the program as a comparison.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 60ch">Schools in East Java reopened on 13 July 2026, the same day the free school meal program (MBG) resumed. My thesis tracks five food prices around that date. Earlier school breaks give me a way to estimate how prices usually change when classes resume.</p>
 </div>
 <dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
 <div><dt style="color: #A6B0BD; font-size: 14px">Tools</dt><dd style="margin: 0; font-weight: 600">Python, PyMC, ArviZ, nutpie</dd></div>
@@ -79,7 +79,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
 <h2 id="judul-desain" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">The periods I compared</h2>
-<p style="margin: 0; color: #B7C0CC">I compare the 2026 break with school holidays in 2022, 2023, and 2024. Those earlier years show how prices typically moved around the start of a school year before MBG. Select a year and phase to see its dates.</p>
+<p style="margin: 0; color: #B7C0CC">Choose a year to see when the break began and classes resumed. The 2026 break also interrupted school meal deliveries. In 2022, 2023, and 2024 the program had yet to start.</p>
 </div>
 <div role="group" aria-label="Select a year" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
 
@@ -120,8 +120,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 <div style="flex: 1 1 380px; min-width: 0; background: #0D1117; border: 1px solid #2B3542; border-radius: 14px; padding: 16px 18px">
 <p style="margin: 0; font-weight: 700">What I measure</p>
-<p style="margin: 4px 0 0; color: #CDD4DD">For each year, I calculate the difference in price levels between the start of school and the holiday (Δ).</p>
-<p style="margin: 8px 0 0; color: #CDD4DD">I compare the 2026 change with the average change in 2022–2024. The difference (D) shows how far 2026 departed from the pattern in those three comparison years.</p>
+<p style="margin: 4px 0 0; color: #CDD4DD">For each year, Δ is the price level when classes resume minus the price level during the break.</p>
+<p style="margin: 8px 0 0; color: #CDD4DD">I subtract the average Δ for 2022–2024 from the 2026 value. The result, D, measures how far the 2026 price change departed from the pattern in the three comparison years.</p>
 </div>
 </div>
 </div>
@@ -150,7 +150,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <section aria-labelledby="judul-uji" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
 <h2 id="judul-uji" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Additional checks</h2>
-<p style="margin: 0; color: #B7C0CC">Select a check to see which assumption or finding it examines.</p>
+<p style="margin: 0; color: #B7C0CC">Select a check below to see which assumption I varied or which part of the model I tested.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
 <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
@@ -208,7 +208,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="max-width: 1240px; margin: 0 auto; padding: 64px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <h2 id="judul-status" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Research results</h2>
-<p style="margin: 0; color: #CDD4DD">This page covers my research design and methods. I plan to add the results for each food after my thesis defense.</p>
+<p style="margin: 0; color: #CDD4DD">My thesis is still in progress. I’ll add the results for each food after the defense.</p>
 </div>
 <a href="mailto:wisamahmada@gmail.com" style="flex: 0 0 auto; background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Email me about the research</a>
 </div>
@@ -250,7 +250,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Skripsi, kebijakan publik</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Bagaimana harga pangan Jawa Timur berubah selama jeda MBG?</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 60ch">Saat sekolah libur pada 2026, penyaluran Makan Bergizi Gratis (MBG) sempat berhenti. Saya meneliti harga lima komoditas di Jawa Timur ketika sekolah dan penyaluran MBG mulai kembali. Sebagai pembanding, saya memakai periode libur sekolah sebelum program ini berjalan.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 60ch">Sekolah di Jawa Timur mulai lagi pada 13 Juli 2026, bersamaan dengan penyaluran Makan Bergizi Gratis (MBG). Skripsi saya menelusuri harga lima komoditas di sekitar tanggal itu. Untuk melihat perubahan yang lazim terjadi saat sekolah masuk, saya memakai data sebelum MBG berjalan.</p>
 </div>
 <dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
 <div><dt style="color: #A6B0BD; font-size: 14px">Perangkat</dt><dd style="margin: 0; font-weight: 600">Python, PyMC, ArviZ, nutpie</dd></div>
@@ -272,7 +272,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
 <h2 id="judul-desain" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Periode yang saya bandingkan</h2>
-<p style="margin: 0; color: #B7C0CC">Saya membandingkan libur sekolah 2026 dengan libur sekolah 2022, 2023, dan 2024. Ketiga tahun itu memberi gambaran perubahan harga di sekitar awal tahun ajaran sebelum ada MBG. Pilih tahun dan fase untuk melihat tanggalnya.</p>
+<p style="margin: 0; color: #B7C0CC">Pilih tahun untuk melihat tanggal libur dan awal sekolah. Pada 2026, libur sekolah juga menandai jeda penyaluran MBG. Pada 2022, 2023, dan 2024, program itu belum berjalan.</p>
 </div>
 <div role="group" aria-label="Pilih tahun" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
 <sc-for list="{{ tahun }}" as="t" hint-placeholder-count="4">
@@ -297,8 +297,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 <div style="flex: 1 1 380px; min-width: 0; background: #0D1117; border: 1px solid #2B3542; border-radius: 14px; padding: 16px 18px">
 <p style="margin: 0; font-weight: 700">Yang diukur</p>
-<p style="margin: 4px 0 0; color: #CDD4DD">Untuk setiap tahun, saya menghitung selisih tingkat harga antara awal masuk sekolah dan masa libur (Δ).</p>
-<p style="margin: 8px 0 0; color: #CDD4DD">Saya lalu membandingkan Δ tahun 2026 dengan rata-rata Δ pada 2022–2024. Selisihnya (D) menunjukkan seberapa jauh perubahan tahun 2026 berbeda dari pola pada tiga tahun pembanding.</p>
+<p style="margin: 4px 0 0; color: #CDD4DD">Untuk tiap tahun, Δ adalah tingkat harga saat sekolah mulai kembali dikurangi tingkat harga selama libur.</p>
+<p style="margin: 8px 0 0; color: #CDD4DD">Saya mengurangi Δ tahun 2026 dengan rata-rata Δ pada 2022–2024. Hasilnya, D, mengukur selisih antara perubahan harga pada 2026 dan pola pada tiga tahun pembanding.</p>
 </div>
 </div>
 </div>
@@ -327,7 +327,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <section aria-labelledby="judul-uji" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
 <h2 id="judul-uji" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Pemeriksaan tambahan</h2>
-<p style="margin: 0; color: #B7C0CC">Pilih satu pemeriksaan untuk melihat asumsi atau bagian hasil yang saya uji.</p>
+<p style="margin: 0; color: #B7C0CC">Setiap pilihan di bawah menunjukkan satu asumsi yang saya ubah atau satu pemeriksaan terhadap hasil model.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
 <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
@@ -350,7 +350,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="max-width: 1240px; margin: 0 auto; padding: 64px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <h2 id="judul-status" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Tentang hasil penelitian</h2>
-<p style="margin: 0; color: #CDD4DD">Halaman ini memuat rancangan dan metode skripsi saya. Hasil per komoditas akan saya tambahkan setelah sidang.</p>
+<p style="margin: 0; color: #CDD4DD">Skripsi ini masih dalam tahap penelitian. Hasil untuk masing-masing komoditas akan saya tambahkan setelah sidang.</p>
 </div>
 <a href="mailto:wisamahmada@gmail.com" style="flex: 0 0 auto; background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Diskusi lewat email</a>
 </div>
@@ -391,7 +391,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
     "Harga Pangan Jawa Timur Selama Jeda MBG | Wisam Ahmada": "Food Prices During East Java’s School Meal Break | Wisam Ahmada",
     "Skripsi: jeda Program Makan Bergizi Gratis saat libur sekolah 2026 sebagai eksperimen alami untuk harga pangan harian di Jawa Timur.": "An undergraduate thesis comparing daily food prices around the 2026 break in Indonesia’s free school meal program with prices during earlier school holidays.",
     "Bagaimana harga pangan Jawa Timur berubah selama jeda MBG?": "What happened to food prices when school meals paused in East Java?",
-    "Saat sekolah libur pada 2026, penyaluran Makan Bergizi Gratis (MBG) sempat berhenti. Saya meneliti harga lima komoditas di Jawa Timur ketika sekolah dan penyaluran MBG mulai kembali. Sebagai pembanding, saya memakai periode libur sekolah sebelum program ini berjalan.": "Indonesia’s free school meal program (Makan Bergizi Gratis, or MBG) paused during the 2026 school holidays. I’m studying prices for five foods around the restart of school and meal deliveries, using school breaks before the program as a comparison.",
+    "Sekolah di Jawa Timur mulai lagi pada 13 Juli 2026, bersamaan dengan penyaluran Makan Bergizi Gratis (MBG). Skripsi saya menelusuri harga lima komoditas di sekitar tanggal itu. Untuk melihat perubahan yang lazim terjadi saat sekolah masuk, saya memakai data sebelum MBG berjalan.": "Schools in East Java reopened on 13 July 2026, the same day the free school meal program (MBG) resumed. My thesis tracks five food prices around that date. Earlier school breaks give me a way to estimate how prices usually change when classes resume.",
     "Harga harian dari SISKAPERBAPO Jawa Timur, dikumpulkan melalui web scraping": "Daily prices collected from East Java’s SISKAPERBAPO portal through web scraping",
     "Tahap proposal": "Proposal stage",
     "komoditas pangan": "food commodities",
@@ -400,13 +400,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
     "libur sekolah sebelum program MBG": "of school breaks before MBG",
     "model dalam simulasi daya uji": "models in the power simulation",
     "Periode yang saya bandingkan": "The periods I compared",
-    "Saya membandingkan libur sekolah 2026 dengan libur sekolah 2022, 2023, dan 2024. Ketiga tahun itu memberi gambaran perubahan harga di sekitar awal tahun ajaran sebelum ada MBG. Pilih tahun dan fase untuk melihat tanggalnya.": "I compare the 2026 break with school holidays in 2022, 2023, and 2024. Those earlier years show how prices typically moved around the start of a school year before MBG. Select a year and phase to see its dates.",
+    "Pilih tahun untuk melihat tanggal libur dan awal sekolah. Pada 2026, libur sekolah juga menandai jeda penyaluran MBG. Pada 2022, 2023, dan 2024, program itu belum berjalan.": "Choose a year to see when the break began and classes resumed. The 2026 break also interrupted school meal deliveries. In 2022, 2023, and 2024 the program had yet to start.",
     "Pilih tahun": "Select a year",
     "Fase": "Phase",
     "{{ fd.nama }}, {{ fd.hari }} hari": "{{ fd.nama }} · {{ fd.hari }} days",
     "Yang diukur": "What I measure",
-    "Untuk setiap tahun, saya menghitung selisih tingkat harga antara awal masuk sekolah dan masa libur (Δ).": "For each year, I calculate the difference in price levels between the start of school and the holiday (Δ).",
-    "Saya lalu membandingkan Δ tahun 2026 dengan rata-rata Δ pada 2022–2024. Selisihnya (D) menunjukkan seberapa jauh perubahan tahun 2026 berbeda dari pola pada tiga tahun pembanding.": "I compare the 2026 change with the average change in 2022–2024. The difference (D) shows how far 2026 departed from the pattern in those three comparison years.",
+    "Untuk tiap tahun, Δ adalah tingkat harga saat sekolah mulai kembali dikurangi tingkat harga selama libur.": "For each year, Δ is the price level when classes resume minus the price level during the break.",
+    "Saya mengurangi Δ tahun 2026 dengan rata-rata Δ pada 2022–2024. Hasilnya, D, mengukur selisih antara perubahan harga pada 2026 dan pola pada tiga tahun pembanding.": "I subtract the average Δ for 2022–2024 from the 2026 value. The result, D, measures how far the 2026 price change departed from the pattern in the three comparison years.",
     "Komoditas:": "Foods studied",
     "beras medium": "medium-grade rice",
     "telur ayam ras": "commercial chicken eggs",
@@ -418,10 +418,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
     "Batas perubahan harga": "What counts as a meaningful change?",
     "Saya menetapkan rentang yang dianggap praktis nol sebesar ±0,1 simpangan baku harga. Jika seluruh interval posterior 95% berada di luar rentang itu pada satu sisi, saya menyimpulkan ada perubahan yang bermakna secara praktis. Jika seluruhnya di dalam, perubahannya praktis nol. Jika keduanya beririsan sebagian, hasilnya belum pasti. Saya juga membandingkan batas 0,5%, 1%, dan 2% dari tingkat harga.": "I define changes within ±0.1 price standard deviations as practically zero. If the entire 95% posterior interval lies beyond that range on one side, I treat the change as meaningful. If it falls entirely inside, I treat it as practically zero. Partial overlap leaves the result uncertain. I also compare thresholds of 0.5%, 1%, and 2% of the price level.",
     "Pemeriksaan tambahan": "Additional checks",
-    "Pilih satu pemeriksaan untuk melihat asumsi atau bagian hasil yang saya uji.": "Select a check to see which assumption or finding it examines.",
+    "Setiap pilihan di bawah menunjukkan satu asumsi yang saya ubah atau satu pemeriksaan terhadap hasil model.": "Select a check below to see which assumption I varied or which part of the model I tested.",
     "Pertanyaan yang dijawab": "What the check tests",
     "Tentang hasil penelitian": "Research results",
-    "Halaman ini memuat rancangan dan metode skripsi saya. Hasil per komoditas akan saya tambahkan setelah sidang.": "This page covers my research design and methods. I plan to add the results for each food after my thesis defense.",
+    "Skripsi ini masih dalam tahap penelitian. Hasil untuk masing-masing komoditas akan saya tambahkan setelah sidang.": "My thesis is still in progress. I’ll add the results for each food after the defense.",
     "Diskusi lewat email": "Email me about the research",
     "Kembali": "Back",
     "Halaman proyek terakhir": "Last project",

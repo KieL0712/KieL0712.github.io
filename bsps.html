@@ -58,7 +58,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Public opinion · Text analysis</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">What do people criticize about Indonesia’s home renovation program?</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">I analyzed YouTube comments about Bantuan Stimulan Perumahan Swadaya (BSPS), Indonesia’s housing renovation assistance program. I wanted to know which parts people supported, what they complained about, and how that changed over time.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Under videos about Indonesia’s BSPS housing grants, some praise is for the person filming. I separated those comments from reactions to the grants, then looked at what commenters said about costs, builders, and the repairs themselves.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
 <a href="https://github.com/KieL0712/Analisis-Sentimen-BSPS" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">View code</a>
 </div>
@@ -75,15 +75,15 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">14,368</p><p style="margin: 0; color: #B7C0CC">comments collected</p></div>
 <div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">9,480</p><p style="margin: 0; color: #B7C0CC">comments assigned a sentiment label</p></div>
 <div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">8 topics</p><p style="margin: 0; color: #B7C0CC">tracked across the program</p></div>
-<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">10,896</p><p style="margin: 0; color: #B7C0CC">account names anonymized</p></div>
+<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">10,896</p><p style="margin: 0; color: #B7C0CC">distinct accounts that commented</p></div>
 </div>
 </section>
 
 <section aria-labelledby="judul-sebaran" style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
-<h2 id="judul-sebaran" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Supportive comments were more common. Critical comments drew more likes.</h2>
-<p style="margin: 0; color: #B7C0CC">Count every labeled comment once, or give more weight to comments that received more likes.</p>
+<h2 id="judul-sebaran" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Criticism accounts for a larger share when likes are counted</h2>
+<p style="margin: 0; color: #B7C0CC">Count each comment once to see what people wrote. With weighting turned on, each comment counts once plus once more for each like.</p>
 </div>
 <div role="group" aria-label="Counting method" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
 
@@ -111,7 +111,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <section aria-labelledby="judul-aspek" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
 <h2 id="judul-aspek" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Which topics drew criticism?</h2>
-<p style="margin: 0; color: #B7C0CC">Select a topic to see how many comments mentioned it and what share were critical.</p>
+<p style="margin: 0; color: #B7C0CC">Choose a topic, such as cost or building quality. The count beside each percentage tells you how many comments it is based on.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
 <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
@@ -309,7 +309,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 <div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Limitations</h3>
-<p style="margin: 0; color: #CDD4DD">The charts use model-generated labels. I used labels from a large language model as an initial reference and prepared a protocol for two human reviewers. The findings describe people who commented on these YouTube videos.</p>
+<p style="margin: 0; color: #CDD4DD">The charts use model-generated labels. I compared them with an initial assessment from a language model and prepared a guide for two human reviewers. The findings cover the people who commented on the videos in this study.</p>
 </div>
 </div>
 </section>
@@ -350,7 +350,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Opini publik, analisis teks</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Apa yang paling sering dikritik dalam komentar tentang bedah rumah?</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Saya menganalisis komentar YouTube tentang Bantuan Stimulan Perumahan Swadaya (BSPS). Saya ingin tahu bagian mana dari program ini yang mendapat dukungan dan keluhan, serta bagaimana percakapannya berubah dari tahun ke tahun.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Di video tentang Bantuan Stimulan Perumahan Swadaya (BSPS), pujian kadang ditujukan ke pembuat video. Saya memisahkan komentar seperti itu dari tanggapan tentang bantuan, lalu melihat apa yang dikatakan warga soal biaya, tukang, dan hasil perbaikan rumah.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
 <a href="https://github.com/KieL0712/Analisis-Sentimen-BSPS" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
 </div>
@@ -367,15 +367,15 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">14.368</p><p style="margin: 0; color: #B7C0CC">komentar dikumpulkan</p></div>
 <div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">9.480</p><p style="margin: 0; color: #B7C0CC">komentar diberi label sentimen</p></div>
 <div style="flex: 1 1 220px; padding: 22px 20px 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">8 aspek</p><p style="margin: 0; color: #B7C0CC">program yang dipetakan</p></div>
-<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">10.896</p><p style="margin: 0; color: #B7C0CC">nama akun disamarkan</p></div>
+<div style="flex: 1 1 220px; padding: 22px 0"><p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">10.896</p><p style="margin: 0; color: #B7C0CC">akun berbeda yang berkomentar</p></div>
 </div>
 </section>
 
 <section aria-labelledby="judul-sebaran" style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
-<h2 id="judul-sebaran" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Komentar pendukung lebih banyak. Komentar kritis mendapat lebih banyak suka.</h2>
-<p style="margin: 0; color: #B7C0CC">Ada dua cara membaca grafik ini. Hitung setiap komentar satu kali, atau beri bobot lebih besar pada komentar yang mendapat lebih banyak tanda suka.</p>
+<h2 id="judul-sebaran" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Kritik mendapat porsi lebih besar jika jumlah suka ikut dihitung</h2>
+<p style="margin: 0; color: #B7C0CC">Pilih “Per komentar” untuk menghitung setiap komentar satu kali. Pada pilihan “Menurut jumlah suka”, setiap komentar mendapat bobot satu ditambah jumlah sukanya.</p>
 </div>
 <div role="group" aria-label="Cara menghitung" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
 <sc-for list="{{ cara }}" as="c" hint-placeholder-count="2">
@@ -401,7 +401,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <section aria-labelledby="judul-aspek" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
 <h2 id="judul-aspek" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Keluhan yang muncul di tiap aspek program</h2>
-<p style="margin: 0; color: #B7C0CC">Pilih satu aspek untuk melihat berapa banyak komentar yang membahasnya dan berapa persen yang bernada kritik.</p>
+<p style="margin: 0; color: #B7C0CC">Pilih topik, misalnya biaya atau kualitas bangunan. Jumlah komentar di samping persentase menunjukkan berapa banyak tanggapan yang mendasari angka itu.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
 <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
@@ -468,7 +468,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </div>
 <div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Batasan</h3>
-<p style="margin: 0; color: #CDD4DD">Label pada grafik berasal dari model. Sebagai pembanding awal, saya memakai label dari model bahasa (LLM). Protokol untuk dua penilai manusia sudah disiapkan. Data ini menggambarkan komentar di YouTube dan hanya mencakup orang yang ikut berkomentar.</p>
+<p style="margin: 0; color: #CDD4DD">Grafik memakai label dari model. Saya membandingkannya dengan penilaian awal dari model bahasa dan menyiapkan panduan untuk dua penilai manusia. Kesimpulannya terbatas pada orang yang berkomentar di video yang diteliti.</p>
 </div>
 </div>
 </section>
@@ -510,7 +510,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
     "Sentimen Warganet terhadap Program BSPS | Wisam Ahmada": "YouTube Sentiment on Indonesia’s Housing Renovation Program | Wisam Ahmada",
     "Analisis sentimen 14.368 komentar YouTube tentang program bedah rumah BSPS, per aspek dan per kuartal.": "Sentiment analysis of 14,368 YouTube comments about Indonesia’s BSPS housing renovation program, broken down by topic and quarter.",
     "Apa yang paling sering dikritik dalam komentar tentang bedah rumah?": "What do people criticize about Indonesia’s home renovation program?",
-    "Saya menganalisis komentar YouTube tentang Bantuan Stimulan Perumahan Swadaya (BSPS). Saya ingin tahu bagian mana dari program ini yang mendapat dukungan dan keluhan, serta bagaimana percakapannya berubah dari tahun ke tahun.": "I analyzed YouTube comments about Bantuan Stimulan Perumahan Swadaya (BSPS), Indonesia’s housing renovation assistance program. I wanted to know which parts people supported, what they complained about, and how that changed over time.",
+    "Di video tentang Bantuan Stimulan Perumahan Swadaya (BSPS), pujian kadang ditujukan ke pembuat video. Saya memisahkan komentar seperti itu dari tanggapan tentang bantuan, lalu melihat apa yang dikatakan warga soal biaya, tukang, dan hasil perbaikan rumah.": "Under videos about Indonesia’s BSPS housing grants, some praise is for the person filming. I separated those comments from reactions to the grants, then looked at what commenters said about costs, builders, and the repairs themselves.",
     "Python, pandas, leksikon InSet, transformer": "Python, pandas, InSet sentiment lexicon, transformer model",
     "Komentar YouTube, 2022 sampai 2026": "YouTube comments, 2022–2026",
     "Tujuan": "Research aim",
@@ -519,15 +519,15 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
     "komentar diberi label sentimen": "comments assigned a sentiment label",
     "8 aspek": "8 topics",
     "program yang dipetakan": "tracked across the program",
-    "nama akun disamarkan": "account names anonymized",
-    "Komentar pendukung lebih banyak. Komentar kritis mendapat lebih banyak suka.": "Supportive comments were more common. Critical comments drew more likes.",
-    "Ada dua cara membaca grafik ini. Hitung setiap komentar satu kali, atau beri bobot lebih besar pada komentar yang mendapat lebih banyak tanda suka.": "Count every labeled comment once, or give more weight to comments that received more likes.",
+    "akun berbeda yang berkomentar": "distinct accounts that commented",
+    "Kritik mendapat porsi lebih besar jika jumlah suka ikut dihitung": "Criticism accounts for a larger share when likes are counted",
+    "Pilih “Per komentar” untuk menghitung setiap komentar satu kali. Pada pilihan “Menurut jumlah suka”, setiap komentar mendapat bobot satu ditambah jumlah sukanya.": "Count each comment once to see what people wrote. With weighting turned on, each comment counts once plus once more for each like.",
     "Cara menghitung": "Counting method",
     "mendukung": "supportive",
     "netral": "neutral",
     "mengkritik": "critical",
     "Keluhan yang muncul di tiap aspek program": "Which topics drew criticism?",
-    "Pilih satu aspek untuk melihat berapa banyak komentar yang membahasnya dan berapa persen yang bernada kritik.": "Select a topic to see how many comments mentioned it and what share were critical.",
+    "Pilih topik, misalnya biaya atau kualitas bangunan. Jumlah komentar di samping persentase menunjukkan berapa banyak tanggapan yang mendasari angka itu.": "Choose a topic, such as cost or building quality. The count beside each percentage tells you how many comments it is based on.",
     "{{ a.negT }} mengkritik, {{ a.n }} komentar": "{{ a.negT }} critical, {{ a.n }} comments",
     "Aspek terpilih": "Selected topic",
     "Sampel kecil, baca dengan hati-hati.": "Small sample. Interpret this figure with care.",
@@ -547,7 +547,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
     "Saya memberi label netral pada komentar di luar topik, lalu memakai aturan untuk mengenali sindiran dan keluhan khas BSPS. Sisanya dinilai dengan kamus sentimen. Model transformer menangani komentar yang masih ambigu.": "I marked off-topic comments as neutral and used rules to pick up sarcasm and complaints specific to BSPS. A sentiment lexicon scored the remaining comments. The transformer handled cases that were still ambiguous.",
     "Penyesuaian kamus sentimen": "Adapting the sentiment lexicon",
     "Di kamus InSet, kata “bedah” dan “layak” bernilai negatif. Saya menyesuaikan nilainya karena kata tersebut juga muncul dalam ungkapan seperti “bedah rumah” dan “rumah layak”.": "The InSet lexicon assigns negative scores to the Indonesian words “bedah” and “layak.” I adjusted those entries because the words also occur in ordinary phrases for home renovation and adequate housing.",
-    "Label pada grafik berasal dari model. Sebagai pembanding awal, saya memakai label dari model bahasa (LLM). Protokol untuk dua penilai manusia sudah disiapkan. Data ini menggambarkan komentar di YouTube dan hanya mencakup orang yang ikut berkomentar.": "The charts use model-generated labels. I used labels from a large language model as an initial reference and prepared a protocol for two human reviewers. The findings describe people who commented on these YouTube videos.",
+    "Grafik memakai label dari model. Saya membandingkannya dengan penilaian awal dari model bahasa dan menyiapkan panduan untuk dua penilai manusia. Kesimpulannya terbatas pada orang yang berkomentar di video yang diteliti.": "The charts use model-generated labels. I compared them with an initial assessment from a language model and prepared a guide for two human reviewers. The findings cover the people who commented on the videos in this study.",
     "Kredit/KPR dan utang": "Credit, mortgages, and debt",
     "Setiap komentar berlabel dihitung satu kali, berapa pun jumlah sukanya.": "Each labeled comment counts once, regardless of how many likes it received.",
     "Setelah dibobot berdasarkan jumlah suka, porsi kritik naik dari 31,4% menjadi 46,6%.": "Weighting by likes raises the share of criticism from 31.4% to 46.6%.",

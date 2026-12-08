@@ -56,7 +56,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Economics · Time series</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">How accurately can we forecast the rupiah?</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">I tested four ways to forecast the rupiah against the US dollar. As a benchmark, I used the latest observed rate as the next forecast. That simple rule is called a random walk.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Can a model forecast the rupiah price of a dollar more accurately than simply using today’s rate? I tested four models against that simple forecast at three horizons, from one trading day to twenty.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
 <a href="https://github.com/KieL0712/Forecasting-Kurs-Rupiah/blob/main/reports/LAPORAN.md" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Read the report</a>
 <a href="https://github.com/KieL0712/Forecasting-Kurs-Rupiah" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">View code</a>
@@ -82,7 +82,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
 <h2 id="judul-uji" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Accuracy by forecast horizon</h2>
-<p style="margin: 0; color: #B7C0CC">The chart compares each model’s forecast error (RMSE) with the random walk. Bars to the left of zero indicate smaller errors.</p>
+<p style="margin: 0; color: #B7C0CC">At zero, the model and the latest-rate forecast have the same RMSE. A bar to the left means the model made smaller errors, measured by root mean squared error (RMSE).</p>
 </div>
 <div role="group" aria-label="Forecast horizon" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
 
@@ -198,9 +198,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">How I tested the models</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Research question</h3><p style="margin: 0; color: #CDD4DD">Do historical patterns give a more accurate forecast than using the latest exchange rate?</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Approach</h3><p style="margin: 0; color: #CDD4DD">At each forecast date, I trained the models on roughly five years of prior data and forecast 1, 5, and 20 business days ahead. I re-estimated parameters every 20 forecast dates and tested differences in accuracy with the Diebold–Mariano test.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Results</h3><p style="margin: 0; color: #CDD4DD">None of the models significantly outperformed the random walk during the test period. Gradient boosting had significantly larger errors at all three horizons. For a target of 90%, actual interval coverage ranged from 90.7% to 93.2%.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Research question</h3><p style="margin: 0; color: #CDD4DD">The latest exchange rate was available on every forecast date. I used it as the benchmark for all four models.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Approach</h3><p style="margin: 0; color: #CDD4DD">Each forecast used the preceding 1,260 trading days. I refitted the parameters every 20 forecast dates and used the Diebold–Mariano test to compare errors across 750 forecasts at each horizon.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Results</h3><p style="margin: 0; color: #CDD4DD">At 20 trading days, ARIMA’s RMSE was about Rp252 per dollar, against Rp258 for the latest-rate forecast. That difference was not statistically significant. Gradient boosting made significantly larger errors at all three horizons.</p></div>
 </div>
 <div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Limitations</h3>
@@ -245,7 +245,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Ekonomi, deret waktu</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Seberapa akurat ramalan kurs rupiah?</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Saya menguji empat model untuk meramal kurs rupiah terhadap dolar AS. Sebagai pembanding, saya memakai kurs terakhir sebagai ramalan untuk hari berikutnya. Patokan sederhana ini dikenal sebagai random walk.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Bisakah model meramal kurs dolar lebih akurat daripada memakai kurs hari ini? Saya membandingkan empat model dengan patokan yang memakai kurs hari ini untuk 1, 5, dan 20 hari kerja ke depan.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
 <a href="https://github.com/KieL0712/Forecasting-Kurs-Rupiah/blob/main/reports/LAPORAN.md" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Baca laporan</a>
 <a href="https://github.com/KieL0712/Forecasting-Kurs-Rupiah" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
@@ -271,7 +271,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch">
 <h2 id="judul-uji" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Akurasi menurut jangka waktu ramalan</h2>
-<p style="margin: 0; color: #B7C0CC">Grafik membandingkan besar kesalahan ramalan (RMSE) tiap model dengan random walk. Batang di kiri nol berarti kesalahannya lebih kecil.</p>
+<p style="margin: 0; color: #B7C0CC">Pada angka nol, RMSE model sama dengan RMSE ramalan yang memakai kurs terakhir. Batang di kiri nol berarti model membuat kesalahan yang lebih kecil, diukur dengan RMSE.</p>
 </div>
 <div role="group" aria-label="Jarak ramalan" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
 <sc-for list="{{ horizon }}" as="h" hint-placeholder-count="3">
@@ -333,9 +333,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Cara saya menguji model</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pertanyaan</h3><p style="margin: 0; color: #CDD4DD">Apakah pola pada data historis membantu meramal kurs lebih akurat dibandingkan memakai kurs terakhir?</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pendekatan</h3><p style="margin: 0; color: #CDD4DD">Pada setiap tanggal pengujian, saya melatih model dengan data sekitar lima tahun sebelumnya, lalu meramal 1, 5, dan 20 hari kerja ke depan. Saya memperbarui parameter setiap 20 tanggal pengujian dan memeriksa selisih akurasi dengan uji Diebold-Mariano.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Hasil pengujian</h3><p style="margin: 0; color: #CDD4DD">Dalam periode uji, belum ada model yang terbukti lebih akurat dari random walk. Kesalahan gradient boosting justru lebih besar secara signifikan pada ketiga jangka waktu. Untuk interval dengan target 90%, cakupan aktual berkisar antara 90,7% dan 93,2%.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pertanyaan</h3><p style="margin: 0; color: #CDD4DD">Pada setiap tanggal uji, kurs terakhir sudah diketahui. Itulah angka yang harus bisa dikalahkan model.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Pendekatan</h3><p style="margin: 0; color: #CDD4DD">Untuk tiap ramalan saya memakai data dari 1.260 hari kerja sebelumnya. Parameter model diperbarui setiap 20 tanggal uji. Setelah 750 ramalan pada setiap jangka waktu, saya menguji selisih galat dengan uji Diebold–Mariano.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Hasil pengujian</h3><p style="margin: 0; color: #CDD4DD">Untuk 20 hari kerja, RMSE ARIMA sekitar Rp252 per dolar, dibanding Rp258 jika memakai kurs terakhir. Selisih itu belum signifikan. Gradient boosting menghasilkan galat yang secara signifikan lebih besar pada ketiga jangka waktu.</p></div>
 </div>
 <div style="background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Batasan</h3>
@@ -379,7 +379,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
     "Peramalan Kurs Rupiah terhadap Dolar AS | Wisam Ahmada": "Forecasting the Rupiah Against the US Dollar | Wisam Ahmada",
     "Backtest empat model peramalan kurs USD/IDR melawan random walk, dengan uji Diebold-Mariano dan interval GARCH.": "I tested four USD/IDR forecasting models against a random walk using rolling forecasts, the Diebold–Mariano test, and prediction intervals.",
     "Seberapa akurat ramalan kurs rupiah?": "How accurately can we forecast the rupiah?",
-    "Saya menguji empat model untuk meramal kurs rupiah terhadap dolar AS. Sebagai pembanding, saya memakai kurs terakhir sebagai ramalan untuk hari berikutnya. Patokan sederhana ini dikenal sebagai random walk.": "I tested four ways to forecast the rupiah against the US dollar. As a benchmark, I used the latest observed rate as the next forecast. That simple rule is called a random walk.",
+    "Bisakah model meramal kurs dolar lebih akurat daripada memakai kurs hari ini? Saya membandingkan empat model dengan patokan yang memakai kurs hari ini untuk 1, 5, dan 20 hari kerja ke depan.": "Can a model forecast the rupiah price of a dollar more accurately than simply using today’s rate? I tested four models against that simple forecast at three horizons, from one trading day to twenty.",
     "Baca laporan": "Read the report",
     "Kurs harian April 2005 sampai November 2026": "Daily exchange rates, April 2005–November 2026",
     "Uji": "Evaluation",
@@ -390,7 +390,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
     "dibandingkan dengan random walk": "tested against a random walk",
     "model yang terbukti lebih akurat dari pembanding": "models significantly more accurate than the benchmark",
     "Akurasi menurut jangka waktu ramalan": "Accuracy by forecast horizon",
-    "Grafik membandingkan besar kesalahan ramalan (RMSE) tiap model dengan random walk. Batang di kiri nol berarti kesalahannya lebih kecil.": "The chart compares each model’s forecast error (RMSE) with the random walk. Bars to the left of zero indicate smaller errors.",
+    "Pada angka nol, RMSE model sama dengan RMSE ramalan yang memakai kurs terakhir. Batang di kiri nol berarti model membuat kesalahan yang lebih kecil, diukur dengan RMSE.": "At zero, the model and the latest-rate forecast have the same RMSE. A bar to the left means the model made smaller errors, measured by root mean squared error (RMSE).",
     "Jarak ramalan": "Forecast horizon",
     "RMSE random walk untuk periode ini sebesar Rp{{ rmseRW }}. Saya memakai uji Diebold-Mariano dengan koreksi Harvey-Leybourne-Newbold dan ragam Newey-West.": "The random walk’s RMSE at this horizon was Rp{{ rmseRW }}. I used the Diebold–Mariano test with the Harvey–Leybourne–Newbold correction and a Newey–West variance estimate.",
     "Seberapa sering kurs aktual masuk dalam rentang ramalan?": "How often did the actual rate fall inside the forecast interval?",
@@ -401,11 +401,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
     "Interval score mempertimbangkan lebar rentang dan seberapa jauh kurs aktual jatuh di luarnya. Skor yang lebih kecil menunjukkan hasil yang lebih baik.": "The interval score accounts for the width of the range and how far an observation falls outside it. A lower score is better.",
     "Cara saya menguji model": "How I tested the models",
     "Pertanyaan": "Research question",
-    "Apakah pola pada data historis membantu meramal kurs lebih akurat dibandingkan memakai kurs terakhir?": "Do historical patterns give a more accurate forecast than using the latest exchange rate?",
+    "Pada setiap tanggal uji, kurs terakhir sudah diketahui. Itulah angka yang harus bisa dikalahkan model.": "The latest exchange rate was available on every forecast date. I used it as the benchmark for all four models.",
     "Pendekatan": "Approach",
-    "Pada setiap tanggal pengujian, saya melatih model dengan data sekitar lima tahun sebelumnya, lalu meramal 1, 5, dan 20 hari kerja ke depan. Saya memperbarui parameter setiap 20 tanggal pengujian dan memeriksa selisih akurasi dengan uji Diebold-Mariano.": "At each forecast date, I trained the models on roughly five years of prior data and forecast 1, 5, and 20 business days ahead. I re-estimated parameters every 20 forecast dates and tested differences in accuracy with the Diebold–Mariano test.",
+    "Untuk tiap ramalan saya memakai data dari 1.260 hari kerja sebelumnya. Parameter model diperbarui setiap 20 tanggal uji. Setelah 750 ramalan pada setiap jangka waktu, saya menguji selisih galat dengan uji Diebold–Mariano.": "Each forecast used the preceding 1,260 trading days. I refitted the parameters every 20 forecast dates and used the Diebold–Mariano test to compare errors across 750 forecasts at each horizon.",
     "Hasil pengujian": "Results",
-    "Dalam periode uji, belum ada model yang terbukti lebih akurat dari random walk. Kesalahan gradient boosting justru lebih besar secara signifikan pada ketiga jangka waktu. Untuk interval dengan target 90%, cakupan aktual berkisar antara 90,7% dan 93,2%.": "None of the models significantly outperformed the random walk during the test period. Gradient boosting had significantly larger errors at all three horizons. For a target of 90%, actual interval coverage ranged from 90.7% to 93.2%.",
+    "Untuk 20 hari kerja, RMSE ARIMA sekitar Rp252 per dolar, dibanding Rp258 jika memakai kurs terakhir. Selisih itu belum signifikan. Gradient boosting menghasilkan galat yang secara signifikan lebih besar pada ketiga jangka waktu.": "At 20 trading days, ARIMA’s RMSE was about Rp252 per dollar, against Rp258 for the latest-rate forecast. That difference was not statistically significant. Gradient boosting made significantly larger errors at all three horizons.",
     "Batasan": "Limitations",
     "Saya menghitung kurs silang USD/IDR dari kurs referensi Bank Sentral Eropa (ECB). Untuk ramalan beberapa hari ke depan, periode pengujian bisa tumpang tindih. Saya memperhitungkannya dalam uji Diebold-Mariano.": "I calculated USD/IDR as a cross rate from European Central Bank reference rates. Forecasts several days ahead can overlap, which I accounted for in the Diebold–Mariano test.",
     "ETS (Holt teredam)": "ETS (damped Holt)",

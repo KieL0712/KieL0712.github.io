@@ -1,6 +1,6 @@
 # Kapan kiriman dari Jakarta paling sering terlambat?
 
-Studi kasus independen tentang 6.242 resi First Logistics selama 2023. Pertanyaan operasionalnya adalah kapan keterlambatan terkonsentrasi, seberapa besar perubahan volume menjelaskan lonjakannya, dan apakah perbaikan pada bulan terburuk cukup untuk memenuhi target perusahaan.
+Pada Mei 2023, First Logistics mencatat 232 kiriman terlambat dari 623 kiriman asal Jakarta. Pada November, jumlahnya 113 dari 622 kiriman. Saya memakai rekap bulanan untuk melihat berapa besar perubahan jumlah paket ikut menyumbang selisih dan apakah mencegah keterlambatan pada Mei dan Juli saja cukup untuk mencapai target tepat waktu.
 
 **[Dashboard Indonesia](https://kiel0712.github.io/projects/logistik-indonesia/?lang=id) · [English dashboard](https://kiel0712.github.io/projects/logistik-indonesia/?lang=en) · [Grafik siap unduh](outputs/ringkasan.png)**
 
@@ -12,15 +12,15 @@ Ramadhan dan Septiani (Universitas Pamulang, 2024) memublikasikan data operasion
 
 Status terlambat mengikuti klasifikasi yang dicatat pada sumber. Unit pengiriman adalah resi. Data tersedia sebagai 12 agregat bulanan, tanpa waktu janji atau kedatangan tiap paket, rincian terpisah per rute, atau penanda transaksi e-commerce. Karena itu, hasil menggambarkan kiriman tiga rute dalam studi historis ini. Studi tidak memberi dasar untuk menilai semua kiriman perusahaan atau pasar Indonesia saat ini.
 
-## Hasil dan keputusan yang dapat diuji
+## Keterlambatan, keluhan, dan target tepat waktu
 
 | Pertanyaan | Hasil perhitungan | Implikasi operasional |
 | --- | --- | --- |
-| Seberapa sering paket terlambat? | 1.225 dari 6.242 kiriman terlambat (19,63%). Sebanyak 5.017 tiba tepat waktu (80,37%). | Gunakan total resi sebagai penyebut bila yang ingin diketahui adalah pengalaman satu kiriman. Rata-rata sederhana dua belas bulan memberi 19,07%, sesuai ringkasan publikasi. |
-| Apakah volume menjelaskan lonjakan? | Dari April ke Mei, jumlah terlambat naik dari 71 ke 232. Dari tambahan 161 resi, kontribusi volume sekitar +22,5 dan kontribusi perubahan tingkat sekitar +138,5. | Periksa catatan operasional Mei. Volume saja hanya menjelaskan sebagian kecil kenaikan secara matematis. |
+| Seberapa sering paket terlambat? | 1.225 dari 6.242 kiriman terlambat (19,63%). Sebanyak 5.017 tiba tepat waktu (80,37%). | Angka 19,63% memberi bobot yang sama pada setiap kiriman. Rata-rata sederhana dua belas bulan memberi 19,07%, sesuai ringkasan publikasi. |
+| Apakah volume menjelaskan lonjakan? | Dari April ke Mei, jumlah terlambat naik dari 71 ke 232. Dari tambahan 161 resi, kontribusi volume sekitar +22,5 dan kontribusi perubahan tingkat sekitar +138,5. | Kenaikan volume menyumbang sekitar 14% dari selisih April–Mei menurut perhitungan ini. Catatan per paket diperlukan untuk mengetahui penyebabnya. |
 | Bulan mana yang cocok untuk pembanding? | Mei dan November memproses 623 dan 622 kiriman, tetapi menghasilkan 232 dan 113 keterlambatan (37,24% dan 18,17%). | Minta data per rute, jenis layanan, janji waktu pengiriman, shift, dan pemindaian hub untuk menguji hipotesis penyebab pada volume yang hampir sama. |
 | Seberapa terkonsentrasi keterlambatan? | Mei dan Juli menyumbang 401 keterlambatan, atau 32,73% kasus, dengan 20,17% volume tahunan. Tingkat keterlambatan tertinggi per triwulan ada di triwulan II (22,90%) dan terendah di triwulan IV (17,39%). | Prioritaskan audit bulan puncak. Kesimpulan musiman memerlukan lebih dari satu tahun data. |
-| Apakah keluhan menguatkan prioritas ini? | Keluhan terlambat meningkat 107 → 158, sementara total kategori lain turun 76 → 71. Jumlah seluruh keluhan meningkat 183 → 229. | Uji perbaikan komunikasi status untuk pelanggan terdampak. Analisis keluhan bersifat tahunan dengan dua kanal, sehingga tidak dapat menghubungkan keluhan tertentu ke keterlambatan Mei. |
+| Apakah keluhan menguatkan prioritas ini? | Keluhan terlambat meningkat 107 → 158, sementara total kategori lain turun 76 → 71. Jumlah seluruh keluhan meningkat 183 → 229. | Tabel keluhan merangkum dua kanal per tahun. Untuk memeriksa apakah keluhan tertentu berkaitan dengan keterlambatan Mei, diperlukan tanggal keluhan dan nomor resi. |
 | Apakah memperbaiki dua bulan cukup? | Bahkan saat semua keterlambatan Mei dan Juli dicegah, tingkat tepat waktu tahunan hanya 86,80%. Untuk mencapai target 98% yang dilaporkan studi, jumlah terlambat maksimal 124 resi. | Selain menangani puncak, perlu perbaikan pada bulan lain. Pada volume tetap, minimal 1.101 dari 1.225 keterlambatan harus dicegah. |
 
 ## Metode
@@ -35,7 +35,7 @@ Kontribusi tingkat = (p₂ − p₁) × (N₁ + N₂) / 2
 Jumlah keduanya    = kiriman terlambat bulan 2 − kiriman terlambat bulan 1
 ```
 
-Jumlah sebelum pembulatan direkonsiliasi untuk semua pasangan bulan berturut-turut. Panel perbandingan juga menerima dua bulan mana pun, termasuk urutan terbalik dan bulan yang sama. Komponen menjelaskan perubahan secara aritmetis. Data bulanan gabungan tidak dapat memisahkan dampak rute, cuaca, kepadatan hub, atau staf.
+Kode memeriksa bahwa kedua komponen sebelum pembulatan tepat menjumlah ke selisih kiriman terlambat untuk tiap pasangan bulan berturut-turut. Panel perbandingan juga menerima dua bulan mana pun, termasuk urutan terbalik dan bulan yang sama. Komponen menjelaskan perubahan secara aritmetis. Data bulanan gabungan tidak dapat memisahkan dampak rute, cuaca, kepadatan hub, atau staf.
 
 **Keluhan.** Jumlah WhatsApp dan Instagram dihitung per kategori, tahun, dan kanal. Volume pengiriman 2022 serta kunci yang menghubungkan keluhan dengan resi tidak tersedia. Besaran yang dapat dibandingkan adalah jumlah laporan, bukan risiko seorang pelanggan mengajukan keluhan.
 

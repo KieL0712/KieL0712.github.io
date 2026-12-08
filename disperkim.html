@@ -57,7 +57,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Local government · Web application</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Disperkim Document Tracker</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">During my internship at Disperkim Kota Batu, I built an app to track reports across five divisions. Staff can now see what is missing without opening each Google Drive folder.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">At Batu’s housing department, five divisions file reports in separate Google Drive folders. During my internship I built a dashboard so staff could see how many reports each division still owed as the deadline approached.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
 <a href="https://kiel0712.github.io/Dashboard-Disperkim/" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Try the demo</a>
 <a href="https://github.com/KieL0712/Dashboard-Disperkim" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">View code</a>
@@ -258,14 +258,14 @@ Not allowed</span>
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Why I built the tracker</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Before the app</h3><p style="margin: 0; color: #CDD4DD">All five divisions already stored their reports in the agency’s Google Drive. To find a missing report, staff had to check the folders individually.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">What I built</h3><p style="margin: 0; color: #CDD4DD">I used Node.js to create Drive folders by division, subdivision, and year. The app compares submissions with the target for each report type.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">What changed</h3><p style="margin: 0; color: #CDD4DD">Staff can check every division’s reporting status on the homepage and download a PDF summary. Administrators can also review the file history.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Before the app</h3><p style="margin: 0; color: #CDD4DD">To find out how many reports the housing division still owed, staff had to open its folders and count the files.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">What I built</h3><p style="margin: 0; color: #CDD4DD">I built a Node.js app that organizes folders by division, subdivision, and year. It counts incoming files against the quota for each type of report.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">What changed</h3><p style="margin: 0; color: #CDD4DD">Staff can print a PDF breakdown by division from the dashboard. If someone moves or renames a file, the administrator can trace the change in the activity log.</p></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
 <div style="flex: 1 1 420px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Trying the demo</h3>
-<p style="margin: 0; color: #CDD4DD">The demo runs in your browser with sample data. You can try the upload workflow and review a report summary without accessing agency records. GitHub Actions republishes the demo when the code changes.</p>
+<p style="margin: 0; color: #CDD4DD">Sign in as an administrator or operator to try uploading a file and printing a report. The demo uses sample records, and changes last only in the current browser tab.</p>
 </div>
 <div style="flex: 1 1 420px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Testing the API</h3>
@@ -311,7 +311,7 @@ Not allowed</span>
 <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #A6B0BD">Tata kelola dinas, aplikasi web</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Sistem Dokumen Dinas Disperkim</h1>
-<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Selama magang di Disperkim Kota Batu, saya membuat aplikasi untuk melacak laporan dari lima bidang. Staf bisa melihat laporan yang masih kurang tanpa membuka folder Google Drive satu per satu.</p>
+<p style="margin: 0; font-size: 19px; color: #B7C0CC; max-width: 58ch">Di Disperkim Kota Batu, laporan lima bidang tersimpan di folder Google Drive yang berbeda. Selama magang, saya membuat satu beranda tempat staf bisa melihat berapa laporan yang masih kurang menjelang tenggat.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
 <a href="https://kiel0712.github.io/Dashboard-Disperkim/" style="background: #FFC53D; color: #0D1117; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Coba demo</a>
 <a href="https://github.com/KieL0712/Dashboard-Disperkim" style="color: #E9EDF2; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; border: 1px solid #3A4554; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Lihat kode</a>
@@ -402,14 +402,14 @@ Not allowed</span>
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Mengapa saya membuat aplikasi ini</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Sebelum ada aplikasi</h3><p style="margin: 0; color: #CDD4DD">Kelima bidang sudah menyimpan laporan di Google Drive dinas. Untuk mengetahui laporan yang masih kurang, staf perlu memeriksa isi foldernya.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Yang saya kerjakan</h3><p style="margin: 0; color: #CDD4DD">Saya memakai Node.js untuk membuat folder di Drive sesuai bidang, subbidang, dan tahun. Aplikasi menghitung jumlah berkas yang masuk terhadap kuota tiap jenis laporan.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Hasilnya</h3><p style="margin: 0; color: #CDD4DD">Staf bisa mengecek kelengkapan laporan semua bidang di beranda dan mengunduh rekap PDF. Admin juga bisa melihat riwayat perubahan berkas.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Sebelum ada aplikasi</h3><p style="margin: 0; color: #CDD4DD">Sebelumnya, untuk menjawab pertanyaan sederhana seperti berapa laporan Bidang Perumahan yang belum masuk, staf harus membuka folder dan menghitung berkasnya.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Yang saya kerjakan</h3><p style="margin: 0; color: #CDD4DD">Saya membuat aplikasi Node.js yang menyusun folder menurut bidang, subbidang, dan tahun. Saat berkas masuk, jumlahnya dibandingkan dengan kuota untuk jenis laporan tersebut.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Hasilnya</h3><p style="margin: 0; color: #CDD4DD">Dari beranda yang sama, staf bisa mencetak rekap PDF per bidang. Jika ada berkas berpindah atau berganti nama, admin bisa menelusurinya di riwayat perubahan.</p></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
 <div style="flex: 1 1 420px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Cara mencoba demo</h3>
-<p style="margin: 0; color: #CDD4DD">Demo berjalan di browser dengan data contoh. Anda bisa mencoba alur unggah dan memeriksa rekap tanpa mengakses arsip dinas. GitHub Actions memperbarui demo saat kode berubah.</p>
+<p style="margin: 0; color: #CDD4DD">Masuk sebagai admin atau operator untuk mencoba unggah berkas dan mencetak rekap. Demo memakai data contoh, dan perubahan hanya tersimpan di tab browser yang sedang dibuka.</p>
 </div>
 <div style="flex: 1 1 420px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Pengujian API</h3>
@@ -453,7 +453,7 @@ Not allowed</span>
     "Proyek berikutnya": "Next project",
     "Sistem Dokumen Dinas Disperkim | Wisam Ahmada": "Disperkim Document Tracker | Wisam Ahmada",
     "Aplikasi web arsip dan pemantauan laporan wajib lima bidang di Disperkim Kota Batu, terhubung ke Google Drive.": "A Google Drive–backed web app for tracking records and required reports across five divisions at Batu’s housing and settlement agency.",
-    "Selama magang di Disperkim Kota Batu, saya membuat aplikasi untuk melacak laporan dari lima bidang. Staf bisa melihat laporan yang masih kurang tanpa membuka folder Google Drive satu per satu.": "During my internship at Disperkim Kota Batu, I built an app to track reports across five divisions. Staff can now see what is missing without opening each Google Drive folder.",
+    "Di Disperkim Kota Batu, laporan lima bidang tersimpan di folder Google Drive yang berbeda. Selama magang, saya membuat satu beranda tempat staf bisa melihat berapa laporan yang masih kurang menjelang tenggat.": "At Batu’s housing department, five divisions file reports in separate Google Drive folders. During my internship I built a dashboard so staff could see how many reports each division still owed as the deadline approached.",
     "Coba demo": "Try the demo",
     "Pengguna": "Users",
     "Admin dan operator tiap bidang": "Administrators and division staff",
@@ -473,13 +473,13 @@ Not allowed</span>
     "Bagian aplikasi": "App sections",
     "Mengapa saya membuat aplikasi ini": "Why I built the tracker",
     "Sebelum ada aplikasi": "Before the app",
-    "Kelima bidang sudah menyimpan laporan di Google Drive dinas. Untuk mengetahui laporan yang masih kurang, staf perlu memeriksa isi foldernya.": "All five divisions already stored their reports in the agency’s Google Drive. To find a missing report, staff had to check the folders individually.",
+    "Sebelumnya, untuk menjawab pertanyaan sederhana seperti berapa laporan Bidang Perumahan yang belum masuk, staf harus membuka folder dan menghitung berkasnya.": "To find out how many reports the housing division still owed, staff had to open its folders and count the files.",
     "Yang saya kerjakan": "What I built",
-    "Saya memakai Node.js untuk membuat folder di Drive sesuai bidang, subbidang, dan tahun. Aplikasi menghitung jumlah berkas yang masuk terhadap kuota tiap jenis laporan.": "I used Node.js to create Drive folders by division, subdivision, and year. The app compares submissions with the target for each report type.",
+    "Saya membuat aplikasi Node.js yang menyusun folder menurut bidang, subbidang, dan tahun. Saat berkas masuk, jumlahnya dibandingkan dengan kuota untuk jenis laporan tersebut.": "I built a Node.js app that organizes folders by division, subdivision, and year. It counts incoming files against the quota for each type of report.",
     "Hasilnya": "What changed",
-    "Staf bisa mengecek kelengkapan laporan semua bidang di beranda dan mengunduh rekap PDF. Admin juga bisa melihat riwayat perubahan berkas.": "Staff can check every division’s reporting status on the homepage and download a PDF summary. Administrators can also review the file history.",
+    "Dari beranda yang sama, staf bisa mencetak rekap PDF per bidang. Jika ada berkas berpindah atau berganti nama, admin bisa menelusurinya di riwayat perubahan.": "Staff can print a PDF breakdown by division from the dashboard. If someone moves or renames a file, the administrator can trace the change in the activity log.",
     "Cara mencoba demo": "Trying the demo",
-    "Demo berjalan di browser dengan data contoh. Anda bisa mencoba alur unggah dan memeriksa rekap tanpa mengakses arsip dinas. GitHub Actions memperbarui demo saat kode berubah.": "The demo runs in your browser with sample data. You can try the upload workflow and review a report summary without accessing agency records. GitHub Actions republishes the demo when the code changes.",
+    "Masuk sebagai admin atau operator untuk mencoba unggah berkas dan mencetak rekap. Demo memakai data contoh, dan perubahan hanya tersimpan di tab browser yang sedang dibuka.": "Sign in as an administrator or operator to try uploading a file and printing a report. The demo uses sample records, and changes last only in the current browser tab.",
     "Pengujian API": "Testing the API",
     "Saya menguji API dengan beberapa kelompok masukan dan nilai batas (equivalence partitioning dan boundary value analysis). Untuk hak akses, saya menggunakan tabel keputusan yang merinci tindakan admin dan operator.": "I tested the API with representative inputs and boundary values. For permissions, I built a decision table listing what administrators and operators should be able to do.",
     "Operator bidang": "Division operator",
