@@ -103,7 +103,7 @@
         destination.searchParams.set('lang', choice);
         el.setAttribute('href', destination.search + destination.hash);
         if (choice === language) el.setAttribute('aria-current', 'true');
-      } else if (language === 'id' && /^[\w-]+\.html(?:#|$)/.test(href)) {
+      } else if (language === 'id' && /^(?:[\w-]+\/)*[\w-]+\.html(?:#|$)/.test(href)) {
         el.setAttribute('href', href.replace('.html', '.html?lang=id'));
       }
     }
