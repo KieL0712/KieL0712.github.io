@@ -248,7 +248,7 @@ function render(m) {
   const pbar = (label, v, ref, max = 1, gold = true) => '<div class="pbar"><span>' + label + '</span><span class="track"><i style="width:' + Math.min(100, 100 * v / max) + '%' + (gold ? '' : ';background:' + C.bar) + '"></i>' +
     (ref == null ? '' : '<b style="left:calc(' + Math.min(100, 100 * ref / max) + '% - 1px)"></b>') + '</span><strong>' + pct(v, 0) + '</strong></div>';
 
-  function profileHTML(b) {
+  function profileHTML(b, auto) {
     const rank = ranked.indexOf(b) + 1, nat = T.near_ceiling;
     let sum = word('Di instansi ini, ' + tenths(b.near) + ' dari 10 tender dimenangkan di batas anggaran. Rata-rata nasional ' + tenths(nat) + ' dari 10.',
       'At this agency, ' + tenths(b.near) + ' in 10 tenders were won at the budget ceiling. The national average is ' + tenths(nat) + ' in 10.');
@@ -261,7 +261,8 @@ function render(m) {
       : pbar(y + '<small>' + f(b.ny[i]) + word(' tender', ' tenders') + '</small>', b.y[i], Y[i].near_ceiling)).join('');
     const bands = b.band.map((v, i) => pbar(bandNames[i], v, m.profile.bands[i], 1, i === 4)).join('');
     const cats = ['w', 's', 'g'].filter(c => b.cat[c]).map(c => pbar(esc(catLabel[c]) + '<small>' + f(b.cat[c][0]) + word(' tender', ' tenders') + '</small>', b.cat[c][1], m.profile.category[c][1])).join('');
-    return '<div class="prof-head"><div><p class="eyebrow">' + esc(typeName[b.type] || b.type) + ' · ' + f(b.n) + word(' tender · Rp', ' tenders · Rp') + f(b.award / 1e9, 0) + word(' M', 'B') + '</p>' +
+    return (auto ? '<p class="note prof-auto">' + word('Ditampilkan otomatis: instansi dengan skor tertinggi. Klik nama instansi lain di tabel atau titik di grafik sebar untuk menggantinya.', 'Shown by default: the agency with the highest score. Click another agency in the table or a dot in the scatter plot to switch.') + '</p>' : '') +
+      '<div class="prof-head"><div><p class="eyebrow">' + esc(typeName[b.type] || b.type) + ' · ' + f(b.n) + word(' tender · Rp', ' tenders · Rp') + f(b.award / 1e9, 0) + word(' M', 'B') + '</p>' +
       '<h3 id="prof-name">' + esc(short(b.name)) + '</h3></div>' +
       '<div class="prof-score"><span class="score' + (b.score >= 80 ? ' hi' : '') + '">' + f(b.score, 0) + '</span><span>' + word('Skor, peringkat ', 'Score, rank ') + f(rank) + word(' dari ', ' of ') + f(B.length) + '</span></div></div>' +
       '<p class="prof-sum">' + esc(sum) + '</p>' +
@@ -281,14 +282,14 @@ function render(m) {
     document.querySelectorAll('.language-nav a').forEach(a => { a.setAttribute('href', '?lang=' + a.dataset.language + (id ? '&a=' + encodeURIComponent(id) : '')); });
   }
   let opener = null;
-  function openProfile(id, scroll) {
+  function openProfile(id, scroll, auto) {
     const b = byId.get(id), box = get('profil');
     if (!b) return;
-    opener = document.activeElement;
+    if (!auto) opener = document.activeElement;
     selected = id;
-    box.innerHTML = profileHTML(b);
+    box.innerHTML = profileHTML(b, auto);
     box.hidden = false;
-    setUrl(id);
+    if (!auto) setUrl(id);
     get('prof-close').onclick = closeProfile;
     get('prof-link').onclick = () => {
       const url = location.origin + urlFor(id);
@@ -343,6 +344,7 @@ function render(m) {
   all(); table();
   const start = params.get('a');
   if (start && byId.has(start)) openProfile(start, true);
+  else openProfile(ranked[0].id, false, true);
   let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(all, 120); });
 }
 

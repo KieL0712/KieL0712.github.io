@@ -198,3 +198,4 @@ main>section.gist:not(.hero):not(.next){padding:24px 28px 26px;border-top:1px so
 .prof-legend{flex-wrap:wrap;gap:4px 16px;margin:10px 0 12px}
 .prof-legend span.key{margin:0}
 .legend span.key i.tick{width:2px;height:12px;border-radius:0;background:var(--ink)}
+.prof-auto{margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--edge)}
