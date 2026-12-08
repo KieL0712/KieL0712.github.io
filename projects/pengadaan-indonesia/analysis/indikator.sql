@@ -105,3 +105,17 @@ group by year order by year;
 -- name: month
 select year, month(awarded) as month, count(*) as tenders, sum(award) as award
 from flags group by all order by year, month;
+
+-- name: buyer_category
+-- Porsi tender di batas anggaran per instansi dan jenis pekerjaan (untuk profil instansi).
+select buyer_id, category, count(*) as tenders, avg(near_ceiling::int) as near_ceiling
+from flags where buyer is not null group by all;
+
+-- name: price_band
+-- Nilai kontrak sebagai persen HPS dalam lima pita, per instansi dan untuk semua tender.
+select coalesce(buyer_id, 'ALL') as buyer_id,
+       case when ratio < 0.90 then 0 when ratio < 0.95 then 1 when ratio < 0.98 then 2
+            when ratio < 0.99 then 3 else 4 end as band,
+       count(*) as tenders
+from flags where buyer is not null
+group by grouping sets ((buyer_id, band), (band));

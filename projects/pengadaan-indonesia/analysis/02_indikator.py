@@ -100,6 +100,16 @@ all_years = {
     "near_value_share": float(con.sql("select sum(award) filter (where near_ceiling) / sum(award) from flags").fetchall()[0][0]),
 }
 scored = b.copy()
+
+# ---------- detail for the agency profile ----------
+cat_key = {"goods": "g", "services": "s", "works": "w"}
+cats = {}
+for r in df["buyer_category"].itertuples(index=False):
+    cats.setdefault(r.buyer_id, {})[cat_key[r.category]] = [int(r.tenders), round(float(r.near_ceiling), 4)]
+band = df["price_band"].pivot(index="buyer_id", columns="band", values="tenders").fillna(0)
+band = band.div(band.sum(axis=1), axis=0).round(4)
+bands = {i: [float(v) for v in row] for i, row in band.iterrows()}
+national_cat = con.sql("select category, count(*) n, avg(near_ceiling::int) near from flags group by 1").df()
 metrics = {
     "generated": pd.Timestamp.now().strftime("%Y-%m-%d"),
     "total": all_years,
@@ -115,7 +125,11 @@ metrics = {
     "persistence": {
         "n": int(len(wide)), "min_per_year": MIN_PER_YEAR, "rho_21_23": float(rho), "p": float(rho_p),
         "rho_21_22": float(rho22),
-        "points": [{"a": round(float(r[2021]), 4), "b": round(float(r[2023]), 4)} for _, r in wide.iterrows()],
+        "points": [{"id": i, "a": round(float(r[2021]), 4), "b": round(float(r[2023]), 4)} for i, r in wide.iterrows()],
+    },
+    "profile": {
+        "bands": bands["ALL"],
+        "category": {cat_key[r.category]: [int(r.n), round(float(r.near), 4)] for r in national_cat.itertuples(index=False)},
     },
     "model": {"odds": odds, "n": int(logit.nobs), "pseudo_r2": pseudo_r2, "eta2": eta},
     "buyers": [
@@ -123,7 +137,10 @@ metrics = {
          "near": round(float(r.near_ceiling), 4), "lo": round(float(r.near_lo), 4), "hi": round(float(r.near_hi), 4),
          "rep": round(float(r.repeat_win), 4), "top": round(float(r.top_supplier_share), 4),
          "sup": int(r.suppliers), "score": round(float(r.score), 1),
-         "y": [None if pd.isna(getattr(r, f"near_{y}")) else round(float(getattr(r, f"near_{y}")), 4) for y in (2021, 2022, 2023)]}
+         "y": [None if pd.isna(getattr(r, f"near_{y}")) else round(float(getattr(r, f"near_{y}")), 4) for y in (2021, 2022, 2023)],
+         "ny": [int(getattr(r, f"n_{y}")) for y in (2021, 2022, 2023)],
+         "med": round(float(r.median_ratio), 4), "fast": None if pd.isna(r.short_window) else round(float(r.short_window), 4),
+         "cat": cats.get(r.buyer_id, {}), "band": bands.get(r.buyer_id)}
         for r in scored.itertuples(index=False)
     ],
 }
