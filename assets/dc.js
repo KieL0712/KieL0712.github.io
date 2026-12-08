@@ -103,8 +103,8 @@
         destination.searchParams.set('lang', choice);
         el.setAttribute('href', destination.search + destination.hash);
         if (choice === language) el.setAttribute('aria-current', 'true');
-      } else if (language === 'id' && /^[\w-]+\.html(?:#|$)/.test(href)) {
-        el.setAttribute('href', href.replace('.html', '.html?lang=id'));
+      } else if (language === 'id' && /^(?:[\w.-]+\/)*(?:[\w-]+\.html|[\w-]+\/)(?:#|$)/.test(href)) {
+        el.setAttribute('href', href.replace(/(?=#|$)/, '?lang=id'));
       }
     }
     if (tag === 'input' && el.hasAttribute('value')) el.value = el.getAttribute('value');

@@ -9,19 +9,19 @@ ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT / "outputs/metrics.json").read_text())
 monthly = data["months"]
 months = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"]
-ink, muted, yellow, mint = "#f4f5ee","#bdcad3","#ffc269","#7fd8cd"
-bg = "#112430"
+ink, muted, yellow, blue = "#e9edf2","#b7c0cc","#ffc53d","#5b8ed0"
+bg = "#151b23"
 fig = plt.figure(figsize=(12,7.5),facecolor=bg)
-fig.text(.07,.908,"FIRST LOGISTICS   /   INDONESIA   /   2023",color=mint,size=13,weight="bold")
+fig.text(.07,.908,"FIRST LOGISTICS   /   INDONESIA   /   2023",color=muted,size=13,weight="bold")
 fig.text(.066,.795,"Volume hampir sama, hasil berbeda",color=ink,size=33,weight="bold")
 fig.text(.07,.718,"Mei: 232 terlambat dari 623 kiriman     •     November: 113 dari 622 kiriman",color=muted,size=15)
 ax=fig.add_axes([.09,.225,.84,.395],facecolor=bg)
-bars=ax.bar(range(12),[r["rate"] for r in monthly],width=.65,color=[yellow if i==4 else mint if i==10 else "#607f91" for i in range(12)],zorder=3)
+bars=ax.bar(range(12),[r["rate"] for r in monthly],width=.65,color=[yellow if i==4 else blue if i==10 else "#687789" for i in range(12)],zorder=3)
 ax.axhline(data["annual"]["weighted_rate"],ls=(0,(4,4)),color=ink,lw=1.1)
 ax.set_ylim(0,43);ax.set_xlim(-.65,11.65)
 ax.set_xticks(range(12),months,color=muted,fontsize=12)
 ax.set_yticks([0,10,20,30,40],[f"{n}%" for n in [0,10,20,30,40]],color=muted,fontsize=11)
-ax.grid(axis="y",color="#334b59",lw=.6)
+ax.grid(axis="y",color="#2b3542",lw=.6)
 for i in (4,10):
  v=monthly[i]["rate"]
  ax.text(i,v+1.4,(f"{v:.2f}%").replace(".",","),ha="center",color=ink,size=12,weight="bold")
