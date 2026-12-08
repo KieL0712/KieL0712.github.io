@@ -1,0 +1,64 @@
+name: Analisis pengadaan
+
+# Downloads the opentender.net OCDS exports, rebuilds the indicators and commits the
+# small output files the procurement page reads. Raw data are never committed.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - projects/pengadaan-indonesia/analysis/**
+      - .github/workflows/pengadaan.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pengadaan
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/pengadaan-indonesia
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: projects/pengadaan-indonesia/requirements.txt
+
+      - run: pip install -r requirements.txt
+
+      - name: Download 2021–2023 exports
+        run: |
+          for y in 2021 2022 2023; do
+            mkdir -p data/raw
+            curl -fsSL --retry 3 -o "data/$y.csv.tar.gz" \
+              "https://data.open-contracting.org/en/publication/101/download?name=$y.csv.tar.gz"
+            tar -xzf "data/$y.csv.tar.gz" -C data/raw
+          done
+          ls data/raw
+
+      - run: python analysis/01_bersihkan.py 2021 2022 2023
+      - run: python analysis/02_indikator.py
+      - run: python analysis/03_gambar.py
+
+      - name: Commit outputs
+        run: |
+          git config user.name "Wisam Ahmada Tuqo Wahdana"
+          git config user.email "144715694+KieL0712@users.noreply.github.com"
+          git add outputs
+          if git diff --cached --quiet; then
+            echo "Outputs unchanged"
+          else
+            git commit -m "Update procurement indicators from opentender.net"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
