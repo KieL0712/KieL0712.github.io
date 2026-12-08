@@ -12,11 +12,11 @@ Analisis 257.535 tender pemerintah Indonesia yang selesai pada 2021–2023, dari
 | --- | --- | --- |
 | Berapa porsi kontrak yang nyaris sama dengan HPS? | 25,9% tender dimenangkan pada ≥ 99% HPS. Porsinya naik dari 22,2% (2021) ke 26,1% (2022) dan 30,3% (2023). | Penghematan terhadap HPS turun dari 10,5% ke 6,7% pada periode yang sama. |
 | Apakah tren ini hanya akibat pergeseran jenis tender? | Tender barang turun dari 16.556 ke 3.627, kemungkinan karena beralih ke e-katalog. Dengan jenis, nilai HPS, dan tipe instansi dikendalikan, odds menang ≥ 99% HPS pada 2023 tetap 1,6 kali 2021. | Tren tidak cukup dijelaskan oleh komposisi. |
-| Lebih menentukan instansi atau ciri tender? | Identitas instansi menjelaskan 30,0% variasi penanda ≥ 99% HPS (η²). Jenis, desil nilai, dan tahun hanya 3,3%. | Pemeriksaan paling efisien dimulai dari instansi, bukan dari kategori pekerjaan. |
-| Apakah pola instansi stabil? | Korelasi Spearman porsi ≥ 99% HPS per instansi antara 2021 dan 2023: ρ = 0,75 (477 instansi). | Pola itu kebiasaan yang berulang, bukan kebetulan satu tahun. |
+| Lebih menentukan instansi atau ciri tender? | Identitas instansi menjelaskan 30,0% variasi penanda ≥ 99% HPS (η²). Jenis, desil nilai, dan tahun hanya 3,3%. | Pemeriksaan sebaiknya dimulai dari instansi. |
+| Apakah pola instansi stabil? | Korelasi Spearman porsi ≥ 99% HPS per instansi antara 2021 dan 2023: ρ = 0,75 (477 instansi). | Polanya berulang dari tahun ke tahun. |
 | Ciri tender apa yang berkaitan? | Proses ≤ 8 hari (OR 1,52) dan pemenang berulang ≥ 3 kali di instansi yang sama (OR 1,79) lebih sering berakhir ≥ 99% HPS. | Dua penanda ini bisa dipakai sebagai filter awal audit. |
 
-Indikator ini menandai pola yang layak diperiksa, bukan bukti pelanggaran. Kontrak di 99% HPS bisa wajar bila HPS sudah disusun ketat atau penyedia di daerah itu sedikit.
+Indikator ini membantu memilih tender yang perlu diperiksa lebih dulu dan tidak membuktikan pelanggaran. Kontrak di 99% HPS bisa wajar bila HPS sudah disusun ketat atau penyedia di daerah itu sedikit.
 
 ## Data
 

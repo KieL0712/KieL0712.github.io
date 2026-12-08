@@ -13,7 +13,7 @@ const trillion = v => 'Rp' + f(v / 1e12, 0) + word(' T', 'T');
 if (indo) {
   document.documentElement.lang = 'id';
   document.title = 'Tender pemerintah tanpa persaingan harga | Wisam Ahmada';
-  const desc = 'Indikator risiko untuk 257.535 tender pemerintah Indonesia yang selesai, 2021–2023. Bandingkan instansi menurut seberapa sering kontrak dimenangkan pada 99% HPS.';
+  const desc = '257.535 tender pemerintah Indonesia 2021–2023: seberapa sering kontrak dimenangkan tepat di batas anggaran, dan instansi mana yang paling sering.';
   document.querySelector('meta[name="description"]').content = desc;
   document.querySelector('meta[property="og:description"]').content = desc;
   document.querySelector('meta[property="og:title"]').content = document.title;
@@ -46,9 +46,9 @@ function render(m) {
   // ---------- trend (hero) ----------
   let metric = 'near_ceiling';
   const names = {
-    near_ceiling: [word('menang ≥ 99% HPS', 'won at ≥ 99% of the ceiling')],
-    savings: [word('penghematan terhadap HPS', 'savings against the ceiling')],
-    repeat_win: [word('tender dimenangkan pemenang berulang', 'tenders won by repeat winners')]
+    near_ceiling: [word('tender yang dimenangkan di batas anggaran', 'tenders won at the budget ceiling')],
+    savings: [word('uang yang dihemat dari anggaran', 'money saved against the budget')],
+    repeat_win: [word('tender yang dimenangkan pemenang langganan', 'tenders won by repeat winners')]
   };
   function trend() {
     const host = get('trend'), w = Math.max(260, host.clientWidth), h = host.clientHeight;
@@ -64,7 +64,7 @@ function render(m) {
     });
     svg(host, w, h, s, names[metric][0]);
     const a = Y[0][metric], b = Y[Y.length - 1][metric];
-    get('trend-note').textContent = word('Porsi ', 'Share of ') + names[metric][0] + ': ' + pct(a) + ' (2021) → ' + pct(b) + ' (2023).';
+    get('trend-note').textContent = names[metric][0].charAt(0).toUpperCase() + names[metric][0].slice(1) + ': ' + pct(a) + ' (2021) → ' + pct(b) + ' (2023).';
     document.querySelectorAll('[data-metric]').forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.metric === metric));
   }
   document.querySelectorAll('[data-metric]').forEach(btn => { btn.onclick = () => { metric = btn.dataset.metric; trend(); }; });
@@ -98,16 +98,16 @@ function render(m) {
     svg(host, w, h, s, word('Sebaran rasio kontrak terhadap HPS ', 'Distribution of contract value to ceiling ') + year);
     const near = rows.filter(r => r.bin >= 0.99).reduce((a, r) => a + r.tenders, 0) / total;
     const top1 = share(0.995);
-    get('hist-note').textContent = year + ': ' + pct(near) + word(' tender ditetapkan pada ≥ 99% HPS; ', ' of tenders were signed at ≥ 99% of the ceiling; ') +
-      pct(top1) + word(' berada di pita 99,5–100%. Batang abu-abu paling kiri menggabungkan semua kontrak di bawah 80,5%.', ' sit in the 99.5–100% band. The leftmost grey bar combines all contracts below 80.5%.');
+    get('hist-note').textContent = year + ': ' + pct(near) + word(' tender dimenangkan di batas anggaran (99–100%), dan ', ' of tenders were won at the budget ceiling (99–100%), and ') +
+      pct(top1) + word(' bahkan di 99,5–100%. Batang abu-abu paling kiri menggabungkan semua kontrak di bawah 80,5% anggaran.', ' even at 99.5–100%. The leftmost grey bar combines all contracts below 80.5% of the budget.');
     document.querySelectorAll('[data-year]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.year === year));
   }
   document.querySelectorAll('[data-year]').forEach(b => { b.onclick = () => { year = +b.dataset.year; hist(); }; });
 
   // ---------- eta squared ----------
   const eta = m.model.eta2, emax = Math.max(eta.buyer, eta.tender) * 1.1;
-  get('eta').innerHTML = [[word('Ciri tender (jenis, nilai, tahun)', 'Tender features (category, size, year)'), eta.tender, C.bar],
-    [word('Identitas instansi', 'Agency identity'), eta.buyer, C.gold]].map(([l, v, c]) =>
+  get('eta').innerHTML = [[word('Jenis, besar, dan tahun tender', 'Type, size and year of the tender'), eta.tender, C.bar],
+    [word('Instansi yang mengadakan tender', 'The agency running the tender'), eta.buyer, C.gold]].map(([l, v, c]) =>
     '<div class="row"><span>' + esc(l) + '</span><span class="track"><i style="width:' + (100 * v / emax) + '%;background:' + c + '"></i></span><b>' + pct(v) + '</b></div>').join('');
 
   // ---------- persistence scatter ----------
@@ -121,34 +121,37 @@ function render(m) {
     }
     s += '<path d="M' + sx(0) + ' ' + sy(0) + 'L' + sx(1) + ' ' + sy(1) + '" stroke="#3A4554" stroke-dasharray="4 4"/>';
     m.persistence.points.forEach(p => { s += '<circle cx="' + sx(p.a) + '" cy="' + sy(p.b) + '" r="2.6" fill="' + C.blue + '" fill-opacity=".55"/>'; });
-    s += text((L + R) / 2, h - 2, word('Porsi ≥ 99% HPS, 2021', 'Share at ≥ 99%, 2021'), {anchor: 'middle', size: 12});
+    s += text((L + R) / 2, h - 2, word('Porsi di batas anggaran, 2021 →', 'Share at the ceiling, 2021 →'), {anchor: 'middle', size: 12});
     s += text(L + 6, top + 12, word('2023 ↑', '2023 ↑'), {size: 12});
-    svg(host, w, h, s, word('Porsi menang ≥ 99% HPS per instansi, 2021 vs 2023', 'Share won at ≥ 99% per agency, 2021 vs 2023'));
+    svg(host, w, h, s, word('Porsi tender di batas anggaran per instansi, 2021 dibanding 2023', 'Share of tenders at the ceiling per agency, 2021 versus 2023'));
   }
   const P = m.persistence;
-  get('scatter-note').textContent = word('Setiap titik satu instansi (', 'Each dot is an agency (') + f(P.n) +
-    word(' instansi dengan ≥ 20 tender per tahun). Korelasi Spearman 2021–2023: ρ = ', ' agencies with ≥ 20 tenders a year). Spearman correlation 2021–2023: ρ = ') +
-    f(P.rho_21_23, 2) + '. ' + word('Instansi yang sering mentok di HPS pada 2021 cenderung tetap begitu pada 2023.', 'Agencies that often hit the ceiling in 2021 tended to keep doing so in 2023.');
+  get('scatter-note').textContent = word('Setiap titik adalah satu instansi (', 'Each dot is one agency (') + f(P.n) +
+    word(' instansi dengan minimal 20 tender per tahun). Titik di dekat garis putus-putus berarti angkanya pada 2023 mirip dengan 2021, dan sebagian besar instansi berkumpul di sekitar garis itu. Korelasi Spearman: ', ' agencies with at least 20 tenders a year). Dots near the dashed line had a similar share in 2023 as in 2021, and most agencies cluster around it. Spearman correlation: ') +
+    f(P.rho_21_23, 2) + '.';
 
   // ---------- forest plot ----------
+  const relabel = {'Budget 10× larger': ['Anggaran 10× lebih besar', 'Budget 10× larger'], 'Decided in ≤ 8 days': ['Tender kilat (≤ 8 hari)', 'Rushed tender (≤ 8 days)'],
+    'Repeat winner (≥ 3×)': ['Pemenang langganan', 'Repeat winner'], 'Goods (vs works)': ['Barang (vs konstruksi)', 'Goods (vs construction)'], 'Services (vs works)': ['Jasa (vs konstruksi)', 'Services (vs construction)']};
   function forest() {
     const rows = m.model.odds, host = get('forest'), w = Math.max(280, host.clientWidth);
     const narrow = w < 520, rowH = narrow ? 40 : 30, h = rows.length * rowH + 30;
     const L = narrow ? 8 : Math.min(230, w * 0.48) + 8, R = w - 46, dy = narrow ? 14 : 0;
     const lo = Math.log(0.4), hi = Math.log(2.6), x = v => L + (R - L) * (Math.log(v) - lo) / (hi - lo);
     let s = '';
-    [0.5, 1, 2].forEach(t => { s += '<path d="M' + x(t) + ' 4V' + (h - 22) + '" stroke="' + (t === 1 ? '#586272' : C.grid) + '"' + (t === 1 ? '' : ' stroke-dasharray="3 3"') + '/>' + text(x(t), h - 6, f(t, 1), {anchor: 'middle'}); });
+    [0.5, 1, 2].forEach(t => { s += '<path d="M' + x(t) + ' 4V' + (h - 22) + '" stroke="' + (t === 1 ? '#586272' : C.grid) + '"' + (t === 1 ? '' : ' stroke-dasharray="3 3"') + '/>' + text(x(t), h - 6, f(t, 1) + '×', {anchor: 'middle'}); });
     rows.forEach((r, i) => {
       const y = 16 + i * rowH + dy, up = r.or > 1, col = up ? C.gold : C.blue;
-      s += text(narrow ? L : 0, narrow ? y - 10 : y + 4, indo ? r.id : r.en, {fill: '#CDD4DD', size: 12});
+      const lab = relabel[r.en] || [r.id, r.en];
+      s += text(narrow ? L : 0, narrow ? y - 10 : y + 4, indo ? lab[0] : lab[1], {fill: '#CDD4DD', size: 12});
       s += '<path d="M' + x(r.lo) + ' ' + y + 'H' + x(r.hi) + '" stroke="' + col + '" stroke-width="2"/><circle cx="' + x(r.or) + '" cy="' + y + '" r="4.5" fill="' + col + '"/>';
-      s += text(R + 44, y + 4, f(r.or, 2), {anchor: 'end', fill: C.ink, size: 12, weight: 700});
+      s += text(R + 44, y + 4, f(r.or, 1) + '×', {anchor: 'end', fill: C.ink, size: 12, weight: 700});
     });
     host.style.height = h + 'px';
-    svg(host, w, h, s, word('Rasio odds regresi logistik', 'Logistic regression odds ratios'));
+    svg(host, w, h, s, word('Perubahan peluang menang di batas anggaran', 'Change in the odds of winning at the ceiling'));
   }
-  get('model-note').textContent = word('n = ', 'n = ') + f(m.model.n) + word(' tender. Pseudo-R² McFadden ', ' tenders. McFadden pseudo-R² ') + f(m.model.pseudo_r2, 3) +
-    word('. Nilainya kecil karena ciri tender hanya menjelaskan sedikit; sebagian besar variasi ada di tingkat instansi.', '. It is low because tender features explain little; most of the variation sits at agency level.');
+  get('model-note').textContent = word('Kuning = lebih sering, biru = lebih jarang. Dihitung dengan regresi logistik atas ', 'Yellow = more often, blue = less often. Estimated with logistic regression on ') + f(m.model.n) +
+    word(' tender.', ' tenders.');
 
   // ---------- time to award ----------
   const wmax = Math.max(...m.window.map(r => r.near_ceiling)) * 1.1;
