@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Government tenders without price competition | Wisam Ahmada</title>
+<meta name="description" content="Risk indicators for 257,535 completed Indonesian government tenders, 2021–2023. Compare agencies by how often contracts are won at 99% of the budget ceiling.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Government tenders without price competition | Wisam Ahmada">
+<meta property="og:description" content="Risk indicators for 257,535 completed Indonesian government tenders, 2021–2023. Compare agencies by how often contracts are won at 99% of the budget ceiling.">
+<meta property="og:url" content="https://kiel0712.github.io/projects/pengadaan-indonesia/">
+<meta name="theme-color" content="#0D1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script src="app.js?v=1" defer></script>
+</head>
+<body>
+<header class="site">
+<nav aria-label="Project navigation" data-label="Navigasi proyek">
+<a class="back" href="../../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg><span data-id="Semua proyek">All projects</span></a>
+<div class="pills">
+<a href="./" class="pill" aria-current="page" data-id="Pengadaan">Procurement</a>
+<a href="../../gempa.html" class="pill" data-id="Gempa">Earthquakes</a>
+<a href="../../disperkim.html" class="pill" data-id="Disperkim">Disperkim</a>
+<a href="../../kurs.html" class="pill" data-id="Kurs">Exchange rates</a>
+<a href="../../bsps.html" class="pill" data-id="BSPS">BSPS</a>
+<a href="../../sinyal-4g.html" class="pill" data-id="Sinyal 4G">4G coverage</a>
+<a href="../../skripsi.html" class="pill" data-id="Skripsi">Thesis</a>
+</div>
+<div class="language-nav" role="group" aria-label="Language" data-label="Bahasa"><a href="?lang=en" data-language="en" lang="en" hreflang="en" aria-current="true">English</a><a href="?lang=id" data-language="id" lang="id" hreflang="id">Bahasa Indonesia</a></div>
+</nav>
+</header>
+<main class="wrap">
+
+<section class="hero"><div>
+<p class="eyebrow" data-id="Pengadaan pemerintah · Indonesia · 2021–2023">Public procurement · Indonesia · 2021–2023</p>
+<h1 data-id="Di mana tender pemerintah dimenangkan tanpa persaingan harga?">Where are government tenders won without price competition?</h1>
+<p class="lead" data-id="Saya mengolah 257.535 tender yang selesai dari 616 instansi. Makin banyak kontrak yang ditetapkan pada 99% HPS atau lebih, dan kebiasaan itu melekat pada instansinya, bukan pada jenis pekerjaannya.">I processed 257,535 completed tenders from 616 agencies. A growing share of contracts is signed at 99% of the budget ceiling or more, and the habit belongs to the agency rather than to the type of work.</p>
+<a class="cta" href="#instansi" data-id="Cari instansi">Find an agency</a>
+</div>
+<figure class="panel herofig">
+<div class="eyebrow" data-id="Tren tahunan">Yearly trend</div>
+<h2 id="trend-title" data-id="Persaingan harga melemah tiap tahun">Price competition weakened every year</h2>
+<div class="seg" role="group" aria-label="Indicator" data-label="Indikator"><button type="button" data-metric="near_ceiling" aria-pressed="true" data-id="Menang ≥ 99% HPS">Won at ≥ 99% of ceiling</button><button type="button" data-metric="savings" aria-pressed="false" data-id="Penghematan">Savings</button><button type="button" data-metric="repeat_win" aria-pressed="false" data-id="Pemenang berulang">Repeat winners</button></div>
+<div id="trend" class="chart"></div>
+<figcaption id="trend-note" aria-live="polite"></figcaption>
+</figure>
+</section>
+
+<div class="kpis">
+<div><b id="k1">257,535</b><span data-id="Tender selesai, 2021–2023">Completed tenders, 2021–2023</span></div>
+<div><b id="k2">Rp904T</b><span data-id="Total pagu (HPS)">Total budget ceiling (HPS)</span></div>
+<div><b id="k3">25.9%</b><span data-id="Dimenangkan pada ≥ 99% HPS">Won at ≥ 99% of the ceiling</span></div>
+<div><b id="k4">8.4%</b><span data-id="Penghematan terhadap HPS">Savings against the ceiling</span></div>
+</div>
+
+<nav class="sections" aria-label="Report navigation" data-label="Navigasi analisis"><a href="#harga" data-id="Sebaran harga">Price distribution</a><a href="#instansi-pola" data-id="Pola instansi">Agency pattern</a><a href="#instansi" data-id="Cari instansi">Find an agency</a><a href="#faktor" data-id="Faktor tender">Tender factors</a><a href="#metode" data-id="Data & metode">Data & methods</a></nav>
+
+<section id="harga">
+<p class="eyebrow" data-id="Sebaran harga">Price distribution</p>
+<h2 data-id="Kontrak makin menumpuk tepat di bawah HPS">Contracts increasingly pile up just below the ceiling</h2>
+<p class="intro" data-id="HPS adalah harga perkiraan sendiri, batas atas yang boleh dibayar instansi. Dalam tender yang bersaing, penawaran biasanya turun di bawahnya. Pita paling kanan pada grafik berisi kontrak yang nilainya 99,5% HPS atau lebih.">The HPS is the agency's own price estimate and the most it may pay. In a competitive tender, bids usually come in below it. The rightmost band in the chart holds contracts worth 99.5% of the ceiling or more.</p>
+<article class="panel">
+<div class="headingrow"><h3 data-id="Nilai kontrak sebagai persen HPS">Contract value as a share of the ceiling</h3>
+<div class="seg" id="hist-year" role="group" aria-label="Year" data-label="Tahun"><button type="button" data-year="2021" aria-pressed="false">2021</button><button type="button" data-year="2022" aria-pressed="false">2022</button><button type="button" data-year="2023" aria-pressed="true">2023</button></div></div>
+<div id="hist" class="chart"></div>
+<p id="hist-note" class="note" aria-live="polite"></p>
+</article>
+<p class="callout" id="mix-note" data-id="Jumlah tender barang turun dari 16.556 (2021) menjadi 3.627 (2023), kemungkinan karena pembelian beralih ke e-katalog. Pergeseran ini tidak menjelaskan seluruh tren: dengan jenis, ukuran, dan tipe instansi dikendalikan, peluang menang ≥ 99% HPS pada 2023 tetap 1,6 kali lipat dibanding 2021.">Goods tenders fell from 16,556 (2021) to 3,627 (2023), probably as purchases moved to the e-catalogue. That shift does not explain the trend: holding category, size and agency type constant, the odds of a ≥ 99% win in 2023 are still 1.6 times those of 2021.</p>
+</section>
+
+<section id="instansi-pola">
+<p class="eyebrow" data-id="Pola instansi">Agency pattern</p>
+<h2 data-id="Siapa yang membeli lebih menentukan daripada apa yang dibeli">Who buys matters more than what is bought</h2>
+<p class="intro" data-id="Saya membandingkan seberapa besar variasi penanda ≥ 99% HPS yang dijelaskan oleh ciri tender (jenis, desil nilai HPS, tahun) dan oleh identitas instansi.">I compared how much of the variation in the ≥ 99% flag is explained by tender features (category, budget decile, year) and by the identity of the agency.</p>
+<div class="two">
+<article class="panel">
+<h3 data-id="Variasi yang dijelaskan (η²)">Variance explained (η²)</h3>
+<div class="bars" id="eta"></div>
+<p class="note" data-id="η² = porsi variasi penanda yang dijelaskan oleh rata-rata kelompok. Instansi menjelaskan sekitar sembilan kali lipat dibanding ciri tender.">η² is the share of variation in the flag explained by group averages. The agency explains about nine times as much as tender features.</p>
+</article>
+<article class="panel">
+<h3 data-id="Kebiasaan bertahan dari tahun ke tahun">The habit persists from year to year</h3>
+<div id="scatter" class="chart"></div>
+<p id="scatter-note" class="note"></p>
+</article>
+</div>
+<p class="warn" data-id="Indikator ini menandai pola yang layak diperiksa, bukan bukti pelanggaran. Kontrak di 99% HPS bisa wajar, misalnya bila HPS sudah disusun ketat atau pasarnya hanya punya sedikit penyedia.">These indicators mark patterns worth checking. They are not evidence of wrongdoing. A contract at 99% of the ceiling can be legitimate, for example when the estimate was already tight or the local market has few suppliers.</p>
+</section>
+
+<section id="instansi">
+<p class="eyebrow" data-id="Cari instansi">Find an agency</p>
+<h2 data-id="Bandingkan 539 instansi dengan minimal 60 tender">Compare 539 agencies with at least 60 tenders</h2>
+<p class="intro" data-id="Skor perhatian adalah rata-rata peringkat persentil dari tiga indikator: porsi menang ≥ 99% HPS, porsi tender yang dimenangkan pemenang berulang (≥ 3 kali setahun di instansi yang sama), dan porsi nilai kontrak yang diterima satu pemenang terbesar. Nilai 100 berarti tertinggi di antara instansi yang dinilai.">The attention score averages each agency's percentile rank on three indicators: the share of tenders won at ≥ 99% of the ceiling, the share won by repeat winners (three or more wins at the same agency in a year), and the share of contract value taken by the single largest supplier. A score of 100 is the highest among scored agencies.</p>
+<article class="panel">
+<div class="finder">
+<label><span data-id="Nama instansi">Agency name</span><input type="search" id="q" placeholder="Malang, Kementerian…" autocomplete="off"></label>
+<label><span data-id="Tipe">Type</span><select id="type"><option value="" data-id="Semua">All</option><option value="Kabupaten" data-id="Kabupaten">Regency</option><option value="Kota" data-id="Kota">City</option><option value="Provinsi" data-id="Provinsi">Province</option><option value="Kementerian/Lembaga" data-id="Kementerian/Lembaga">Ministry/agency</option></select></label>
+<span class="count" id="count" aria-live="polite"></span>
+</div>
+<div class="scroll"><table class="buyers">
+<thead><tr>
+<th data-sort="name" aria-sort="none" data-id="Instansi">Agency</th>
+<th data-sort="n" aria-sort="none" class="hide-s" data-id="Tender">Tenders</th>
+<th data-sort="near" aria-sort="none" data-id="Menang ≥ 99% HPS">Won ≥ 99%</th>
+<th data-sort="rep" aria-sort="none" class="hide-s" data-id="Pemenang berulang">Repeat winners</th>
+<th data-sort="top" aria-sort="none" class="hide-s" data-id="Pemenang terbesar">Top supplier</th>
+<th data-sort="score" aria-sort="descending" data-id="Skor">Score</th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<button type="button" class="more" id="more" data-id="Tampilkan 25 lagi">Show 25 more</button>
+<p class="note" data-id="Garis kuning = porsi menang ≥ 99% HPS; pita = selang kepercayaan Wilson 95%. Angka per tahun ditulis berurutan 2021 → 2022 → 2023.">Yellow mark = share won at ≥ 99%; band = 95% Wilson interval. Yearly values read 2021 → 2022 → 2023.</p>
+</article>
+</section>
+
+<section id="faktor">
+<p class="eyebrow" data-id="Faktor tender">Tender factors</p>
+<h2 data-id="Tender cepat dan pemenang berulang lebih sering mentok di HPS">Fast tenders and repeat winners hit the ceiling more often</h2>
+<p class="intro" data-id="Regresi logistik atas 257 ribu tender. Rasio odds di atas 1 berarti peluang menang ≥ 99% HPS lebih tinggi, dengan faktor lain dianggap tetap.">Logistic regression on about 257 thousand tenders. An odds ratio above 1 means higher odds of a ≥ 99% win, holding the other factors constant.</p>
+<div class="two">
+<article class="panel"><h3 data-id="Rasio odds (selang kepercayaan 95%)">Odds ratios (95% confidence interval)</h3><div id="forest" class="chart"></div><p id="model-note" class="note"></p></article>
+<article class="panel"><h3 data-id="Lama proses dan menang ≥ 99% HPS">Time to award and ≥ 99% wins</h3><div class="bars" id="window"></div><p class="note" data-id="Hari dari pengumuman tender sampai penetapan pemenang.">Days from tender announcement to award.</p></article>
+</div>
+</section>
+
+<section id="metode">
+<p class="eyebrow" data-id="Reproduksibilitas">Reproducibility</p>
+<h2 data-id="Data, pembersihan, dan batasan">Data, cleaning and limits</h2>
+<p class="intro" data-id="Data berasal dari opentender.net (Indonesia Corruption Watch), yang menghimpun data SPSE dari LKPP dalam format Open Contracting Data Standard. Saya memakai ekspor CSV tahunan 2021–2023 dari Data Registry Open Contracting Partnership.">The data come from opentender.net (Indonesia Corruption Watch), which compiles SPSE records from LKPP in the Open Contracting Data Standard. I used the 2021–2023 annual CSV exports from the Open Contracting Partnership Data Registry.</p>
+<details><summary data-id="Langkah pembersihan">Cleaning steps</summary><p data-id="Dari 257.880 tender berstatus selesai, saya membuang catatan rencana umum (RUP), nilai nol, kontrak di atas HPS, dan duplikat, sehingga tersisa 257.535. Nama instansi yang kosong diisi dari ID instansi yang sama. Tanggal pengumuman sebelum 2008 dianggap salah ketik. Pemenang dikenali dari ID penyedia SPSE, bukan nama, karena banyak perusahaan berbeda memakai nama yang sama.">From 257,880 tenders marked complete, I removed procurement-plan (RUP) records, zero values, contracts above the ceiling and duplicates, leaving 257,535. Missing agency names were filled from the same agency ID. Announcement dates before 2008 were treated as typos. Suppliers are matched on their SPSE company ID rather than their name, because many different firms share a name.</p></details>
+<details><summary data-id="Definisi indikator">Indicator definitions</summary><p data-id="Menang ≥ 99% HPS: nilai kontrak paling sedikit 99% dari HPS. Pemenang berulang: penyedia yang sama menang tiga kali atau lebih di instansi yang sama dalam satu tahun. Proses cepat: delapan hari atau kurang dari pengumuman sampai penetapan pemenang (sekitar 7% tercepat). Indikator mengikuti daftar red flag Open Contracting Partnership dan opentender.net.">Won at ≥ 99%: contract value at least 99% of the ceiling. Repeat winner: the same supplier wins three or more times at the same agency in one year. Fast process: eight days or fewer from announcement to award (about the fastest 7%). The indicators follow the red-flag lists of the Open Contracting Partnership and opentender.net.</p></details>
+<details><summary data-id="Apa yang tidak bisa dijawab data ini">What these data cannot answer</summary><p data-id="Ekspor tidak memuat jumlah peserta atau penawaran yang kalah, jadi tender dengan satu peserta tidak dapat dihitung. Hanya tender yang selesai yang tercatat; tender gagal dan pembelian lewat e-katalog tidak termasuk. Data setelah 2023 hampir kosong. Skor bergantung pada instansi lain yang dinilai, sehingga skor tinggi berarti 'lebih tinggi dari kebanyakan', bukan 'melanggar'.">The export has no bidder counts or losing bids, so single-bidder tenders cannot be measured. Only completed tenders are recorded; failed tenders and e-catalogue purchases are excluded. Records after 2023 are almost empty. Scores are relative to the other scored agencies: a high score means 'higher than most', not 'in breach'.</p></details>
+<details><summary data-id="Uji ketahanan">Robustness checks</summary><p id="robust" data-id="Korelasi Spearman porsi ≥ 99% HPS per instansi antara 2021 dan 2023 adalah 0,75 (477 instansi dengan minimal 20 tender per tahun), dan 0,81 untuk 2021–2022. Pola instansi tidak hilang ketika dipisah per tahun.">The Spearman correlation of each agency's ≥ 99% share between 2021 and 2023 is 0.75 (477 agencies with at least 20 tenders per year), and 0.81 for 2021–2022. The agency pattern holds when the years are split.</p></details>
+<div class="links"><a href="https://opentender.net" data-id="opentender.net (ICW)">opentender.net (ICW)</a><a href="https://data.open-contracting.org/en/publication/101" data-id="Sumber data (OCP)">Data source (OCP)</a><a href="https://github.com/KieL0712/KieL0712.github.io/tree/main/projects/pengadaan-indonesia" data-id="SQL, Python & README">SQL, Python & README</a><a href="outputs/instansi.csv" download data-id="Tabel instansi (CSV)">Agency table (CSV)</a><a href="outputs/ringkasan.png" download data-id="Unduh grafik (PNG)">Download chart (PNG)</a></div>
+<p class="note" data-id="Data turunan dibagikan dengan lisensi ODbL, mengikuti lisensi sumbernya.">Derived data are shared under the ODbL, following the source licence.</p>
+<p id="error" role="alert"></p>
+</section>
+<section class="next" aria-label="Next project" data-label="Proyek berikutnya"><a href="../../gempa.html"><span><span class="next-label" data-id="Proyek berikutnya">Next project</span><span class="next-title" data-id="Dashboard Gempa Bumi Indonesia">Indonesia Earthquake Dashboard</span></span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a></section>
+</main>
+</body>
+</html>
