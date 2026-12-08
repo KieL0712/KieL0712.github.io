@@ -1,19 +1,30 @@
 'use strict';
-const en = new URLSearchParams(location.search).get('lang') === 'en';
-const word = (id, english) => en ? english : id;
+// Bare URLs open in English, like the rest of the portfolio. Indonesian carries ?lang=id.
+const indo = new URLSearchParams(location.search).get('lang') === 'id';
+const en = !indo;
+const word = (indonesian, english) => en ? english : indonesian;
 const locale = word('id-ID','en-US');
 const f = (v, n=0) => v.toLocaleString(locale,{minimumFractionDigits:n,maximumFractionDigits:n});
 const pct=(v,n=2)=>f(v,n)+'%';
 const get=id=>document.getElementById(id);
 const month=(s, short=false)=>new Intl.DateTimeFormat(locale,{month:short?'short':'long',timeZone:'UTC'}).format(new Date(s+'-01T00:00:00Z'));
 const signed=(v,n=1)=>(v>0?'+':v<0?'−':'')+f(Math.abs(v),n);
-if(en){
-  document.documentElement.lang='en';document.title='Jakarta delivery delays | Wisam Ahmada';
-  document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en);
+if(indo){
+  document.documentElement.lang='id';
+  document.title='Keterlambatan kiriman dari Jakarta | Wisam Ahmada';
+  const desc='Studi kasus First Logistics dengan 6.242 kiriman domestik. Bandingkan volume, ketepatan waktu, keluhan, dan skenario perbaikan.';
+  document.querySelector('meta[name="description"]').content=desc;
+  document.querySelector('meta[property="og:description"]').content=desc;
+  document.querySelector('meta[property="og:title"]').content=document.title;
+  document.querySelectorAll('[data-id]').forEach(el=>el.textContent=el.dataset.id);
   document.querySelectorAll('[data-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.label));
-  get('home').href='../../?lang=en#proyek';
+  document.querySelector('.pill[aria-current=page]').setAttribute('href','?lang=id');
+  // Keep Indonesian when moving to the other portfolio pages.
+  document.querySelectorAll('a[href^="../../"]').forEach(a=>{const u=a.getAttribute('href');if(/\.html$/.test(u))a.setAttribute('href',u+'?lang=id');});
 }
-document.querySelector('.language a[lang="'+document.documentElement.lang+'"]').setAttribute('aria-current','page');
+document.querySelectorAll('.language-nav a').forEach(a=>{
+  if(a.dataset.language===document.documentElement.lang)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+});
 const labels={terlambat:word('Paket terlambat','Delayed parcel'),rusak:word('Paket rusak','Damaged parcel'),salah_alamat:word('Salah alamat','Wrong address'),pelacakan:word('Pelacakan resi','Tracking issue'),hilang:word('Paket hilang','Lost parcel'),informasi:word('Kecepatan informasi','Information response time'),sikap:word('Sikap petugas','Staff conduct')};
 function render(data){
   const a=data.annual, rows=data.months;
@@ -26,15 +37,15 @@ function render(data){
     const origin='viewBox="0 0 '+w+' '+h+'"';
     let svg='<svg '+origin+' role="group" aria-label="'+word('Kinerja pengiriman bulanan','Monthly shipment performance')+'">';
     for(let t=0;t<=max;t+=rate?10:50){
-      svg+='<path d="M'+L+' '+y(t)+'H'+R+'" stroke="#344d5b"/><text x="'+(L-4)+'" y="'+(y(t)+4)+'" text-anchor="end" fill="#bccdd3" font-size="11">'+t+(rate?'%':'')+'</text>';
+      svg+='<path d="M'+L+' '+y(t)+'H'+R+'" stroke="#232B36"/><text x="'+(L-4)+'" y="'+(y(t)+4)+'" text-anchor="end" fill="#A6B0BD" font-size="11">'+t+(rate?'%':'')+'</text>';
     }
     rows.forEach((r,i)=>{
-      const x=L+(i+.5)*step,color=i===active?'#ffc269':i===10?'#7fd8cd':'#73909e';
+      const x=L+(i+.5)*step,color=i===active?'#FFC53D':i===10?'#5B8ED0':'#6E7A8A';
       const title=month(r.month)+', '+(rate?pct(r.rate):f(r.late));
       svg+='<g data-i="'+i+'" role="button" tabindex="0" aria-label="'+title+'" aria-pressed="'+(i===active)+'" style="cursor:pointer"><title>'+title+'</title><rect x="'+(x-step*.46)+'" y="'+T+'" width="'+(step*.92)+'" height="'+(B-T)+'" fill="transparent"/><rect x="'+(x-step*.31)+'" y="'+y(value(r))+'" width="'+(step*.62)+'" height="'+(B-y(value(r)))+'" rx="2" fill="'+color+'"/></g>';
-      if(w>460||i%2===0)svg+='<text x="'+x+'" y="'+(h-6)+'" fill="#bdcdd2" font-size="11" text-anchor="middle">'+month(r.month,true)+'</text>';
+      if(w>460||i%2===0)svg+='<text x="'+x+'" y="'+(h-6)+'" fill="#A6B0BD" font-size="11" text-anchor="middle">'+month(r.month,true)+'</text>';
     });
-    if(rate)svg+='<path pointer-events="none" d="M'+L+' '+y(a.weighted_rate)+'H'+R+'" stroke="#e7eeed" stroke-dasharray="4 3"/>';
+    if(rate)svg+='<path pointer-events="none" d="M'+L+' '+y(a.weighted_rate)+'H'+R+'" stroke="#E9EDF2" stroke-dasharray="4 3"/>';
     host.innerHTML=svg+'</svg>';
     const r=rows[active];
     get('chart-note').textContent=month(r.month)+' · '+f(r.late)+word(' terlambat dari ',' late out of ')+f(r.orders)+' ('+pct(r.rate)+'). '+(rate?word('Garis putus-putus = tingkat tahunan.','Dashed line = annual late rate.'):'');
@@ -57,14 +68,14 @@ function render(data){
     const volume=(c.orders-b.orders)*(b.rate+c.rate)/200,risk=(c.rate-b.rate)*(c.orders+b.orders)/200;
     const parts=[[word('Pengaruh volume','Volume contribution'),volume],[word('Pengaruh tingkat terlambat','Rate contribution'),risk],[word('Perubahan bersih','Net change'),c.late-b.late]];
     const max=Math.max(1,...parts.map(p=>Math.abs(p[1])));
-    get('components').innerHTML=parts.map(([label,v])=>{const width=Math.abs(v)/max*48;return '<div class="component"><div><span>'+label+'</span><b>'+signed(v)+' '+word('resi','parcels')+'</b></div><div class="diverge"><i style="left:'+(v<0?50-width:50)+'%;width:'+width+'%;background:'+(v<0?'var(--mint)':'var(--gold)')+'"></i></div></div>';}).join('');
+    get('components').innerHTML=parts.map(([label,v])=>{const width=Math.abs(v)/max*48;return '<div class="component"><div><span>'+label+'</span><b>'+signed(v)+' '+word('resi','parcels')+'</b></div><div class="diverge"><i style="left:'+(v<0?50-width:50)+'%;width:'+width+'%;background:'+(v<0?'var(--blue)':'var(--gold)')+'"></i></div></div>';}).join('');
   }
   get('from').onchange=compare;get('to').onchange=compare;
   function complaints(){
     const channel=get('channel').value;
     const series=data.complaints.map(r=>({name:labels[r.category],old:channel==='all'?r.y2022:r[channel+'_2022'],now:channel==='all'?r.y2023:r[channel+'_2023']})).sort((a,b)=>b.now-a.now);
     const max=Math.max(...series.flatMap(r=>[r.old,r.now]));
-    get('complaints').innerHTML='<div class="compgrid">'+series.map(r=>'<div><div class="complabel"><span>'+r.name+'</span><small>Δ '+signed(r.now-r.old,0)+'</small></div>'+[r.old,r.now].map((v,i)=>'<div class="compbar"><span class="rail"><i style="width:'+100*v/max+'%;background:'+(i?'var(--gold)':'var(--mint)')+'"></i></span><strong><span class="sr">'+(2022+i)+' </span>'+f(v)+'</strong></div>').join('')+'</div>').join('')+'</div>';
+    get('complaints').innerHTML='<div class="compgrid">'+series.map(r=>'<div><div class="complabel"><span>'+r.name+'</span><small>Δ '+signed(r.now-r.old,0)+'</small></div>'+[r.old,r.now].map((v,i)=>'<div class="compbar"><span class="rail"><i style="width:'+100*v/max+'%;background:'+(i?'var(--gold)':'var(--blue)')+'"></i></span><strong><span class="sr">'+(2022+i)+' </span>'+f(v)+'</strong></div>').join('')+'</div>').join('')+'</div>';
     const totals=series.reduce(([a,b],r)=>[a+r.old,b+r.now],[0,0]);
     get('complaint-note').textContent=word('Semua kategori pada pilihan ini: ','All categories in this selection: ')+f(totals[0])+' (2022) · '+f(totals[1])+' (2023).';
   }
