@@ -20,7 +20,7 @@ if(indo){
   document.querySelectorAll('[data-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.label));
   document.querySelector('.pill[aria-current=page]').setAttribute('href','?lang=id');
   // Keep Indonesian when moving to the other portfolio pages.
-  document.querySelectorAll('a[href^="../../"]').forEach(a=>{const u=a.getAttribute('href');if(/\.html$/.test(u))a.setAttribute('href',u+'?lang=id');});
+  document.querySelectorAll('a[href^="../"]').forEach(a=>{const u=a.getAttribute('href');if(/\.html$|\/$/.test(u))a.setAttribute('href',u+'?lang=id');});
 }
 document.querySelectorAll('.language-nav a').forEach(a=>{
   if(a.dataset.language===document.documentElement.lang)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
