@@ -1,0 +1,298 @@
+{
+  "annual": {
+    "orders": 6242,
+    "late": 1225,
+    "on_time": 5017,
+    "weighted_rate": 19.62512015379686,
+    "mean_monthly_rate": 19.074134502402796
+  },
+  "months": [
+    {
+      "month": "2023-01",
+      "orders": 468,
+      "late": 124,
+      "on_time": 344,
+      "rate": 26.495726495726494,
+      "share_late": 10.122448979591837,
+      "share_volume": 7.4975969240628
+    },
+    {
+      "month": "2023-02",
+      "orders": 457,
+      "late": 65,
+      "on_time": 392,
+      "rate": 14.223194748358862,
+      "share_late": 5.3061224489795915,
+      "share_volume": 7.321371355334828
+    },
+    {
+      "month": "2023-03",
+      "orders": 506,
+      "late": 79,
+      "on_time": 427,
+      "rate": 15.612648221343873,
+      "share_late": 6.448979591836735,
+      "share_volume": 8.106376161486702
+    },
+    {
+      "month": "2023-04",
+      "orders": 534,
+      "late": 71,
+      "on_time": 463,
+      "rate": 13.295880149812733,
+      "share_late": 5.795918367346939,
+      "share_volume": 8.55495033643063
+    },
+    {
+      "month": "2023-05",
+      "orders": 623,
+      "late": 232,
+      "on_time": 391,
+      "rate": 37.239165329052966,
+      "share_late": 18.93877551020408,
+      "share_volume": 9.980775392502403
+    },
+    {
+      "month": "2023-06",
+      "orders": 476,
+      "late": 71,
+      "on_time": 405,
+      "rate": 14.915966386554622,
+      "share_late": 5.795918367346939,
+      "share_volume": 7.62576097404678
+    },
+    {
+      "month": "2023-07",
+      "orders": 636,
+      "late": 169,
+      "on_time": 467,
+      "rate": 26.572327044025158,
+      "share_late": 13.795918367346939,
+      "share_volume": 10.18904197372637
+    },
+    {
+      "month": "2023-08",
+      "orders": 573,
+      "late": 94,
+      "on_time": 479,
+      "rate": 16.404886561954626,
+      "share_late": 7.673469387755102,
+      "share_volume": 9.179750080102531
+    },
+    {
+      "month": "2023-09",
+      "orders": 451,
+      "late": 56,
+      "on_time": 395,
+      "rate": 12.416851441241684,
+      "share_late": 4.571428571428571,
+      "share_volume": 7.225248317846844
+    },
+    {
+      "month": "2023-10",
+      "orders": 435,
+      "late": 61,
+      "on_time": 374,
+      "rate": 14.022988505747126,
+      "share_late": 4.979591836734694,
+      "share_volume": 6.968920217878885
+    },
+    {
+      "month": "2023-11",
+      "orders": 622,
+      "late": 113,
+      "on_time": 509,
+      "rate": 18.167202572347268,
+      "share_late": 9.224489795918368,
+      "share_volume": 9.964754886254406
+    },
+    {
+      "month": "2023-12",
+      "orders": 461,
+      "late": 90,
+      "on_time": 371,
+      "rate": 19.522776572668114,
+      "share_late": 7.346938775510204,
+      "share_volume": 7.385453380326818
+    }
+  ],
+  "quarters": [
+    {
+      "quarter": 1,
+      "orders": 1431,
+      "late": 268,
+      "rate": 18.72816212438854
+    },
+    {
+      "quarter": 2,
+      "orders": 1633,
+      "late": 374,
+      "rate": 22.90263319044703
+    },
+    {
+      "quarter": 3,
+      "orders": 1660,
+      "late": 319,
+      "rate": 19.216867469879517
+    },
+    {
+      "quarter": 4,
+      "orders": 1518,
+      "late": 264,
+      "rate": 17.391304347826086
+    }
+  ],
+  "drivers": [
+    {
+      "month": "2023-02",
+      "change_late": -59,
+      "volume_effect": -2.239540668424695,
+      "rate_effect": -56.76045933157531
+    },
+    {
+      "month": "2023-03",
+      "change_late": 14,
+      "volume_effect": 7.309781527577169,
+      "rate_effect": 6.690218472422829
+    },
+    {
+      "month": "2023-04",
+      "change_late": -8,
+      "volume_effect": 4.047193971961924,
+      "rate_effect": -12.047193971961923
+    },
+    {
+      "month": "2023-05",
+      "change_late": 161,
+      "volume_effect": 22.488095238095234,
+      "rate_effect": 138.51190476190473
+    },
+    {
+      "month": "2023-06",
+      "change_late": -161,
+      "volume_effect": -38.33402181097157,
+      "rate_effect": -122.6659781890284
+    },
+    {
+      "month": "2023-07",
+      "change_late": 98,
+      "volume_effect": 33.19063474446382,
+      "rate_effect": 64.80936525553618
+    },
+    {
+      "month": "2023-08",
+      "change_late": -75,
+      "volume_effect": -13.537822285883632,
+      "rate_effect": -61.46217771411636
+    },
+    {
+      "month": "2023-09",
+      "change_late": -38,
+      "volume_effect": -17.58126018194975,
+      "rate_effect": -20.418739818050263
+    },
+    {
+      "month": "2023-10",
+      "change_late": 5,
+      "volume_effect": -2.1151871957591046,
+      "rate_effect": 7.115187195759101
+    },
+    {
+      "month": "2023-11",
+      "change_late": 52,
+      "volume_effect": 30.09782865801826,
+      "rate_effect": 21.90217134198176
+    },
+    {
+      "month": "2023-12",
+      "change_late": -23,
+      "volume_effect": -30.340433211737384,
+      "rate_effect": 7.3404332117373725
+    }
+  ],
+  "complaints": [
+    {
+      "category": "terlambat",
+      "wa_2022": 103,
+      "ig_2022": 4,
+      "wa_2023": 143,
+      "ig_2023": 15,
+      "y2022": 107,
+      "y2023": 158,
+      "delta": 51
+    },
+    {
+      "category": "salah_alamat",
+      "wa_2022": 17,
+      "ig_2022": 1,
+      "wa_2023": 14,
+      "ig_2023": 2,
+      "y2022": 18,
+      "y2023": 16,
+      "delta": -2
+    },
+    {
+      "category": "sikap",
+      "wa_2022": 4,
+      "ig_2022": 3,
+      "wa_2023": 5,
+      "ig_2023": 9,
+      "y2022": 7,
+      "y2023": 14,
+      "delta": 7
+    },
+    {
+      "category": "informasi",
+      "wa_2022": 6,
+      "ig_2022": 10,
+      "wa_2023": 5,
+      "ig_2023": 8,
+      "y2022": 16,
+      "y2023": 13,
+      "delta": -3
+    },
+    {
+      "category": "rusak",
+      "wa_2022": 14,
+      "ig_2022": 1,
+      "wa_2023": 11,
+      "ig_2023": 2,
+      "y2022": 15,
+      "y2023": 13,
+      "delta": -2
+    },
+    {
+      "category": "pelacakan",
+      "wa_2022": 12,
+      "ig_2022": 4,
+      "wa_2023": 8,
+      "ig_2023": 1,
+      "y2022": 16,
+      "y2023": 9,
+      "delta": -7
+    },
+    {
+      "category": "hilang",
+      "wa_2022": 3,
+      "ig_2022": 1,
+      "wa_2023": 3,
+      "ig_2023": 3,
+      "y2022": 4,
+      "y2023": 6,
+      "delta": 2
+    }
+  ],
+  "indicators": {
+    "top_months": [
+      "2023-05",
+      "2023-07"
+    ],
+    "top_late": 401,
+    "top_share_late": 32.734693877551024,
+    "top_share_volume": 20.169817366228774,
+    "ceiling_top_two": 86.79910285165012,
+    "target_ontime": 98,
+    "max_late_at_target": 124,
+    "needed_at_target": 1101
+  }
+}

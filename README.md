@@ -7,6 +7,7 @@ Situs portofolio Wisam Ahmada Tuqo Wahdana, mahasiswa Sains Data Universitas Bra
 | Halaman | Isi |
 |---|---|
 | `index.html` | Beranda: ringkasan, daftar proyek, pengalaman, kontak |
+| [Kinerja pengiriman dari Jakarta](projects/logistik-indonesia/) | Analisis SQL dan Python, dashboard dua bahasa, dan data agregat |
 | `gempa.html` | Dashboard Gempa Bumi Indonesia |
 | `disperkim.html` | Sistem Dokumen Dinas Disperkim Kota Batu |
 | `kurs.html` | Peramalan kurs Rupiah |
