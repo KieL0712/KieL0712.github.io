@@ -11,6 +11,7 @@ Analisis 257.535 tender pemerintah Indonesia yang selesai pada 2021–2023, dari
 | Pertanyaan | Hasil | Arti praktis |
 | --- | --- | --- |
 | Berapa porsi kontrak yang nyaris sama dengan HPS? | 25,9% tender dimenangkan pada ≥ 99% HPS. Porsinya naik dari 22,2% (2021) ke 26,1% (2022) dan 30,3% (2023). | Penghematan terhadap HPS turun dari 10,5% ke 6,7% pada periode yang sama. |
+| Apakah hasilnya bergantung pada batas 99%? | Dengan batas berapa pun antara 95% dan 99,5% HPS, porsinya naik tiap tahun. Pada batas 97%: 45,2% → 51,1% → 57,3%. | Batas 99% bisa dipakai tanpa mengubah kesimpulan. |
 | Apakah tren ini hanya akibat pergeseran jenis tender? | Tender barang turun dari 16.556 ke 3.627, kemungkinan karena beralih ke e-katalog. Dengan jenis, nilai HPS, dan tipe instansi dikendalikan, odds menang ≥ 99% HPS pada 2023 tetap 1,6 kali 2021. | Tren tidak cukup dijelaskan oleh komposisi. |
 | Lebih menentukan instansi atau ciri tender? | Identitas instansi menjelaskan 30,0% variasi penanda ≥ 99% HPS (η²). Jenis, desil nilai, dan tahun hanya 3,3%. | Pemeriksaan sebaiknya dimulai dari instansi. |
 | Apakah pola instansi stabil? | Korelasi Spearman porsi ≥ 99% HPS per instansi antara 2021 dan 2023: ρ = 0,75 (477 instansi). | Polanya berulang dari tahun ke tahun. |
@@ -70,4 +71,4 @@ python -m http.server 8000
 | [indikator.sql](analysis/indikator.sql) | Penanda per tender, agregat tahunan, dan indikator per instansi |
 | [02_indikator.py](analysis/02_indikator.py) | Skor, selang Wilson, regresi logistik, η², korelasi antartahun |
 | [03_gambar.py](analysis/03_gambar.py) | Grafik ringkasan PNG |
-| [metrics.json](outputs/metrics.json) · [instansi.csv](outputs/instansi.csv) | Data yang dibaca dashboard |
+| [metrics.json](outputs/metrics.json) · [instansi.csv](outputs/instansi.csv) | Data yang dibaca dashboard, termasuk rincian per instansi untuk profilnya (porsi per tahun, per jenis pekerjaan, dan sebaran harga kontrak) |

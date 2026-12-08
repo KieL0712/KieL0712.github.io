@@ -13,8 +13,8 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="app.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 <header class="site">
@@ -44,6 +44,7 @@
 <div class="eyebrow" data-id="Tren tahunan">Yearly trend</div>
 <h2 id="trend-title" data-id="Persaingan harga melemah tiap tahun">Price competition weakened every year</h2>
 <div class="seg" role="group" aria-label="Indicator" data-label="Indikator"><button type="button" data-metric="near_ceiling" aria-pressed="true" data-id="Menang di batas anggaran">Won at the ceiling</button><button type="button" data-metric="savings" aria-pressed="false" data-id="Penghematan">Savings</button><button type="button" data-metric="repeat_win" aria-pressed="false" data-id="Pemenang langganan">Repeat winners</button></div>
+<div class="seg seg-sm" id="trend-cat" role="group" aria-label="Type of work" data-label="Jenis pekerjaan"><button type="button" data-cat="all" aria-pressed="true" data-id="Semua pekerjaan">All work</button><button type="button" data-cat="w" aria-pressed="false" data-id="Konstruksi">Construction</button><button type="button" data-cat="s" aria-pressed="false" data-id="Jasa">Services</button><button type="button" data-cat="g" aria-pressed="false" data-id="Barang">Goods</button></div>
 <div id="trend" class="chart"></div>
 <figcaption id="trend-note" aria-live="polite"></figcaption>
 </figure>
@@ -67,11 +68,13 @@
 <section id="harga">
 <p class="eyebrow" data-id="Harga kontrak">Contract prices</p>
 <h2 data-id="Kontrak makin sering ditetapkan tepat di batas anggaran">More contracts land right at the budget ceiling</h2>
-<p class="intro" data-id="Setiap batang menunjukkan berapa persen tender yang nilai kontraknya jatuh di persentase anggaran tertentu. Bila persaingan berjalan, batang tersebar ke kiri. Batang kuning paling kanan adalah kontrak senilai 99–100% anggaran: pemenangnya hampir tidak memberi potongan harga.">Each bar shows what share of tenders ended at a given percentage of the budget. With real competition, the bars spread to the left. The yellow bars on the right are contracts worth 99–100% of the budget: the winner gave almost no discount.</p>
+<p class="intro" data-id="Setiap batang menunjukkan berapa persen tender yang nilai kontraknya jatuh di persentase anggaran tertentu. Bila persaingan berjalan, batang tersebar ke kiri. Batang kuning adalah kontrak senilai 99–100% anggaran: pemenangnya hampir tidak memberi potongan harga. Geser batasnya di bawah grafik untuk melihat apakah temuan ini bergantung pada angka 99%.">Each bar shows what share of tenders ended at a given percentage of the budget. With real competition, the bars spread to the left. The yellow bars are contracts worth 99–100% of the budget: the winner gave almost no discount. Move the cut-off below the chart to see whether the finding depends on the 99% line.</p>
 <article class="panel">
 <div class="headingrow"><h3 data-id="Nilai kontrak sebagai persen anggaran">Contract value as a share of the budget</h3>
 <div class="seg" id="hist-year" role="group" aria-label="Year" data-label="Tahun"><button type="button" data-year="2021" aria-pressed="false">2021</button><button type="button" data-year="2022" aria-pressed="false">2022</button><button type="button" data-year="2023" aria-pressed="true">2023</button></div></div>
 <div id="hist" class="chart"></div>
+<label class="slider" for="thr"><span data-id="Anggap di batas anggaran mulai">Count as at the ceiling from</span><input type="range" id="thr" min="95" max="99.5" step="0.5" value="99"><output id="thr-out" for="thr">99%</output></label>
+<p id="thr-note" class="note" aria-live="polite"></p>
 <p id="hist-note" class="note" aria-live="polite"></p>
 </article>
 <p class="callout" id="mix-note" data-id="Apakah ini hanya karena pembelian barang pindah ke e-katalog? Tender barang memang turun dari 16.556 (2021) menjadi 3.627 (2023). Tapi setelah jenis pekerjaan, besar anggaran, dan tipe instansi disamakan, peluang menang di batas anggaran pada 2023 tetap 1,6 kali lipat dibanding 2021.">Is this only because goods purchases moved to the e-catalogue? Goods tenders did fall from 16,556 (2021) to 3,627 (2023). But after matching type of work, budget size and agency type, the odds of a win at the ceiling in 2023 are still 1.6 times those of 2021.</p>
@@ -100,6 +103,7 @@
 <p class="eyebrow" data-id="Cek instansi">Check an agency</p>
 <h2 data-id="Cari pemda atau kementerian Anda">Look up your local government or ministry</h2>
 <p class="intro" data-id="Tabel ini memuat 539 instansi dengan minimal 60 tender. Skor 0–100 menggabungkan tiga tanda: sering menang di batas anggaran, pemenang langganan (perusahaan yang menang 3 kali atau lebih dalam setahun di instansi yang sama), dan satu perusahaan menguasai porsi besar nilai kontrak. Skor 90 berarti tanda-tandanya lebih kuat daripada 90% instansi lain.">The table covers 539 agencies with at least 60 tenders. The 0–100 score combines three signs: frequent wins at the ceiling, repeat winners (a firm winning three or more times in a year at the same agency), and one firm taking a large share of contract value. A score of 90 means the signs are stronger than at 90% of other agencies.</p>
+<article class="panel profile" id="profil" hidden tabindex="-1" aria-labelledby="prof-name"></article>
 <article class="panel">
 <div class="finder">
 <label><span data-id="Nama instansi">Agency name</span><input type="search" id="q" placeholder="Malang, Kementerian…" autocomplete="off"></label>
@@ -118,7 +122,7 @@
 <tbody id="rows"></tbody>
 </table></div>
 <button type="button" class="more" id="more" data-id="Tampilkan 25 lagi">Show 25 more</button>
-<p class="note" data-id="Garis kuning = porsi tender di batas anggaran; pita di sekitarnya = rentang ketidakpastian (95%). Angka kecil di bawahnya = 2021 → 2022 → 2023. Klik judul kolom untuk mengurutkan.">Yellow mark = share of tenders at the ceiling; the band around it = uncertainty range (95%). Small figures below = 2021 → 2022 → 2023. Click a column heading to sort.</p>
+<p class="note" data-id="Garis kuning = porsi tender di batas anggaran; pita di sekitarnya = rentang ketidakpastian (95%). Angka kecil di bawahnya = 2021 → 2022 → 2023. Klik judul kolom untuk mengurutkan, atau klik nama instansi untuk membuka profilnya.">Yellow mark = share of tenders at the ceiling; the band around it = uncertainty range (95%). Small figures below = 2021 → 2022 → 2023. Click a column heading to sort, or an agency name to open its profile.</p>
 </article>
 </section>
 
@@ -146,5 +150,6 @@
 </section>
 <section class="next" aria-label="Next project" data-label="Proyek berikutnya"><a href="../../sinyal-4g.html"><span><span class="next-label" data-id="Proyek berikutnya">Next project</span><span class="next-title" data-id="Kesenjangan Sinyal 4G di 81 Ribu Desa">Mapping 4G Gaps Across 81,826 Villages</span></span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a></section>
 </main>
+<div id="tip" role="tooltip" hidden></div>
 </body>
 </html>
