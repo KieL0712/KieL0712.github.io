@@ -47,10 +47,10 @@ Dari direktori proyek, jalankan perintah berikut. Analisis utama memakai pustaka
 
 ```bash
 python analysis/run.py
-python -m http.server 8000
+python -m http.server 8000 --directory ../..
 ```
 
-Buka `http://localhost:8000/?lang=id`. Untuk membuat ulang grafik PNG, pasang Matplotlib lalu jalankan `python analysis/figure.py`.
+Buka `http://localhost:8000/projects/logistik-indonesia/?lang=id`. Untuk membuat ulang grafik PNG, pasang Matplotlib lalu jalankan `python analysis/figure.py`.
 
 | Berkas | Isi |
 | --- | --- |
