@@ -3,12 +3,12 @@ const data={
   "projects": [
    {
     "href": "gempa.html",
-    "img": "evidence/d3-id.svg",
-    "alt": "Luas pencarian relatif ke M 5",
+    "img": "media/0.webp",
+    "alt": "Tampilan Dashboard Gempa Bumi Indonesia",
     "kat": "Kebencanaan, data real-time",
     "judul": "Dasbor gempa Indonesia",
-    "angka": "3,13×",
-    "ket": "luas pencarian M 7 dibandingkan M 5",
+    "angka": "5 menit",
+    "ket": "interval pembaruan data",
     "ringkas": "Peta ini menampilkan gempa yang dicatat BMKG dan USGS. Klik episenter untuk melihat kedalamannya, jaraknya dari kota terdekat, dan gempa lain yang menyusul di sekitarnya.",
     "tags": [
      "Dashboard",
@@ -21,16 +21,6 @@ const data={
     ],
     "frames": [
      {
-      "label": "Luas pencarian relatif ke M 5",
-      "value": "3,13×",
-      "note": "luas pencarian M 7 dibandingkan M 5",
-      "copy": "Radius bertambah dari 40,0 km pada M 5 menjadi 70,7 km pada M 7. Karena luas bertambah mengikuti kuadrat radius, area pencarian menjadi lebih dari tiga kali lipat.",
-      "img": "evidence/d3-id.svg",
-      "alt": "Luas pencarian relatif ke M 5",
-      "hash": "#detail-study",
-      "file": "evidence/d3.csv"
-     },
-     {
       "label": "Tampilan dasbor",
       "value": "5 menit",
       "note": "interval pembaruan data",
@@ -39,17 +29,27 @@ const data={
       "alt": "Tampilan Dashboard Gempa Bumi Indonesia",
       "hash": "",
       "file": ""
+     },
+     {
+      "label": "Luas pencarian relatif ke M 5",
+      "value": "3,13×",
+      "note": "luas pencarian M 7 dibandingkan M 5",
+      "copy": "Radius bertambah dari 40,0 km pada M 5 menjadi 70,7 km pada M 7. Karena luas bertambah mengikuti kuadrat radius, area pencarian menjadi lebih dari tiga kali lipat.",
+      "img": "evidence/d3-id.svg",
+      "alt": "Luas pencarian relatif ke M 5",
+      "hash": "#detail-study",
+      "file": "evidence/d3.csv"
      }
     ]
    },
    {
     "href": "disperkim.html",
-    "img": "evidence/d2-id.svg",
-    "alt": "Kekurangan per jenis · demo",
+    "img": "media/1.webp",
+    "alt": "Beranda Sistem Dokumen Dinas dengan data contoh",
     "kat": "Tata kelola dinas, aplikasi web",
     "judul": "Pemantauan dokumen Disperkim",
-    "angka": "33 / 63",
-    "ket": "dokumen yang kurang di demo berupa perjanjian kinerja",
+    "angka": "63",
+    "ket": "laporan masih kurang dalam demo",
     "ringkas": "Data demo memuat 147 dari 210 laporan wajib. Kekurangan terbesar ada di Cipta Karya, sedangkan persentase pemenuhan terendah ada di Bina Konstruksi. Keduanya memerlukan tindak lanjut berbeda.",
     "tags": [
      "Aplikasi web",
@@ -61,16 +61,6 @@ const data={
     ],
     "frames": [
      {
-      "label": "Kekurangan per jenis · demo",
-      "value": "33 / 63",
-      "note": "dokumen yang kurang di demo berupa perjanjian kinerja",
-      "copy": "Cipta Karya kekurangan 13 perjanjian kinerja dan Perumahan kekurangan sembilan. Melengkapi dua kelompok ini akan mengurangi 22 dari 63 laporan yang kurang di demo.",
-      "img": "evidence/d2-id.svg",
-      "alt": "Kekurangan per jenis · demo",
-      "hash": "#detail-study",
-      "file": "evidence/d2.csv"
-     },
-     {
       "label": "Tampilan dasbor",
       "value": "63",
       "note": "laporan masih kurang dalam demo",
@@ -79,6 +69,16 @@ const data={
       "alt": "Beranda Sistem Dokumen Dinas dengan data contoh",
       "hash": "",
       "file": ""
+     },
+     {
+      "label": "Kekurangan per jenis · demo",
+      "value": "33 / 63",
+      "note": "dokumen yang kurang di demo berupa perjanjian kinerja",
+      "copy": "Cipta Karya kekurangan 13 perjanjian kinerja dan Perumahan kekurangan sembilan. Melengkapi dua kelompok ini akan mengurangi 22 dari 63 laporan yang kurang di demo.",
+      "img": "evidence/d2-id.svg",
+      "alt": "Kekurangan per jenis · demo",
+      "hash": "#detail-study",
+      "file": "evidence/d2.csv"
      }
     ]
    },
@@ -394,12 +394,12 @@ const data={
   "projects": [
    {
     "href": "gempa.html",
-    "img": "evidence/d3-en.svg",
-    "alt": "Search area relative to M 5",
+    "img": "media/0.webp",
+    "alt": "Screenshot of the Indonesian earthquake dashboard",
     "kat": "Earthquakes · Live data",
     "judul": "Indonesia earthquake dashboard",
-    "angka": "3.13×",
-    "ket": "the search area at M 7 compared with M 5",
+    "angka": "5 min",
+    "ket": "between data updates",
     "ringkas": "This map brings together earthquake records from BMKG and the USGS. Click an epicenter to see its depth, the distance to the nearest city, and later earthquakes nearby.",
     "tags": [
      "Dashboard",
@@ -412,16 +412,6 @@ const data={
     ],
     "frames": [
      {
-      "label": "Search area relative to M 5",
-      "value": "3.13×",
-      "note": "the search area at M 7 compared with M 5",
-      "copy": "The radius grows from 40.0 km at M 5 to 70.7 km at M 7. That modest increase more than triples the area searched for nearby events.",
-      "img": "evidence/d3-en.svg",
-      "alt": "Search area relative to M 5",
-      "hash": "#detail-study",
-      "file": "evidence/d3.csv"
-     },
-     {
       "label": "Dashboard preview",
       "value": "5 min",
       "note": "between data updates",
@@ -430,17 +420,27 @@ const data={
       "alt": "Screenshot of the Indonesian earthquake dashboard",
       "hash": "",
       "file": ""
+     },
+     {
+      "label": "Search area relative to M 5",
+      "value": "3.13×",
+      "note": "the search area at M 7 compared with M 5",
+      "copy": "The radius grows from 40.0 km at M 5 to 70.7 km at M 7. That modest increase more than triples the area searched for nearby events.",
+      "img": "evidence/d3-en.svg",
+      "alt": "Search area relative to M 5",
+      "hash": "#detail-study",
+      "file": "evidence/d3.csv"
      }
     ]
    },
    {
     "href": "disperkim.html",
-    "img": "evidence/d2-en.svg",
-    "alt": "Backlog by type · demo",
+    "img": "media/1.webp",
+    "alt": "Document tracker homepage with sample records",
     "kat": "Local government · Web application",
     "judul": "Disperkim document tracker",
-    "angka": "33 / 63",
-    "ket": "outstanding files are performance agreements in the demo",
+    "angka": "63",
+    "ket": "reports outstanding in the demo",
     "ringkas": "The demo has 147 of 210 required reports. Cipta Karya has the largest backlog, while Bina Konstruksi has the lowest completion rate. The two measures support different follow-up plans.",
     "tags": [
      "Web apps",
@@ -452,16 +452,6 @@ const data={
     ],
     "frames": [
      {
-      "label": "Backlog by type · demo",
-      "value": "33 / 63",
-      "note": "outstanding files are performance agreements in the demo",
-      "copy": "Cipta Karya lacks 13 performance agreements and Perumahan lacks nine. Closing those two gaps would clear a third of all 63 missing reports in the demo.",
-      "img": "evidence/d2-en.svg",
-      "alt": "Backlog by type · demo",
-      "hash": "#detail-study",
-      "file": "evidence/d2.csv"
-     },
-     {
       "label": "Dashboard preview",
       "value": "63",
       "note": "reports outstanding in the demo",
@@ -470,6 +460,16 @@ const data={
       "alt": "Document tracker homepage with sample records",
       "hash": "",
       "file": ""
+     },
+     {
+      "label": "Backlog by type · demo",
+      "value": "33 / 63",
+      "note": "outstanding files are performance agreements in the demo",
+      "copy": "Cipta Karya lacks 13 performance agreements and Perumahan lacks nine. Closing those two gaps would clear a third of all 63 missing reports in the demo.",
+      "img": "evidence/d2-en.svg",
+      "alt": "Backlog by type · demo",
+      "hash": "#detail-study",
+      "file": "evidence/d2.csv"
      }
     ]
    },
