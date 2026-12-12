@@ -13,6 +13,27 @@
  const options=names.map((s,k)=>'<option value="'+link(pages[k])+'" '+(k===id?'selected':'')+'>'+T(s)+'</option>').join('');
  document.documentElement.lang=ind?'id':'en';
  document.body.classList.add('has-study');
+ const trail=[
+ ['School calendars|Kalender sekolah','Four 139-day windows|Empat jendela 139 hari','Align school breaks|Selaraskan libur sekolah','Compare full weeks|Bandingkan pekan utuh'],
+ ['YouTube comments|Komentar YouTube','Automated sentiment|Sentimen otomatis','510 sampled comments|Sampel 510 komentar','Compare with context|Bandingkan dengan konteks'],
+ ['Demo archive|Arsip demo','Group by division|Kelompokkan per bidang','Apply report quotas|Terapkan kuota laporan','Count missing reports|Hitung kekurangan'],
+ ['BMKG and USGS|BMKG dan USGS','Filter events|Saring kejadian','Estimate energy|Hitung estimasi energi','Map nearby events|Petakan gempa sekitar'],
+ ['ECB exchange rates|Kurs ECB','Rolling forecasts|Prediksi bergulir','Compare log errors|Bandingkan galat log','Block bootstrap|Bootstrap blok'],
+ ['Village records|Data desa','Estimate uncovered area|Hitung luas tanpa sinyal','Rank 34 provinces|Urutkan 34 provinsi','Compare settlements|Bandingkan permukiman'],
+ [],
+ ['BMKG observations|Pengamatan BMKG','Lag weather inputs|Geser data cuaca','Refit each day|Latih ulang harian','Compare MAE|Bandingkan MAE']
+ ][id];
+ const check=[
+ 'Each window starts on a Monday. Restricting the comparison to full weeks drops six days from the final phase.|Setiap periode dimulai hari Senin. Jika hanya pekan utuh yang dihitung, enam hari terakhir tidak disertakan.',
+ 'The sample contains 240 positive, 120 neutral and 150 negative initial labels. Its proportions reflect the sampling design.|Sampel berisi 240 label awal positif, 120 netral, dan 150 negatif. Proporsinya mengikuti rancangan pengambilan sampel.',
+ 'Across the five divisions, 147 reports counted toward 210 required submissions. The gaps add up to 63.|Di lima bidang, 147 laporan memenuhi kuota dari 210 laporan wajib. Total kekurangannya 63 laporan.',
+ 'Magnitude 5 is the reference for energy. Increasing magnitude by one unit multiplies the energy estimate by about 31.6.|Magnitudo 5 menjadi acuan energi. Kenaikan satu unit magnitudo melipatgandakan estimasi energi sekitar 31,6 kali.',
+ 'Both models use the same 750 forecast origins. I also checked how the interval changes with blocks of 20, 40 and 60 origins.|Kedua model memakai 750 titik awal yang sama. Saya juga memeriksa perubahan interval untuk blok 20, 40, dan 60 titik.',
+ 'The 81,827 records contain 81,768 distinct code prefixes. I report the record count separately from unique codes.|Sebanyak 81.827 baris memuat 81.768 awalan kode berbeda. Jumlah baris dan kode unik dilaporkan terpisah.',
+ '',
+ 'I removed each test date in turn and recomputed the error for both models on the other six days.|Saya mengeluarkan satu tanggal uji secara bergiliran lalu menghitung ulang galat kedua model pada enam hari lainnya.'
+ ][id];
+ const trailHTML=`<div class="study-trail"><h2>${L('Alur analisis','Analysis workflow')}</h2><ol>${trail.map(s=>`<li>${T(s)}</li>`).join('')}</ol><p><strong>${L('Pemeriksaan','Validation')}</strong> ${T(check)}</p></div>`;
  const nav=$('#topbar'), first=$('#overview');
  nav.innerHTML=`<div class="case-width"><a class="case-home" aria-label="${L('Semua proyek','All projects')}" href="${link('index.html')}#proyek"><img src="${root}mark.svg" alt="WA"><span>${L('Semua proyek','All projects')}</span></a><div class="case-row"><label>${L('Proyek','Projects')}<select aria-label="${L('Pilih proyek','Choose project')}">${options}</select></label><a class="${ind?'':'active'}" href="?lang=en">EN</a><a class="${ind?'active':''}" href="?lang=id">ID</a></div></div>`;
  nav.querySelector('select').onchange=e=>{location.href=e.target.value};
@@ -20,7 +41,7 @@
  <div class="case-links">${other[id]?'<a href="'+other[id][0]+'">'+other[id][1]+'</a>':''}<a href="${source}">${id===0?L('Hubungi saya','Get in touch'):L('Lihat kode','View code')}</a>${id!==0&&!other[id]?'<a href="'+href+'/blob/main/insights/report.py">'+L('Skrip analisis','Analysis script')+'</a>':''}</div></div>
  <figure class="case-visual"><h2>${T(study.chart)}</h2><div class="case-switch">${study.modes.length===1?'':study.modes.map((m,i)=>'<button type="button" data-mode="'+i+'">'+T(m)+'</button>').join('')}</div><div id="plot"></div><figcaption aria-live="polite" id="finding"></figcaption><div class="case-data"><button aria-expanded="false" aria-controls="records" id="showrows">${L('Lihat tabel','View table')}</button><a download href="${dataLink}">${L('Unduh CSV','Download CSV')}</a></div></figure></div>
  <div id="records" hidden tabindex="0"></div>
- <div class="case-method"><div><h2>${id===1?L('01  ·  Klasifikasi otomatis','01  ·  Automated classification'):L('Cara menghitung','Method')}</h2><p>${T(study.method)}</p><p class="case-source">${T(study.source)} · ${tools}</p></div><div><h2>${id===1?L('02  ·  Sikap terhadap program','02  ·  Stance toward BSPS'):L('Batas interpretasi','Interpretation')}</h2><p>${T(study.limit)}</p></div></div></div>`;
+ ${trailHTML}<div class="case-method"><div><h2>${id===1?L('01  ·  Klasifikasi otomatis','01  ·  Automated classification'):L('Cara menghitung','Method')}</h2><p>${T(study.method)}</p><p class="case-source">${T(study.source)} · ${tools}</p></div><div><h2>${id===1?L('02  ·  Sikap terhadap program','02  ·  Stance toward BSPS'):L('Batas interpretasi','Interpretation')}</h2><p>${T(study.limit)}</p></div></div></div>`;
  const plot=$('#plot'),panel=$('#records'),btn=$('#showrows');
  let mode=0;
  function update(){
