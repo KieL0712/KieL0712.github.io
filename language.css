@@ -1,0 +1,18 @@
+#language{padding-top:54px}#language h2{font-size:clamp(1.55rem,3vw,2.45rem);line-height:1.17;letter-spacing:-.04em;font-family:Manrope,sans-serif;margin:14px 0 16px}
+.lexGrid{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:6%;padding:5px 0 48px}
+.lexGrid>div{min-width:0}.lexGrid p:not(.case-kind),.layerBreak p:not(.case-kind){color:#c3c9cf;margin:16px 0;max-width:78ch}
+#cloud:not([hidden]){display:flex;justify-content:center;align-items:center;align-content:center;gap:2px 8px;flex-wrap:wrap;padding:22px 15px;min-height:360px;background:radial-gradient(ellipse,#19262b,#101214 80%);border-radius:22px;container-type:inline-size}
+#cloud button{font:700 calc(12px + var(--sz)*min(7cqw,41px))/1.15 Manrope,sans-serif;letter-spacing:-.025em;padding:3px 2px;min-height:31px;border-radius:5px;transition:transform .18s}
+#cloud button:hover{transform:translateY(-2px)}#cloud button[aria-pressed=true]{color:#ffc64a!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.13em}
+#selectedWord{display:grid;gap:6px}#selectedWord strong{font:700 clamp(2rem,4vw,3rem)/1.15 Manrope;color:#ffd065;letter-spacing:-.035em}
+#language .lexFine{font-size:.88rem;color:#9da6b2}.freq,.stack{overflow:hidden;border-radius:6px;background:#292d33;height:10px;margin:10px 0}.freq div{height:100%;background:#ffc64a;transition:width .32s}
+#rank{max-height:380px;overflow:auto;padding-right:10px}
+#rank button{display:grid;grid-template-columns:34% 1fr 34px;align-items:center;width:100%;gap:9px;text-align:left;padding:8px 4px;font-size:.91rem}
+#rank button[aria-pressed=true]{color:#ffcb60}#rank button:hover{background:#191b1e}#rank b{text-align:right}
+#rank i,.reasonList i{background:#79bdf1;height:7px;border-radius:4px}
+#rank button[aria-pressed=true] i{background:#ffcb60}
+.contextGrid{grid-template-columns:1fr 1fr;align-items:start;border-block:1px solid #30343b;padding-top:48px}
+.stack{display:flex;height:17px}.layer{padding:15px 0}.layerPair,.reasonList>div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;gap:6px;flex-wrap:wrap}
+.reasonList>div{margin:16px 0;position:relative;padding-bottom:14px}.reasonList i{position:absolute;left:0;bottom:0}
+.layerBreak{padding:45px 0 0}
+@media(max-width:850px){.lexGrid{grid-template-columns:1fr;gap:30px}.lexGrid .case-switch button{font-size:.83rem;padding:6px 10px}#cloud:not([hidden]){padding:18px 9px;gap:3px 6px}#cloud button{min-height:35px}#language{padding-top:34px}}

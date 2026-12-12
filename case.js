@@ -1,0 +1,44 @@
+(()=>{
+ const raw=JSON.parse(document.getElementById('study-values').textContent);
+ const {id,rows,study,pages,names,repo,root,tools}=raw;
+ const $=s=>document.querySelector(s);
+ const ind=new URLSearchParams(location.search).get('lang')==='id';
+ const L=(id,en)=>ind?id:en;
+ const T=s=>s.split('|')[ind?1:0]||s.split('|')[0];
+ const link=p=>root+p+(ind?'?lang=id':'');
+ const href='https://github.com/KieL0712/'+repo;
+ const dataLink=root+'evidence/'+id+'.csv';
+ const source=id===0?'mailto:wisamahmada@gmail.com':href;
+ const other={1:['#language',L('Jelajahi kata','Explore words')],2:['https://kiel0712.github.io/Dashboard-Disperkim/',L('Coba demo','Try demo')],3:['https://gempa-indonesia.streamlit.app/',L('Buka dasbor','Open dashboard')],4:[href+'/blob/main/reports/LAPORAN.md',L('Baca laporan','Read report')],6:['#instansi',L('Cek instansi','Check agency')]};
+ const options=names.map((s,k)=>'<option value="'+link(pages[k])+'" '+(k===id?'selected':'')+'>'+T(s)+'</option>').join('');
+ document.documentElement.lang=ind?'id':'en';
+ document.body.classList.add('has-study');
+ const nav=$('#topbar'), first=$('#overview');
+ nav.innerHTML=`<div class="case-width"><a class="case-home" aria-label="${L('Semua proyek','All projects')}" href="${link('index.html')}#proyek"><img src="${root}mark.svg" alt="WA"><span>${L('Semua proyek','All projects')}</span></a><div class="case-row"><label>${L('Proyek','Projects')}<select aria-label="${L('Pilih proyek','Choose project')}">${options}</select></label><a class="${ind?'':'active'}" href="?lang=en">EN</a><a class="${ind?'active':''}" href="?lang=id">ID</a></div></div>`;
+ nav.querySelector('select').onchange=e=>{location.href=e.target.value};
+ first.innerHTML=`<div class="case-width"><div class="case-overview"><div><p class="case-kind">${T(study.topic)}</p><h1>${T(study.title)}</h1><p class="case-summary">${T(study.summary)}</p>
+ <div class="case-links">${other[id]?'<a href="'+other[id][0]+'">'+other[id][1]+'</a>':''}<a href="${source}">${id===0?L('Hubungi saya','Get in touch'):L('Lihat kode','View code')}</a>${id!==0&&!other[id]?'<a href="'+href+'/blob/main/insights/report.py">'+L('Skrip analisis','Analysis script')+'</a>':''}</div></div>
+ <figure class="case-visual"><h2>${T(study.chart)}</h2><div class="case-switch">${study.modes.length===1?'':study.modes.map((m,i)=>'<button type="button" data-mode="'+i+'">'+T(m)+'</button>').join('')}</div><div id="plot"></div><figcaption aria-live="polite" id="finding"></figcaption><div class="case-data"><button aria-expanded="false" aria-controls="records" id="showrows">${L('Lihat tabel','View table')}</button><a download href="${dataLink}">${L('Unduh CSV','Download CSV')}</a></div></figure></div>
+ <div id="records" hidden tabindex="0"></div>
+ <div class="case-method"><div><h2>${id===1?L('01  ·  Klasifikasi otomatis','01  ·  Automated classification'):L('Cara menghitung','Method')}</h2><p>${T(study.method)}</p><p class="case-source">${T(study.source)} · ${tools}</p></div><div><h2>${id===1?L('02  ·  Sikap terhadap program','02  ·  Stance toward BSPS'):L('Batas interpretasi','Interpretation')}</h2><p>${T(study.limit)}</p></div></div></div>`;
+ const plot=$('#plot'),panel=$('#records'),btn=$('#showrows');
+ let mode=0;
+ function update(){
+   plot.innerHTML=drawChart(id,rows,mode,ind,plot.clientWidth<490);
+   plot.firstElementChild.setAttribute('aria-label',T(study.chart)+' · '+T(study.notes[mode]));
+   $('#finding').textContent=T(study.notes[mode]);
+   first.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.mode)===mode));
+ }
+ first.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=Number(b.dataset.mode);update()});
+ const keys=Object.keys(rows[0]);
+ const table=document.createElement('table');
+ const head=table.createTHead().insertRow();
+ keys.forEach(k=>{const th=document.createElement('th');th.scope='col';th.textContent=k.replaceAll('_',' ');head.append(th)});
+ const tbody=table.createTBody();
+ rows.forEach(r=>{const tr=tbody.insertRow();keys.forEach(k=>{tr.insertCell().textContent=typeof r[k]==='number'?r[k].toLocaleString(ind?'id-ID':'en-US',{maximumFractionDigits:5,useGrouping:k!=='year'}):r[k]})});
+ panel.append(table);
+ btn.onclick=()=>{panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',!panel.hidden);btn.textContent=panel.hidden?L('Lihat tabel','View table'):L('Tutup tabel','Hide table');if(!panel.hidden)panel.scrollIntoView({block:'nearest'})};
+ const order=[3,2,6,5,1,4,7,0],next=order[(order.indexOf(id)+1)%order.length];
+ $('#study-footer').innerHTML=`<div class="case-width case-tail"><a href="${link('index.html')}#proyek">${L('Semua proyek','All projects')}</a><a href="${link(pages[next])}">${L('Berikutnya','Next')} · ${T(names[next])}</a></div>`;
+ update();new ResizeObserver(update).observe(plot);
+})();
