@@ -6,7 +6,7 @@ Situs portofolio Wisam Ahmada Tuqo Wahdana, mahasiswa Sains Data Universitas Bra
 
 | Halaman | Isi |
 |---|---|
-| `index.html` | Beranda: ringkasan, daftar proyek, pengalaman, kontak |
+| `index.html` | Beranda: ringkasan, daftar proyek, skripsi, pengalaman, kontak |
 | `gempa.html` | Dashboard Gempa Bumi Indonesia |
 | `disperkim.html` | Sistem Dokumen Dinas Disperkim Kota Batu |
 | [Pengadaan pemerintah 2021–2023](projects/pengadaan-indonesia/) | 257.535 tender: indikator risiko, SQL (DuckDB), Python, regresi logistik |
@@ -14,10 +14,9 @@ Situs portofolio Wisam Ahmada Tuqo Wahdana, mahasiswa Sains Data Universitas Bra
 | `bsps.html` | Analisis sentimen program BSPS |
 | `kurs.html` | Peramalan kurs Rupiah |
 | `skripsi.html` | Skripsi: harga pangan saat jeda MBG |
-| `hujan.html` | Evaluasi prakiraan hujan satu hari ke depan |
 | `cv/` | CV dalam format PDF |
 
-Situs statis dengan delapan studi dalam bahasa Inggris dan Indonesia. Beranda memakai data.js, main.js dan field.js. Setiap studi memuat ringkasan dan data di study-values. case.js dan graphs.js menangani pilihan grafik, tabel dan unduhan. evidence/ berisi salinan hasil analisis dari repositori terkait. Komponen lama masih memakai assets/dc.js dan morphdom (MIT).
+Situs statis dengan enam proyek dan satu bagian skripsi dalam bahasa Inggris dan Indonesia. Beranda memakai data.js, series.js, main.js dan field.js. Setiap studi memuat ringkasan dan data di study-values. case.js dan graphs.js menangani pilihan grafik, tabel dan unduhan. evidence/ berisi salinan hasil analisis dari repositori terkait. Komponen lama masih memakai assets/dc.js dan morphdom (MIT).
 
 ## Analisis pengadaan
 

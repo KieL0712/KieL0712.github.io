@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090a0b"><meta name="description" content="Wisam Ahmada, Data Science at Universitas Brawijaya. Eight interactive projects on forecasting, public services and spatial analysis."><meta property="og:title" content="Wisam Ahmada | Data Science Portfolio">
+<meta name="theme-color" content="#090a0b"><meta name="description" content="Wisam Ahmada Tuqo Wahdana studies Data Science at Universitas Brawijaya in Malang. His projects include a map of earthquakes in Indonesia and a study of 4G coverage."><meta property="og:title" content="Wisam Ahmada | Data Science Portfolio">
 <title>Wisam Ahmada Tuqo Wahdana • Data Science</title>
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="media/manrope700Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=14">
-<script defer src="data.js?v=12"></script><script defer src="field.js"></script><script defer src="series.js?v=14"></script><script defer src="main.js?v=14"></script>
+<link rel="stylesheet" href="style.css?v=15">
+<script defer src="data.js?v=15"></script><script defer src="field.js"></script><script defer src="series.js?v=15"></script><script defer src="main.js?v=15"></script>
 </head>
 <body id="atas">
 <a class="skip" href="#proyek" data-id="Langsung ke proyek" data-en="Skip to projects">Skip to projects</a>
@@ -19,6 +19,7 @@
 <a href="#profil" data-id="Profil" data-en="About">About</a>
 <a href="#skills" data-id="Keahlian" data-en="Skills">Skills</a>
 <a href="#proyek" data-id="Proyek" data-en="Projects">Projects</a>
+<a href="#skripsi" data-id="Skripsi" data-en="Thesis">Thesis</a>
 <a href="#pengalaman" data-id="Pengalaman" data-en="Experience">Experience</a>
 <a href="#kontak" data-id="Kontak" data-en="Contact">Contact</a>
 </nav>
@@ -33,11 +34,11 @@
 <section class="hero">
 <div class="wrap stage">
 <div class="copy">
-<div class="eyebrow"><span data-id="Sains Data" data-en="Data Science">Data Science</span><b></b>Universitas Brawijaya</div>
+<div class="eyebrow"><span data-id="Portofolio" data-en="Portfolio">Portfolio</span><b></b><span data-id="Sains Data" data-en="Data Science">Data Science</span></div>
 <h1>Wisam<br>Ahmada<span>.</span></h1>
-<p data-id="Saya tertarik dengan dunia data, terutama analisis dan visualisasi data." data-en="I’m a data enthusiast with a particular interest in data analysis and visualization.">I’m a data enthusiast with a particular interest in data analysis and visualization.</p>
+<p data-id="Saya mahasiswa Sains Data di Universitas Brawijaya, Malang. Saya paling tertarik pada analisis dan visualisasi data." data-en="I study Data Science at Universitas Brawijaya in Malang. I’m especially interested in data analysis and visualization.">I study Data Science at Universitas Brawijaya in Malang. I’m especially interested in data analysis and visualization.</p>
 <div class="actions">
-<a class="btn primary" href="#proyek"><i data-icon="grid"></i><span data-id="Lihat proyek" data-en="Explore projects">Explore projects</span></a>
+<a class="btn primary" href="#proyek"><i data-icon="grid"></i><span data-id="Lihat proyek" data-en="See my work">See my work</span></a>
 <a class="btn" href="#kontak"><i data-icon="mail"></i><span data-id="Hubungi saya" data-en="Get in touch">Get in touch</span></a>
 </div></div>
 <div class="art" aria-hidden="true"><canvas></canvas></div>
@@ -62,11 +63,11 @@
 <h2 class="eyebrow" data-id="Tentang saya" data-en="About me">About me</h2>
 <h3>Wisam Ahmada Tuqo Wahdana</h3>
 <div class="degree"><i data-icon="cap"></i><span data-id="Mahasiswa S1 Sains Data" data-en="Data Science undergraduate">Data Science undergraduate</span><b>·</b><span>Universitas Brawijaya</span></div>
-<p data-id="Saya senang menelusuri data, menguji ide, dan menjelaskan hasil analisis dengan bahasa yang sederhana." data-en="I enjoy exploring data, testing ideas, and finding simple ways to explain complex results.">I enjoy exploring data, testing ideas, and finding simple ways to explain complex results.</p>
+<p data-id="Saya tertarik pada cara memilih ukuran yang tepat untuk menjawab sebuah pertanyaan. Saya memakai Python dan SQL untuk memeriksa data, lalu menyajikannya lewat peta dan grafik interaktif." data-en="I’m interested in how we choose what to measure. I use Python and SQL to check the numbers, then build maps and charts so people can look at the data themselves.">I’m interested in how we choose what to measure. I use Python and SQL to check the numbers, then build maps and charts so people can look at the data themselves.</p>
 <dl class="academics">
 <div><dt data-id="IPK" data-en="GPA">GPA</dt><dd data-id="3,6" data-en="3.6">3.6</dd></div>
 <div><dt data-id="Semester" data-en="Semester">Semester</dt><dd>7</dd></div>
-<div><dt data-id="Angkatan" data-en="Entry year">Entry year</dt><dd>2023</dd></div>
+<div><dt data-id="Angkatan" data-en="Enrolled">Enrolled</dt><dd>2023</dd></div>
 </dl>
 </div></div>
 </section>
@@ -100,17 +101,21 @@
 </section>
 <section id="proyek" class="wrap block">
 <div class="sectiontitle">
-<h2><span data-id="Proyek pilihan" data-en="Selected work">Selected work</span><sup id="count">08</sup></h2>
+<h2><span data-id="Proyek pilihan" data-en="Selected work">Selected work</span><sup id="count">06</sup></h2>
 <div class="filters"><label class="select"><i data-icon="filter"></i><span id="category"></span><i data-icon="chevron"></i><select id="filter"></select></label>
 <div class="views"><button data-icon="grid" id="grid" aria-pressed="true"></button><button data-icon="list" id="list" aria-pressed="false"></button></div></div>
 </div>
 <div id="cards"></div>
 </section>
+<section class="wrap block" id="skripsi" aria-labelledby="thesis-title">
+<h2 id="thesis-title" class="eyebrow"><span data-en="Undergraduate thesis" data-id="Skripsi">Undergraduate thesis</span></h2>
+<div id="thesis-body"></div>
+</section>
 <section id="pengalaman" class="wrap block">
 <h2 data-id="Pengalaman" data-en="Experience">Experience</h2>
 <div id="jobs"></div>
-<div class="extras"><div class="competition"><i data-icon="cup"></i><div><h3>GEMASTIK XVIII</h3><p data-id="Tim kami lolos ke babak kedua divisi Penambangan Data. Saya menulis kode untuk mengurutkan 81.827 baris data desa berdasarkan luas wilayah yang belum terjangkau 4G." data-en="Our team reached the second round in Data Mining. I wrote the code to rank 81,827 village records by the area without 4G coverage.">Our team reached the second round in Data Mining. I wrote the code to rank 81,827 village records by the area without 4G coverage.</p>
-<button class="textlink" data-project="3" data-id="Lihat studi 4G" data-en="Explore the 4G study">Explore the 4G study</button>
+<div class="extras"><div class="competition"><i data-icon="cup"></i><div><h3>GEMASTIK XVIII</h3><p data-id="Tim kami lolos ke babak kedua divisi Penambangan Data. Saya menulis kode untuk mengurutkan 81.827 data desa berdasarkan luas wilayah yang belum terjangkau 4G." data-en="My team reached the second round of the Data Mining competition. I wrote the code to rank 81,827 village records by how much land lacked 4G coverage.">My team reached the second round of the Data Mining competition. I wrote the code to rank 81,827 village records by how much land lacked 4G coverage.</p>
+<button class="textlink" data-project="3" data-id="Lihat peringkat" data-en="See the rankings">See the rankings</button>
 </div></div><section class="training" id="training"><h3><i data-icon="book"></i><span data-id="Pelatihan" data-en="Training">Training</span></h3>
 <div class="courses">
 <div><h4>Bootcamp Data Analyst with SQL &amp; Python in Google Platform Batch 27</h4>
@@ -122,10 +127,10 @@
 </section>
 </main>
 <footer id="kontak"><div class="wrap">
-<div class="eyebrow" data-id="Hubungi saya" data-en="Get in touch">Get in touch</div>
+<h2 class="eyebrow" data-id="Hubungi saya" data-en="Get in touch">Get in touch</h2>
 <div class="email"><a href="mailto:wisamahmada@gmail.com">wisamahmada@gmail.com</a><button data-icon="copy" id="copy"></button></div>
 <span role="status" id="status"></span>
-<div class="footlinks"><a href="https://github.com/KieL0712" target="_blank" rel="noopener"><i data-icon="github"></i>GitHub</a><a href="https://www.linkedin.com/in/wisam-ahmada0712" target="_blank" rel="noopener"><i data-icon="linkedin"></i>LinkedIn</a><a href="#atas" data-id="Kembali ke atas" data-en="Back to top">Back to top</a></div>
+<div class="footlinks"><a href="https://github.com/KieL0712" target="_blank" rel="noopener"><i data-icon="github"></i>GitHub</a><a href="https://www.linkedin.com/in/wisam-ahmada0712" target="_blank" rel="noopener"><i data-icon="linkedin"></i>LinkedIn</a><a href="https://www.instagram.com/wisam_ahmada/" target="_blank" rel="noopener noreferrer" title="@wisam_ahmada"><i data-icon="instagram"></i>Instagram</a><a href="#atas" data-id="Kembali ke atas" data-en="Back to top">Back to top</a></div>
 </div></footer>
 <dialog id="detail" aria-labelledby="dialogtitle"><button class="close" data-icon="close"></button><div id="inner"></div></dialog>
 <dialog id="gallery" aria-labelledby="caption"><button class="close" data-icon="close"></button><img alt="" id="photo"><div class="galleryline"><button id="prev" data-icon="chevron"></button><div id="caption"></div><button id="next" data-icon="chevron"></button></div></dialog>

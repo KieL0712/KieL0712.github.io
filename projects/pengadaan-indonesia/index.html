@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Government tenders without price competition | Wisam Ahmada</title>
-<meta name="description" content="257,535 Indonesian government tenders, 2021–2023: how often contracts are won right at the budget ceiling, and which agencies do it most.">
+<title>Winning bids in Indonesian public tenders | Wisam Ahmada</title>
+<meta name="description" content="How the value of 257,535 public contracts compared with agency estimates in Indonesia from 2021 to 2023.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Government tenders without price competition | Wisam Ahmada">
-<meta property="og:description" content="257,535 Indonesian government tenders, 2021–2023: how often contracts are won right at the budget ceiling, and which agencies do it most.">
+<meta property="og:title" content="Winning bids in Indonesian public tenders | Wisam Ahmada">
+<meta property="og:description" content="How the value of 257,535 public contracts compared with agency estimates in Indonesia from 2021 to 2023.">
 <meta property="og:url" content="https://kiel0712.github.io/projects/pengadaan-indonesia/">
 <meta name="theme-color" content="#0D1117">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=4">
-<script src="app.js?v=4" defer></script>
-<link rel="stylesheet" href="../../case.css?v=11"></head>
+<script src="app.js?v=15" defer></script>
+<link rel="stylesheet" href="../../case.css?v=15"></head>
 <body>
 <div id="topbar" class="case-shell"></div><div id="overview" class="case-shell"></div>
 
@@ -38,13 +38,13 @@
 
 <section class="hero"><div>
 <p class="eyebrow" data-id="Pengadaan pemerintah · Indonesia · 2021–2023">Public procurement · Indonesia · 2021–2023</p>
-<h1 data-id="Di mana tender pemerintah dimenangkan tanpa persaingan harga?">Where are government tenders won without price competition?</h1>
-<p class="lead" data-id="Dalam tender yang sehat, peserta saling menawar lebih murah dari anggaran. Dari 257.535 tender pemerintah tahun 2021–2023, saya menemukan makin banyak kontrak yang dimenangkan hampir persis di batas anggaran, dan kebiasaan itu lebih ditentukan oleh instansinya daripada jenis pekerjaannya.">In a healthy tender, bidders compete by offering less than the budget. Across 257,535 government tenders from 2021–2023, I found that more and more contracts are won almost exactly at the budget ceiling, and that the habit depends more on the agency than on the type of work.</p>
+<h1 data-id="Harga pemenang tender dan HPS">Winning bids and official estimates</h1>
+<p class="lead" data-id="Saya membandingkan nilai kontrak dengan harga perkiraan sendiri (HPS) pada 257.535 tender pemerintah di Indonesia selama 2021–2023.">I compared contract values with agency estimates for 257,535 public tenders in Indonesia from 2021 to 2023.</p>
 <a class="cta" href="#instansi" data-id="Cek sebuah instansi">Check an agency</a>
 </div>
 <figure class="panel herofig">
 <div class="eyebrow" data-id="Tren tahunan">Yearly trend</div>
-<h2 id="trend-title" data-id="Persaingan harga melemah tiap tahun">Price competition weakened every year</h2>
+<h2 id="trend-title" data-id="Harga pemenang makin mendekati HPS">Winning bids moved closer to the estimate</h2>
 <div class="seg" role="group" aria-label="Indicator" data-label="Indikator"><button type="button" data-metric="near_ceiling" aria-pressed="true" data-id="Menang di batas anggaran">Won at the ceiling</button><button type="button" data-metric="savings" aria-pressed="false" data-id="Penghematan">Savings</button><button type="button" data-metric="repeat_win" aria-pressed="false" data-id="Pemenang langganan">Repeat winners</button></div>
 <div class="seg seg-sm" id="trend-cat" role="group" aria-label="Type of work" data-label="Jenis pekerjaan"><button type="button" data-cat="all" aria-pressed="true" data-id="Semua pekerjaan">All work</button><button type="button" data-cat="w" aria-pressed="false" data-id="Konstruksi">Construction</button><button type="button" data-cat="s" aria-pressed="false" data-id="Jasa">Services</button><button type="button" data-cat="g" aria-pressed="false" data-id="Barang">Goods</button></div>
 <div id="trend" class="chart"></div>
@@ -55,22 +55,22 @@
 <div class="kpis">
 <div><b id="k1">257,535</b><span data-id="Tender selesai, 2021–2023">Completed tenders, 2021–2023</span></div>
 <div><b id="k2">Rp904T</b><span data-id="Total anggaran tender">Total tender budget</span></div>
-<div><b id="k3">25.9%</b><span data-id="Dimenangkan di batas anggaran">Won at the budget ceiling</span></div>
-<div><b id="k4">8.4%</b><span data-id="Uang negara yang dihemat lewat tender">Public money saved through tendering</span></div>
+<div><b id="k3">25.9%</b><span data-id="Kontrak senilai 99–100% HPS">Contracts at 99–100% of the estimate</span></div>
+<div><b id="k4">8.4%</b><span data-id="Selisih HPS dan nilai kontrak">Gap between estimates and contract values</span></div>
 </div>
 
 <section class="gist" aria-labelledby="gist-title">
 <h2 id="gist-title" data-id="Ringkasnya">In short</h2>
-<p data-id="Pada 2021, sekitar 2 dari 10 tender dimenangkan di batas anggaran. Pada 2023 angkanya naik menjadi 3 dari 10, dan selisih antara anggaran dan nilai kontrak menyusut dari 10,5% ke 6,7%. Instansi yang sering melakukannya pada 2021 umumnya masih melakukannya pada 2023, apa pun jenis pekerjaannya.">In 2021, about 2 in 10 tenders were won at the budget ceiling. By 2023 it was 3 in 10, and the gap between budget and contract value shrank from 10.5% to 6.7%. Agencies that did this often in 2021 mostly still did in 2023, whatever the type of work.</p>
-<p class="note" data-id="Angka ini menunjukkan tender mana yang perlu diperiksa lebih dulu. Angka ini tidak membuktikan korupsi. HPS (harga perkiraan sendiri) adalah anggaran tertinggi yang boleh dibayar instansi untuk satu pekerjaan; di halaman ini saya menyebutnya batas anggaran.">These figures show which tenders to check first. They do not prove corruption. The HPS (owner's estimate) is the most an agency may pay for a job; on this page I call it the budget ceiling.</p>
+<p data-id="Selisih antara HPS dan nilai kontrak menyusut dari 10,5% pada 2021 menjadi 6,7% pada 2023. Instansi yang sering mencatat kontrak mendekati HPS pada 2021 cenderung memperlihatkan pola serupa dua tahun kemudian.">The gap between estimated and awarded values narrowed from 10.5% in 2021 to 6.7% in 2023. Agencies with many contracts near the estimate in 2021 tended to show the same pattern two years later.</p>
+<p class="note" data-id="Saya menyebut nilai kontrak mendekati HPS jika nilainya mencapai 99% HPS atau lebih. Ambang ini membantu memilih tender untuk diperiksa lebih lanjut. Angka itu saja tidak membuktikan adanya pelanggaran.">I count a contract as close to the estimate when it reaches 99% of that figure. The cutoff helps identify tenders worth examining. It cannot establish wrongdoing.</p>
 </section>
 
 <nav class="sections" aria-label="Report navigation" data-label="Navigasi analisis"><a href="#harga" data-id="Harga kontrak">Contract prices</a><a href="#instansi-pola" data-id="Peran instansi">The agency's role</a><a href="#instansi" data-id="Cek instansi">Check an agency</a><a href="#faktor" data-id="Tanda lain">Other signs</a><a href="#metode" data-id="Data & metode">Data & methods</a></nav>
 
 <section id="harga">
 <p class="eyebrow" data-id="Harga kontrak">Contract prices</p>
-<h2 data-id="Kontrak makin sering ditetapkan tepat di batas anggaran">More contracts land right at the budget ceiling</h2>
-<p class="intro" data-id="Setiap batang menunjukkan berapa persen tender yang nilai kontraknya jatuh di persentase anggaran tertentu. Bila persaingan berjalan, batang tersebar ke kiri. Batang kuning adalah kontrak senilai 99–100% anggaran: pemenangnya hampir tidak memberi potongan harga. Geser batasnya di bawah grafik untuk melihat apakah temuan ini bergantung pada angka 99%.">Each bar shows what share of tenders ended at a given percentage of the budget. With real competition, the bars spread to the left. The yellow bars are contracts worth 99–100% of the budget: the winner gave almost no discount. Move the cut-off below the chart to see whether the finding depends on the 99% line.</p>
+<h2 data-id="Sebaran nilai kontrak">Where contract prices cluster</h2>
+<p class="intro" data-id="Setiap batang menunjukkan persentase kontrak dalam satu rentang harga. Warna kuning dimulai dari 99% HPS. Geser ambangnya untuk melihat seberapa besar hasilnya berubah.">Each bar shows the share of contracts in one price range. The yellow bars start at 99% of the estimate. Move the cutoff to see how much the result changes.</p>
 <article class="panel">
 <div class="headingrow"><h3 data-id="Nilai kontrak sebagai persen anggaran">Contract value as a share of the budget</h3>
 <div class="seg" id="hist-year" role="group" aria-label="Year" data-label="Tahun"><button type="button" data-year="2021" aria-pressed="false">2021</button><button type="button" data-year="2022" aria-pressed="false">2022</button><button type="button" data-year="2023" aria-pressed="true">2023</button></div></div>
@@ -79,32 +79,32 @@
 <p id="thr-note" class="note" aria-live="polite"></p>
 <p id="hist-note" class="note" aria-live="polite"></p>
 </article>
-<p class="callout" id="mix-note" data-id="Apakah ini hanya karena pembelian barang pindah ke e-katalog? Tender barang memang turun dari 16.556 (2021) menjadi 3.627 (2023). Tapi setelah jenis pekerjaan, besar anggaran, dan tipe instansi disamakan, peluang menang di batas anggaran pada 2023 tetap 1,6 kali lipat dibanding 2021.">Is this only because goods purchases moved to the e-catalogue? Goods tenders did fall from 16,556 (2021) to 3,627 (2023). But after matching type of work, budget size and agency type, the odds of a win at the ceiling in 2023 are still 1.6 times those of 2021.</p>
+<p class="callout" id="mix-note" data-id="Jumlah tender barang turun dari 16.556 menjadi 3.627. Setelah memperhitungkan jenis pekerjaan, nilai anggaran, dan jenis instansi, odds kontrak mendekati HPS pada 2023 masih 1,6 kali odds pada 2021.">The number of goods tenders fell from 16,556 to 3,627. Even after accounting for work category, budget and agency type, the odds of a contract near the estimate were 1.6 times as high in 2023 as in 2021.</p>
 </section>
 
 <section id="instansi-pola">
 <p class="eyebrow" data-id="Peran instansi">The agency's role</p>
-<h2 data-id="Instansi lebih menentukan daripada jenis pekerjaan">The agency matters more than the type of work</h2>
-<p class="intro" data-id="Saya menguji dua kemungkinan. Apakah kontrak di batas anggaran lebih banyak dipengaruhi jenis dan besar proyek, atau oleh instansi yang mengadakan tendernya?">I tested two explanations. Are contracts at the ceiling driven mostly by the type and size of the project, or by the agency running the tender?</p>
+<h2 data-id="Seberapa besar perbedaan antarinstansi?">How much does the agency matter?</h2>
+<p class="intro" data-id="Saya membandingkan variasi antarinstansi dengan variasi menurut jenis pekerjaan, nilai tender, dan tahun.">I compared the variation across agencies with the variation across project types, sizes and years.</p>
 <div class="two">
 <article class="panel">
 <h3 data-id="Mana yang lebih berpengaruh?">Which matters more?</h3>
 <div class="bars" id="eta"></div>
-<p class="note" data-id="Panjang batang = seberapa banyak perbedaan antartender yang bisa dijelaskan. Instansi menjelaskan sekitar 9 kali lebih banyak daripada jenis, besar, dan tahun tender. Ukuran teknisnya: η².">Bar length = how much of the difference between tenders each one explains. The agency explains about 9 times more than the type, size and year of the tender. Technical measure: η².</p>
+<p class="note" data-id="Panjang batang menunjukkan proporsi variasi yang dijelaskan tiap faktor (η²). Angka untuk instansi sekitar sembilan kali angka gabungan jenis pekerjaan, nilai tender, dan tahun.">The bars show the share of variation each factor explains (η²). The figure for agencies is about nine times as large as the figure for project type, size and year combined.</p>
 </article>
 <article class="panel">
-<h3 data-id="Kebiasaan bertahan dari tahun ke tahun">The habit persists from year to year</h3>
+<h3 data-id="Pola tiap instansi pada 2021 dan 2023">Agency patterns in 2021 and 2023</h3>
 <div id="scatter" class="chart"></div>
 <p id="scatter-note" class="note"></p>
 </article>
 </div>
-<p class="warn" data-id="Kontrak di batas anggaran tidak otomatis salah. Bisa jadi anggarannya memang sudah dihitung ketat, atau di daerah itu hanya ada sedikit perusahaan yang mampu. Angka di bawah membantu memilih apa yang diperiksa lebih dulu, dan tidak bisa dipakai untuk menyimpulkan pelanggaran.">A contract at the ceiling is not automatically wrong. The budget may already have been tight, or few capable firms may operate in the area. The figures below help pick what to check first. They cannot be used to conclude wrongdoing.</p>
+<p class="warn" data-id="Sebagian HPS mungkin sudah mendekati biaya pekerjaan. Di tempat lain, penyedia lokal mungkin terbatas. Data tender saja belum cukup untuk membedakan kedua kemungkinan itu.">Some estimates leave little room for a discount. In other cases, few local suppliers may be available. The tender records alone can’t distinguish between those explanations.</p>
 </section>
 
 <section id="instansi">
 <p class="eyebrow" data-id="Cek instansi">Check an agency</p>
-<h2 data-id="Cari pemda atau kementerian Anda">Look up your local government or ministry</h2>
-<p class="intro" data-id="Tabel ini memuat 539 instansi dengan minimal 60 tender. Skor 0–100 menggabungkan tiga tanda: sering menang di batas anggaran, pemenang langganan (perusahaan yang menang 3 kali atau lebih dalam setahun di instansi yang sama), dan satu perusahaan menguasai porsi besar nilai kontrak. Skor 90 berarti tanda-tandanya lebih kuat daripada 90% instansi lain.">The table covers 539 agencies with at least 60 tenders. The 0–100 score combines three signs: frequent wins at the ceiling, repeat winners (a firm winning three or more times in a year at the same agency), and one firm taking a large share of contract value. A score of 90 means the signs are stronger than at 90% of other agencies.</p>
+<h2 data-id="Bandingkan instansi">Compare agencies</h2>
+<p class="intro" data-id="Saya menyertakan 539 instansi dengan sedikitnya 60 tender per instansi. Skor menggabungkan proporsi kontrak mendekati HPS, frekuensi kemenangan berulang, dan porsi nilai kontrak yang diterima penyedia terbesar.">I included 539 agencies with at least 60 tenders each. The score combines the share of contracts near the estimate, repeat wins by the same supplier and the largest supplier’s share of contract value.</p>
 <article class="panel profile" id="profil" hidden tabindex="-1" aria-labelledby="prof-name"></article>
 <article class="panel">
 <div class="finder">
@@ -124,14 +124,14 @@
 <tbody id="rows"></tbody>
 </table></div>
 <button type="button" class="more" id="more" data-id="Tampilkan 25 lagi">Show 25 more</button>
-<p class="note" data-id="Garis kuning = porsi tender di batas anggaran; pita di sekitarnya = rentang ketidakpastian (95%). Angka kecil di bawahnya = 2021 → 2022 → 2023. Klik judul kolom untuk mengurutkan, atau klik nama instansi untuk membuka profilnya.">Yellow mark = share of tenders at the ceiling; the band around it = uncertainty range (95%). Small figures below = 2021 → 2022 → 2023. Click a column heading to sort, or an agency name to open its profile.</p>
+<p class="note" data-id="Garis kuning menunjukkan proporsi kontrak mendekati HPS. Pita di sekitarnya menunjukkan interval 95%. Pilih judul kolom untuk mengurutkan tabel atau nama instansi untuk membuka profilnya.">The yellow line shows the share of contracts near the estimate. The band shows its 95% interval. Select a column to sort or an agency to see its profile.</p>
 </article>
 </section>
 
 <section id="faktor">
 <p class="eyebrow" data-id="Tanda lain">Other signs</p>
-<h2 data-id="Tender kilat dan pemenang langganan lebih sering mentok di anggaran">Rushed tenders and repeat winners hit the ceiling more often</h2>
-<p class="intro" data-id="Saya membandingkan banyak ciri tender sekaligus. Angka 1,5× artinya peluang menang di batas anggaran 1,5 kali lipat dibanding pembandingnya, setelah ciri lain disamakan. Angka di bawah 1× berarti lebih jarang.">I compared many tender features at once. 1.5× means the odds of a win at the ceiling are 1.5 times those of the comparison group, with the other features held equal. Below 1× means less often.</p>
+<h2 data-id="Durasi tender dan pemenang berulang">Shorter tenders and repeat winners</h2>
+<p class="intro" data-id="Saya membandingkan tender dengan karakteristik serupa. Nilai 1,5 berarti odds kontrak mendekati HPS lebih tinggi 50% dibanding kelompok acuan. Nilai di bawah 1 berarti odds lebih rendah.">I compared tenders with similar characteristics. A value of 1.5 means the odds of a contract near the estimate were 50% higher than in the reference group. Values below 1 indicate lower odds.</p>
 <div class="two">
 <article class="panel"><h3 data-id="Seberapa besar peluangnya berubah">How much the odds change</h3><div id="forest" class="chart"></div><p id="model-note" class="note"></p></article>
 <article class="panel"><h3 data-id="Lama proses tender dan menang di batas anggaran">Tender length and wins at the ceiling</h3><div class="bars" id="window"></div><p class="note" data-id="Jumlah hari dari pengumuman tender sampai pemenang ditetapkan. Makin cepat prosesnya, makin sering kontrak jatuh di batas anggaran.">Days from tender announcement to award. The faster the process, the more often the contract lands at the ceiling.</p></article>
@@ -154,6 +154,6 @@
 </main>
 <div id="tip" role="tooltip" hidden></div>
 <div id="study-footer" class="case-shell"></div>
-<script id="study-values" type="application/json">{"id": 6, "rows": [{"year": 2021, "tenders": 96382, "observed_pct": 22.2251, "fixed_mix_pct": 22.22509, "difference_pp": 1e-05}, {"year": 2022, "tenders": 85534, "observed_pct": 26.0785, "fixed_mix_pct": 26.49912, "difference_pp": -0.42062}, {"year": 2023, "tenders": 75619, "observed_pct": 30.3442, "fixed_mix_pct": 33.12419, "difference_pp": -2.77999}], "study": {"topic": "Procurement  /  Indonesia|Pengadaan  /  Indonesia", "title": "Does the mix of tenders explain the rise?|Apakah kenaikan dipicu komposisi tender?", "summary": "The share of contracts won at 99% or more of the estimate rose from 22.2% to 30.3%. With the 2021 work mix held constant, the 2023 share would reach 33.1%.|Porsi kontrak yang dimenangkan pada minimal 99% HPS naik dari 22,2% menjadi 30,3%. Dengan bobot jenis pekerjaan tahun 2021, porsi 2023 mencapai 33,1%.", "chart": "Contracts near the ceiling|Kontrak mendekati HPS", "modes": ["2021–2023"], "notes": ["The observed 2023 share trails the fixed-mix estimate by 2.78 percentage points.|Angka aktual 2023 lebih rendah 2,78 poin persentase dari hasil pembobotan tetap."], "method": "I reweighted each year’s rates for goods, services and construction by their shares of tender counts in 2021. The results cover 257,535 tenders.|Saya membobot ulang persentase tahunan barang, jasa, dan konstruksi dengan proporsi jumlah tender tiap kategori pada 2021. Analisis mencakup 257.535 tender.", "limit": "The adjustment holds only broad categories constant. It does not control agency composition or contract size. Use these signals for review, never as proof of misconduct.|Pembobotan hanya menyamakan komposisi kategori besar. Instansi dan nilai kontrak masih bisa berubah. Gunakan indikator ini untuk memilih sampel pemeriksaan, bukan untuk menyimpulkan pelanggaran.", "source": "OpenTender · metrics.json"}, "pages": ["skripsi.html", "bsps.html", "disperkim.html", "gempa.html", "kurs.html", "sinyal-4g.html", "projects/pengadaan-indonesia/index.html", "hujan.html"], "root": "../../", "repo": "KieL0712.github.io", "names": ["School meals|MBG", "BSPS", "Disperkim", "Earthquakes|Gempa", "Exchange rates|Kurs", "4G", "Procurement|Pengadaan", "Rainfall|Hujan"], "tools": "DuckDB · SQL", "more": {"title": "Which category drove the change?|Kategori mana yang paling berpengaruh?", "summary": "Goods saw the steepest rise in contracts near the estimate. Construction contributed more to the overall shift because it accounted for 62.3% of tenders in 2021.|Proporsi kontrak mendekati HPS naik paling tajam pada barang. Konstruksi memberi kontribusi lebih besar pada perubahan total karena mencakup 62,3% tender pada 2021.", "method": "Multiply the change between 2021 and 2023 in each category’s share of contracts at ≥99% of the estimate by its share of tender counts in 2021. Contributions sum to 10.90 percentage points at fixed weights.|Saya mengalikan perubahan porsi kontrak pada ≥99% HPS selama 2021–2023 dengan bobot jumlah tender tiap kategori pada 2021. Jumlah kontribusinya 10,90 poin persentase pada bobot tetap.", "alt": "Near the estimate · 2021–23|Mendekati HPS · 2021–23", "rows": [{"category": "goods", "share_2021_pct": 17.1775, "near_2021_pct": 32.6347, "near_2023_pct": 51.5578, "change_pp": 18.9231, "fixed_contribution_pp": 3.2505}, {"category": "services", "share_2021_pct": 20.5713, "near_2021_pct": 23.4276, "near_2023_pct": 30.0244, "change_pp": 6.5968, "fixed_contribution_pp": 1.357}, {"category": "works", "share_2021_pct": 62.2513, "near_2021_pct": 18.9553, "near_2023_pct": 29.062, "change_pp": 10.1067, "fixed_contribution_pp": 6.2915}]}}</script>
-<script src="../../graphs.js?v=1"></script><script src="../../case.js?v=11"></script></body>
+<script id="study-values" type="application/json">{"id": 6, "rows": [{"year": 2021, "tenders": 96382, "observed_pct": 22.2251, "fixed_mix_pct": 22.22509, "difference_pp": 1e-05}, {"year": 2022, "tenders": 85534, "observed_pct": 26.0785, "fixed_mix_pct": 26.49912, "difference_pp": -0.42062}, {"year": 2023, "tenders": 75619, "observed_pct": 30.3442, "fixed_mix_pct": 33.12419, "difference_pp": -2.77999}], "study": {"topic": "Procurement  /  Indonesia|Pengadaan  /  Indonesia", "title": "How close were winning bids to the official estimate?|Seberapa dekat harga pemenang tender dengan HPS?", "summary": "I compared 257,535 public tenders in Indonesia. In 2021, 22.2% of contracts were worth at least 99% of the agency’s estimate. By 2023 that share had reached 30.3%.|Saya membandingkan 257.535 tender pemerintah di Indonesia. Pada 2021, sebanyak 22,2% kontrak bernilai setidaknya 99% dari harga perkiraan sendiri (HPS). Dua tahun kemudian, porsinya mencapai 30,3%.", "chart": "Contracts worth at least 99% of the estimate|Kontrak senilai minimal 99% HPS", "modes": ["2021–2023"], "notes": ["In 2023 the actual share was 2.78 percentage points below the estimate using the 2021 mix.|Pada 2023, angka aktual lebih rendah 2,78 poin persentase dari hasil hitung dengan komposisi 2021."], "method": "I calculated the share separately for goods, services and construction. Then I used the 2021 proportions of those categories to see how much of the change came from the mix of tenders.|Saya menghitung persentase untuk barang, jasa, dan konstruksi secara terpisah. Lalu saya memakai proporsi tiap kategori pada 2021 untuk melihat pengaruh perubahan komposisi tender.", "limit": "A contract close to the estimate can be worth a closer look. Without the losing bids or the number of bidders, I can’t tell how competitive a particular tender was.|Nilai kontrak yang mendekati HPS bisa menjadi alasan untuk memeriksa tender lebih lanjut. Tanpa data jumlah peserta dan penawaran yang kalah, saya tidak bisa menilai tingkat persaingan tiap tender.", "source": "OpenTender · metrics.json"}, "pages": ["skripsi.html", "bsps.html", "disperkim.html", "gempa.html", "kurs.html", "sinyal-4g.html", "projects/pengadaan-indonesia/index.html"], "root": "../../", "repo": "KieL0712.github.io", "names": ["School meals|MBG", "BSPS", "Disperkim", "Earthquakes|Gempa", "Exchange rates|Kurs", "4G", "Procurement|Pengadaan"], "tools": "DuckDB · SQL", "more": {"title": "Why construction mattered most|Mengapa konstruksi paling berpengaruh?", "summary": "The share rose fastest for goods. Construction had a larger effect on the total because it made up 62.3% of tenders in 2021.|Kenaikan paling tajam terjadi pada pengadaan barang. Namun, konstruksi lebih memengaruhi angka keseluruhan karena mencakup 62,3% tender pada 2021.", "method": "I multiplied the change in each category by its 2021 share of tenders. Together the three categories contributed 10.90 percentage points at those weights.|Saya mengalikan perubahan tiap kategori dengan porsinya dalam jumlah tender tahun 2021. Dengan bobot tersebut, ketiganya menyumbang kenaikan 10,90 poin persentase.", "alt": "Near the estimate · 2021–23|Mendekati HPS · 2021–23", "rows": [{"category": "goods", "share_2021_pct": 17.1775, "near_2021_pct": 32.6347, "near_2023_pct": 51.5578, "change_pp": 18.9231, "fixed_contribution_pp": 3.2505}, {"category": "services", "share_2021_pct": 20.5713, "near_2021_pct": 23.4276, "near_2023_pct": 30.0244, "change_pp": 6.5968, "fixed_contribution_pp": 1.357}, {"category": "works", "share_2021_pct": 62.2513, "near_2021_pct": 18.9553, "near_2023_pct": 29.062, "change_pp": 10.1067, "fixed_contribution_pp": 6.2915}]}}</script>
+<script src="../../graphs.js?v=15"></script><script src="../../case.js?v=15"></script></body>
 </html>

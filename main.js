@@ -16,6 +16,7 @@ const icons={left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',
  filter:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0zm6 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0z',
  chevron:'M6 9l6 6 6-6',plus:'M4 12h16M12 4v16',close:'M5 5l14 14M5 19 19 5',
  copy:'<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4q0-2-2-2H5Q2 2 2 5v8q0 2 2 2h1"/>',
+ instagram:'<rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.6" stroke-width="2"/><circle cx="12" cy="12" r="4.4" stroke-width="2"/><circle cx="17.65" cy="6.4" r="1.25" fill="currentColor" stroke="none"/>',
  linkedin:'<path fill="currentColor" stroke="none" d="M3 8h4v13H3zm2-6a2.25 2.25 0 110 4.5A2.25 2.25 0 015 2zm5 6h3.7v1.8h.1a4 4 0 013.8-2.1C21 7.7 22 10 22 14v7h-4v-7c0-2-.4-3-2-3s-2.1 1.3-2.1 3v7H10z"/>',
  github:'M9 21v-3c-4 1-4-2-6-2m12 5v-3.4c0-1-.3-1.7-.8-2.1 3.4-.4 6.8-1.6 6.8-7A5.3 5.3 0 0 0 19.5 5c.1-.5.5-2-.2-3.5 0 0-1.3-.4-4.1 1.5a14 14 0 0 0-6.4 0C6 1.1 4.7 1.5 4.7 1.5 4 3 4.4 4.5 4.5 5A5.3 5.3 0 0 0 3 8.5c0 5.4 3.4 6.6 6.8 7-.5.4-.8 1.1-.8 2.1',
  check:'M4 12l5 5L20 6'
@@ -33,7 +34,7 @@ const tabs=all('[data-en]'), categories={all:['Semua bidang','All topics'],dashb
 const tones=['#ac6626','#596fbc','#797680','#176960','#913e38','#364f80','#75618e','#306790'];
 const tags=p=>'<div class="tags">'+p.tags.map(t=>'<span>'+t+'</span>').join('')+'</div>';
 const metric=p=>'<div class="metric"><strong>'+p.angka+'</strong>'+p.ket+'</div>';
-const quick=()=>L('Lihat ringkasan','Quick view'),full=()=>L('Buka studi kasus','View case study');
+const quick=()=>L('Ringkasan','Quick view'),full=()=>L('Baca studi','Read case study');
 const slideIndex=new Map();
 function previewNav(p,i){
  const labels=i<2?[L('Dasbor','Dashboard'),L('Analisis','Analysis')]:[L('Temuan','Findings'),L('Perbandingan','Comparison')];
@@ -78,27 +79,19 @@ document.addEventListener('keydown',e=>{
  e.preventDefault();changeFrame(+$('#detail').dataset.index,e.key==='ArrowRight'?1:-1)
 });
 
-const cardCopy=[
- ['Indonesia earthquake dashboard','Dasbor gempa Indonesia','Explore epicentres, depth and nearby events on one map, refreshed every five minutes with BMKG and USGS data.','Telusuri pusat gempa, kedalaman, dan kejadian di sekitarnya pada peta yang diperbarui tiap lima menit dari BMKG dan USGS.','Python · Streamlit · Leaflet','https://gempa-indonesia.streamlit.app/','Open dashboard','Buka dasbor'],
- ['Disperkim document tracker','Pemantauan dokumen Disperkim','See which reports are missing across five divisions of Batu’s housing office, down to each document type.','Lihat laporan yang belum lengkap di lima bidang Disperkim Kota Batu, hingga ke jenis dokumennya.','JavaScript · Google Drive API','https://kiel0712.github.io/Dashboard-Disperkim/','Try demo','Coba demo'],
- ['Price competition in public tenders','Persaingan harga tender pemerintah','Which categories drove the rise in winning bids close to the government estimate?','Kategori apa yang mendorong kenaikan proporsi penawaran pemenang yang mendekati HPS?','SQL · DuckDB · Python'],
- ['Where is 4G coverage missing?','Di mana celah cakupan 4G?','Ranking 34 provinces by uncovered land and by the areas where people live leads to different priorities.','Urutan prioritas 34 provinsi berubah saat fokus beralih dari luas wilayah ke permukiman tanpa sinyal.','Spatial analysis · pandas'],
- ['Sentiment toward housing grants','Opini tentang bantuan bedah rumah','Separating criticism of BSPS from mortgage complaints and requests for help in YouTube comments.','Memisahkan kritik terhadap BSPS dari keluhan cicilan dan permohonan bantuan dalam komentar YouTube.','NLP · Python · InSet'],
- ['Forecasting the rupiah','Peramalan kurs rupiah','Can a time series model beat the latest exchange rate over one, five or twenty trading days?','Bisakah model deret waktu mengungguli kurs terakhir untuk satu, lima, dan dua puluh hari kerja ke depan?','Time series · statsmodels'],
- ['School meals and food prices','Program MBG dan harga pangan','Comparing five food prices around the school break across 38 cities and regencies in East Java.','Membandingkan harga lima komoditas di 38 kabupaten dan kota di Jawa Timur sebelum, selama, dan sesudah libur sekolah.','Bayesian statistics · PyMC'],
- ['Forecasting rainfall in Malang','Prediksi hujan di Malang','Using a rolling forecast to test whether Random Forest improves on a simple historical median.','Menguji apakah prediksi harian Random Forest lebih akurat daripada median historis.','Random Forest · scikit-learn']
-];
+const stacks=['Python · Streamlit · Leaflet','JavaScript · Google Drive API','SQL · DuckDB · Python','Spatial analysis · pandas','NLP · Python · InSet','Time series · statsmodels','Bayesian statistics · PyMC'];
+const demos=['https://gempa-indonesia.streamlit.app/','https://kiel0712.github.io/Dashboard-Disperkim/'];
 const focusIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
 const nf=(v,n=0)=>v.toLocaleString(lang==='id'?'id-ID':'en-US',{maximumFractionDigits:n,minimumFractionDigits:n});
 const shortDate=(d,yr=false)=>new Date(d+'T12:00:00').toLocaleDateString(lang==='id'?'id-ID':'en-GB',{day:'numeric',month:'short',...(yr?{year:'numeric'}:{})});
-const projectOrder=[0,1,3,2,4,5,7,6];
+const projectOrder=[0,1,3,2,4,5];
 const projectModes=()=>({
  2:[2021,2022,2023],3:[L('Wilayah','All land'),L('Permukiman','Settlements')],
  4:[L('Kata','Words'),L('Otomatis','Auto'),L('Konteks','Context')],
  5:[1,5,20].map(n=>n+L(' hari',n===1?' day':' days')),
- 6:[2022,2023,2024,2026],7:['Median','Random Forest']
+ 6:[2022,2023,2024,2026]
 });
-const labTitles=()=>['','',L('Jumlah tender','Tender count'),L('Tanpa sinyal 4G','4G coverage gaps'),L('510 komentar','510 comments'),'USD / IDR',L('Libur sekolah','School break'),L('Hujan · mm','Rainfall · mm')];
+const labTitles=()=>['','',L('Jumlah tender','Tender count'),L('Wilayah tanpa 4G','Areas without 4G'),L('510 komentar','510 comments'),'USD / IDR',L('Kalender penelitian','Study calendar')];
 const animObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(!e.isIntersecting)return;
  e.target.classList.add('in-view');
@@ -109,26 +102,16 @@ const animObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
  function count(t){const f=Math.max(0,Math.min(1,(t-start)/750));num.textContent=Math.round(+num.dataset.count*(1-(1-f)**3));if(f<1)requestAnimationFrame(count)}
  requestAnimationFrame(count);
 }),{threshold:.09});
-const modes=[0,0,2,0,0,2,3,0];
+const modes=[0,0,2,0,0,2,3];
 let region=2;
 function renderCards(){
  animObserver.disconnect();
  const list=projectOrder.filter(i=>filter==='all'||data[lang].projects[i].f.includes(filter));
  $('#category').textContent=L(...categories[filter]);
  $('#count').textContent=String(list.length).padStart(2,'0');
- const copy=[
-  L('Gabungkan katalog BMKG dan USGS di satu peta. Putar ulang gempa dan telusuri kedalaman setiap kejadian.','Replay earthquakes across Indonesia and explore the depth of each event using BMKG and USGS data.'),
-  L('Dalam demo ini, 39 dari 63 laporan yang belum masuk berasal dari Cipta Karya dan Bina Konstruksi.','Two of five divisions account for 39 of the 63 missing reports in this demo for Batu’s housing office.'),
-  L('Porsi tender yang dimenangkan pada ≥99% HPS naik dari 22,2% menjadi 30,3% dalam dua tahun.','The share of winning bids at or above 99% of the official estimate rose from 22.2% to 30.3% in two years.'),
-  L('Nusa Tenggara Timur naik dari urutan 18 ke 3 saat pemeringkatan hanya memperhitungkan permukiman tanpa 4G.','East Nusa Tenggara moves from 18th to 3rd when the ranking focuses on uncovered settlements.'),
-  L('Dalam 510 komentar tentang BSPS, keluhan cicilan rumah sering muncul tanpa kritik terhadap program.','In 510 comments about housing grants, mortgage complaints often expressed no opinion on the program.'),
-  L('Galat ARIMA pada horizon 20 hari lebih rendah 2,32% dari random walk. Selang 95% masih mencakup nol.','At 20 trading days, ARIMA reduced error by 2.32% against a random walk. The 95% interval still includes zero.'),
-  L('Saya membandingkan harga lima bahan pangan di 38 kabupaten dan kota di Jawa Timur pada tiga fase libur sekolah.','I compare five food prices across 38 East Java districts and cities before, during and after the school break.'),
-  L('Selama tujuh hari uji, galat absolut rata-rata median historis 10,89 mm dan Random Forest 15,02 mm.','Over seven test days, the historical median averaged 10.89 mm of absolute error, compared with 15.02 mm for Random Forest.')
- ];
- $('#cards').innerHTML=list.map((i,n)=>{
-  const p=data[lang].projects[i],c=cardCopy[i],title=L(c[1],c[0]),feature=i<2;
-  const section=filter==='all'&&(i===0||i===3)?`<h3 class="work-group" id="${feature?'dashboards':'explore'}">${feature?L('Dasbor interaktif','Interactive dashboards'):L('Eksplorasi data','Explore the data')}</h3>`:'';
+ const renderOne=(i,n)=>{
+  const p=data[lang].projects[i],title=p.judul,feature=i<2;
+  const section=filter==='all'&&(i===0||i===3)?`<h3 class="work-group" id="${feature?'dashboards':'explore'}">${feature?L('Dasbor interaktif','Interactive dashboards'):L('Studi data','Data studies')}</h3>`:'';
   const action=`<button type="button" class="mini-open" data-project="${i}" aria-label="${quick()} · ${title}">${focusIcon}<span>${quick()}</span></button>`;
   let art;
   if(feature){
@@ -142,19 +125,30 @@ function renderCards(){
     <div class="lab-head"><strong>${labTitles()[i]}</strong><div class="lab-switch">${projectModes()[i].map((label,k)=>`<button type="button" data-mode="${k}" aria-pressed="${modes[i]===k}">${label}</button>`).join('')}</div></div>
     <div class="viz"></div></div>`;
   }
-  const metric=i===0?`<span><b data-count="5">5</b> ${L('menit per pembaruan','min refresh')}</span>`:i===1?`<span><b data-count="147">147</b> / 210 ${L('laporan · demo','reports · demo')}</span>`:'';
-  return section+`<article data-card="${i}" class="work-item ${feature?'dashboard-work':''} ${i===3||i===5?'panorama':''}" style="--t:${n%2*65}ms">
-   ${art}<div class="work-detail"><div class="work-tech">${metric}${c[4]}</div>
-   <h3><a href="${path(p)}">${title}</a></h3><p>${copy[i]}</p>
-   <div class="work-actions">${feature?`<a class="live-demo" href="${c[5]}" rel="noopener" target="_blank">${icon('play')} ${L(c[7],c[6])}</a>`:''}
+  if(i===6)return `<article class="work-item thesis-story" data-card="6" style="--t:0ms">
+   <div class="work-detail">
+    <h3><a href="${path(p)}">${L('Harga pangan di Jawa Timur saat jeda MBG','School meals and food prices in East Java')}</a></h3>
+    <p>${L('Pada 13 Juli 2026, sekolah kembali masuk dan program Makan Bergizi Gratis (MBG) dimulai lagi. Dalam skripsi ini, saya meneliti apakah perubahan harga pangan saat itu berbeda dari pola awal tahun ajaran sebelum ada MBG.','On July 13, 2026, schools reopened and Indonesia’s free school meal program (MBG) resumed. In my thesis, I ask how much of the price change around that date was typical for the start of a school year.')}</p>
+    <p>${L('Saya mengamati harga harian lima bahan pangan di 38 kabupaten dan kota. Sebagai pembanding, saya memakai periode libur sekolah tahun 2022, 2023, dan 2024.','I track daily prices for five foods in 38 cities and regencies. I use the school breaks in 2022, 2023 and 2024 as a comparison.')}</p>
+    <div class="work-tech">${L('Regresi tersegmentasi Bayesian','Bayesian segmented regression')} · PyMC</div>
+    <div class="work-actions"><a class="project-link" href="${path(p)}">${L('Lihat rancangan penelitian','Read the study design')}</a>${action}</div>
+   </div><div class="thesis-figure">${art}<p>${L('Pilih tahun dan periode untuk melihat tanggal pengamatan. Penelitian masih berlangsung.','Choose a year and a phase to see the dates. This research is still in progress.')}</p></div>
+  </article>`;
+  const metric=i===0?`<span><b data-count="5">5</b> ${L('menit sekali','min updates')}</span>`:i===1?`<span><b data-count="147">147</b> / 210 ${L('laporan · demo','reports · demo')}</span>`:'';
+  return section+`<article data-card="${i}" class="work-item ${feature?'dashboard-work':''} ${filter==='all'&&(i===3||i===5)?'panorama':''}" style="--t:${n%2*65}ms">
+   ${art}<div class="work-detail"><div class="work-tech">${metric}${stacks[i]}</div>
+   <h3><a href="${path(p)}">${title}</a></h3><p>${p.ringkas}</p>
+   <div class="work-actions">${feature?`<a class="live-demo" href="${demos[i]}" rel="noopener" target="_blank">${icon('play')} ${i===0?L('Buka dasbor','Open dashboard'):L('Coba demo','Try demo')}</a>`:''}
    <a class="project-link" href="${path(p)}">${full()}</a>${action}</div></div></article>`
- }).join('');
+ };
+ $('#cards').innerHTML=list.map(renderOne).join('');
+ $('#thesis-body').innerHTML=renderOne(6,0);
  all('.work-item').forEach(article=>{
   const i=+article.dataset.card;
   animObserver.observe(article);
   if(i<2)return;
   const lab=article.querySelector('.lab'),viz=lab.querySelector('.viz');
-  const draw=()=>[,,bidViz,mapViz,wordViz,fxViz,calendarViz,rainViz][i](viz,modes[i]);
+  const draw=()=>[,,bidViz,mapViz,wordViz,fxViz,calendarViz][i](viz,modes[i]);
   lab.querySelectorAll('button[data-mode]').forEach(b=>b.onclick=()=>{
     modes[i]=+b.dataset.mode;
     lab.querySelectorAll('button[data-mode]').forEach(el=>el.setAttribute('aria-pressed',el===b));
@@ -211,15 +205,6 @@ function calendarViz(v,m){
  const names=L(['Sebelum','Libur','Sesudah'],['Before','Break','After']);
  v.innerHTML=`<div class="days">${[77,21,41].map((n,k)=>`<button data-k="${k}" class="days-${k}" aria-label="${names[k]}"><span>${'<i></i>'.repeat(n)}</span><b>${names[k]}</b></button>`).join('')}</div><div class="readout" aria-live="polite"></div>`;
  const show=k=>v.querySelector('.readout').textContent=dates[k].map(d=>shortDate(d)).join(' – ')+' · '+[77,21,41][k]+L(' hari',' days');
- marks(v,show);show(1)
-}
-function rainViz(v,m){
- const model=m?'Random Forest':'Median';
- v.innerHTML=`<div class="rain">${series.rain.map((a,k)=>`<button data-k="${k}" aria-label="${k+25} Dec"><span style="height:${100*a[0]/55}%"></span><span style="height:${100*a[m+1]/55}%"></span><small>${k+25}</small></button>`).join('')}</div><div class="readout" aria-live="polite"></div>`;
- function show(k){
- v.querySelectorAll('button').forEach(b=>b.classList.toggle('chosen',+b.dataset.k===k));
- const a=series.rain[k];v.querySelector('.readout').innerHTML=`<b>${k+25} ${L('Des','Dec')}</b><span>${L('Aktual','Actual')} ${nf(a[0],1)}</span><span>${model} ${nf(a[m+1],1)}</span>`
- }
  marks(v,show);show(1)
 }
 function fxViz(v,m){

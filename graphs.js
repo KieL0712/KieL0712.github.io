@@ -94,9 +94,7 @@ function drawChart(id,rows,mode,ind,small=false){
   legend(3,16,gold,L('Aktual','Observed'));legend(W*.38,16,blue,L('Komposisi 2021','2021 mix'));
   plot(rows,['observed_pct','fixed_mix_pct'],[gold,blue],40,[0,10,20,30,40],rows.map(r=>r.year),'%');
   rows.forEach((r,i)=>{const x=48+(W-72)*i/2;txt(x,H-40-r.observed_pct/40*(H-104)+23,fmt(r.observed_pct,1)+'%',gold,'middle',13);if(i>0)txt(x,H-54-r.fixed_mix_pct/40*(H-104),fmt(r.fixed_mix_pct,1)+'%',blue,'middle',13)})
- }else{
-  legend(3,18,blue,'Random Forest');legend(W*.46,18,teal,'Median');if(!mode)legend(small?4:W*.75,small?42:18,gold,L('Aktual','Observed'));
-  plot(rows,mode?['forest_absolute_error_mm','median_absolute_error_mm']:['observed_mm','forest_mm','median_mm'],mode?[blue,teal]:[gold,blue,teal],60,[0,15,30,45,60],rows.map(r=>r.date.slice(-2)));
+
  }
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" font-family="Inter,Arial,sans-serif" role="img">'+body.replace(/(\d+\.\d{3})\d+/g,'$1')+'</svg>'
 }

@@ -12,8 +12,8 @@ const trillion = v => 'Rp' + f(v / 1e12, 0) + word(' T', 'T');
 
 if (indo) {
   document.documentElement.lang = 'id';
-  document.title = 'Tender pemerintah tanpa persaingan harga | Wisam Ahmada';
-  const desc = '257.535 tender pemerintah Indonesia 2021–2023: seberapa sering kontrak dimenangkan tepat di batas anggaran, dan instansi mana yang paling sering.';
+  document.title = 'Harga pemenang tender pemerintah | Wisam Ahmada';
+  const desc = 'Perbandingan nilai kontrak dan HPS pada 257.535 tender pemerintah di Indonesia selama 2021–2023.';
   document.querySelector('meta[name="description"]').content = desc;
   document.querySelector('meta[property="og:description"]').content = desc;
   document.querySelector('meta[property="og:title"]').content = document.title;
@@ -79,8 +79,8 @@ function render(m) {
   // ---------- trend (hero) ----------
   let metric = 'near_ceiling', cat = 'all';
   const names = {
-    near_ceiling: word('tender yang dimenangkan di batas anggaran', 'tenders won at the budget ceiling'),
-    savings: word('uang yang dihemat dari anggaran', 'money saved against the budget'),
+    near_ceiling: word('kontrak mendekati HPS', 'contracts near the estimate'),
+    savings: word('selisih HPS dan nilai kontrak', 'gap between contract value and estimate'),
     repeat_win: word('tender yang dimenangkan pemenang langganan', 'tenders won by repeat winners')
   };
   const catKey = {w: 'works', s: 'services', g: 'goods'};

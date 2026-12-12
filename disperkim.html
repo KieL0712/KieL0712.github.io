@@ -30,7 +30,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 </style>
 <style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
 <link rel="stylesheet" href="assets/portfolio.css?v=dark-1">
-<link rel="stylesheet" href="case.css?v=14"></head>
+<link rel="stylesheet" href="case.css?v=15"></head>
 <body>
 <div id="topbar" class="case-shell"></div><div id="overview" class="case-shell"></div>
 
@@ -80,8 +80,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFC53D;outline-offset:3p
 <section aria-labelledby="judul-akses" style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 60ch">
-<h2 id="judul-akses" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">What each role can do</h2>
-<p style="margin: 0; color: #B7C0CC">Select a role to see its permissions. The server checks access on every request.</p>
+<h2 id="judul-akses" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Admin and division access</h2>
+<p style="margin: 0; color: #B7C0CC">Switch roles to compare permissions. The server checks each request.</p>
 </div>
 <div role="group" aria-label="Select a role" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
 
@@ -180,7 +180,7 @@ Not allowed</span>
 <section aria-labelledby="judul-kuota" style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
 <h2 id="judul-kuota" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">How the 210 required reports are allocated</h2>
-<p style="margin: 0; color: #B7C0CC">Select a division to see its targets by report type. An administrator can adjust them each year.</p>
+<p style="margin: 0; color: #B7C0CC">Pick a division to see its annual targets. Administrators can change these each year.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
@@ -258,20 +258,20 @@ Not allowed</span>
 
 <section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Why I built the tracker</h2>
+<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">From Drive folders to one report</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Before the app</h3><p style="margin: 0; color: #CDD4DD">To find out how many reports the housing division still owed, staff had to open its folders and count the files.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">What I built</h3><p style="margin: 0; color: #CDD4DD">I built a Node.js app that organizes folders by division, subdivision, and year. It counts incoming files against the quota for each type of report.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">What changed</h3><p style="margin: 0; color: #CDD4DD">Staff can print a PDF breakdown by division from the dashboard. If someone moves or renames a file, the administrator can trace the change in the activity log.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Before the app</h3><p style="margin: 0; color: #CDD4DD">Staff had to open each folder and count files before they could follow up on a missing report.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">What I built</h3><p style="margin: 0; color: #CDD4DD">I organized the Google Drive folders by year, division and subdivision. The app checks each type of report against its own target.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">What changed</h3><p style="margin: 0; color: #CDD4DD">Staff can now print a PDF for each division. If a file moves or changes name, the activity log shows who made the change.</p></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
 <div style="flex: 1 1 420px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Trying the demo</h3>
-<p style="margin: 0; color: #CDD4DD">Sign in as an administrator or operator to try uploading a file and printing a report. The demo uses sample records, and changes last only in the current browser tab.</p>
+<p style="margin: 0; color: #CDD4DD">Try an upload or print a report as an administrator or operator. The demo keeps changes in the current tab only.</p>
 </div>
 <div style="flex: 1 1 420px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Testing the API</h3>
-<p style="margin: 0; color: #CDD4DD">I tested the API with representative inputs and boundary values. For permissions, I built a decision table listing what administrators and operators should be able to do.</p>
+<p style="margin: 0; color: #CDD4DD">I listed the actions each role could take, then tested those permissions through the API. I also checked how the API handled inputs at the allowed limits.</p>
 </div>
 </div>
 </div>
@@ -334,8 +334,8 @@ Not allowed</span>
 <section aria-labelledby="judul-akses" style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 60ch">
-<h2 id="judul-akses" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Hak akses admin dan operator</h2>
-<p style="margin: 0; color: #B7C0CC">Pilih peran untuk melihat tugas yang bisa dilakukan. Aplikasi memeriksa izin setiap permintaan di server.</p>
+<h2 id="judul-akses" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Akses admin dan operator bidang</h2>
+<p style="margin: 0; color: #B7C0CC">Ganti peran untuk membandingkan hak akses. Server memeriksa setiap permintaan.</p>
 </div>
 <div role="group" aria-label="Pilih peran" style="display: flex; gap: 4px; background: #151B23; border: 1px solid #2B3542; border-radius: 14px; padding: 4px">
 <sc-for list="{{ peran }}" as="r" hint-placeholder-count="2">
@@ -360,7 +360,7 @@ Not allowed</span>
 <section aria-labelledby="judul-kuota" style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 64ch">
 <h2 id="judul-kuota" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Pembagian kuota 210 laporan</h2>
-<p style="margin: 0; color: #B7C0CC">Pilih bidang untuk melihat kuota tiap jenis laporan. Admin dapat menyesuaikan target setiap tahun.</p>
+<p style="margin: 0; color: #B7C0CC">Pilih bidang untuk melihat target tahunannya. Admin bisa menyesuaikan target setiap tahun.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
@@ -402,20 +402,20 @@ Not allowed</span>
 
 <section aria-labelledby="judul-cerita" style="border-top: 1px solid #232B36">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Mengapa saya membuat aplikasi ini</h2>
+<h2 id="judul-cerita" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Dari folder Drive ke satu laporan</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Sebelum ada aplikasi</h3><p style="margin: 0; color: #CDD4DD">Sebelumnya, untuk menjawab pertanyaan sederhana seperti berapa laporan Bidang Perumahan yang belum masuk, staf harus membuka folder dan menghitung berkasnya.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Yang saya kerjakan</h3><p style="margin: 0; color: #CDD4DD">Saya membuat aplikasi Node.js yang menyusun folder menurut bidang, subbidang, dan tahun. Saat berkas masuk, jumlahnya dibandingkan dengan kuota untuk jenis laporan tersebut.</p></div>
-<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Hasilnya</h3><p style="margin: 0; color: #CDD4DD">Dari beranda yang sama, staf bisa mencetak rekap PDF per bidang. Jika ada berkas berpindah atau berganti nama, admin bisa menelusurinya di riwayat perubahan.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #FFC53D; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Sebelum ada aplikasi</h3><p style="margin: 0; color: #CDD4DD">Staf harus membuka tiap folder dan menghitung berkas sebelum menagih laporan yang kurang.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Yang saya kerjakan</h3><p style="margin: 0; color: #CDD4DD">Saya menata folder Google Drive menurut tahun, bidang, dan subbidang. Aplikasi mencocokkan jumlah tiap jenis laporan dengan targetnya.</p></div>
+<div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid #3A4554; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Hasilnya</h3><p style="margin: 0; color: #CDD4DD">Staf bisa mencetak rekap PDF per bidang. Kalau ada berkas yang berpindah atau berganti nama, admin bisa melihat siapa yang mengubahnya lewat riwayat aktivitas.</p></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
 <div style="flex: 1 1 420px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Cara mencoba demo</h3>
-<p style="margin: 0; color: #CDD4DD">Masuk sebagai admin atau operator untuk mencoba unggah berkas dan mencetak rekap. Demo memakai data contoh, dan perubahan hanya tersimpan di tab browser yang sedang dibuka.</p>
+<p style="margin: 0; color: #CDD4DD">Coba unggah berkas atau cetak laporan sebagai admin maupun operator. Perubahan di demo hanya tersimpan dalam tab yang sedang dibuka.</p>
 </div>
 <div style="flex: 1 1 420px; min-width: 0; background: #151B23; border: 1px solid #2B3542; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 19px">Pengujian API</h3>
-<p style="margin: 0; color: #CDD4DD">Saya menguji API dengan beberapa kelompok masukan dan nilai batas (equivalence partitioning dan boundary value analysis). Untuk hak akses, saya menggunakan tabel keputusan yang merinci tindakan admin dan operator.</p>
+<p style="margin: 0; color: #CDD4DD">Saya menyusun daftar tindakan yang boleh dilakukan tiap peran, lalu menguji hak akses tersebut lewat API. Saya juga menguji masukan pada batas nilai yang diizinkan.</p>
 </div>
 </div>
 </div>
@@ -464,27 +464,27 @@ Not allowed</span>
     "Tampilan aplikasi": "Application preview",
     "Beranda Sistem Dokumen Dinas: status laporan tiap bidang dan grafik unggahan bulanan, dengan data contoh": "Document tracker showing each division’s reporting status and monthly uploads, using sample data",
     "Tampilan beranda dengan contoh laporan dan nama berkas fiktif.": "The demo homepage uses sample reports and fictional filenames.",
-    "Hak akses admin dan operator": "What each role can do",
-    "Pilih peran untuk melihat tugas yang bisa dilakukan. Aplikasi memeriksa izin setiap permintaan di server.": "Select a role to see its permissions. The server checks access on every request.",
+    "Akses admin dan operator bidang": "Admin and division access",
+    "Ganti peran untuk membandingkan hak akses. Server memeriksa setiap permintaan.": "Switch roles to compare permissions. The server checks each request.",
     "Pilih peran": "Select a role",
     "Pembagian kuota 210 laporan": "How the 210 required reports are allocated",
-    "Pilih bidang untuk melihat kuota tiap jenis laporan. Admin dapat menyesuaikan target setiap tahun.": "Select a division to see its targets by report type. An administrator can adjust them each year.",
+    "Pilih bidang untuk melihat target tahunannya. Admin bisa menyesuaikan target setiap tahun.": "Pick a division to see its annual targets. Administrators can change these each year.",
     "{{ b.total }} laporan": "{{ b.total }} reports",
     "Rincian kuota": "Reporting targets",
     "{{ pilih.porsi }} dari seluruh kuota laporan dinas.": "{{ pilih.porsi }} of the agency’s total reporting target.",
     "Fitur aplikasi": "App features",
     "Bagian aplikasi": "App sections",
-    "Mengapa saya membuat aplikasi ini": "Why I built the tracker",
+    "Dari folder Drive ke satu laporan": "From Drive folders to one report",
     "Sebelum ada aplikasi": "Before the app",
-    "Sebelumnya, untuk menjawab pertanyaan sederhana seperti berapa laporan Bidang Perumahan yang belum masuk, staf harus membuka folder dan menghitung berkasnya.": "To find out how many reports the housing division still owed, staff had to open its folders and count the files.",
+    "Staf harus membuka tiap folder dan menghitung berkas sebelum menagih laporan yang kurang.": "Staff had to open each folder and count files before they could follow up on a missing report.",
     "Yang saya kerjakan": "What I built",
-    "Saya membuat aplikasi Node.js yang menyusun folder menurut bidang, subbidang, dan tahun. Saat berkas masuk, jumlahnya dibandingkan dengan kuota untuk jenis laporan tersebut.": "I built a Node.js app that organizes folders by division, subdivision, and year. It counts incoming files against the quota for each type of report.",
+    "Saya menata folder Google Drive menurut tahun, bidang, dan subbidang. Aplikasi mencocokkan jumlah tiap jenis laporan dengan targetnya.": "I organized the Google Drive folders by year, division and subdivision. The app checks each type of report against its own target.",
     "Hasilnya": "What changed",
-    "Dari beranda yang sama, staf bisa mencetak rekap PDF per bidang. Jika ada berkas berpindah atau berganti nama, admin bisa menelusurinya di riwayat perubahan.": "Staff can print a PDF breakdown by division from the dashboard. If someone moves or renames a file, the administrator can trace the change in the activity log.",
+    "Staf bisa mencetak rekap PDF per bidang. Kalau ada berkas yang berpindah atau berganti nama, admin bisa melihat siapa yang mengubahnya lewat riwayat aktivitas.": "Staff can now print a PDF for each division. If a file moves or changes name, the activity log shows who made the change.",
     "Cara mencoba demo": "Trying the demo",
-    "Masuk sebagai admin atau operator untuk mencoba unggah berkas dan mencetak rekap. Demo memakai data contoh, dan perubahan hanya tersimpan di tab browser yang sedang dibuka.": "Sign in as an administrator or operator to try uploading a file and printing a report. The demo uses sample records, and changes last only in the current browser tab.",
+    "Coba unggah berkas atau cetak laporan sebagai admin maupun operator. Perubahan di demo hanya tersimpan dalam tab yang sedang dibuka.": "Try an upload or print a report as an administrator or operator. The demo keeps changes in the current tab only.",
     "Pengujian API": "Testing the API",
-    "Saya menguji API dengan beberapa kelompok masukan dan nilai batas (equivalence partitioning dan boundary value analysis). Untuk hak akses, saya menggunakan tabel keputusan yang merinci tindakan admin dan operator.": "I tested the API with representative inputs and boundary values. For permissions, I built a decision table listing what administrators and operators should be able to do.",
+    "Saya menyusun daftar tindakan yang boleh dilakukan tiap peran, lalu menguji hak akses tersebut lewat API. Saya juga menguji masukan pada batas nilai yang diizinkan.": "I listed the actions each role could take, then tested those permissions through the API. I also checked how the API handled inputs at the allowed limits.",
     "Operator bidang": "Division operator",
     "Melihat status dan arsip semua bidang": "View status and records across divisions",
     "Mengunggah dokumen dan laporan": "Upload documents and reports",
@@ -628,6 +628,6 @@ class Component extends DCLogic {
 window.Component = Component;
 </script>
 <div id="study-footer" class="case-shell"></div>
-<script id="study-values" type="application/json">{"id": 2, "rows": [{"division": "CIPTA KARYA", "target": 57, "fulfilled": 35, "gap": 22, "completion_pct": 61.4, "missing_lk": 9, "missing_pi": 0, "missing_pk": 13}, {"division": "BINA KONSTRUKSI", "target": 21, "fulfilled": 4, "gap": 17, "completion_pct": 19.05, "missing_lk": 3, "missing_pi": 7, "missing_pk": 7}, {"division": "PERUMAHAN", "target": 36, "fulfilled": 22, "gap": 14, "completion_pct": 61.11, "missing_lk": 0, "missing_pi": 5, "missing_pk": 9}, {"division": "SEKRETARIAT", "target": 69, "fulfilled": 63, "gap": 6, "completion_pct": 91.3, "missing_lk": 0, "missing_pi": 6, "missing_pk": 0}, {"division": "UPT PALD", "target": 27, "fulfilled": 23, "gap": 4, "completion_pct": 85.19, "missing_lk": 0, "missing_pi": 0, "missing_pk": 4}], "study": {"topic": "Public services  /  Batu|Layanan publik  /  Batu", "title": "Where are reports still missing?|Bidang mana yang perlu ditindaklanjuti?", "summary": "The demo has 147 of 210 required reports. Cipta Karya has the largest backlog, while Bina Konstruksi has the lowest completion rate. The two measures support different follow-up plans.|Data demo memuat 147 dari 210 laporan wajib. Kekurangan terbesar ada di Cipta Karya, sedangkan persentase pemenuhan terendah ada di Bina Konstruksi. Keduanya memerlukan tindak lanjut berbeda.", "chart": "Reporting workload|Beban pelaporan", "modes": ["Backlog|Kekurangan", "Completion|Pemenuhan"], "notes": ["Cipta Karya and Bina Konstruksi together need 39 of the 63 outstanding reports. Start there to reduce the backlog.|Cipta Karya dan Bina Konstruksi menyumbang 39 dari 63 laporan yang kurang. Dahulukan keduanya untuk mengurangi tunggakan.", "Bina Konstruksi has filled 4 of 21 slots. The Secretariat has filled 63 of 69. Compare against each division’s own target.|Bina Konstruksi memenuhi 4 dari 21 laporan, sedangkan Sekretariat 63 dari 69. Setiap bidang dibandingkan dengan targetnya sendiri."], "method": "I count each report type up to its quota, then sum across types. Extra uploads in one category cannot offset missing documents in another. SOP files carry no quota.|Saya menghitung pemenuhan sampai batas kuota tiap jenis, lalu menjumlahkannya. Kelebihan satu jenis tidak menutup kekurangan jenis lain. Dokumen SOP tidak memiliki target.", "limit": "The numbers come from the public demo’s initial state. They say nothing about staff performance or the contents of the agency’s live archive.|Angka berasal dari kondisi awal demo publik. Data ini tidak mengukur kinerja pegawai atau menggambarkan isi arsip dinas yang sebenarnya.", "source": "Disperkim · demo/demo-api.js"}, "pages": ["skripsi.html", "bsps.html", "disperkim.html", "gempa.html", "kurs.html", "sinyal-4g.html", "projects/pengadaan-indonesia/index.html", "hujan.html"], "root": "", "repo": "Dashboard-Disperkim", "names": ["School meals|MBG", "BSPS", "Disperkim", "Earthquakes|Gempa", "Exchange rates|Kurs", "4G", "Procurement|Pengadaan", "Rainfall|Hujan"], "tools": "Google Drive API", "more": {"title": "Which documents are missing?|Dokumen apa yang masih kurang?", "summary": "Cipta Karya lacks 13 performance agreements and Perumahan lacks nine. Closing those two gaps would clear a third of all 63 missing reports in the demo.|Cipta Karya kekurangan 13 perjanjian kinerja dan Perumahan kekurangan sembilan. Melengkapi dua kelompok ini akan mengurangi 22 dari 63 laporan yang kurang di demo.", "method": "LK denotes a performance report, PI an integrity pact and PK a performance agreement. Each cell counts missing files against the target for that division and type. Colours indicate counts, not staff performance.|LK berarti laporan kinerja, PI pakta integritas, dan PK perjanjian kinerja. Setiap sel menunjukkan kekurangan terhadap target per bidang dan jenis. Warna menggambarkan jumlah berkas yang kurang.", "alt": "Backlog by type · demo|Kekurangan per jenis · demo", "rows": [{"division": "CIPTA KARYA", "LK": 9, "PI": 0, "PK": 13, "total": 22, "share_of_backlog_pct": 34.92}, {"division": "BINA KONSTRUKSI", "LK": 3, "PI": 7, "PK": 7, "total": 17, "share_of_backlog_pct": 26.98}, {"division": "PERUMAHAN", "LK": 0, "PI": 5, "PK": 9, "total": 14, "share_of_backlog_pct": 22.22}, {"division": "SEKRETARIAT", "LK": 0, "PI": 6, "PK": 0, "total": 6, "share_of_backlog_pct": 9.52}, {"division": "UPT PALD", "LK": 0, "PI": 0, "PK": 4, "total": 4, "share_of_backlog_pct": 6.35}]}}</script>
-<script src="graphs.js?v=1"></script><script src="case.js?v=14"></script></body>
+<script id="study-values" type="application/json">{"id": 2, "rows": [{"division": "CIPTA KARYA", "target": 57, "fulfilled": 35, "gap": 22, "completion_pct": 61.4, "missing_lk": 9, "missing_pi": 0, "missing_pk": 13}, {"division": "BINA KONSTRUKSI", "target": 21, "fulfilled": 4, "gap": 17, "completion_pct": 19.05, "missing_lk": 3, "missing_pi": 7, "missing_pk": 7}, {"division": "PERUMAHAN", "target": 36, "fulfilled": 22, "gap": 14, "completion_pct": 61.11, "missing_lk": 0, "missing_pi": 5, "missing_pk": 9}, {"division": "SEKRETARIAT", "target": 69, "fulfilled": 63, "gap": 6, "completion_pct": 91.3, "missing_lk": 0, "missing_pi": 6, "missing_pk": 0}, {"division": "UPT PALD", "target": 27, "fulfilled": 23, "gap": 4, "completion_pct": 85.19, "missing_lk": 0, "missing_pi": 0, "missing_pk": 4}], "study": {"topic": "Public services  /  Batu|Layanan publik  /  Batu", "title": "Tracking reports at Disperkim Batu|Memantau laporan Disperkim Kota Batu", "summary": "Five divisions keep their reports in separate Google Drive folders. During my internship, I built a dashboard so staff could see what was missing without opening every folder.|Lima bidang di Disperkim Kota Batu menyimpan laporan di folder Google Drive masing-masing. Saat magang, saya membuat dasbor agar staf bisa melihat laporan yang belum masuk tanpa membuka folder satu per satu.", "chart": "Reports by division|Laporan per bidang", "modes": ["Backlog|Kekurangan", "Completion|Pemenuhan"], "notes": ["Cipta Karya has 22 reports left to submit, five more than Bina Konstruksi.|Cipta Karya masih kurang 22 laporan, lima lebih banyak daripada Bina Konstruksi.", "Bina Konstruksi has submitted 4 of 21 reports. The Secretariat has submitted 63 of 69.|Bina Konstruksi sudah mengirim 4 dari 21 laporan. Sekretariat sudah mengirim 63 dari 69 laporan."], "method": "Each division has a target for each type of report. I count files up to that target, so an extra performance report can’t fill a gap in the integrity pacts. SOP files have no quota.|Setiap bidang punya target untuk masing-masing jenis laporan. Saya menghitung berkas sampai batas target. Jadi, kelebihan laporan kinerja tidak bisa menutup kekurangan pakta integritas. Berkas SOP tidak memiliki target.", "limit": "The figures come from the demo before anyone uploads a file. They don’t describe the agency’s current records or staff performance.|Angka ini berasal dari kondisi awal demo sebelum pengguna mengunggah berkas. Arsip asli instansi dan kinerja pegawai tidak dinilai di sini.", "source": "Disperkim · demo/demo-api.js"}, "pages": ["skripsi.html", "bsps.html", "disperkim.html", "gempa.html", "kurs.html", "sinyal-4g.html", "projects/pengadaan-indonesia/index.html"], "root": "", "repo": "Dashboard-Disperkim", "names": ["School meals|MBG", "BSPS", "Disperkim", "Earthquakes|Gempa", "Exchange rates|Kurs", "4G", "Procurement|Pengadaan"], "tools": "Google Drive API", "more": {"title": "Which files are still due?|Berkas apa yang belum masuk?", "summary": "Performance agreements make up 33 of the 63 missing files. Cipta Karya still needs 13 and Perumahan needs nine.|Dari 63 berkas yang belum masuk, 33 berupa perjanjian kinerja. Cipta Karya masih kurang 13 berkas dan Perumahan sembilan.", "method": "Each cell shows how many files a division still owes. LK stands for performance report, PI for integrity pact and PK for performance agreement.|Setiap kotak menunjukkan kekurangan berkas per bidang. LK berarti laporan kinerja, PI pakta integritas, dan PK perjanjian kinerja.", "alt": "Backlog by type · demo|Kekurangan per jenis · demo", "rows": [{"division": "CIPTA KARYA", "LK": 9, "PI": 0, "PK": 13, "total": 22, "share_of_backlog_pct": 34.92}, {"division": "BINA KONSTRUKSI", "LK": 3, "PI": 7, "PK": 7, "total": 17, "share_of_backlog_pct": 26.98}, {"division": "PERUMAHAN", "LK": 0, "PI": 5, "PK": 9, "total": 14, "share_of_backlog_pct": 22.22}, {"division": "SEKRETARIAT", "LK": 0, "PI": 6, "PK": 0, "total": 6, "share_of_backlog_pct": 9.52}, {"division": "UPT PALD", "LK": 0, "PI": 0, "PK": 4, "total": 4, "share_of_backlog_pct": 6.35}]}}</script>
+<script src="graphs.js?v=15"></script><script src="case.js?v=15"></script></body>
 </html>
