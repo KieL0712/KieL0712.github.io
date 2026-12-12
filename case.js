@@ -40,5 +40,39 @@
  btn.onclick=()=>{panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',!panel.hidden);btn.textContent=panel.hidden?L('Lihat tabel','View table'):L('Tutup tabel','Hide table');if(!panel.hidden)panel.scrollIntoView({block:'nearest'})};
  const order=[3,2,6,5,1,4,7,0],next=order[(order.indexOf(id)+1)%order.length];
  $('#study-footer').innerHTML=`<div class="case-width case-tail"><a href="${link('index.html')}#proyek">${L('Semua proyek','All projects')}</a><a href="${link(pages[next])}">${L('Berikutnya','Next')} · ${T(names[next])}</a></div>`;
+const plus=raw.more;
+const extra=document.createElement('section');
+extra.id="detail-study";
+extra.className="case-shell";
+extra.innerHTML=`<div class="case-width">
+<div class="inside-study">
+<div><p class="case-kind">${L("Analisis lanjutan","Further analysis")}</p>
+<h2>${T(plus.title)}</h2><p>${T(plus.summary)}</p>
+<p class="more-note">${T(plus.method)}</p></div>
+<figure><img width="560" height="310" src="${root}evidence/d${id}-${ind?'id':'en'}.svg" alt="${T(plus.alt)}">
+<div class="case-data"><button type="button" id="more-open" aria-controls="more-table" aria-expanded="false">${L('Lihat tabel','View table')}</button>
+<a download href="${root}evidence/d${id}.csv">${L('Unduh CSV','Download CSV')}</a>
+${id===0?'':'<a href="'+href+'/blob/main/insights/detail.py">'+L('Kode Python','Python code')+' ↗</a>'}</div>
+</figure></div>
+<div id="more-table" hidden tabindex="0"></div></div>`;
+first.after(extra);
+const morePanel=extra.querySelector('#more-table'),moreBtn=extra.querySelector('#more-open');
+moreBtn.onclick=()=>{
+ if(!morePanel.firstChild){
+  const moreGrid=document.createElement('table');
+  const header=moreGrid.createTHead().insertRow(),body=moreGrid.createTBody();
+  Object.keys(plus.rows[0]).forEach(key=>{const th=document.createElement('th');th.scope='col';th.textContent=key.replaceAll('_',' ');header.append(th)});
+  plus.rows.forEach(r=>{
+    const row=body.insertRow();
+    Object.values(r).forEach(value=>{row.insertCell().textContent=typeof value==='number'?value.toLocaleString(ind?'id-ID':'en-US',{maximumFractionDigits:5}):value})
+  });
+  morePanel.append(moreGrid);
+ }
+ morePanel.hidden=!morePanel.hidden;moreBtn.setAttribute('aria-expanded',!morePanel.hidden);
+ moreBtn.textContent=morePanel.hidden?L('Lihat tabel','View table'):L('Tutup tabel','Hide table');
+ if(!morePanel.hidden)morePanel.scrollIntoView({block:'nearest'})
+};
+if(location.hash==='#detail-study')window.addEventListener('load',()=>requestAnimationFrame(()=>extra.scrollIntoView({block:'start',behavior:'instant'})),{once:true});
+
  update();new ResizeObserver(update).observe(plot);
 })();

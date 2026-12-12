@@ -249,3 +249,32 @@ h1{font-size:clamp(4.2rem,17vw,6.6rem);margin-top:20px;line-height:.96}
 @media(max-width:360px){.libraries{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .cover:has(img[src^="evidence"]){padding:4% 4% 0;align-items:flex-start}.cover img[src^="evidence"]{box-shadow:0 0 0 1px #ffffff23,0 12px 30px #080a0c88}
+
+.card .cover{align-items:center;aspect-ratio:1.75;padding:3%;border-radius:19px}
+.card .cover img,.card .cover img[src^=evidence]{max-height:100%;object-fit:contain;box-shadow:none;filter:drop-shadow(0 6px 12px #0006)}
+.card .cover:has(img[src^=evidence]){align-items:center;padding:2%}
+.card .cover:hover img{transform:scale(1.012)}
+.card .cover span{top:11px;bottom:auto;right:10px;font-size:.8rem}
+.framebar,.frame-arrows,.frame-links{display:flex;align-items:center}
+.framebar{justify-content:space-between;gap:6px;margin:9px 0 8px;color:#c6ccd3;font-size:.875rem}
+.frame-caption{min-width:0;letter-spacing:-.01em}
+.frame-arrows{flex:none;gap:6px;font-size:.8rem;font-variant-numeric:tabular-nums}
+.frame-arrows button{height:38px;width:38px;border:1px solid #35383c;border-radius:50%;color:#f0f2f5}
+.frame-arrows button:hover{color:#151719;background:#ffca54;border-color:#ffca54}
+.frame-arrows button svg{width:18px;height:18px}
+.frame-count{min-width:38px;text-align:center}
+#cards:not(.rows) .card h3{margin:5px 0 9px;font-size:clamp(1.37rem,1.9vw,1.9rem)}
+#cards:not(.rows) .metric{min-height:3.2em}
+#cards:not(.rows) .card{display:flex;flex-direction:column}
+#cards:not(.rows) .card>div:last-child{display:flex;flex-direction:column;flex-grow:1}
+#cards:not(.rows) .cardfoot{margin-top:auto;padding-top:18px}
+.rows .card>.framebar{display:none}
+#detail .info h2{padding-right:42px;line-height:1.18;margin-bottom:16px;font-size:clamp(1.45rem,2.3vw,1.9rem)}
+#detail .framebar{margin-bottom:14px}
+#detail #inner img{height:auto;aspect-ratio:560/310;max-height:38dvh;border-radius:12px;background:#10141a}
+#detail .info .metric{margin:17px 0 8px}
+#detail .frame-links{gap:20px;flex-wrap:wrap}
+#detail .frame-links a{margin:0}
+#detail .frame-csv[hidden]{display:none}
+@media(max-width:720px){.frame-arrows button{width:42px;height:42px}.framebar{font-size:.82rem}#cards:not(.rows) .metric{min-height:0}#detail .info{padding:18px}.frame-links{font-size:.9rem}#detail .frame-links{gap:13px}#detail .frame-links .btn{padding:11px 16px}#detail .info h2{min-height:40px}}
+@media(max-width:390px){.frame-arrows{gap:2px}.framebar{font-size:.78rem}}

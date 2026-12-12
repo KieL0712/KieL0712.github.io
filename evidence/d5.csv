@@ -1,0 +1,35 @@
+province,land_rank,settlement_rank,positions_gained,land_gap_km2,settlement_gap_km2
+Papua,1,1,0,211469.74126,935.75915
+Sumatera Selatan,11,2,9,19772.95565,33.08416
+Nusa Tenggara Timur,18,3,15,10102.2881,30.30933
+Kalimantan Timur,3,4,-1,69005.81052,28.31049
+Kalimantan Barat,4,5,-1,67559.67295,27.5302
+Maluku,8,6,2,28410.93334,22.81117
+Kalimantan Tengah,2,7,-5,71683.41927,18.47162
+Nusa Tenggara Barat,23,8,15,6391.63738,18.35294
+Papua Barat,5,9,-4,63065.67351,15.75323
+Kalimantan Utara,6,10,-4,35136.37646,14.65527
+Sumatera Barat,13,11,2,16760.59126,12.21938
+Maluku Utara,12,12,0,18297.06796,9.80346
+Riau,10,13,-3,24404.00759,7.89517
+Sumatera Utara,15,14,1,13476.50999,7.66109
+Sulawesi Tengah,7,15,-8,33233.59895,6.49224
+Jawa Timur,26,16,10,2468.8415,6.04528
+Sulawesi Tenggara,14,17,-3,14608.72354,5.45641
+Sulawesi Selatan,17,18,-1,12990.83397,5.33522
+Bengkulu,21,19,2,7281.25354,4.82005
+Sulawesi Utara,24,20,4,4278.93774,3.45474
+Sulawesi Barat,20,21,-1,7893.19679,3.35896
+Aceh,9,22,-13,27734.95686,3.26025
+Jawa Tengah,31,23,8,310.62047,3.13009
+Jambi,16,24,-8,13367.95819,2.58564
+Kalimantan Selatan,19,25,-6,7978.79701,2.2799
+Kepulauan Riau,27,26,1,995.58045,1.93702
+Gorontalo,22,27,-5,6399.12,1.36584
+Jawa Barat,29,28,1,637.98138,1.25944
+Lampung,25,29,-4,2924.79336,0.94499
+Kepulauan Bangka Belitung,28,30,-2,674.3772,0.20199
+Banten,30,31,-1,608.63144,0.19027
+Bali,32,32,0,248.97276,0.01446
+Daerah Istimewa Yogyakarta,34,33,1,0.0098,0.00016
+DKI Jakarta,33,34,-1,1.60539,0.0

@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
-const icons={
+const icons={left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',
  cap:'M1 9l11-5 11 5-11 5L1 9zm4 2v6q7 5 14 0v-6m4-2v7',
  cup:'M6 3h12v5q0 8-6 8T6 8V3zm12 2h4v2q0 5-5 5M6 5H2v2q0 5 5 5m5 4v5m-5 0h10',
  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
@@ -34,17 +34,75 @@ const tones=['#ac6626','#596fbc','#797680','#176960','#913e38','#364f80','#75618
 const tags=p=>'<div class="tags">'+p.tags.map(t=>'<span>'+t+'</span>').join('')+'</div>';
 const metric=p=>'<div class="metric"><strong>'+p.angka+'</strong>'+p.ket+'</div>';
 const quick=()=>L('Lihat ringkasan','Quick view'),full=()=>L('Buka studi kasus','View case study');
+const slideIndex=new Map();
+function previewNav(p,i,inside=false){
+ return `<div class="framebar"><span aria-live="polite" class="frame-caption"></span>
+  <div class="frame-arrows"><button type="button" data-step="-1" data-index="${i}" aria-label="${L('Visual sebelumnya','Previous visual')} · ${p.judul}">${icon('left')}</button>
+  <span class="frame-count"></span><button type="button" data-step="1" data-index="${i}" aria-label="${L('Visual berikutnya','Next visual')} · ${p.judul}">${icon('right')}</button></div></div>`
+}
+function activeFrame(i){
+ const p=data[lang].projects[i],n=slideIndex.get(i)||0;
+ return {p,n,f:p.frames[n]};
+}
+function paintFrame(i,animate=false){
+ const {p,n,f}=activeFrame(i);
+ const card=document.querySelector('[data-card="'+i+'"]');
+ const nodes=[card];
+ if(detailActive(i))nodes.push($('#inner'));
+ nodes.filter(Boolean).forEach(node=>{
+    const img=node.querySelector('img'),count=node.querySelector('.frame-count');
+    img.alt=f.alt;img.src=f.img;
+    if(animate&&!reduce.matches)img.animate([{opacity:.4,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0px)'}],{duration:260});
+    count.textContent=(n+1)+' / '+p.frames.length;
+    node.querySelector('.frame-caption').textContent=f.label;
+    if(node===card){
+      card.querySelector('.metric').innerHTML='<strong>'+f.value+'</strong>'+f.note;
+      card.querySelector('.cover').setAttribute('aria-label',quick()+' · '+p.judul+' · '+f.label)
+    }else{
+      node.querySelector('.metric').innerHTML='<strong>'+f.value+'</strong>'+f.note;
+      node.querySelector('.frame-text').textContent=f.copy;
+      node.querySelector('.frame-link').href=path(p)+f.hash;
+      const file=node.querySelector('.frame-csv');
+      file.hidden=!f.file;file.href=f.file||'';
+    }
+ })
+}
+function detailActive(i){
+ return $('#detail').open&&$('#detail').dataset.index===String(i)
+}
+function changeFrame(i,step){
+ const {p,n}=activeFrame(i);
+ slideIndex.set(i,(n+step+p.frames.length)%p.frames.length);paintFrame(i,true)
+}
+function openFrame(i){
+ const {p}=activeFrame(i);
+ detail.dataset.index=String(i);
+ $('#inner').innerHTML=`<div class="info">
+ <h2 id="dialogtitle">${p.judul}</h2>
+ ${previewNav(p,i,true)}
+ <img alt="">
+ <div class="metric"></div><p class="frame-text" aria-live="polite"></p>
+ <div class="frame-links"><a class="btn primary frame-link">${full()}</a><a class="frame-csv textlink" download>${L('Unduh CSV','Download CSV')}</a></div></div>`;
+ detail.showModal();paintFrame(i);detail.scrollTop=0
+}
+document.addEventListener('keydown',e=>{
+ if(!$('#detail').open||!['ArrowRight','ArrowLeft'].includes(e.key))return;
+ e.preventDefault();changeFrame(+$('#detail').dataset.index,e.key==='ArrowRight'?1:-1)
+});
+
 function renderCards(){
  let n=0;
  $('#category').textContent=L(...categories[filter]);
  $('#cards').innerHTML=data[lang].projects.map((p,i)=>{
   if(filter!=='all'&&!p.f.includes(filter))return '';
   const href='href="'+path(p)+'"';
-  return `<article class="card" style="--tone:${tones[i]};animation-delay:${(n++%2)*65}ms">
+  return `<article data-card="${i}" class="card" style="--tone:${tones[i]};animation-delay:${(n++%2)*65}ms">
    <button class="cover" data-project="${i}" aria-label="${quick()} · ${p.judul}"><img loading="lazy" src="${p.img}" alt="${p.alt}"><span>${quick()}</span></button>
+   ${previewNav(p,i)}
    <div><h3><a ${href}>${p.judul}</a></h3>${metric(p)}${tags(p)}
    <div class="cardfoot"><a class="textlink" ${href}>${full()}</a><button class="quick" data-project="${i}">${icon('plus')}${quick()}</button></div></div></article>`
  }).join('');
+ all('[data-card]').forEach(card=>paintFrame(+card.dataset.card));
  $('#count').textContent=String(n).padStart(2,'0');
 }
 function jobs(){
@@ -104,11 +162,8 @@ document.addEventListener('click',e=>{
  const el=e.target.closest('button,a');
  if(el===$('#menu')){menu(!$('#nav').classList.contains('open'));return}
  if($('#nav').classList.contains('open'))menu(false);
- if(el?.matches('[data-project]')){
-   const p=data[lang].projects[+el.dataset.project];
-   $('#inner').innerHTML=`<img src="${p.img}" alt="${p.alt}"><div class="info"><h2 id="dialogtitle">${p.judul}</h2>${metric(p)}<p>${p.ringkas}</p>${tags(p)}<a class="btn primary" target="_blank" rel="noopener" href="${path(p)}">${full()}</a></div>`;
-   detail.showModal();detail.scrollTop=0;
- }
+ if(el?.matches('[data-step]'))changeFrame(+el.dataset.index,+el.dataset.step);
+ if(el?.matches('[data-project]'))openFrame(+el.dataset.project);
  if(el?.matches('[data-image]'))showPhoto(+el.dataset.image);
  if(el?.matches('.close'))el.closest('dialog').close();
  if(e.target.matches('dialog'))e.target.close()

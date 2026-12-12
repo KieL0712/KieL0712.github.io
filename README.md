@@ -34,3 +34,18 @@ Saya membobot ulang persentase tahunan barang, jasa, dan konstruksi dengan propo
 Pembobotan hanya menyamakan komposisi kategori besar. Instansi dan nilai kontrak masih bisa berubah. Gunakan indikator ini untuk memilih sampel pemeriksaan, bukan untuk menyimpulkan pelanggaran.
 
 Jalankan `python insights/report.py` dari akar repositori untuk menghitung ulang tabel hasil.
+
+<!-- detail -->
+### Kategori mana yang paling berpengaruh?
+
+Proporsi kontrak mendekati HPS naik paling tajam pada barang. Konstruksi memberi kontribusi lebih besar pada perubahan total karena mencakup 62,3% tender pada 2021.
+
+![Mendekati HPS · 2021–23](insights/detail.svg)
+
+Saya mengalikan perubahan porsi kontrak pada ≥99% HPS selama 2021–2023 dengan bobot jumlah tender tiap kategori pada 2021. Jumlah kontribusinya 10,90 poin persentase pada bobot tetap.
+
+[Data grafik](insights/detail.csv) · [Skrip Python](insights/detail.py) · [Buka visualisasi](https://kiel0712.github.io/projects/pengadaan-indonesia/index.html?lang=id#detail-study)
+
+Jalankan `python insights/detail.py` dari akar repositori untuk menghasilkan kembali tabel ini dari data yang disertakan.
+
+<!-- /detail -->
