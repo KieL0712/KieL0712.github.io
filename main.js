@@ -127,7 +127,7 @@ function renderCards(){
   }
   if(i===6)return `<article class="work-item thesis-story" data-card="6" style="--t:0ms">
    <div class="work-detail">
-    <h3><a href="${path(p)}">${L('Harga pangan di Jawa Timur saat jeda MBG','School meals and food prices in East Java')}</a></h3>
+    <h3><a href="${path(p)}">${title}</a></h3>
     <p>${L('Pada 13 Juli 2026, sekolah kembali masuk dan program Makan Bergizi Gratis (MBG) dimulai lagi. Dalam skripsi ini, saya meneliti apakah perubahan harga pangan saat itu berbeda dari pola awal tahun ajaran sebelum ada MBG.','On July 13, 2026, schools reopened and Indonesia’s free school meal program (MBG) resumed. In my thesis, I ask how much of the price change around that date was typical for the start of a school year.')}</p>
     <p>${L('Saya mengamati harga harian lima bahan pangan di 38 kabupaten dan kota. Sebagai pembanding, saya memakai periode libur sekolah tahun 2022, 2023, dan 2024.','I track daily prices for five foods in 38 cities and regencies. I use the school breaks in 2022, 2023 and 2024 as a comparison.')}</p>
     <div class="work-tech">${L('Regresi tersegmentasi Bayesian','Bayesian segmented regression')} · PyMC</div>
