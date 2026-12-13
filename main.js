@@ -139,7 +139,7 @@ function renderCards(){
    ${art}<div class="work-detail"><div class="work-tech">${metric}${stacks[i]}</div>
    <h3><a href="${path(p)}">${title}</a></h3><p>${p.ringkas}</p>
    <div class="work-actions">${feature?`<a class="live-demo" href="${demos[i]}" rel="noopener" target="_blank">${icon('play')} ${i===0?L('Buka dasbor','Open dashboard'):L('Coba demo','Try demo')}</a>`:''}
-   <a class="project-link" href="${path(p)}">${full()}</a>${action}</div></div></article>`
+   <a class="project-link" href="${path(p)}">${full()}</a>${[0,1,3,5].includes(i)?`<a class="project-link" href="${path(p)}#experiment">${({0:L('Durasi pengamatan','Time coverage'),1:L('Atur prioritas','Plan submissions'),3:L('Uji model','Test the model'),5:L('Uji kombinasi','Compare blends')})[i]}</a>`:''}${action}</div></div></article>`
  };
  $('#cards').innerHTML=list.map(renderOne).join('');
  $('#thesis-body').innerHTML=renderOne(6,0);

@@ -1,0 +1,165 @@
+(() => {
+  const [name, keys, values] = JSON.parse(document.getElementById('experiment-data').textContent)
+  const rows = values.map(row => Object.fromEntries(keys.map((key, i) => [key, row[i]])))
+  const id = document.documentElement.lang === 'id'
+  const t = (indo, en) => id ? indo : en
+  const fmt = (n, d=0) => n.toLocaleString(t('id-ID','en-US'), {minimumFractionDigits:d, maximumFractionDigits:d})
+  const signed = (n,d=0) => (n>0?'+':'')+fmt(n,d)
+  const pct = (n,d=1) => fmt(n,d)+'%'
+  const config = {
+    validation: [
+      t('Uji model','Test the model'), t('Validasi lintas provinsi','Cross-province validation'),
+      t('Desa mana yang perlu diperiksa dulu?', 'Which villages should we check first?'),
+      t('Dari 81.827 catatan desa, 14.209 memiliki cakupan 4G di bawah 90%. Bisakah kita menemukan catatan itu hanya dari luas wilayah dan permukiman, tanpa memakai data kualitas sinyal?',
+        'In 14,209 of 81,827 village records, 4G reaches less than 90% of the land. Can we find those records using only land and settlement areas?'),
+      t('Saya membagi 34 provinsi menjadi lima kelompok. Setiap kelompok diuji dengan model yang dilatih di provinsi lain. Model gradient boosting memakai luas wilayah, luas permukiman, dan rasio keduanya. Kuota dibulatkan ke atas di tiap provinsi. Angka acak adalah nilai harapan. Hasil ini mengukur kemampuan menyaring catatan dalam arsip, bukan kelayakan pembangunan menara.',
+        'I split 34 provinces into five groups and trained a gradient boosting model outside each test group. It uses land area, settlement area and their ratio. Each province’s quota rounds up. Random selection shows the expected count. This test measures how well the model screens archived records. Tower placement would require more information.')
+    ],
+    scenarios: [
+      t('Atur prioritas','Plan submissions'), t('Simulasi arsip demo','Demo archive simulation'),
+      t('Bidang mana yang perlu dibantu dulu?', 'Which division needs help first?'),
+      t('Dari 210 laporan wajib, 63 belum masuk. Kalau tim bisa menyelesaikan 15 laporan lagi, apakah sebaiknya mendahulukan bidang dengan persentase terendah atau kekurangan terbanyak?',
+        'The demo archive has 147 of 210 required reports. If staff can finish 15 more, should they start with the lowest completion rate or the largest backlog?'),
+      t('Setiap laporan memenuhi satu kewajiban yang masih kosong. Prioritas dihitung lagi setelah tiap laporan, dengan urutan abjad jika seri. Semua bidang bisa mencapai 80% dengan minimal 31 laporan tambahan yang dialokasikan sesuai kebutuhan. Simulasi ini tidak mengubah arsip.',
+        'Each report fills one outstanding requirement. Priorities update after every report, with ties broken alphabetically. Getting every division to 80% requires at least 31 more reports in the right places. This simulation leaves the archive unchanged.')
+    ],
+    windows: [
+      t('Uji durasi','Explore time limits'),t('Cakupan waktu katalog','Catalogue time coverage'),
+      t('Berapa lama gempa susulan bisa diamati?', 'How much follow-up time do we have?'),
+      t('Pencarian gempa susulan M7,0 mencakup sekitar 918 hari setelah gempa utama. Katalog dasbor hanya memuat 365 hari terakhir. Geser magnitudo untuk melihat kapan rentang pencarian mulai melebihi isi katalog.',
+        'For an M7.0 earthquake, the dashboard searches for nearby events over roughly 918 days. Its catalogue goes back just 365 days. Change the magnitude to see when the search starts to outgrow the catalogue.'),
+      t('Radius dan durasi mengikuti rumus Gardner–Knopoff di dasbor. Simulasi menganggap data tersedia tanpa jeda sampai tanggal terakhir katalog. Persentase hanya mengukur waktu yang tercakup. Jumlah dan peluang gempa susulan tidak dapat disimpulkan dari angka ini.',
+        'The search radius and duration use the dashboard’s Gardner–Knopoff formula. This illustration assumes continuous data up to the catalogue cutoff. The percentage measures elapsed time alone. It cannot tell us how many aftershocks occurred or how likely they are.')
+    ],
+    adaptive: [
+      t('Uji kombinasi','Compare blends'),t('Pengujian historis','Historical backtest'),
+      t('Apakah menggabungkan prediksi membantu?', 'Does averaging forecasts help?'),
+      t('Saya menggabungkan lima prediksi kurs dengan bobot sama, lalu mencoba bobot yang mengikuti galat 63 atau 126 prediksi terakhir. Pembandingnya sederhana. Kurs hari ini dipakai untuk memprediksi kurs mendatang.',
+        'I averaged five exchange rate forecasts, then tried giving more weight to models with smaller errors over the last 63 or 126 forecasts. The benchmark carries today’s rate forward.'),
+      t('Dari 750 tanggal per horizon, saya hanya memakai tanggal dengan setidaknya 126 hasil yang sudah diketahui sebelum prediksi dibuat. Semua model diuji pada tanggal yang sama per horizon. Bobot adaptif berbanding terbalik dengan rata-rata kuadrat galat log. Interval 95% dihitung dari 2.000 pengambilan sampel ulang blok berpasangan secara melingkar.',
+        'From 750 dates per horizon I kept only those with 126 outcomes already known before the forecast. Every model uses the same test dates within a horizon. Adaptive weights use inverse mean squared log error. The 95% intervals use 2,000 paired circular block bootstrap samples.')
+    ]
+  }
+  const [action, kicker, title, intro, method] = config[name]
+  document.querySelector('#overview .case-links').insertAdjacentHTML('afterbegin','<a href="#experiment">'+action+' ↓</a>')
+  const section = document.createElement('section')
+  section.id='experiment'
+  section.className='case-shell'
+  section.setAttribute('aria-labelledby','exp-title')
+  section.innerHTML=`<div class="case-width exp-layout"><div class="exp-text"><p class="case-kind">${kicker}</p>
+    <h2 id="exp-title">${title}</h2><p class="case-summary">${intro}</p>
+    <details><summary>${t('Cara menghitung','How it works')}</summary><p>${method}</p></details>
+    <div class="exp-download">${['py','csv'].map(ext=>`<a download href="evidence/lab/${name}.${ext}">↓ ${ext==='py'?t('Skrip Python','Python script'):t('Hasil CSV','Results CSV')}</a>`).join('')}</div></div>
+    <div class="exp-board"><div class="exp-controls"></div><div class="exp-output" aria-live="polite" aria-atomic="true"></div></div></div>`
+  document.getElementById('overview').after(section)
+  const controls = section.querySelector('.exp-controls')
+  const output = section.querySelector('.exp-output')
+  const state = {}
+  function choices(key, label, options, initial, format=String) {
+    state[key]=initial
+    controls.insertAdjacentHTML('beforeend',`<div><span>${label}</span><div class="case-switch" role="group" aria-label="${label}">${options.map(v=>`<button type="button" aria-pressed="${v===initial}">${format(v)}</button>`).join('')}</div></div>`)
+    const items=controls.lastElementChild.querySelectorAll('button')
+    items.forEach((button,i)=>button.onclick=()=>{
+      state[key]=options[i]
+      items.forEach(b=>b.setAttribute('aria-pressed',b===button))
+      update()
+    })
+  }
+  function slider(key,label,min,max,initial,format) {
+    state[key]=initial
+    controls.insertAdjacentHTML('beforeend',`<label class="exp-slider">${label}<strong>${format(initial)}</strong>
+      <input type="range" min="${min}" max="${max}" value="${initial}" aria-label="${label}" aria-valuetext="${format(initial)}"></label>`)
+    const input=controls.lastElementChild.querySelector('input')
+    input.oninput=()=>{
+      state[key]=Number(input.value)
+      input.previousElementSibling.textContent=format(state[key])
+      input.setAttribute('aria-valuetext',format(state[key]))
+      update()
+    }
+  }
+  const metric=(value,caption)=>`<div class="exp-metric"><strong>${value}</strong><span>${caption}</span></div>`
+  const note=text=>`<p class="exp-note">${text}</p>`
+  const bar=(label,detail,width,extra=0,color='')=>`<div class="exp-bar"><span>${label}</span><b>${detail}</b><div aria-hidden="true"><i class="${color}" style="width:${width}%"></i><i class="added" style="width:${extra}%"></i></div></div>`
+  function validation() {
+    const provinces=[...new Set(rows.map(r=>r.province))]
+    controls.insertAdjacentHTML('beforeend',`<label>${t('Wilayah','Region')}<select><option value="">${t('Semua provinsi','All provinces')}</option>${provinces.map(p=>'<option>'+p+'</option>').join('')}</select></label>`)
+    controls.querySelector('select').onchange=e=>{state.province=e.target.value;update()}
+    choices('budget',t('Kuota per provinsi','Share checked per province'),[5,10,20,30],10,n=>n+'%')
+    return ()=>{
+      const data=rows.filter(r=>r.budget_pct===state.budget && (!state.province||state.province===r.province))
+      const sum=k=>data.reduce((a,r)=>a+r[k],0)
+      const checked=sum('checked'), model=sum('model'), low=sum('low'), diff=model-sum('area')
+      const wins=data.filter(r=>r.model>r.area).length, ties=data.filter(r=>r.model===r.area).length
+      const caption=t(`selisih temuan dibanding urutan luas wilayah dari ${fmt(checked)} catatan yang diperiksa`,`records found versus largest area first, with ${fmt(checked)} checked`)
+      const methods=[['model',t('Model tanpa data sinyal','Model without signal data'),'added'],['area',t('Wilayah terluas dulu','Largest area first'),''],['expected_random',t('Acak (perkiraan)','Random (expected)'),'muted']]
+      output.innerHTML=metric(signed(diff),caption)+
+        `<p class="exp-axis">${t('Catatan terpilih dengan cakupan di bawah 90%','Selected records with coverage below 90%')}</p>`+
+        methods.map(([k,label,c])=>bar(label,fmt(sum(k),k==='expected_random'?1:0)+' · '+pct(100*sum(k)/checked),100*sum(k)/checked,0,c)).join('')+
+        note(low?t(`Model menemukan <b>${fmt(model)} dari ${fmt(low)}</b> catatan bercakupan rendah (${pct(100*model/low)}).`,`The model found <b>${fmt(model)} of ${fmt(low)}</b> low-coverage records (${pct(100*model/low)}).`):t('Tidak ada catatan dengan cakupan di bawah 90% di provinsi ini.','No records here have coverage below 90%.'))+
+        (state.province?'':note(t(`Dibanding urutan luas wilayah, hasil model lebih tinggi di ${wins} provinsi, sama di ${ties}, dan lebih rendah di ${data.length-wins-ties}.`,`Against area ranking, the model did better in ${wins} provinces, tied in ${ties} and did worse in ${data.length-wins-ties}.`)))
+    }
+  }
+  function scenarios() {
+    slider('count',t('Laporan tambahan','Additional reports'),0,63,15,n=>'+'+n)
+    choices('policy',t('Dahulukan','Prioritise'),['lowest_share','largest_gap'],'lowest_share',
+      p=>p==='lowest_share'?t('Persentase terendah','Lowest rate'):t('Kekurangan terbanyak','Largest backlog'))
+    return ()=>{
+      const data=rows.filter(r=>r.additional===state.count)
+      const chosen=data.filter(r=>r.policy===state.policy)
+      const floor=group=>pct(Math.min(...group.map(r=>r.pct)))
+      const other=floor(data.filter(r=>r.policy!==state.policy))
+      output.innerHTML=metric(floor(chosen),t(`capaian bidang terendah. Strategi lainnya menghasilkan ${other}.`,`lowest division completion rate. The other strategy gives ${other}.`))+
+        chosen.map(r=>bar(r.division==='UPT PALD'?r.division:r.division.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()),`<em>+${r.assigned}</em> · ${r.after}/${r.target} · ${pct(r.pct)}`,100*r.before/r.target,100*r.assigned/r.target)).join('')+
+        note(t(`<b>${147+state.count}/210</b> laporan masuk, ${63-state.count} tersisa. Kuning menunjukkan tambahan pada setiap bidang.`,`<b>${147+state.count}/210</b> reports filed, ${63-state.count} outstanding. Gold shows new reports in each division.`))
+    }
+  }
+  function windows() {
+    slider('mag',t('Magnitudo','Magnitude'),40,92,70,n=>'M'+fmt(n/10,1))
+    choices('age',t('Hari sejak gempa utama','Days since the main shock'),[1,7,30,90,180,365],365)
+    return ()=>{
+      const sample=rows.filter(r=>r.age_days===state.age)
+      const r=sample.find(r=>r.magnitude===state.mag/10)
+      output.innerHTML=metric(pct(r.time_pct),t(`waktu teramati dalam radius ${fmt(r.radius_km,1)} km`,`of the search period observed within ${fmt(r.radius_km,1)} km`))+
+        `<div class="exp-window"><div style="width:${r.time_pct}%"></div></div>
+        <div class="exp-ends"><span>${t('Teramati','Observed')}<b>${fmt(r.covered_days,1)} ${t('hari','days')}</b></span><span>${t('Tersisa','Remaining')}<b>${fmt(r.remaining_days,1)} ${t('hari','days')}</b></span></div>`+
+        note(t(`Rentang pencarian M${fmt(r.magnitude,1)} adalah <b>${fmt(r.window_days,1)} hari</b>. Mulai M5,8 pada skala ini, durasinya melebihi 365 hari.`,`The M${fmt(r.magnitude,1)} search spans <b>${fmt(r.window_days,1)} days</b>. Starting at M5.8 on this scale, the window exceeds 365 days.`))+
+        `<p class="exp-axis">${t('Cakupan waktu pada hari yang sama','Time coverage at the same event age')}</p>`+
+        [5,6,7,8].map(m=>{const v=sample.find(row=>row.magnitude===m);return bar('M'+fmt(m,1),pct(v.time_pct),v.time_pct,0,m===r.magnitude?'added':'')}).join('')+
+        note(t('Persentase waktu ini tidak menunjukkan peluang gempa susulan.','Time coverage does not indicate aftershock probability.'))
+    }
+  }
+  function adaptive() {
+    choices('days',t('Horizon (hari bursa)','Forecast horizon (trading days)'),[1,5,20],20)
+    choices('block',t('Panjang blok','Block length'),[20,40,60],20)
+    const label = m=>({
+      'Equal blend':t('Bobot sama','Equal blend'),
+      'Adaptive 63':t('Adaptif 63','Adaptive 63'),
+      'Adaptive 126':t('Adaptif 126','Adaptive 126'),
+      'ETS (Holt teredam)':'ETS',
+    })[m]||m
+    return ()=>{
+      const data=rows.filter(r=>r.days===state.days&&r.block===state.block&&r.model!=='Random walk')
+        .sort((a,b)=>a.log_rmse_delta_pct-b.log_rmse_delta_pct)
+      const best=data[0]
+      const min=Math.floor(Math.min(...data.map(r=>r.lo))),max=Math.ceil(Math.max(...data.map(r=>r.hi)))
+      const pos=x=>100*(x-min)/(max-min)
+      const interval=r=>signed(r.lo,2)+'% '+t('s.d.','to')+' '+signed(r.hi,2)+'%'
+      output.innerHTML=metric(pct(best.log_rmse_delta_pct,2),t(`${label(best.model)} mencatat galat log terendah pada ${best.n} tanggal uji.`,`${label(best.model)} had the lowest log RMSE across ${best.n} test dates.`))+
+        `<p class="exp-axis">${t('Perubahan RMSE log terhadap random walk','Log RMSE change vs. random walk')}</p>
+        <div class="exp-forest" style="--zero:${pos(0)}%">
+          <div class="exp-scale"><span></span><div><span>${min}%</span><span>0</span><span>+${max}%</span></div></div>
+          ${data.map(r=>`<div class="exp-row" title="${interval(r)}"><span>${label(r.model)}</span>
+          <div aria-hidden="true"><i style="left:${pos(r.lo)}%;width:${pos(r.hi)-pos(r.lo)}%"></i><b style="left:${pos(r.log_rmse_delta_pct)}%"></b></div>
+          <strong>${signed(r.log_rmse_delta_pct,2)}%</strong></div>`).join('')}
+        </div>`+
+        note(t('Kiri dari nol berarti galat lebih kecil. Garis menunjukkan interval 95%.','Left of zero means a smaller error. Lines show 95% intervals.'))+
+        note(t(`Interval ${label(best.model)} <b>${interval(best)}</b> mencakup nol. Keunggulannya atas random walk masih belum pasti.`,
+          `The ${label(best.model)} interval of <b>${interval(best)}</b> includes zero. Its advantage over the random walk remains uncertain.`))
+    }
+  }
+  const update=({validation,scenarios,windows,adaptive})[name]()
+  update()
+  window.addEventListener('load',()=>{
+    if(location.hash==='#experiment') requestAnimationFrame(()=>section.scrollIntoView({behavior:'instant'}))
+  },{once:true})
+})()
