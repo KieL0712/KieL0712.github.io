@@ -1712,9 +1712,9 @@ html.embed .trend {
   width:100%;
   height:auto;
   aspect-ratio:800 / 640;
-  padding-bottom:8px;
+  padding-bottom:12px;
   box-sizing:content-box;
-  background:#202124;
+  background:#0d1222;
   border-radius:12px;
 }
 .reportPlot figcaption {
@@ -1743,7 +1743,9 @@ html.embed .trend {
 .reportValues table { width:100%; min-width:0; }
 .reportValues :is(th,td) { padding:8px 4px; font-size:.86rem; }
 .reportValues :is(th,td):first-child { white-space:normal; text-align:left; }
-.reportValues tr:last-child td { font-weight:700; }
+.reportValues h3 { font-size:1rem; margin:22px 0 6px; }
+.reportValues > .scroll:last-of-type tr:last-child td { font-weight:700; }
+@media(min-width:1001px) { .reportIntro:has(.reportValues[open]) { align-items:start; } }
 .reportValues p { margin-top:8px; color:var(--muted); }
 
 #shell .rangeNote {

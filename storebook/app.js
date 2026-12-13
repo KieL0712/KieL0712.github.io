@@ -1500,17 +1500,22 @@ const reportURL =
 function reportIntro() {
   if (new URLSearchParams(location.search).has("embed") || location.protocol === "file:")
     return "";
-  const title = T("Storebook · Revenue growth by factor (USD, in Indonesian)", "Storebook · Kontribusi terhadap kenaikan pendapatan (USD)");
+  const title = T("Storebook · Daily sales, revenue by device and growth by factor (in Indonesian)", "Storebook · Penjualan harian, pendapatan per perangkat dan faktor kenaikan");
+  const totals = [sum(past), sum(recent)];
+  const byDevice = devices.map(dev => {
+    const revenue = sum(days.filter(r => r.dev === dev && r.d >= recent[0].d)).revenue;
+    return [dev === "desktop" ? T("Desktop","Komputer") : device(dev), money(revenue), pct(revenue / totals[1].revenue)];
+  });
   const windowRevenue = rows => rows.slice(8,12).reduce((total,r)=>total+r.revenue,0);
   const priorFour = windowRevenue(past), currentFour = windowRevenue(recent);
   const fourShare = pct((currentFour-priorFour) / difference);
   return `<section class="reportIntro" aria-labelledby="reportHeading">
     <div class="reportCopy">
       <div class="reportBrand"><img src="mark.svg" width="22" height="25" alt="">Storebook <span>/</span> Dashboard</div>
-      <h2 id="reportHeading">${T("Four days account for", "Empat hari menyumbang")} <em>${fourShare}</em> ${T("of the increase.", "dari kenaikan pendapatan.")}</h2>
-      <p>${T("Revenue from 19–22 January reached", "Pada 19–22 Januari, pendapatan mencapai")} <b>${money(currentFour)}</b>, ${T("up from", "naik dari")} <b>${money(priorFour)}</b> ${T("on 5–8 January. Both periods run from Tuesday to Friday.", "pada 5–8 Januari. Kedua rentang ini sama-sama Selasa hingga Jumat.")}</p>
-      <div class="reportNext"><strong>${T("What to check", "Yang perlu dicek")}</strong>
-      <p>${T("Check which products and traffic sources drove the 20 January peak before using these two weeks as a sales target.", "Telusuri produk dan sumber kunjungan pada puncak 20 Januari sebelum memakai angka dua pekan ini sebagai target penjualan.")}</p></div>
+      <h2 id="reportHeading">${T("Revenue", "Pendapatan")} <em>${T("nearly doubled.", "hampir dua kali lipat.")}</em></h2>
+      <p>${T("The store earned", "Pada 11–24 Januari, pendapatan mencapai")} <b>${money(totals[1].revenue)}</b> ${T("on 11–24 January, up from", "dibandingkan")} <b>${money(totals[0].revenue)}</b> ${T("in the previous two weeks.", "pada dua pekan sebelumnya.")} ${T("Just four days, 19–22 January, accounted for", "Empat hari saja, 19–22 Januari, menyumbang")} <b>${fourShare}</b> ${T("of that increase.", "dari kenaikan itu.")}</p>
+      <div class="reportNext"><strong>${T("Before setting a sales target", "Sebelum menetapkan target")}</strong>
+      <p>${T("Check which products and traffic sources stood out on 20 January. Revenue peaked at", "Periksa produk dan sumber kunjungan yang menonjol pada 20 Januari. Pendapatan hari itu mencapai")} <b>${money(peak)}</b>${T(", the highest daily total in either period.", ", tertinggi di kedua periode.")}</p></div>
       <a href="${reportURL.replace('/embed/', '/')}" target="_blank" rel="noopener noreferrer">${T("Open in Looker Studio (ID)", "Buka di Looker Studio")} ${icon('arrow',17)}</a>
     </div>
     <figure class="reportPlot">
@@ -1521,11 +1526,22 @@ function reportIntro() {
       <div id="reportView"><iframe src="${reportURL}" title="${title}" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div>
       <figcaption><span>Google Merchandise Store · GA4</span><span>${T("11–24 Jan 2021 vs 28 Dec 2020–10 Jan 2021", "11–24 Jan 2021 vs 28 Des 2020–10 Jan 2021")}</span></figcaption>
       <details class="reportValues">
-        <summary>${T("Read the figures in English","Lihat kontribusi tiap faktor")}</summary>
+        <summary>${T("View dashboard data in English","Lihat angka dashboard")}</summary>
+        <h3>${T("Two weeks at a glance", "Perbandingan dua periode")}</h3>
+        ${table([T("Metric","Indikator"),T("28 Dec–10 Jan","28 Des–10 Jan"),"11–24 Jan"], [
+          [metrics().revenue, ...totals.map(r => money(r.revenue))],
+          [metrics().sessions, ...totals.map(r => F(r.sessions))],
+          [metrics().orders, ...totals.map(r => F(r.orders))],
+          [T("Visits reaching checkout","Kunjungan yang masuk checkout"), ...totals.map(r => pct(r.checkouts/r.sessions,2))],
+        ])}
+        <p>${T("From 19–22 January the store earned", "Pada 19–22 Januari, pendapatan mencapai")} <b>${money(currentFour)}</b>, ${T("up from", "naik dari")} <b>${money(priorFour)}</b> ${T("on 5–8 January. Both periods run from Tuesday to Friday.", "pada 5–8 Januari. Keduanya mencakup hari Selasa hingga Jumat.")}</p>
+        <h3>${T("Revenue by device", "Pendapatan per perangkat")} · 11–24 Jan</h3>
+        ${table([T("Device","Perangkat"),metrics().revenue,T("Share","Porsi")], byDevice)}
+        <h3>${T("Estimated contribution to revenue growth","Perkiraan kontribusi terhadap kenaikan pendapatan")}</h3>
         ${table([T("Factor","Faktor"),T("Estimate","Estimasi"),T("Share","Porsi")],
           [1,0,3,2].map(i => [i === 3 ? T("Spend per buying visit","Belanja per kunjungan dengan pesanan") : factorNames()[i], money(drivers[i].delta), pct(drivers[i].delta/difference)])
           .concat([[T("Total increase","Total kenaikan"),money(difference),"100%"]]))}
-        <p>${T("These estimates describe how revenue changed. They cannot establish the cause.", "Persentase di tabel menjelaskan faktor yang berubah. Persentase empat hari di atas menjelaskan kapan kenaikan terjadi. Keduanya tidak dijumlahkan.")}</p>
+        <p>${T("The four factors split the increase by what changed. The four-day comparison shows when it happened. These estimates cannot establish cause and effect.", "Tabel terakhir membagi kenaikan menurut faktor yang berubah. Perbandingan empat hari menunjukkan kapan kenaikan terjadi. Angka ini belum membuktikan sebab akibat.")}</p>
       </details>
     </figure>
   </section>`;

@@ -14,7 +14,11 @@ A product analytics case study by Wisam Ahmada Tuqo Wahdana. How much of the Jan
 | 28 Dec to 10 Jan | 49,473 | 304 | $19,613 | 287 |
 | 11 Jan to 24 Jan | 55,172 | 588 | $38,959 | 552 |
 
-The online case opens with a [Looker Studio dashboard](https://datastudio.google.com/reporting/e27f8e56-28ef-40f0-bd77-737b147f3b19/page/sMTFG) in Indonesian. Its Google Sheets source contains aggregate values from results/drivers.csv and results/daily.csv. Each January date is paired with the same weekday 14 days earlier. The dates, report headings and four headline metrics are fixed for this historical case. After a rebuild, update the sheet and labels separately. Open Analysis → Traffic and sales and choose all eight weeks to reproduce the first row. The comparison dates span the holidays, so the observed change should not be projected forward.
+The online case opens with a [Looker Studio dashboard](https://datastudio.google.com/reporting/e27f8e56-28ef-40f0-bd77-737b147f3b19/page/sMTFG) in Indonesian. Its Google Sheets source contains aggregate values from results/drivers.csv and results/daily.csv. Each January date is paired with the same weekday 14 days earlier. The four headline figures, their 14-day sparklines, the peak label and the checkout note are a fixed image for this historical case. The three charts read two Google Sheets tabs. The website also offers the period totals and device breakdown as accessible HTML tables. Open Analysis → Traffic and sales and choose all eight weeks to reproduce the first row. The comparison dates span the holidays, so the observed change should not be projected forward.
+
+## Refresh the Looker Studio report
+
+To regenerate the frame from the published aggregates, install Inkscape and the DM Sans font family, then run `python report/render.py` from the project root. Check the comparison dates in the script before using a different snapshot. Replace the frame in Looker Studio with `report/storebook-jan.png` at 800 × 640 and keep the three charts above it. Refresh the corresponding Google Sheets aggregates and confirm that daily revenue, device revenue and the four contributions reconcile with the figures in the frame. These updates are manual.
 
 ## Rebuild
 
@@ -39,6 +43,7 @@ The build verifies the snapshot SHA-256 before extraction. Repackaging can chang
 | src | Rolling model selection, paired bootstrap, revenue attribution, clustering, cohorts and test planning |
 | results | Downloadable aggregate evidence and evaluation metrics |
 | index.html, JS, CSS and fonts | Original browser UI, charts, local fonts and data bundle |
+| report | Reproducible artwork and historical scorecards for the online Looker Studio report |
 | tests | Reconciliation, leakage safeguards in the build, metric checks and snapshot tests |
 
 DM Sans is included under the SIL Open Font License in fonts/OFL.txt. Google Merchandise Store is the subject of this independent study. Google does not endorse it.
