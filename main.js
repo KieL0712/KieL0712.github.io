@@ -84,12 +84,12 @@ const nf=(v,n=0)=>v.toLocaleString(lang==='id'?'id-ID':'en-US',{maximumFractionD
 const shortDate=(d,yr=false)=>new Date(d+'T12:00:00').toLocaleDateString(lang==='id'?'id-ID':'en-GB',{day:'numeric',month:'short',...(yr?{year:'numeric'}:{})});
 const projectOrder=[0,1,3,2,4,5];
 const projectModes=()=>({
- 2:[2021,2022,2023],3:[L('Wilayah','All land'),L('Permukiman','Settlements')],
+ 2:[2021,2022,2023],
  4:[L('Kata','Words'),L('Sentimen','Sentiment')],
  5:[1,5,20].map(n=>n+L(' hari',n===1?' day':' days')),
  6:[2022,2023,2024,2026]
 });
-const labTitles=()=>['','',L('Jumlah tender','Tender count'),L('Wilayah tanpa 4G','Areas without 4G'),L('9.480 komentar','9,480 comments'),'USD / IDR',L('Kalender penelitian','Study calendar')];
+const labTitles=()=>['','',L('Jumlah tender','Tender count'),'',L('9.480 komentar','9,480 comments'),'USD / IDR',L('Kalender penelitian','Study calendar')];
 const animObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(!e.isIntersecting)return;
  e.target.classList.add('in-view');
@@ -101,7 +101,6 @@ const animObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
  requestAnimationFrame(count);
 }),{threshold:.09});
 const modes=[0,0,2,0,0,2,3];
-let region=2;
 function renderCards(){
  animObserver.disconnect();
  const list=projectOrder.filter(i=>filter==='all'||data[lang].projects[i].f.includes(filter));
@@ -119,6 +118,8 @@ function renderCards(){
     <span class="screen"><img loading="lazy" width="${i?1440:1600}" height="${i?994:901}" src="${p.frames[0].img}" alt="${p.frames[0].alt}">${i?'<span class="meter"></span>':'<span class="quake"></span><span class="quake two"></span><span class="quake three"></span>'}</span></span>
     <span class="enlarge">${focusIcon}</span>
    </button>`
+  }else if(i===3){
+   art='<coverage-map id="4g"></coverage-map>';
   }else{
    art=`<div class="lab" role="group" aria-label="${title}">
     <div class="lab-head"><strong>${labTitles()[i]}</strong><div class="lab-switch">${projectModes()[i].map((label,k)=>`<button type="button" data-mode="${k}" aria-pressed="${modes[i]===k}">${label}</button>`).join('')}</div></div>
@@ -134,7 +135,7 @@ function renderCards(){
    </div><div class="thesis-figure">${art}<p>${L('Pilih tahun dan periode untuk melihat tanggal pengamatan. Penelitian masih berlangsung.','Select a year and a period to see the dates. My thesis is still in progress.')}</p></div>
   </article>`;
   const metric=i===0?`<span>${L("Diperbarui setiap ","")}<b data-count="5">5</b> ${L('menit','min between updates')}</span>`:i===1?`<span><b data-count="147">147</b> / 210 ${L('laporan · demo','reports · demo')}</span>`:'';
-  return section+`<article data-card="${i}" class="work-item ${feature?'dashboard-work':''} ${filter==='all'&&(i===3||i===5)?'panorama':''}" style="--t:${n%2*65}ms">
+  return section+`<article data-card="${i}" class="work-item ${feature?'dashboard-work':''} ${i===3?'coverage-work':filter==='all'&&i===5?'panorama':''}" style="--t:${n%2*65}ms">
    ${art}<div class="work-detail"><div class="work-tech">${metric}${stacks()[i]}</div>
    <h3><a href="${path(p)}">${title}</a></h3><p>${p.ringkas}</p>
    <div class="work-actions">${feature?`<a class="live-demo" href="${demos[i]}" rel="noopener" target="_blank">${icon('play')} ${i===0?L('Buka dashboard','Open dashboard'):L('Coba demo','Try demo')}</a>`:''}
@@ -169,9 +170,9 @@ function renderCards(){
  all('.work-item').forEach(article=>{
   const i=+article.dataset.card;
   animObserver.observe(article);
-  if(i<2)return;
+  if(i<2||i===3)return;
   const lab=article.querySelector('.lab'),viz=lab.querySelector('.viz');
-  const draw=()=>[,,bidViz,mapViz,wordViz,fxViz,calendarViz][i](viz,modes[i]);
+  const draw=()=>[,,bidViz,,wordViz,fxViz,calendarViz][i](viz,modes[i]);
   lab.querySelectorAll('button[data-mode]').forEach(b=>b.onclick=()=>{
     modes[i]=+b.dataset.mode;
     lab.querySelectorAll('button[data-mode]').forEach(el=>el.setAttribute('aria-pressed',el===b));
@@ -192,25 +193,6 @@ function bidViz(v,m){
  v.innerHTML=`<div class="tree year-${m}">${cell(2)}<div style="flex:${total-values[2][0]}">${cell(1)}${cell(0)}</div></div><div class="readout" aria-live="polite"></div>`;
  const show=k=>{v.querySelector('.readout').textContent=names[k]+' · '+nf(values[k][1],1)+L('% dimenangkan pada ≥99% HPS','% won at ≥99% of estimate')};
  marks(v,show);show(2)
-}
-const tiles=[
- ['PA',15,3],['SS',3,3],['NTT',9,6],['KI',7,2],['KB',5,2],['MA',12,4],['KT',6,2],['NTB',8,6],['PB',14,2],['KU',7,1],['SB',1,2],['MU',12,2],['RI',2,1],['SU',1,1],['ST',10,2],['JI',6,5],['SG',10,4],['SN',9,4],['BE',2,3],['SA',11,1],['SR',9,3],['AC',0,0],['JT',5,5],['JA',2,2],['KS',6,3],['KR',3,1],['GO',10,1],['JB',4,5],['LA',3,4],['BB',4,3],['BT',3,5],['BA',7,5],['YO',5,6],['JK',4,4]
-];
-function mapViz(v,m){
- const rows=series.geo,rank=r=>r[m+1];
- v.innerHTML=`<div class="tilemap" role="group" aria-label="${L('Peta skematis 34 provinsi','Tile map of 34 provinces')}">${tiles.map(([label,x,y],k)=>{
- const r=rows[k];return `<button type="button" data-k="${k}" title="${r[0]}" aria-label="${r[0]}, #${rank(r)}" style="--x:${x};--y:${y};--shade:${Math.round(100*(34-rank(r))/33)}%;--lag:${x*24}ms">${label}</button>`
- }).join('')}</div>
- <div class="geo-key"><span>${L('Lebih sempit','Smaller area')}</span><i></i><span>${L('Lebih luas','Larger area')}</span></div><div class="province"><select aria-label="${L('Pilih provinsi','Select a province')}">${rows.map((r,k)=>[r[0],k]).sort((a,b)=>a[0].localeCompare(b[0])).map(([s,k])=>`<option value="${k}">${s}</option>`).join('')}</select>${icon('chevron')}</div>
- <div class="region-read" aria-live="polite"></div>`;
- const select=v.querySelector('select');
- const show=k=>{
- region=k;select.value=k;
- v.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
- const r=rows[k],area=r[3+m];
- v.querySelector('.region-read').innerHTML=`<b>#${rank(r)}</b> <span>${L('dari','of')} 34</span> <strong>${nf(area,area>0&&area<.01?5:2)} km²</strong>`
- };
- select.onchange=()=>show(+select.value);marks(v,show);show(region)
 }
 function wordViz(v,m){
  const words=series.words;
@@ -293,9 +275,11 @@ function render(){
 render();
 ['id','en'].forEach(k=>$('#'+k).onclick=()=>{
  if(k===lang)return;
+ const map=document.getElementById('4g');
+ const atMap=map&&map.getBoundingClientRect().top<innerHeight/2&&map.getBoundingClientRect().bottom>innerHeight/2;
  const anchor=highlightedSection();
  lang=k;const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);
- render();if(anchor)anchor.scrollIntoView({behavior:'instant'});
+ render();(atMap?document.getElementById('4g'):anchor)?.scrollIntoView({behavior:'instant'});
 });
 $('#filter').onchange=e=>{filter=e.target.value;renderCards()};
 ['grid','list'].forEach(k=>$('#'+k).onclick=()=>{
