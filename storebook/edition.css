@@ -219,8 +219,9 @@ main {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #ffda56;
-  color: #171717;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--accent);
   padding: 44px 0 32px;
 }
 .printer {
@@ -230,12 +231,12 @@ main {
 }
 .slit {
   position: absolute;
-  background: #1e1b15;
+  background: #10111a;
   inset: 0 0 auto;
   height: 17px;
   border-radius: 14px;
   box-shadow:
-    0 0 0 9px #eaa51285,
+    0 0 0 9px var(--chosen),
     inset 0 3px 5px #000;
 }
 .paper {
@@ -246,8 +247,9 @@ main {
     400 clamp(0.89rem, 1.17vw, 1.04rem)/1.4 Receipt,
     monospace;
   letter-spacing: -0.025em;
-  background: linear-gradient(#817e76 0, #e6e3d8 7px, #fffef8 14px);
-  filter: drop-shadow(6px 10px 5px #965d0066);
+  color: #181817;
+  background: linear-gradient(#80818a 0, #e5e6ed 7px, #fffefa 14px);
+  filter: drop-shadow(0 8px 8px rgb(9 11 30 / 24%));
 }
 .paper:after {
   content: "";
@@ -257,8 +259,8 @@ main {
   width: 100%;
   height: 9px;
   background:
-    linear-gradient(135deg, #fffef8 50%, transparent 51%) 0 0/14px 100%,
-    linear-gradient(-135deg, #fffef8 50%, transparent 51%) 0 0/14px 100%;
+    linear-gradient(135deg, #fffefa 50%, transparent 51%) 0 0/14px 100%,
+    linear-gradient(-135deg, #fffefa 50%, transparent 51%) 0 0/14px 100%;
 }
 .imprint {
   font:

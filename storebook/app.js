@@ -282,7 +282,7 @@ function flow(a) {
       g = y[i + 1] ?? h;
     return `M${i * 100} ${52 - h}h42c26 0 32 ${h - g} 58 ${h - g}v${g * 2}c-26 0 -32 ${h - g} -58 ${h - g}h-42Z`;
   };
-  return `<svg viewBox="0 0 300 104" preserveAspectRatio="none" aria-hidden="true">${["#cbf680", "#79dbb7", "#55bbbe"].map((col, i) => `<path d="${path(i)}" fill="${col}"/>`).join("")}<path d="M100 0v104M200 0v104" stroke="#153d36" stroke-width="2"/></svg><div>${labels.map((txt, i) => `<span>${txt}<b>${F(v[i])}</b></span>`).join("")}</div>`;
+  return `<svg viewBox="0 0 300 104" preserveAspectRatio="none" aria-hidden="true"><g fill="var(--plot)">${[0.65, 0.82, 1].map((opacity, i) => `<path d="${path(i)}" fill-opacity="${opacity}"/>`).join("")}</g><path d="M100 0v104M200 0v104" stroke="var(--surface)" stroke-width="2"/></svg><div>${labels.map((txt, i) => `<span>${txt}<b>${F(v[i])}</b></span>`).join("")}</div>`;
 }
 function drawTrend() {
   const el = $(".trend");
