@@ -2,13 +2,13 @@
 function drawChart(id,rows,mode,ind,small=false){
  const W=small?348:640,H=small?330:344,
    L=(a,b)=>ind?a:b, fmt=(n,d=0)=>Number(n).toLocaleString(ind?'id-ID':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),
-   gold='#ffc64a',blue='#79c0ff',teal='#6ce3c4',red='#ff947b',grey='#afb7c2',grid='#30343b',white='#f2f4fa',
+   gold='var(--accent)',blue='var(--series-b)',teal='var(--positive)',red='var(--negative)',grey='var(--muted)',grid='var(--rule)',white='var(--ink)',
    fs=small?13:14,esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;');
  let body='';
  const txt=(x,y,s,c=grey,a='start',size=fs,bold=400)=>body+='<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" font-size="'+size+'" font-weight="'+bold+'" fill="'+c+'">'+esc(s)+'</text>';
  const box=(x,y,w,h,c,r=3)=>body+='<rect x="'+x+'" y="'+y+'" width="'+Math.max(w,0)+'" height="'+Math.max(0,h)+'" rx="'+r+'" fill="'+c+'"/>';
  const line=(x,y,u,v,c=grid,b=1,d='')=>body+='<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+b+'" stroke-dasharray="'+d+'"/>';
- const dot=(x,y,c,r=5)=>body+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#151719" stroke-width="1.4"/>';
+ const dot=(x,y,c,r=5)=>body+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="var(--surface)" stroke-width="1.4"/>';
  const legend=(x,y,c,s)=>{dot(x+5,y-5,c,5);txt(x+18,y,s,white)};
  const plot=(data,keys,colors,max,ticks,labels,unit='',log=false)=>{
   const x=i=>48+(W-72)*i/(data.length-1),y=v=>H-40-((log?Math.log10(v):v)/max)*(H-104);
@@ -20,19 +20,19 @@ function drawChart(id,rows,mode,ind,small=false){
   })
  };
  if(id===0){
-  const hues=['#668db9',gold,teal],labels=L(['Pra','Jeda','Pasca'],['Before','Break','After']);
+  const hues=['var(--series-b)',gold,teal],labels=L(['Pra','Jeda','Pasca'],['Before','Break','After']);
   labels.forEach((s,i)=>legend(3+i*W/3,20,hues[i],s));
   if(!mode){
    const scale=t=>53+(W-60)*(Date.parse('2024-'+t.slice(5))-Date.parse('2024-04-01'))/864e5/153;
    ['04','05','06','07','08'].forEach((m,j)=>{const x=scale('2024-'+m+'-01');line(x,54,x,H-23);txt(x+2,48,L(['Apr','Mei','Jun','Jul','Agu'],['Apr','May','Jun','Jul','Aug'])[j])});
    [2026,2024,2023,2022].forEach((yr,i)=>{let y=75+i*62;txt(0,y+17,yr,white);
    rows.filter(r=>r.year===yr).forEach((r,j)=>{let x=scale(r.first_day),u=scale(r.last_day)+(W-60)/153;
-    box(x,y,u-x-1,26,hues[j]);txt((x+u)/2,y+18,r.days,'#090a0b','middle',13,700)})})
+    box(x,y,u-x-1,26,hues[j]);txt((x+u)/2,y+18,r.days,'var(--paper)','middle',13,700)})})
   }else{
    const labs=L(['Sen','Sel','Rab','Kam','Jum','Sab','Min'],['Mon','Tue','Wed','Thu','Fri','Sat','Sun']);
    const dx=(W-60)/7;labs.forEach((l,i)=>txt(58+dx*(i+.5),68,l,grey,'middle'));
    rows.slice(-3).forEach((r,i)=>{let y=85+i*77;txt(1,y+30,labels[i],white);
-    ['mon','tue','wed','thu','fri','sat','sun'].forEach((d,j)=>{let x=58+dx*j;box(x,y,dx-4,48,i===2&&j===6?red:hues[i],5);txt(x+dx/2-2,y+30,r[d],'#111','middle',15,700)})})
+    ['mon','tue','wed','thu','fri','sat','sun'].forEach((d,j)=>{let x=58+dx*j;box(x,y,dx-4,48,i===2&&j===6?red:hues[i],5);txt(x+dx/2-2,y+30,r[d],'var(--onaccent)','middle',15,700)})})
   }
  }else if(id===1){
   const names=L(['Positif','Netral','Negatif'],['Positive','Neutral','Negative']);
@@ -45,7 +45,7 @@ function drawChart(id,rows,mode,ind,small=false){
     const p=r.comments/total,y=122+j*85;
     txt(3,y,names[j],white,'start',small?17:20,600);
     txt(W-4,y,mode?fmt(p*100,1)+'%':fmt(r.comments),colors[j],'end',small?20:23,700);
-    box(3,y+14,W-7,13,'#303740',5);
+    box(3,y+14,W-7,13,'var(--rule)',5);
     box(3,y+14,(W-7)*p,13,colors[j],4)
   });
  }else if(id===4){
@@ -94,6 +94,6 @@ function drawChart(id,rows,mode,ind,small=false){
   rows.forEach((r,i)=>{const x=48+(W-72)*i/2;txt(x,H-40-r.observed_pct/40*(H-104)+23,fmt(r.observed_pct,1)+'%',gold,'middle',13);if(i>0)txt(x,H-54-r.fixed_mix_pct/40*(H-104),fmt(r.fixed_mix_pct,1)+'%',blue,'middle',13)})
 
  }
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" font-family="Inter,Arial,sans-serif" role="img">'+body.replace(/(\d+\.\d{3})\d+/g,'$1')+'</svg>'
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" font-family="var(--font)" role="img">'+body.replace(/(\d+\.\d{3})\d+/g,'$1')+'</svg>'
 }
 if(typeof module!=='undefined')module.exports=drawChart;

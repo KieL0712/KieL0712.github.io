@@ -41,7 +41,7 @@
     ]
   }
   const [action, kicker, title, intro, method] = config[name]
-  document.querySelector('#overview .case-links').insertAdjacentHTML('afterbegin','<a href="#experiment">'+action+' ↓</a>')
+  document.querySelector('#overview .case-links').insertAdjacentHTML('afterbegin','<a href="#experiment">'+action+'</a>')
   const section = document.createElement('section')
   section.id='experiment'
   section.className='case-shell'
@@ -110,7 +110,7 @@
       const other=floor(data.filter(r=>r.policy!==state.policy))
       output.innerHTML=metric(floor(chosen),t(`merupakan persentase terendah di antara kelima bidang. Dengan strategi lain, angka terendahnya ${other}.`,`lowest division completion rate. The other strategy gives ${other}.`))+
         chosen.map(r=>bar(r.division==='UPT PALD'?r.division:r.division.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()),`<em>+${r.assigned}</em> · ${r.after}/${r.target} · ${pct(r.pct)}`,100*r.before/r.target,100*r.assigned/r.target)).join('')+
-        note(t(`<b>${147+state.count}/210</b> laporan masuk, ${63-state.count} tersisa. Kuning menunjukkan tambahan pada setiap bidang.`,`<b>${147+state.count}/210</b> reports filed, ${63-state.count} outstanding. Gold shows new reports in each division.`))
+        note(t(`<b>${147+state.count}/210</b> laporan masuk, ${63-state.count} tersisa. Biru menunjukkan tambahan pada setiap bidang.`,`<b>${147+state.count}/210</b> reports filed, ${63-state.count} outstanding. Blue shows new reports in each division.`))
     }
   }
   function windows() {

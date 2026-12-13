@@ -328,14 +328,14 @@ function drawTrend() {
       : (k === "revenue" || k === "aov" ? "$" : "") +
         (v >= 1000 && !id ? F(v / 1000, 1) + "k" : F(v, v % 1 ? 1 : 0));
   el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" aria-hidden="true">
- <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1f9979" stop-opacity=".24"/><stop offset="1" stop-color="#1f9979" stop-opacity=".015"/></linearGradient></defs>
+ <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--accent)" stop-opacity=".24"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".015"/></linearGradient></defs>
  ${[0, 1, 2, 3, 4].map((i) => `<line x1="${left}" x2="${right}" y1="${y((i * cap) / 4)}" y2="${y((i * cap) / 4)}" stroke="var(--border)" stroke-dasharray="3 4"/><text x="${left - 9}" y="${y((i * cap) / 4) + 4}" text-anchor="end">${label((i * cap) / 4)}</text>`).join("")}
  ${ticks.map((i, n) => `<text x="${x(i)}" y="${h - 5}" text-anchor="${n === points - 1 ? "end" : n ? "middle" : "start"}">${date(now[i].d)}</text>`).join("")}
  ${now.every((r) => Number.isFinite(r[k])) ? `<path fill="url(#fill)" d="${line(now)}L${right},${base}L${left},${base}Z"/>` : ""}
  <path fill="none" d="${line(prior)}" stroke="var(--compare)" stroke-width="2" stroke-dasharray="5 5"/>
  <path fill="none" d="${line(now)}" stroke="var(--plot)" stroke-linejoin="round" stroke-width="2.7"/>
  ${now.map((r, i) => (Number.isFinite(r[k]) ? `<circle cx="${x(i)}" cy="${y(r[k])}" r="${now.length <= 14 ? 3.6 : 1.6}" fill="var(--plot)" stroke="var(--surface)" stroke-width="${now.length <= 14 ? 1.6 : 0}"/>` : "")).join("")}
- <line id="cursor" y1="${top}" y2="${base}" stroke="#48716b" visibility="hidden"/></svg>`;
+ <line id="cursor" y1="${top}" y2="${base}" stroke="var(--stroke)" visibility="hidden"/></svg>`;
   let i = 0;
   const show = () => {
     const r = now[i],
@@ -1064,9 +1064,11 @@ function mast(s) {
   const briefLabel = T("Executive brief", "Ringkasan eksekutif");
   return `<div class="mast">
   <a class="logo" href="#home"><img src="mark.svg" width="24" height="27" alt="">Storebook</a>
+  <a class="home-button" href="../?lang=${id ? "id" : "en"}#atas">${T("Home", "Beranda")}</a>
   <div id="chapters">${Object.entries(labelsShort()).map(tab).join("")}
   <details id="more" ${s in analytical() ? 'class="active"' : ""}><summary>${T("Analysis", "Analisis")} ${icon("down", 17)}</summary><div>${Object.entries(analytical()).map(tab).join("")}<a href="storebook.zip" download>${T("Source files", "Kode sumber")} ${icon("download", 15)}</a></div></details></div>
   <div class="utilities"><div class="switch"><button data-lang="id" aria-pressed="${id}">ID</button> / <button data-lang="en" aria-pressed="${!id}">EN</button></div>
+  <button class="theme-toggle" type="button"></button>
   <button id="openBrief" title="${briefLabel}" aria-label="${briefLabel}">${icon("report", 17)} <span>${T("Brief", "Presentasi")}</span></button>
   <button aria-label="Menu" aria-controls="chapters" aria-expanded="false" id="burger">${icon("menu", 24)}</button></div></div>`;
 }
@@ -1556,8 +1558,8 @@ function render() {
   ];
   $("#tip").hidden = true;
   $("#shell").innerHTML =
-    (s === "home" ? reportIntro() : "") +
     mast(s) +
+    (s === "home" ? reportIntro() : "") +
     "<main>" +
     (s === "home"
       ? story()

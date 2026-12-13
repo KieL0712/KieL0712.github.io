@@ -1,0 +1,66 @@
+/* Shared type, color and sizing for the portfolio, studies and Storebook. */
+@font-face{font-family:Opening;src:url(storebook/fonts/dm400.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Opening;src:url(storebook/fonts/dm500.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Opening;src:url(storebook/fonts/dm600.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Opening;src:url(storebook/fonts/dm700.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:SlipMono;src:url(storebook/fonts/DMMono_400Regular.ttf);font-display:swap}
+:root{
+ --font:Opening,Arial,sans-serif;--display:var(--font);--face:var(--font);
+ --measure:min(87.5%,1300px);--bar:82px;--radius:18px;
+ --gridline:color-mix(in srgb,var(--accent) 11%,transparent);
+ --bluewash:color-mix(in srgb,var(--accent) 11%,var(--surface));
+ --card:linear-gradient(136deg,var(--panel),var(--surface) 83%);
+ --sky:radial-gradient(ellipse at 35% -15%,var(--sky-top),transparent 92%),var(--sky-base);
+ --dots:radial-gradient(circle at center,var(--gridline) 1px,transparent 1.15px) center/16px 16px;
+ --bg:var(--paper);--white:var(--ink);--sub:var(--body);--line:var(--rule);--edge:var(--rule);
+ --control:var(--stroke);--gold:var(--accent);--gold-hover:var(--hover-accent);--blue:var(--series-b);
+ --track:var(--light);--shade:0 10px 38px #05061b12;
+}
+:root,:root[data-theme=dark]{
+ color-scheme:dark;
+ --paper:#0e1016;--surface:#151923;--panel:#191f2d;--light:#222838;--rule:#303644;--stroke:#495167;
+ --ink:#f8f9ff;--body:#c4cad8;--muted:#abb3c5;--accent:#89a5ff;--onaccent:#0d162a;--hover-accent:#abc0ff;
+ --sky-top:#23365d;--sky-base:#12192a;
+ --series-b:#73d5ff;--series-c:#bfafff;--positive:#68dfbd;--negative:#ff9d91;--good:#45db9b;
+ --scale-low:#536fae;--scale-high:#b1e4ff;--blue-dot:#85a6ff;
+}
+:root[data-theme=light]{
+ color-scheme:light;
+ --paper:#f9fafc;--surface:#fff;--panel:#f5f7fc;--light:#e9edf6;--rule:#dbe0eb;--stroke:#b1bbd0;
+ --ink:#11151d;--body:#444e5c;--muted:#576479;--accent:#234bfa;--onaccent:#fff;--hover-accent:#193bc6;
+ --sky-top:#dce7ff;--sky-base:#f2f6ff;
+ --series-b:#006b9d;--series-c:#7144be;--positive:#00755d;--negative:#b33836;--good:#0e9a66;
+ --scale-low:#8ea8e8;--scale-high:#dcf2ff;--blue-dot:#3157e0;
+}
+@media(max-width:1150px){:root{--measure:90%}}
+@media(max-width:920px){:root{--bar:72px}}
+@media(max-width:680px){:root{--measure:89.5%;--bar:66px;--radius:14px}}
+::selection{background:#c9d4ff;color:#101d44}
+html{accent-color:var(--accent);-webkit-font-smoothing:antialiased}
+html :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#topbar .case-row .theme-toggle,.utilities .theme-toggle{
+ color:var(--ink);border:0;border-radius:50%;background:transparent;cursor:pointer;flex:none;
+ width:38px;height:38px;padding:0;display:grid;place-items:center
+}
+#topbar .case-row .theme-toggle:hover,.utilities .theme-toggle:hover{background:var(--light);color:var(--accent)}
+.theme-toggle svg{width:20px;height:20px}
+@media(max-width:500px){
+ #topbar .case-row .theme-toggle,.utilities .theme-toggle{width:32px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* The same Home action is available on every project, even on a direct visit. */
+#topbar .home-button,.mast .home-button,#detail .home-button{
+ display:inline-flex;gap:8px;align-items:center;justify-content:center;flex:none;border-radius:99px;
+ padding:0 16px;min-height:40px;border:1px solid var(--stroke);color:var(--ink);background:transparent;
+ font:600 .94rem/1.2 var(--font);letter-spacing:-.018em;text-decoration:none;white-space:nowrap
+}
+.home-button:before{
+ content:"";width:18px;height:18px;flex:none;background:currentColor;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 10 12 3 21 10v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z'/%3E%3C/svg%3E") center/contain no-repeat
+}
+#topbar .home-button:hover,.mast .home-button:hover,#detail .home-button:hover{border-color:var(--accent);color:var(--accent);background:var(--bluewash)}
+@media(max-width:680px){
+ #topbar .home-button,.mast .home-button,#detail .home-button{font-size:.875rem;min-height:38px;gap:6px;padding:0 12px}
+ .home-button:before{width:16px;height:16px}
+}

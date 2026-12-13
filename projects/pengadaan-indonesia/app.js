@@ -7,7 +7,7 @@ const f = (v, n = 0) => v.toLocaleString(locale, {minimumFractionDigits: n, maxi
 const pct = (v, n = 1) => f(v * 100, n) + '%';
 const get = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-const C = {gold: '#FFC53D', blue: '#5B8ED0', bar: '#6E7A8A', grid: '#232B36', text: '#A6B0BD', ink: '#E9EDF2'};
+const C = {gold: 'var(--accent)', blue: 'var(--series-c)', bar: 'var(--stroke)', grid: 'var(--rule)', text: 'var(--muted)', ink: 'var(--ink)'};
 const trillion = v => 'Rp' + f(v / 1e12, 0) + word(' T', 'T');
 
 if (indo) {
@@ -142,13 +142,13 @@ function render(m) {
     }
     bins.forEach((b, i) => {
       const n = count(b), v = n / total, hh = (B0 - top) * Math.min(v, max) / max, x = L + i * bw;
-      const col = b >= thr - 1e-9 ? C.gold : b === 0.8 ? '#3A4554' : C.bar;
+      const col = b >= thr - 1e-9 ? C.gold : b === 0.8 ? 'var(--stroke)' : C.bar;
       const range = b === 0.8 ? word('di bawah ', 'below ') + f(80.5, 1) + '%' : b >= 1 ? '100%' : f(b * 100, 1) + '–' + f(b * 100 + 0.5, 1) + '%';
       const t = '<b>' + esc(range) + word(' dari anggaran', ' of the budget') + '</b><br>' + pct(v) + word(' tender (', ' of tenders (') + f(n) + ')';
       // the hit area spans the full column so short bars are easy to point at
       s += '<rect x="' + x + '" y="' + top + '" width="' + bw + '" height="' + (B0 - top) + '" fill="transparent"' + tipAttr(t) + '/>';
       s += '<rect x="' + (x + 1) + '" y="' + (B0 - hh) + '" width="' + Math.max(1, bw - 2) + '" height="' + hh + '" fill="' + col + '" pointer-events="none"/>';
-      if (v > max) s += text(x + bw / 2, top + 10, pct(v, 0), {anchor: 'middle', fill: '#0D1117', size: 10, weight: 700});
+      if (v > max) s += text(x + bw / 2, top + 10, pct(v, 0), {anchor: 'middle', fill: 'var(--paper)', size: 10, weight: 700});
     });
     [[0.8, '<' + f(80.5, 1) + '%'], [0.85, '85%'], [0.9, '90%'], [0.95, '95%'], [0.995, '100%']].forEach(([b, l]) => {
       const i = bins.findIndex(x => Math.abs(x - b) < 1e-6);
@@ -184,13 +184,13 @@ function render(m) {
       s += '<path d="M' + L + ' ' + sy(t) + 'H' + R + '" stroke="' + C.grid + '"/>' + text(L - 6, sy(t) + 4, pct(t, 0), {anchor: 'end'});
       s += text(sx(t), B0 + 16, pct(t, 0), {anchor: 'middle'});
     }
-    s += '<path d="M' + sx(0) + ' ' + sy(0) + 'L' + sx(1) + ' ' + sy(1) + '" stroke="#3A4554" stroke-dasharray="4 4"/>';
+    s += '<path d="M' + sx(0) + ' ' + sy(0) + 'L' + sx(1) + ' ' + sy(1) + '" stroke="var(--stroke)" stroke-dasharray="4 4"/>';
     let mark = '';
     m.persistence.points.forEach(p => {
       const b = byId.get(p.id), name = b ? short(b.name) : p.id;
       const t = '<b>' + esc(name) + '</b><br>2021: ' + pct(p.a) + ' · 2023: ' + pct(p.b) + '<br><span>' + word('Klik untuk membuka profil', 'Click to open the profile') + '</span>';
       const dot = '<circle cx="' + sx(p.a) + '" cy="' + sy(p.b) + '" r="RR" fill="FILL" stroke="transparent" stroke-width="8" data-a="' + esc(p.id) + '"' + tipAttr(t) + ' style="cursor:pointer"/>';
-      if (p.id === selected) mark = dot.replace('RR', 6).replace('FILL', C.gold).replace('stroke="transparent"', 'stroke="#0D1117"').replace('stroke-width="8"', 'stroke-width="2"');
+      if (p.id === selected) mark = dot.replace('RR', 6).replace('FILL', C.gold).replace('stroke="transparent"', 'stroke="var(--paper)"').replace('stroke-width="8"', 'stroke-width="2"');
       else s += dot.replace('RR', 2.8).replace('FILL', C.blue + '" fill-opacity=".6');
     });
     s += mark;
@@ -214,21 +214,21 @@ function render(m) {
     const L = narrow ? 8 : Math.min(230, w * 0.48) + 8, R = w - 46, dy = narrow ? 14 : 0;
     const lo = Math.log(0.4), hi = Math.log(2.6), x = v => L + (R - L) * (Math.log(v) - lo) / (hi - lo);
     let s = '';
-    [0.5, 1, 2].forEach(t => { s += '<path d="M' + x(t) + ' 4V' + (h - 22) + '" stroke="' + (t === 1 ? '#586272' : C.grid) + '"' + (t === 1 ? '' : ' stroke-dasharray="3 3"') + '/>' + text(x(t), h - 6, f(t, 1) + '×', {anchor: 'middle'}); });
+    [0.5, 1, 2].forEach(t => { s += '<path d="M' + x(t) + ' 4V' + (h - 22) + '" stroke="' + (t === 1 ? 'var(--stroke)' : C.grid) + '"' + (t === 1 ? '' : ' stroke-dasharray="3 3"') + '/>' + text(x(t), h - 6, f(t, 1) + '×', {anchor: 'middle'}); });
     rows.forEach((r, i) => {
       const y = 16 + i * rowH + dy, up = r.or > 1, col = up ? C.gold : C.blue;
       const lab = relabel[r.en] || [r.id, r.en], name = indo ? lab[0] : lab[1];
       const t = '<b>' + esc(name) + '</b><br>' + (up ? word('Peluang ', 'Odds ') + f(r.or, 2) + word('× lebih besar', '× higher') : word('Peluang ', 'Odds ') + f(1 / r.or, 2) + word('× lebih kecil', '× lower')) +
         '<br>' + word('Rentang 95%: ', '95% range: ') + f(r.lo, 2) + '–' + f(r.hi, 2) + '×';
       s += '<rect x="0" y="' + (y - rowH / 2 - (narrow ? 6 : 0)) + '" width="' + w + '" height="' + rowH + '" fill="transparent"' + tipAttr(t) + '/>';
-      s += '<g pointer-events="none">' + text(narrow ? L : 0, narrow ? y - 10 : y + 4, name, {fill: '#CDD4DD', size: 12});
+      s += '<g pointer-events="none">' + text(narrow ? L : 0, narrow ? y - 10 : y + 4, name, {fill: 'var(--body)', size: 12});
       s += '<path d="M' + x(r.lo) + ' ' + y + 'H' + x(r.hi) + '" stroke="' + col + '" stroke-width="2"/><circle cx="' + x(r.or) + '" cy="' + y + '" r="4.5" fill="' + col + '"/>';
       s += text(R + 44, y + 4, f(r.or, 1) + '×', {anchor: 'end', fill: C.ink, size: 12, weight: 700}) + '</g>';
     });
     host.style.height = h + 'px';
     svg(host, w, h, s, word('Perubahan peluang menang di batas anggaran', 'Change in the odds of winning at the ceiling'));
   }
-  get('model-note').textContent = word('Kuning = lebih sering, biru = lebih jarang. Dihitung dengan regresi logistik atas ', 'Yellow = more often, blue = less often. Estimated with logistic regression on ') + f(m.model.n) +
+  get('model-note').textContent = word('Biru = lebih sering, ungu = lebih jarang. Dihitung dengan regresi logistik atas ', 'Blue = more often, purple = less often. Estimated with logistic regression on ') + f(m.model.n) +
     word(' tender.', ' tenders.');
   bindTips(get('forest'));
 

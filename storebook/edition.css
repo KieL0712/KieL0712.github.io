@@ -43,7 +43,7 @@
   --callout: #eef0fb;
   --callout-edge: #d5dcff;
   --callout-text: #313860;
-  --lime: #d1fc52;
+  --lime: var(--accent);
   --side: 0px;
   --gutter: clamp(24px, 4.5vw, 90px);
 }
@@ -934,12 +934,12 @@ main {
 }
 :root {
   --old: #9cabc6;
-  --mark: #ffda56;
+  --mark: var(--accent);
   --max: 1460px;
 }
 :root[data-theme="dark"] {
   --old: #778095;
-  --mark: #f5ce54;
+  --mark: var(--accent);
 }
 .lead,
 .actionsPlan,
@@ -1795,4 +1795,77 @@ html.embed .trend {
   .reportPlot:has(#zoomReport[aria-expanded=true]) iframe { width:800px; }
   .reportPlot:has(#zoomReport[aria-expanded=true]) #reportView { padding-bottom:10px; }
   .reportIntro { padding-top:6px; }
+}
+
+/* Storebook uses the portfolio theme on screen. The printed receipt stays paper and ink. */
+@media screen{
+ :root[data-theme]{
+  --soft:var(--light);--edge:var(--rule);--border:var(--rule);--divide:var(--rule);
+  --hover:var(--light);--chosen:var(--bluewash);--series:var(--accent);--plot:var(--accent);
+  --curr:var(--accent);--spark:var(--accent);--progress:var(--accent);--green:var(--accent);--lime:var(--accent);
+  --positive-bg:color-mix(in srgb,var(--positive) 13%,var(--surface));--negative-bg:color-mix(in srgb,var(--negative) 13%,var(--surface));
+  --tick:var(--muted);--row:var(--rule);--highlight:var(--light);--baseline:var(--stroke);
+  --track:var(--light);--callout:var(--bluewash);--callout-edge:var(--rule);--callout-text:var(--body);
+  --mark:var(--accent);--compare:var(--series-c);--down:var(--negative);--heat:var(--ink)
+ }
+ body{font-family:var(--font);background:var(--paper);color:var(--ink)}
+ .mast{height:var(--bar);position:sticky;top:0;z-index:9;backdrop-filter:blur(18px);background:color-mix(in srgb,var(--paper) 95%,transparent);gap:14px}
+ .mast .logo{font:600 1.55rem/1 var(--font);letter-spacing:-.052em}
+ .mast .logo img{width:21px;height:auto}
+ .reportIntro{border-bottom:1px solid var(--rule)}
+ .mast .switch{font:600 .9rem/1 var(--font)}
+ .switch [aria-pressed="true"]{text-decoration:none}
+ .utilities{gap:10px}
+ .mast #openBrief{border-radius:40px;border-color:var(--stroke);font-weight:500}
+ #shell :is(h1,h2,h3),.slide h2,#method h2{font-family:var(--font);font-weight:600;letter-spacing:-.044em}
+ .headline em,.reportCopy h2 em,.lede h1 em{font-family:var(--font);font-style:normal;font-weight:600}
+ #shell :is(.panel,.stats,.strip,.counter),#method,#brief{border-radius:var(--radius)}
+ #shell .counter{background:var(--dots),var(--sky)}
+ #shell .stats{overflow:hidden}
+ #shell .btn,#shell .pick,#shell #watch,.search{border-radius:99px}
+ #shell .pick{border:1px solid var(--rule)}
+ #shell #watch,#shell .primary{background:var(--accent);color:var(--onaccent)}
+ #shell #watch:hover,#shell .primary:hover{background:var(--hover-accent)}
+ #shell .panelhead h2{font-size:1.45rem}
+ #shell .under:after,.calendar .kept,.waterfall i{background:var(--accent)}
+ .calendar button:not(.bad,.kept){background:var(--light)}
+ #shell .waterfall i.negative{background:var(--negative)}
+ #shell .flow{color:var(--body)}
+ #shell .flow b{color:var(--ink)}
+ #shell .kpi,.kpi .stat{border-radius:0}
+ #shell .kpi:first-child{border-radius:var(--radius) 0 0 var(--radius)}
+ #shell .kpi:last-child{border-radius:0 var(--radius) var(--radius) 0}
+ #shell :is(.panel,.stats,.strip){border-color:var(--rule)}
+ .reportCopy .reportBrand,.mast{letter-spacing:-.015em}
+ #brief .slide strong{font-family:var(--font);font-weight:600;font-style:normal}
+ :root[data-theme] #tip{color:var(--ink);background:var(--surface);border:1px solid var(--stroke)}
+ .mast>.home-button{margin-right:auto}
+ .mast>.logo{margin-right:5px}
+ :root[data-theme=light] .mast{background:#f9fafcf2}
+}
+@media screen and (min-width:981px) and (max-width:1170px){
+ .mast{padding-inline:2%;gap:8px}
+ .mast .logo{font-size:1.3rem;gap:6px;margin:0}
+ .mast .utilities{gap:3px}
+ .mast #chapters{font-size:.86rem;gap:12px}
+ .mast a.home-button{font-size:.86rem;padding-inline:12px;gap:6px}
+}
+@media screen and (max-width:980px){
+ .mast{padding-inline:4%;gap:12px}.mast .utilities{gap:6px}
+ .mast .logo{margin-right:0}
+}
+@media screen and (max-width:620px){
+ .mast{padding-inline:3%;gap:8px}.mast .logo{font-size:1.29rem}
+ .mast .logo img{display:none}.mast .utilities{gap:3px}
+ #shell .kpi:first-child,#shell .kpi:last-child{border-radius:0}
+ .mast .switch{font-size:.85rem;gap:3px}
+}
+@media screen and (max-width:480px){
+ .mast .logo{font-size:0;gap:0}.mast .logo img{display:block;width:21px}
+ .mast .home-button{padding-inline:10px}
+}
+@media screen and (max-width:359px){
+ .mast{gap:5px}.mast .utilities{gap:0}
+ .mast .home-button:before{display:none}
+ .mast .home-button{padding-inline:8px}
 }

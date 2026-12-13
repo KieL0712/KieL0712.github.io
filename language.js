@@ -21,7 +21,7 @@
   yrBtns.forEach((b,i)=>b.setAttribute('aria-pressed',k===i));
   const data=k?[more.rows[k-1]]:more.rows;
   const v=['positive','neutral','negative'].map(key=>data.reduce((n,r)=>n+r[key],0));
-  const n=v.reduce((t,i)=>t+i,0), palette=['#64dfbe','#87bfff','#ff947b'];
+  const n=v.reduce((t,i)=>t+i,0), palette=['var(--positive)','var(--series-b)','var(--negative)'];
   const names=L(['Positif','Netral','Negatif'],['Positive','Neutral','Negative']);
   yearBox.querySelector('#year-data').innerHTML=`<b>${fmt(n)} ${L('komentar','comments')}</b><div class="stack" aria-hidden="true">${v.map((j,i)=>`<span style="background:${palette[i]};width:${j/n*100}%"></span>`).join('')}</div>${v.map((j,i)=>`<div class="layerPair"><span style="color:${palette[i]}">${names[i]}</span><span>${fmt(j)} · ${pc(j,n)}</span></div>`).join('')}`
  }
@@ -58,7 +58,7 @@
   $('#cloud').hidden=rank;$('#rank').hidden=!rank;
   const max=list[0].comments,typ=t=>Math.sqrt(t.comments/max);
   const items=list.slice(0,30).sort((a,b)=>Math.abs(list.indexOf(b)%2-list.indexOf(a)%2)?list.indexOf(b)%2-list.indexOf(a)%2:list.indexOf(a)%2?b.comments-a.comments:a.comments-b.comments);
-  $('#cloud').innerHTML=items.map((t,i)=>`<button type="button" data-term="${t.term}" title="${t.comments}" style="--sz:${typ(t)};color:${i%4===0?'#7ddfc4':i%4===1?'#9ac8f5':i%4===2?'#efefef':'#ffd27b'}">${t.term}</button>`).join('');
+  $('#cloud').innerHTML=items.map((t,i)=>`<button type="button" data-term="${t.term}" title="${t.comments}" style="--sz:${typ(t)};color:${i%4===0?'var(--positive)':i%4===1?'var(--series-b)':i%4===2?'var(--ink)':'var(--accent)'}">${t.term}</button>`).join('');
   $('#rank').innerHTML=list.map(t=>`<button type="button" data-term="${t.term}"><span lang="id">${t.term}</span><i style="width:${100*t.comments/max}%"></i><b>${fmt(t.comments)}</b></button>`).join('');
   el.querySelectorAll('[data-term]').forEach(b=>b.onclick=()=>pick(list.find(t=>t.term===b.dataset.term)));
   pick(list[0])
