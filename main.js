@@ -143,11 +143,11 @@ function renderCards(){
    <a class="project-link" href="${path(p)}">${i===2?L('Baca studi','Read case study'):full()}</a>${[0,1,3,5].includes(i)?`<a class="project-link" href="${path(p)}#experiment">${({0:L('Lama pengamatan','Observation period'),1:L('Atur prioritas','Plan submissions'),3:L('Uji model','Test the model'),5:L('Uji kombinasi','Compare forecasts')})[i]}</a>`:''}${action}</div></div></article>`
  };
  const book=`<article class="book-feature">
- <div class="book-info"><div class="work-tech">GA4 · SQL · Python · scikit-learn</div>
- <h3><a href="storebook/?lang=${lang}">${L('Storebook · Perilaku belanja','Storebook · <span style="white-space:nowrap">E-commerce</span> analytics')}</a></h3>
- <p>${L('Pada 11–24 Januari 2021, pendapatan Google Merchandise Store hampir dua kali lipat dibandingkan dua pekan sebelumnya. Jumlah kunjungan hanya naik 11,5%. Apa yang berubah dalam proses belanja?','Google Merchandise Store revenue nearly doubled on January 11–24, 2021, compared with the previous two weeks. Visits rose just 11.5%. Where in the purchase journey did shoppers behave differently?')}</p>
- <div class="work-actions"><a class="live-demo" href="storebook/?lang=${lang}">${icon('play')} ${L('Buka analisis','Open analysis')}</a><a class="project-link" href="storebook/?lang=${lang}#path">${L('Telusuri alur pembelian','Explore the purchase journey')}</a></div></div>
- <a class="book-shot" href="storebook/?lang=${lang}#overview" aria-label="${L('Buka Dashboard Storebook','Open Storebook Dashboard')}">
+ <div class="book-info"><div class="work-tech">GA4 · SQL · Python · scikit-learn · Looker&nbsp;Studio</div>
+ <h3><a href="storebook/?lang=${lang}">${L('Storebook · Analisis penjualan','Storebook · <span style="white-space:nowrap">E-commerce</span> analytics')}</a></h3>
+ <p>${L('Pendapatan Google Merchandise Store hampir dua kali lipat, padahal kunjungan hanya naik 11,5%. Saya menelusuri alur belanja untuk melihat apa yang berubah sejak pembeli memasukkan barang ke keranjang.','Google Merchandise Store nearly doubled its revenue with just 11.5% more visits. I traced how shoppers moved from cart to checkout to see where the biggest change took place.')}</p>
+ <div class="work-actions"><a class="live-demo" href="storebook/?lang=${lang}">${icon('play')} ${L('Lihat dashboard','View dashboard')}</a><a class="project-link" href="storebook/?lang=${lang}#path">${L('Lihat alur pembelian','View purchase steps')}</a></div></div>
+ <a class="book-shot" href="storebook/?lang=${lang}#overview" aria-label="${L('Buka dashboard Storebook','View the Storebook dashboard')}">
   <span class="book-printer" aria-hidden="true">
    <span class="book-slip">
     <strong>Storebook</strong>
@@ -156,9 +156,9 @@ function renderCards(){
     <span class="slip-line slip-start"><span>${L('28 Des–10 Jan','28 Dec–10 Jan')}</span>${nf(19613)}</span>
     <span class="slip-caption">${L('Kontribusi tiap faktor','Contribution by factor')}</span>
     <span class="slip-line"><span>${L('Jumlah kunjungan','Visits')}</span>+${nf(3127)}</span>
-    <span class="slip-line slip-focus"><span>${L('Masuk checkout','Checkout reach')}</span>+${nf(14626)}</span>
+    <span class="slip-line slip-focus"><span>${L('Masuk checkout','Checkout starts')}</span>+${nf(14626)}</span>
     <span class="slip-line"><span>${L('Checkout selesai','Checkout completion')}</span>+${nf(664)}</span>
-    <span class="slip-line"><span>${L('Nilai per sesi*','Spend per session*')}</span>+${nf(929)}</span>
+    <span class="slip-line"><span>${L('Nilai belanja*','Avg. spend*')}</span>+${nf(929)}</span>
     <span class="slip-line slip-rise"><span>${L('Kenaikan','Increase')}</span>+${nf(19346)}</span>
     <span class="slip-line slip-total"><span>11–24 JAN</span>${nf(38959)}</span>
     <span class="slip-code"></span>
