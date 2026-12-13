@@ -583,8 +583,52 @@ h1{font-size:clamp(4.2rem,17vw,6.6rem);margin-top:20px;line-height:.96}
 .book-feature{display:grid;grid-template-columns:.84fr 1.3fr;gap:4%;grid-column:1/-1;align-items:center;margin-bottom:46px}
 .book-info h3{font:700 clamp(1.7rem,3vw,2.65rem)/1.09 Manrope,sans-serif;letter-spacing:-.05em;margin:14px 0 20px}
 .book-info p{color:#c4c7cb;line-height:1.6;margin-bottom:22px}
-.book-shot{display:block;position:relative;overflow:hidden;background:linear-gradient(135deg,#404873,#272d4b 65%,#1c1e30);aspect-ratio:1.74;border-radius:18px;container-type:inline-size}
-.book-shot iframe{width:1360px;height:728px;position:absolute;left:4%;top:7%;border:0;pointer-events:none;border-radius:14px;transform:scale(calc(92cqw / 1360px));transform-origin:top left;box-shadow:0 30px 100px #07191277}
+@font-face{font-family:SlipMono;src:url(storebook/fonts/DMMono_400Regular.ttf);font-display:swap}
+@font-face{font-family:SlipLogo;src:url(storebook/fonts/dm700.ttf);font-weight:700;font-display:swap}
+.book-shot{
+ display:grid;grid-template-columns:100%;place-items:center;width:100%;position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 8%,#373e65 0%,#202339 54%,#151722 100%);
+ box-shadow:inset 0 0 0 1px #adb6ff24;border-radius:18px;container-type:inline-size;
+ aspect-ratio:1.62;min-height:372px;
+}
+.book-shot:before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:radial-gradient(circle,#bdc9ff2a .8px,transparent 1px) center/15px 15px;
+ mask-image:linear-gradient(90deg,#000,transparent 37% 63%,#000);
+}
+.book-printer{
+ position:relative;display:block;color:#15161d;text-align:center;
+ font:400 clamp(11.7px,1.97cqw,15px)/1.25 SlipMono,monospace;
+ letter-spacing:-.03em;width:22.5em;max-width:84%;padding-top:.5em;
+}
+.book-printer:before{
+ content:"";position:absolute;inset:0 -1.05em auto;height:1em;border-radius:1em;
+ background:#090911;box-shadow:inset 0 .3em .35em #000,0 0 0 .48em #434968,0 .2em 0 .5em #131624;
+}
+.book-slip{
+ display:block;position:relative;padding:1.05em 1.45em .58em;
+ background:linear-gradient(#898a90,#dedfe4 .45em,#fffefa .9em);
+ filter:drop-shadow(0 1.05em .9em #07081480);
+}
+.book-slip:after{
+ content:"";position:absolute;top:calc(100% - 1px);left:0;width:100%;height:.52em;
+ background:linear-gradient(135deg,#fffefa 50%,transparent 51%) 0 0/4% 100%,linear-gradient(-135deg,#fffefa 50%,transparent 51%) 0 0/4% 100%;
+}
+.book-slip strong{display:block;font:700 2em/1 SlipLogo,Manrope,sans-serif;letter-spacing:-.065em}
+.slip-shop,.slip-date,.slip-caption,.slip-foot{display:block;font-size:.81em;letter-spacing:.055em;text-transform:uppercase}
+.slip-shop{margin-top:.4em}
+.slip-date{margin:.32em 0 .88em;color:#53545b}
+.slip-line{display:flex;align-items:center;justify-content:space-between;padding:.32em 0;white-space:nowrap}
+.slip-start,.slip-caption,.slip-rise{border-top:1px dashed #85858a}
+.slip-start{padding:.48em 0}
+.slip-caption{padding:.66em 0 .4em;text-align:left;color:#55565b}
+.slip-focus{background:#2546dc;color:#fff;margin:.05em -.75em;padding:.54em .75em;letter-spacing:0}
+.slip-rise{margin-top:.45em;padding:.56em 0 .15em}
+.slip-total{padding:0;font-size:1.46em}
+.slip-code{display:block;margin:.64em auto .48em;width:83%;height:1.38em;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 7px,#111 7px 11px,transparent 11px 12px,#111 12px 13px,transparent 13px 15px,#111 15px 18px,transparent 18px 21px,#111 21px 22px,transparent 22px 24px)}
+.slip-foot{font-size:.75em;text-transform:none;letter-spacing:0;color:#57575b}
+@media(max-width:800px){.book-shot{aspect-ratio:1.45;min-height:358px}}
+@media(max-width:370px){.book-printer{font-size:3.95cqw}.book-shot{min-height:104vw}}
 #cards.rows .book-feature{display:block;border-bottom:1px solid #333;padding:20px 0;margin:0}
 #cards.rows .book-shot{display:none}
 #cards.rows .book-info h3{font-size:1.45rem}

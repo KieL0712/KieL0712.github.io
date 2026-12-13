@@ -147,7 +147,25 @@ function renderCards(){
  <h3><a href="storebook/?lang=${lang}">${L('Storebook · Perilaku belanja','Storebook · <span style="white-space:nowrap">E-commerce</span> analytics')}</a></h3>
  <p>${L('Pada 11–24 Januari 2021, pendapatan Google Merchandise Store hampir dua kali lipat dibandingkan dua pekan sebelumnya. Jumlah kunjungan hanya naik 11,5%. Apa yang berubah dalam proses belanja?','Google Merchandise Store revenue nearly doubled on January 11–24, 2021, compared with the previous two weeks. Visits rose just 11.5%. Where in the purchase journey did shoppers behave differently?')}</p>
  <div class="work-actions"><a class="live-demo" href="storebook/?lang=${lang}">${icon('play')} ${L('Buka analisis','Open analysis')}</a><a class="project-link" href="storebook/?lang=${lang}#path">${L('Telusuri alur pembelian','Explore the purchase journey')}</a></div></div>
- <a class="book-shot" href="storebook/?lang=${lang}#overview" aria-label="Storebook Dashboard"><iframe title="Storebook Dashboard" tabindex="-1" loading="lazy" inert aria-hidden="true" src="storebook/?embed=1&lang=${lang}#overview"></iframe></a></article>`;
+ <a class="book-shot" href="storebook/?lang=${lang}#overview" aria-label="${L('Buka Dashboard Storebook','Open Storebook Dashboard')}">
+  <span class="book-printer" aria-hidden="true">
+   <span class="book-slip">
+    <strong>Storebook</strong>
+    <span class="slip-shop">Google Merchandise Store</span>
+    <span class="slip-date">11–24 JAN 2021 &nbsp; / &nbsp; USD</span>
+    <span class="slip-line slip-start"><span>${L('28 Des–10 Jan','28 Dec–10 Jan')}</span>${nf(19613)}</span>
+    <span class="slip-caption">${L('Kontribusi tiap faktor','Contribution by factor')}</span>
+    <span class="slip-line"><span>${L('Jumlah kunjungan','Visits')}</span>+${nf(3127)}</span>
+    <span class="slip-line slip-focus"><span>${L('Masuk checkout','Checkout reach')}</span>+${nf(14626)}</span>
+    <span class="slip-line"><span>${L('Checkout selesai','Checkout completion')}</span>+${nf(664)}</span>
+    <span class="slip-line"><span>${L('Nilai per sesi*','Spend per session*')}</span>+${nf(929)}</span>
+    <span class="slip-line slip-rise"><span>${L('Kenaikan','Increase')}</span>+${nf(19346)}</span>
+    <span class="slip-line slip-total"><span>11–24 JAN</span>${nf(38959)}</span>
+    <span class="slip-code"></span>
+    <span class="slip-foot">* ${L('Per kunjungan dengan pesanan','Per visit with an order')}</span>
+   </span>
+  </span>
+ </a></article>`;
  $('#cards').innerHTML=(showBook?book:'')+list.map(renderOne).join('');
  $('#thesis-body').innerHTML=renderOne(6,0);
  all('.work-item').forEach(article=>{
