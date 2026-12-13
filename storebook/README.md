@@ -14,7 +14,7 @@ A product analytics case study by Wisam Ahmada Tuqo Wahdana. How much of the Jan
 | 28 Dec to 10 Jan | 49,473 | 304 | $19,613 | 287 |
 | 11 Jan to 24 Jan | 55,172 | 588 | $38,959 | 552 |
 
-The dashboard opens on the last fortnight. Open Dashboard and use the eight-week preset to reproduce the first row. The comparison dates span the holidays, so the observed change should not be projected forward.
+The online case opens with a [Looker Studio dashboard](https://datastudio.google.com/reporting/e27f8e56-28ef-40f0-bd77-737b147f3b19/page/sMTFG) in Indonesian. Its Google Sheets source contains aggregate values from results/drivers.csv and results/daily.csv. Each January date is paired with the same weekday 14 days earlier. The dates, report headings and four headline metrics are fixed for this historical case. After a rebuild, update the sheet and labels separately. Open Analysis → Traffic and sales and choose all eight weeks to reproduce the first row. The comparison dates span the holidays, so the observed change should not be projected forward.
 
 ## Rebuild
 

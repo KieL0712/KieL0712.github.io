@@ -69,7 +69,7 @@ const ico = {
 const icon = (k, n = 18) =>
   `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ico[k]}"/></svg>`;
 const nav = () => ({
-  overview: T("Store dashboard", "Dashboard toko"),
+  overview: T("Traffic and sales", "Kunjungan dan penjualan"),
   home: T("Overview", "Ringkasan"),
   path: T("Purchase journey", "Alur pembelian"),
   customers: T("Customers", "Pelanggan"),
@@ -79,7 +79,8 @@ const nav = () => ({
   audit: T("Data quality", "Kualitas data"),
 });
 const section = () =>
-  location.hash.slice(1) in nav() &&
+  location.hash === "#traffic" ? "overview" :
+  location.hash !== "#overview" &&
   Object.hasOwn(nav(), location.hash.slice(1))
     ? location.hash.slice(1)
     : "home";
@@ -1075,19 +1076,19 @@ function exportData(key) {
 }
 const labelsShort = () => ({
   home: T("Summary", "Ringkasan"),
-  overview: "Dashboard",
   path: T("Checkout", "Pembelian"),
   customers: T("Customers", "Pelanggan"),
   products: T("Products", "Produk"),
 });
 const analytical = () => ({
+  overview: nav().overview,
   model: T("Purchase model", "Model pembelian"),
   test: T("A/B calculator", "Kalkulator A/B"),
   audit: T("Data & methods", "Data dan metode"),
 });
 function mast(s) {
   const tab = ([k, l]) =>
-    `<a href="#${k}" ${s === k ? 'aria-current="page"' : ""}>${l}</a>`;
+    `<a href="#${k === "overview" ? "traffic" : k}" ${s === k ? 'aria-current="page"' : ""}>${l}</a>`;
   const briefLabel = T("Executive brief", "Ringkasan eksekutif");
   return `<div class="mast">
   <a class="logo" href="#home"><img src="mark.svg" width="24" height="27" alt="">Storebook</a>
@@ -1137,6 +1138,9 @@ function metricsInfo() {
     ),
   ];
   const values = periods.map(([n, k, b, r]) => [n, k / n, b / k, r / b][i]);
+  const uncertainty = v.lo < 0 && v.hi > 0
+    ? T("The estimate could also be zero or negative. This factor’s contribution remains uncertain.", "Rentang estimasinya mencakup nol dan nilai negatif. Kontribusi faktor ini masih belum pasti.")
+    : T("The estimated contribution stays positive across the 95% interval.", "Seluruh rentang estimasi 95% berada di atas nol.");
   return `<p class="explain">${lines[i]} <b>${part} ${T("of the revenue increase.", "dari kenaikan pendapatan.")}</b></p>
   <div class="compare">${periods
     .map(([n, k, b, r], j) => {
@@ -1151,7 +1155,7 @@ function metricsInfo() {
       ][i];
       return `<div class="pair"><div><b>${j ? "11–24 Jan" : T("28 Dec–10 Jan", "28 Des–10 Jan")}</b><span>${caption}</span></div><div><div class="meter"><i style="width:${(100 * values[j]) / Math.max(...values)}%"></i></div><strong>${i === 0 ? F(n) : i === 3 ? money(values[j], 2) : pct(values[j], 2)}</strong></div></div>`;
     })
-    .join("")}</div>`;
+    .join("")}</div><p class="rangeNote">${T("95% range", "Rentang 95%")} · ${money(v.lo)} ${T("to","hingga")} ${money(v.hi)}. ${uncertainty}</p>`;
 }
 function receipt() {
   return `<div class="counter"><div class="printer"><div class="slit"></div><div class="paper">
@@ -1185,7 +1189,7 @@ function summaryPage() {
       <div class="kicker"><i></i>Google Merchandise Store</div>
       <h1>${T("Revenue rose", "Pendapatan naik")} ${growth}.<br><em>${T("Visits rose", "Kunjungan naik")} ${visits}.</em></h1>
       <p>${T("Revenue for 11–24 January 2021 reached", "Pada 11–24 Januari 2021, pendapatan toko mencapai")} <strong>${money(b[3])}</strong>, ${T("up from", "naik dari")} <strong>${money(a[3])}</strong> ${T("in the previous two weeks.", "pada dua pekan sebelumnya.")}</p>
-      <p>${T("Of every 10,000 visits, 206 reached checkout, up from 122. This shift accounts for an estimated", "Dari setiap 10.000 kunjungan, sekitar 206 mencapai tahap pemesanan (checkout), naik dari 122. Perubahan ini diperkirakan menjelaskan")} <strong>${share} ${T("of the revenue increase.", "dari kenaikan pendapatan.")}</strong></p>
+      <p>${T("Of every 10,000 visits, 206 reached checkout, up from 122. This shift accounts for an estimated", "Dari setiap 10.000 kunjungan, sekitar 206 mencapai tahap pemesanan (checkout), naik dari 122. Kenaikan ini diperkirakan menjelaskan")} <strong>${share} ${T("of the revenue increase.", "dari kenaikan pendapatan.")}</strong></p>
       <div class="advice"><strong>${T("First priority", "Prioritas")}</strong><span>${T("Check that every step from cart to checkout is recorded before increasing ad spend.", "Periksa apakah semua langkah dari keranjang ke checkout sudah tercatat sebelum menambah anggaran iklan.")}</span></div>
     </div>
     <figure class="normal">
@@ -1209,7 +1213,7 @@ function recommendations() {
     <a href="#test">${T("Calculate the sample size", "Hitung kebutuhan pengunjung")}</a></article>
     <article><h3>${T("Revisit the ad budget", "Tinjau anggaran iklan")}</h3>
     <p>${T("The earlier period includes New Year’s Day. Compare ordinary weeks and check ad costs against profit per order before shifting spend between channels. This sample contains neither cost nor profit data.", "Periode pembanding mencakup Tahun Baru. Bandingkan kembali pada pekan tanpa libur dan cek biaya iklan serta laba per pesanan sebelum memindahkan anggaran. Kedua angka itu belum tersedia di data ini.")}</p>
-    <a href="#overview">${T("Explore traffic sources", "Bandingkan sumber kunjungan")}</a></article>
+    <a href="#traffic">${T("Explore traffic sources", "Bandingkan sumber kunjungan")}</a></article>
     </div>
   </section>
   <section class="sources">
@@ -1491,6 +1495,38 @@ function takeaway(s, c) {
   return `<section class="plain"><h2>${copy[0]}</h2><p>${copy[1]}</p></section>`;
 }
 
+const reportURL =
+  "https://datastudio.google.com/embed/reporting/e27f8e56-28ef-40f0-bd77-737b147f3b19/page/sMTFG";
+function reportIntro() {
+  if (new URLSearchParams(location.search).has("embed") || location.protocol === "file:")
+    return "";
+  const title = T("Storebook · Revenue growth by factor (USD, in Indonesian)", "Storebook · Kontribusi terhadap kenaikan pendapatan (USD)");
+  const windowRevenue = rows => rows.slice(8,12).reduce((total,r)=>total+r.revenue,0);
+  const priorFour = windowRevenue(past), currentFour = windowRevenue(recent);
+  const fourShare = pct((currentFour-priorFour) / difference);
+  return `<section class="reportIntro" aria-labelledby="reportHeading">
+    <div class="reportCopy">
+      <div class="reportBrand"><img src="mark.svg" width="22" height="25" alt="">Storebook <span>/</span> Dashboard</div>
+      <h2 id="reportHeading">${T("Four days account for", "Empat hari menyumbang")} <em>${fourShare}</em> ${T("of the increase.", "dari kenaikan pendapatan.")}</h2>
+      <p>${T("Revenue from 19–22 January reached", "Pada 19–22 Januari, pendapatan mencapai")} <b>${money(currentFour)}</b>, ${T("up from", "naik dari")} <b>${money(priorFour)}</b> ${T("on 5–8 January. Both periods run from Tuesday to Friday.", "pada 5–8 Januari. Kedua rentang ini sama-sama Selasa hingga Jumat.")}</p>
+      <div class="reportNext"><strong>${T("What to check", "Yang perlu dicek")}</strong>
+      <p>${T("Check which products and traffic sources drove the 20 January peak before using these two weeks as a sales target.", "Telusuri produk dan sumber kunjungan pada puncak 20 Januari sebelum memakai angka dua pekan ini sebagai target penjualan.")}</p></div>
+      <a href="${reportURL.replace('/embed/', '/')}" target="_blank" rel="noopener noreferrer">${T("Open in Looker Studio (ID)", "Buka di Looker Studio")} ${icon('arrow',17)}</a>
+    </div>
+    <figure class="reportPlot">
+      <iframe src="${reportURL}" title="${title}" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+      <figcaption><span>Google Merchandise Store · GA4</span><span>${T("11–24 Jan 2021 vs 28 Dec 2020–10 Jan 2021", "11–24 Jan 2021 vs 28 Des 2020–10 Jan 2021")}</span></figcaption>
+      <details class="reportValues">
+        <summary>${T("Read the figures in English","Lihat kontribusi tiap faktor")}</summary>
+        ${table([T("Factor","Faktor"),T("Estimate","Estimasi"),T("Share","Porsi")],
+          [1,0,3,2].map(i => [i === 3 ? T("Spend per buying visit","Belanja per kunjungan dengan pesanan") : factorNames()[i], money(drivers[i].delta), pct(drivers[i].delta/difference)])
+          .concat([[T("Total increase","Total kenaikan"),money(difference),"100%"]]))}
+        <p>${T("These estimates describe how revenue changed. They cannot establish the cause.", "Persentase di tabel menjelaskan faktor yang berubah. Persentase empat hari di atas menjelaskan kapan kenaikan terjadi. Keduanya tidak dijumlahkan.")}</p>
+      </details>
+    </figure>
+  </section>`;
+}
+
 function render() {
   halt();
   for (const dialog of $$("dialog[open]")) dialog.close();
@@ -1513,6 +1549,7 @@ function render() {
   ];
   $("#tip").hidden = true;
   $("#shell").innerHTML =
+    (s === "home" ? reportIntro() : "") +
     mast(s) +
     "<main>" +
     (s === "home"
@@ -1587,7 +1624,9 @@ $("#shell").onclick = (e) => {
   }
   if (d.lang) {
     id = d.lang === "id";
-    history.replaceState(null, "", "?lang=" + d.lang + location.hash);
+    const query = new URLSearchParams(location.search);
+    query.set("lang", d.lang);
+    history.replaceState(null, "", "?" + query + location.hash);
   } else if (b.id === "toggle") state.cohort = !state.cohort;
   else if (b.id === "reset") {
     state.dev = "";
