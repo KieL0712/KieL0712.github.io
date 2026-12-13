@@ -1659,12 +1659,12 @@ html.embed .trend {
 
 
 .reportIntro {
-  width: min(calc(100% - 2 * var(--gutter)), 1350px);
+  width: min(calc(100% - 2 * var(--gutter)), 1350px, max(1040px, calc(187.5svh - 359px)));
   margin-inline: auto;
   padding-block: clamp(20px, 2.2vw, 38px);
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: clamp(26px,4vw,68px);
+  grid-template-columns: 1fr 1.85fr;
+  gap: clamp(26px,3.3vw,58px);
   align-items: center;
 }
 .reportBrand, .reportCopy a, .reportPlot figcaption {
@@ -1712,7 +1712,7 @@ html.embed .trend {
   width:100%;
   height:auto;
   aspect-ratio:800 / 640;
-  padding-bottom:30px;
+  padding-bottom:8px;
   box-sizing:content-box;
   background:#202124;
   border-radius:12px;
@@ -1760,4 +1760,37 @@ html.embed .trend {
   .reportPlot {grid-area:1 / 1;}
   .reportCopy {grid-area:2 / 1;}
   .reportNext {margin-top:12px; padding-top:10px;}
+}
+
+.reportZoom { display:none; }
+#reportView { min-width:0; }
+@media (min-width:1001px) and (max-height:800px) {
+  .reportIntro { padding-block:18px; }
+  .reportCopy h2 { font-size:clamp(2rem,2.75vw,2.45rem); }
+  .reportCopy p { font-size:1rem; }
+}
+@media (max-width:760px) {
+  .reportZoom {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:8px;
+    color:var(--muted);
+    font-size:.8rem;
+  }
+  .reportZoom button {
+    display:flex;
+    align-items:center;
+    gap:6px;
+    min-height:44px;
+    color:var(--accent);
+    font-weight:600;
+    font-size:.92rem;
+  }
+  #zoomReport[aria-expanded=false] + span { display:none; }
+  #reportView { overflow-x:auto; border-radius:10px; }
+  .reportPlot:has(#zoomReport[aria-expanded=true]) iframe { width:800px; }
+  .reportPlot:has(#zoomReport[aria-expanded=true]) #reportView { padding-bottom:10px; }
+  .reportIntro { padding-top:6px; }
 }

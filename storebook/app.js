@@ -1514,7 +1514,11 @@ function reportIntro() {
       <a href="${reportURL.replace('/embed/', '/')}" target="_blank" rel="noopener noreferrer">${T("Open in Looker Studio (ID)", "Buka di Looker Studio")} ${icon('arrow',17)}</a>
     </div>
     <figure class="reportPlot">
-      <iframe src="${reportURL}" title="${title}" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+      <div class="reportZoom">
+        <button type="button" aria-controls="reportView" aria-expanded="false" id="zoomReport">${icon("search",16)} <span>${T("Enlarge dashboard","Perbesar dashboard")}</span></button>
+        <span>${T("Swipe to explore","Geser untuk melihat grafik")}</span>
+      </div>
+      <div id="reportView"><iframe src="${reportURL}" title="${title}" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div>
       <figcaption><span>Google Merchandise Store · GA4</span><span>${T("11–24 Jan 2021 vs 28 Dec 2020–10 Jan 2021", "11–24 Jan 2021 vs 28 Des 2020–10 Jan 2021")}</span></figcaption>
       <details class="reportValues">
         <summary>${T("Read the figures in English","Lihat kontribusi tiap faktor")}</summary>
@@ -1615,6 +1619,15 @@ $("#shell").onclick = (e) => {
   const b = e.target.closest("button");
   if (!b) return;
   const d = b.dataset;
+  if (b.id === "zoomReport") {
+    const zoom = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", String(zoom));
+    b.querySelector("span").textContent = zoom
+      ? T("Fit to screen", "Sesuaikan layar")
+      : T("Enlarge dashboard", "Perbesar dashboard");
+    $("#reportView").scrollLeft = 0;
+    return;
+  }
   if (d.csv) return exportData(d.csv);
   if (d.day) return day(d.day);
   if (d.move) {
