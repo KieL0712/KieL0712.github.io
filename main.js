@@ -144,10 +144,10 @@ function renderCards(){
  };
  const book=`<article class="book-feature">
  <div class="book-info"><div class="work-tech">GA4 · SQL · Python · scikit-learn</div>
- <h3><a href="storebook/?lang=${lang}">${L('Storebook · Perilaku belanja','Storebook · E-commerce analytics')}</a></h3>
+ <h3><a href="storebook/?lang=${lang}">${L('Storebook · Perilaku belanja','Storebook · <span style="white-space:nowrap">E-commerce</span> analytics')}</a></h3>
  <p>${L('Pada 11–24 Januari 2021, pendapatan Google Merchandise Store hampir dua kali lipat dibandingkan dua pekan sebelumnya. Jumlah kunjungan hanya naik 11,5%. Apa yang berubah dalam proses belanja?','Google Merchandise Store revenue nearly doubled on January 11–24, 2021, compared with the previous two weeks. Visits rose just 11.5%. Where in the purchase journey did shoppers behave differently?')}</p>
  <div class="work-actions"><a class="live-demo" href="storebook/?lang=${lang}">${icon('play')} ${L('Buka analisis','Open analysis')}</a><a class="project-link" href="storebook/?lang=${lang}#path">${L('Telusuri alur pembelian','Explore the purchase journey')}</a></div></div>
- <a class="book-shot" href="storebook/?lang=${lang}" aria-label="Storebook"><iframe title="Storebook" tabindex="-1" loading="lazy" inert aria-hidden="true" src="storebook/?embed=1&lang=${lang}"></iframe></a></article>`;
+ <a class="book-shot" href="storebook/?lang=${lang}#overview" aria-label="Storebook Dashboard"><iframe title="Storebook Dashboard" tabindex="-1" loading="lazy" inert aria-hidden="true" src="storebook/?embed=1&lang=${lang}#overview"></iframe></a></article>`;
  $('#cards').innerHTML=(showBook?book:'')+list.map(renderOne).join('');
  $('#thesis-body').innerHTML=renderOne(6,0);
  all('.work-item').forEach(article=>{

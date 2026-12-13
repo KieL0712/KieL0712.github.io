@@ -1630,3 +1630,29 @@ html.embed .lead {
   height: calc(100vh - 76px);
   padding-block: 24px;
 }
+
+/* Keep the dashboard header, metrics and first chart row in the portfolio frame. */
+html.embed .wrapMain:has(.tiles) {
+  height: calc(100vh - 76px);
+  padding-block: 18px;
+  gap: 14px;
+}
+html.embed .wrapMain:has(.tiles) #plainText,
+html.embed .tiles + .split > :nth-child(n + 3),
+html.embed .tiles ~ .strip,
+html.embed .wrapMain:has(.tiles) + .colophon {
+  display: none;
+}
+html.embed .tiles + .split {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+html.embed .trendCard {
+  display: flex;
+  flex-direction: column;
+}
+html.embed .trend {
+  flex: 1;
+  min-height: 0;
+}
