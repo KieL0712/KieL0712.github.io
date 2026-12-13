@@ -8,8 +8,8 @@ const data={
     "kat": "Kebencanaan, data real-time",
     "judul": "Peta gempa Indonesia",
     "angka": "5 menit",
-    "ket": "sekali data diperbarui",
-    "ringkas": "Saya menggabungkan data BMKG dan USGS dalam satu peta. Pilih satu gempa untuk melihat kedalamannya dan gempa lain yang terjadi di sekitarnya beberapa hari kemudian.",
+    "ket": "jarak waktu antara dua pembaruan data",
+    "ringkas": "Saya menggabungkan laporan BMKG dan USGS dalam satu peta. Pilih satu gempa untuk melihat kedalamannya dan menelusuri gempa lain yang terjadi di sekitarnya beberapa hari kemudian.",
     "tags": [
      "Dashboard",
      "Python",
@@ -21,9 +21,9 @@ const data={
     ],
     "frames": [
      {
-      "label": "Tampilan dasbor",
+      "label": "Tampilan dashboard",
       "value": "5 menit",
-      "note": "sekali data diperbarui",
+      "note": "jarak waktu antara dua pembaruan data",
       "copy": "Peta ini memadukan laporan terbaru BMKG dengan arsip USGS. Anda bisa memutar urutan kejadian atau memilih satu provinsi.",
       "img": "media/0.webp",
       "alt": "Tampilan Dashboard Gempa Bumi Indonesia",
@@ -33,7 +33,7 @@ const data={
      {
       "label": "Luas pencarian relatif ke M 5",
       "value": "3,13×",
-      "note": "luas pencarian M 7 dibandingkan M 5",
+      "note": "luas area pencarian untuk gempa M7 dibandingkan dengan M5",
       "copy": "Radius pencarian sekitar 40 km untuk magnitudo 5 dan 71 km untuk magnitudo 7. Luas wilayah yang diperiksa pun menjadi lebih dari tiga kali lipat.",
       "img": "evidence/d3-id.svg",
       "alt": "Luas pencarian relatif ke M 5",
@@ -47,10 +47,10 @@ const data={
     "img": "media/1.webp",
     "alt": "Beranda Sistem Dokumen Dinas dengan data contoh",
     "kat": "Tata kelola dinas, aplikasi web",
-    "judul": "Laporan Disperkim Kota Batu",
+    "judul": "Pemantauan laporan Disperkim Kota Batu",
     "angka": "63",
-    "ket": "laporan belum masuk di demo",
-    "ringkas": "Sebelumnya, staf harus menghitung berkas di tiap folder Google Drive. Saya membuat dasbor agar mereka bisa langsung melihat laporan yang belum masuk dari lima bidang.",
+    "ket": "laporan belum masuk dalam versi demo",
+    "ringkas": "Staf Disperkim biasanya membuka folder Google Drive satu per satu untuk menghitung laporan. Saya membuat dashboard yang menunjukkan laporan mana saja yang belum masuk dari kelima bidang.",
     "tags": [
      "Aplikasi web",
      "Google Drive API"
@@ -61,9 +61,9 @@ const data={
     ],
     "frames": [
      {
-      "label": "Tampilan dasbor",
+      "label": "Tampilan dashboard",
       "value": "63",
-      "note": "laporan belum masuk di demo",
+      "note": "laporan belum masuk dalam versi demo",
       "copy": "Dalam demo, Cipta Karya masih perlu mengirim 22 laporan dan Bina Konstruksi 17. Dua bidang ini menyumbang 39 dari 63 laporan yang belum masuk.",
       "img": "media/1.webp",
       "alt": "Beranda Sistem Dokumen Dinas dengan data contoh",
@@ -73,7 +73,7 @@ const data={
      {
       "label": "Kekurangan per jenis · demo",
       "value": "33 / 63",
-      "note": "dokumen yang kurang di demo berupa perjanjian kinerja",
+      "note": "dari berkas yang belum masuk berupa perjanjian kinerja",
       "copy": "Lebih dari separuh berkas yang belum masuk adalah perjanjian kinerja. Cipta Karya masih kurang 13 berkas dan Perumahan sembilan.",
       "img": "evidence/d2-id.svg",
       "alt": "Kekurangan per jenis · demo",
@@ -131,7 +131,7 @@ const data={
     "judul": "Wilayah mana yang belum terjangkau 4G?",
     "angka": "18 → 3",
     "ket": "peringkat Nusa Tenggara Timur",
-    "ringkas": "Nusa Tenggara Timur berada di urutan ke-18 berdasarkan luas wilayah tanpa 4G. Jika hanya permukiman yang dihitung, posisinya naik ke urutan ketiga.",
+    "ringkas": "Nusa Tenggara Timur menempati urutan ke-18 berdasarkan luas wilayah yang belum terjangkau 4G. Jika hanya permukiman yang dihitung, posisinya naik ke urutan ketiga.",
     "tags": [
      "Analisis wilayah",
      "scikit-learn",
@@ -169,10 +169,10 @@ const data={
     "img": "evidence/1-id.svg",
     "alt": "Sentimen dalam 9.480 komentar",
     "kat": "Opini publik, analisis teks",
-    "judul": "Sentimen terhadap BSPS di YouTube",
+    "judul": "Sentimen dalam komentar YouTube tentang BSPS",
     "angka": "9.480",
     "ket": "komentar dari 284 video",
-    "ringkas": "Dari 9.480 komentar, 31,4% berlabel negatif. Ketika jumlah suka ikut dihitung, porsinya naik menjadi 46,6%.",
+    "ringkas": "Dari 9.480 komentar tentang Bantuan Stimulan Perumahan Swadaya (BSPS), 31,4% bernada negatif. Jika setiap tanda suka menambah bobot komentar, persentasenya naik menjadi 46,6%.",
     "tags": [
      "Analisis teks",
      "NLP",
@@ -213,7 +213,7 @@ const data={
     "judul": "Prediksi kurs rupiah",
     "angka": "475 / 750",
     "ket": "tanggal saat model drift lebih akurat dari kurs terakhir",
-    "ringkas": "Seberapa akurat kurs hari ini untuk memperkirakan harga dolar bulan depan? Saya membandingkannya dengan empat model pada 750 tanggal prediksi.",
+    "ringkas": "Apakah model peramalan bisa memperkirakan kurs rupiah terhadap dolar AS dengan lebih akurat daripada kurs terakhir yang tersedia? Saya menguji empat model pada 750 tanggal yang sama.",
     "tags": [
      "Peramalan",
      "statsmodels",
@@ -227,8 +227,8 @@ const data={
      {
       "label": "Kemenangan pada 20 hari kerja",
       "value": "475 / 750",
-      "note": "tanggal saat model drift lebih akurat dari kurs terakhir",
-      "copy": "Untuk prediksi 20 hari bursa, model dengan drift lebih dekat ke kurs aktual pada 475 tanggal dan ARIMA pada 460 tanggal. RMSE ARIMA sedikit lebih rendah karena ukuran ini memberi bobot lebih besar pada kesalahan besar.",
+      "note": "tanggal ketika model dengan drift lebih akurat daripada acuan",
+      "copy": "Untuk prediksi 20 hari bursa ke depan, model dengan drift lebih akurat daripada acuan pada 475 tanggal. ARIMA unggul pada 460 tanggal, tetapi RMSE-nya sedikit lebih rendah karena ukuran ini lebih peka terhadap galat yang besar.",
       "img": "evidence/d4-id.svg",
       "alt": "Kemenangan pada 20 hari kerja",
       "hash": "#detail-study",
@@ -269,7 +269,7 @@ const data={
       "label": "Hari per fase",
       "value": "133",
       "note": "hari dalam perbandingan pekan utuh",
-      "copy": "Setiap tahun pengamatan mencakup 139 hari. Saya juga membandingkan pekan utuh agar setiap hari dalam seminggu muncul sama seringnya di tiap fase.",
+      "copy": "Setiap tahun, saya mengamati harga selama 139 hari. Untuk memeriksa apakah jumlah hari Senin hingga Minggu memengaruhi hasil, saya juga membandingkan periode yang hanya mencakup pekan penuh.",
       "img": "evidence/d0-id.svg",
       "alt": "Hari per fase",
       "hash": "#detail-study",
@@ -279,7 +279,7 @@ const data={
       "label": "Empat jendela pembanding",
       "value": "38",
       "note": "kabupaten/kota di Jawa Timur",
-      "copy": "Saya mengikuti harga lima bahan pangan di Jawa Timur. Kalender sekolah 2022, 2023, dan 2024 menjadi pembanding untuk masa libur 2026.",
+      "copy": "Saya membandingkan pergerakan harga lima bahan pangan selama libur sekolah 2026 dengan pola pada 2022, 2023, dan 2024.",
       "img": "evidence/0-id.svg",
       "alt": "Empat jendela pembanding",
       "hash": "",
@@ -301,7 +301,7 @@ const data={
       "caption": "Penyerahan laporan evaluasi di SDN Tulungrejo 02"
      }
     ],
-    "peran": "Pengelola Data, magang",
+    "peran": "Magang di bidang pengelolaan data",
     "periode": "Juni 2026",
     "poin": [
      "Saya mengelola data Kota Batu untuk portal Satu Data.",
@@ -320,12 +320,12 @@ const data={
       "caption": "Pemeriksaan data bersama kepala bidang"
      }
     ],
-    "peran": "Operator Satu Data, magang",
+    "peran": "Magang sebagai operator Satu Data",
     "periode": "Februari sampai Mei 2026",
     "poin": [
      "Saya menyiapkan data Disperkim untuk portal Satu Data.",
-     "Saya membandingkan kinerja 71 IPAL komunal dengan regresi, Random Forest, dan pengelompokan K-means.",
-     "Saya membuat dasbor untuk memantau laporan yang belum masuk dari tiap bidang."
+     "Saya membandingkan kinerja 71 instalasi pengolahan air limbah (IPAL) komunal dengan regresi, random forest, dan K-means.",
+     "Saya membuat dashboard untuk memantau laporan yang belum masuk dari tiap bidang."
     ]
    },
    {
@@ -340,11 +340,11 @@ const data={
       "caption": "Pemaparan hasil survei di Kelurahan Tlogomas"
      }
     ],
-    "peran": "Petugas Pendataan Lapangan, magang",
+    "peran": "Magang sebagai petugas pendataan lapangan",
     "periode": "Juni sampai Juli 2025",
     "poin": [
-     "Saya mengumpulkan lebih dari 300 data UMKM lewat survei lapangan di Tlogomas.",
-     "Saya membuat dasbor hasil survei dan memasangnya di situs kelurahan agar bisa diakses perangkat kelurahan dan warga."
+     "Saya mengumpulkan lebih dari 300 catatan usaha mikro, kecil, dan menengah (UMKM) melalui survei lapangan di Tlogomas.",
+     "Saya membuat dashboard hasil survei dan menerbitkannya di situs Kelurahan Tlogomas agar staf kelurahan dan warga bisa melihat hasilnya."
     ]
    }
   ]
@@ -359,7 +359,7 @@ const data={
     "judul": "Earthquakes in Indonesia",
     "angka": "5 min",
     "ket": "between updates",
-    "ringkas": "I put BMKG and USGS reports on one map. Pick an earthquake to see its depth and what happened nearby in the days that followed.",
+    "ringkas": "I combined BMKG and USGS reports on one map. Select an earthquake to see its depth and replay nearby events over the following days.",
     "tags": [
      "Dashboard",
      "Python",
@@ -383,7 +383,7 @@ const data={
      {
       "label": "Search area relative to M 5",
       "value": "3.13×",
-      "note": "the search area at M 7 compared with M 5",
+      "note": "as much area is searched for an M7 earthquake as for an M5",
       "copy": "At magnitude 5 the search radius is about 40 km. At magnitude 7 it reaches 71 km. That more than triples the area the dashboard checks for nearby events.",
       "img": "evidence/d3-en.svg",
       "alt": "Search area relative to M 5",
@@ -397,10 +397,10 @@ const data={
     "img": "media/1.webp",
     "alt": "Document tracker homepage with sample records",
     "kat": "Local government · Web application",
-    "judul": "Disperkim report tracker",
+    "judul": "Disperkim Kota Batu report tracker",
     "angka": "63",
     "ket": "reports still due in the demo",
-    "ringkas": "Staff used to count files in separate Google Drive folders. I built a dashboard that shows which reports each of the five divisions still needs to submit.",
+    "ringkas": "Staff used to count reports in separate Google Drive folders. I built a dashboard that shows which reports each of the five divisions still needs to submit.",
     "tags": [
      "Web apps",
      "Google Drive API"
@@ -413,7 +413,7 @@ const data={
      {
       "label": "Dashboard preview",
       "value": "63",
-      "note": "reports still due in the demo",
+      "note": "reports outstanding in the demo",
       "copy": "In the demo, Cipta Karya still owes 22 reports and Bina Konstruksi owes 17. Together they account for 39 of the 63 outstanding reports.",
       "img": "media/1.webp",
       "alt": "Document tracker homepage with sample records",
@@ -423,7 +423,7 @@ const data={
      {
       "label": "Backlog by type · demo",
       "value": "33 / 63",
-      "note": "outstanding files are performance agreements in the demo",
+      "note": "of the missing files are performance agreements",
       "copy": "More than half the missing documents are performance agreements. Cipta Karya has 13 left to submit and Perumahan has nine.",
       "img": "evidence/d2-en.svg",
       "alt": "Backlog by type · demo",
@@ -480,8 +480,8 @@ const data={
     "kat": "Digital infrastructure · GEMASTIK XVIII",
     "judul": "Where does 4G fall short?",
     "angka": "18 → 3",
-    "ket": "East Nusa Tenggara’s rank",
-    "ringkas": "East Nusa Tenggara ranks 18th by land area without 4G. Count only the places where people live and it moves up to third.",
+    "ket": "Nusa Tenggara Timur’s rank",
+    "ringkas": "Nusa Tenggara Timur ranks 18th by land area without 4G coverage. It moves up to third when the comparison is limited to residential areas.",
     "tags": [
      "Spatial analysis",
      "scikit-learn",
@@ -495,8 +495,8 @@ const data={
      {
       "label": "4G gaps · provincial ranks",
       "value": "18 → 3",
-      "note": "East Nusa Tenggara’s rank",
-      "copy": "About 30 km² of settlements in East Nusa Tenggara lacked 4G. Only Papua and South Sumatra had larger gaps in the dataset.",
+      "note": "Nusa Tenggara Timur’s rank",
+      "copy": "About 30 km² of settlements in Nusa Tenggara Timur lacked 4G. Only Papua and Sumatera Selatan had larger gaps in the dataset.",
       "img": "evidence/d5-en.svg",
       "alt": "4G gaps · provincial ranks",
       "hash": "#detail-study",
@@ -519,10 +519,10 @@ const data={
     "img": "evidence/1-en.svg",
     "alt": "Sentiment in 9,480 comments",
     "kat": "Public opinion · Text analysis",
-    "judul": "BSPS sentiment on YouTube",
+    "judul": "YouTube comments on Indonesia’s BSPS housing program",
     "angka": "9,480",
     "ket": "comments across 284 videos",
-    "ringkas": "The model labeled 31.4% of 9,480 comments as negative. When I weighted each comment by one plus its likes, that share rose to 46.6%.",
+    "ringkas": "Of 9,480 comments about BSPS, 31.4% were classified as negative. When I gave each comment an extra point for every like, the negative share rose to 46.6%.",
     "tags": [
      "Text analysis",
      "NLP",
@@ -563,7 +563,7 @@ const data={
     "judul": "Forecasting the rupiah",
     "angka": "475 / 750",
     "ket": "dates when drift beat the latest rate",
-    "ringkas": "Would a model give a better estimate of next month’s dollar price than today’s exchange rate? I tested four models across 750 forecast dates.",
+    "ringkas": "Can a forecasting model predict the rupiah’s value against the US dollar more accurately than the latest exchange rate? I tested four models on the same 750 dates.",
     "tags": [
      "Forecasting",
      "statsmodels",
@@ -577,8 +577,8 @@ const data={
      {
       "label": "Wins at 20 trading days",
       "value": "475 / 750",
-      "note": "dates when drift beat the latest rate",
-      "copy": "At 20 trading days, adding drift gave a closer estimate on 475 dates. ARIMA did so on 460, but had a slightly lower overall error when large misses counted more.",
+      "note": "dates when the model with drift beat the benchmark",
+      "copy": "At 20 trading days, the model with drift beat the benchmark on 475 dates and ARIMA on 460. ARIMA had a slightly lower RMSE, a metric that gives larger errors more weight.",
       "img": "evidence/d4-en.svg",
       "alt": "Wins at 20 trading days",
       "hash": "#detail-study",
@@ -619,7 +619,7 @@ const data={
       "label": "Days per phase",
       "value": "133",
       "note": "days in the full-week comparison",
-      "copy": "The original study covers 139 days per year. I also compared complete weeks so that every weekday appears equally often within each phase.",
+      "copy": "I track prices for 139 days each year. I also compare full weeks so that each day of the week appears equally often within a period.",
       "img": "evidence/d0-en.svg",
       "alt": "Days per phase",
       "hash": "#detail-study",
@@ -629,7 +629,7 @@ const data={
       "label": "Four comparable windows",
       "value": "38",
       "note": "cities and regencies in East Java",
-      "copy": "I track five foods across East Java. School calendars for 2022, 2023 and 2024 give me a point of comparison for the 2026 break.",
+      "copy": "I compare price changes for five food staples around the 2026 school break with those in 2022, 2023 and 2024.",
       "img": "evidence/0-en.svg",
       "alt": "Four comparable windows",
       "hash": "",
@@ -694,7 +694,7 @@ const data={
     "periode": "June–July 2025",
     "poin": [
      "Collected more than 300 survey records from small business owners in Tlogomas.",
-     "Built a dashboard for local officials and residents and published it on the village website."
+     "Built a dashboard for residents and local officials and published it on the Kelurahan Tlogomas website."
     ]
    }
   ]

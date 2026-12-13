@@ -20,19 +20,19 @@
       t('Bidang mana yang perlu dibantu dulu?', 'Which division needs help first?'),
       t('Dari 210 laporan wajib, 63 belum masuk. Kalau tim bisa menyelesaikan 15 laporan lagi, apakah sebaiknya mendahulukan bidang dengan persentase terendah atau kekurangan terbanyak?',
         'The demo archive has 147 of 210 required reports. If staff can finish 15 more, should they start with the lowest completion rate or the largest backlog?'),
-      t('Setiap laporan memenuhi satu kewajiban yang masih kosong. Prioritas dihitung lagi setelah tiap laporan, dengan urutan abjad jika seri. Semua bidang bisa mencapai 80% dengan minimal 31 laporan tambahan yang dialokasikan sesuai kebutuhan. Simulasi ini tidak mengubah arsip.',
+      t('Setiap laporan memenuhi satu kewajiban yang masih kosong. Prioritas dihitung lagi setelah tiap laporan, dengan urutan abjad jika nilainya sama. Semua bidang bisa mencapai 80% dengan minimal 31 laporan tambahan yang dialokasikan sesuai kebutuhan. Simulasi ini tidak mengubah arsip.',
         'Each report fills one outstanding requirement. Priorities update after every report, with ties broken alphabetically. Getting every division to 80% requires at least 31 more reports in the right places. This simulation leaves the archive unchanged.')
     ],
     windows: [
-      t('Uji durasi','Explore time limits'),t('Cakupan waktu katalog','Catalogue time coverage'),
+      t('Uji durasi','Explore time limits'),t('Cakupan waktu katalog','Time span of the catalog'),
       t('Berapa lama gempa susulan bisa diamati?', 'How much follow-up time do we have?'),
-      t('Pencarian gempa susulan M7,0 mencakup sekitar 918 hari setelah gempa utama. Katalog dasbor hanya memuat 365 hari terakhir. Geser magnitudo untuk melihat kapan rentang pencarian mulai melebihi isi katalog.',
-        'For an M7.0 earthquake, the dashboard searches for nearby events over roughly 918 days. Its catalogue goes back just 365 days. Change the magnitude to see when the search starts to outgrow the catalogue.'),
-      t('Radius dan durasi mengikuti rumus Gardner–Knopoff di dasbor. Simulasi menganggap data tersedia tanpa jeda sampai tanggal terakhir katalog. Persentase hanya mengukur waktu yang tercakup. Jumlah dan peluang gempa susulan tidak dapat disimpulkan dari angka ini.',
-        'The search radius and duration use the dashboard’s Gardner–Knopoff formula. This illustration assumes continuous data up to the catalogue cutoff. The percentage measures elapsed time alone. It cannot tell us how many aftershocks occurred or how likely they are.')
+      t('Pencarian gempa susulan M7,0 mencakup sekitar 918 hari setelah gempa utama. Katalog dashboard hanya memuat 365 hari terakhir. Geser magnitudo untuk melihat kapan rentang pencarian mulai melebihi isi katalog.',
+        'For an M7.0 earthquake, the dashboard searches for nearby events over roughly 918 days. Its catalog goes back just 365 days. Change the magnitude to see when the search starts to outgrow the catalog.'),
+      t('Radius dan durasi mengikuti rumus Gardner–Knopoff di dashboard. Simulasi menganggap data tersedia tanpa jeda sampai tanggal terakhir katalog. Persentase hanya mengukur waktu yang tercakup. Jumlah dan peluang gempa susulan tidak dapat disimpulkan dari angka ini.',
+        'The search radius and duration use the dashboard’s Gardner–Knopoff formula. This illustration assumes continuous data up to the catalog cutoff. The percentage measures elapsed time alone. It cannot tell us how many aftershocks occurred or how likely they are.')
     ],
     adaptive: [
-      t('Uji kombinasi','Compare blends'),t('Pengujian historis','Historical backtest'),
+      t('Uji kombinasi','Compare forecasts'),t('Pengujian historis','Historical backtest'),
       t('Apakah menggabungkan prediksi membantu?', 'Does averaging forecasts help?'),
       t('Saya menggabungkan lima prediksi kurs dengan bobot sama, lalu mencoba bobot yang mengikuti galat 63 atau 126 prediksi terakhir. Pembandingnya sederhana. Kurs hari ini dipakai untuk memprediksi kurs mendatang.',
         'I averaged five exchange rate forecasts, then tried giving more weight to models with smaller errors over the last 63 or 126 forecasts. The benchmark carries today’s rate forward.'),
@@ -84,31 +84,31 @@
     const provinces=[...new Set(rows.map(r=>r.province))]
     controls.insertAdjacentHTML('beforeend',`<label>${t('Wilayah','Region')}<select><option value="">${t('Semua provinsi','All provinces')}</option>${provinces.map(p=>'<option>'+p+'</option>').join('')}</select></label>`)
     controls.querySelector('select').onchange=e=>{state.province=e.target.value;update()}
-    choices('budget',t('Kuota per provinsi','Share checked per province'),[5,10,20,30],10,n=>n+'%')
+    choices('budget',t('Persentase yang diperiksa per provinsi','Share checked per province'),[5,10,20,30],10,n=>n+'%')
     return ()=>{
       const data=rows.filter(r=>r.budget_pct===state.budget && (!state.province||state.province===r.province))
       const sum=k=>data.reduce((a,r)=>a+r[k],0)
       const checked=sum('checked'), model=sum('model'), low=sum('low'), diff=model-sum('area')
       const wins=data.filter(r=>r.model>r.area).length, ties=data.filter(r=>r.model===r.area).length
-      const caption=t(`selisih temuan dibanding urutan luas wilayah dari ${fmt(checked)} catatan yang diperiksa`,`records found versus largest area first, with ${fmt(checked)} checked`)
+      const caption=t(`selisih jumlah temuan dibandingkan dengan cara mendahulukan wilayah terluas dari ${fmt(checked)} catatan yang diperiksa`,`difference in records found compared with checking the largest areas first, with ${fmt(checked)} checked`)
       const methods=[['model',t('Model tanpa data sinyal','Model without signal data'),'added'],['area',t('Wilayah terluas dulu','Largest area first'),''],['expected_random',t('Acak (perkiraan)','Random (expected)'),'muted']]
       output.innerHTML=metric(signed(diff),caption)+
         `<p class="exp-axis">${t('Catatan terpilih dengan cakupan di bawah 90%','Selected records with coverage below 90%')}</p>`+
         methods.map(([k,label,c])=>bar(label,fmt(sum(k),k==='expected_random'?1:0)+' · '+pct(100*sum(k)/checked),100*sum(k)/checked,0,c)).join('')+
-        note(low?t(`Model menemukan <b>${fmt(model)} dari ${fmt(low)}</b> catatan bercakupan rendah (${pct(100*model/low)}).`,`The model found <b>${fmt(model)} of ${fmt(low)}</b> low-coverage records (${pct(100*model/low)}).`):t('Tidak ada catatan dengan cakupan di bawah 90% di provinsi ini.','No records here have coverage below 90%.'))+
-        (state.province?'':note(t(`Dibanding urutan luas wilayah, hasil model lebih tinggi di ${wins} provinsi, sama di ${ties}, dan lebih rendah di ${data.length-wins-ties}.`,`Against area ranking, the model did better in ${wins} provinces, tied in ${ties} and did worse in ${data.length-wins-ties}.`)))
+        note(low?t(`Model menemukan <b>${fmt(model)} dari ${fmt(low)}</b> catatan desa dengan cakupan 4G di bawah 90% (${pct(100*model/low)}).`,`The model found <b>${fmt(model)} of ${fmt(low)}</b> low-coverage records (${pct(100*model/low)}).`):t('Tidak ada catatan dengan cakupan di bawah 90% di provinsi ini.','No records here have coverage below 90%.'))+
+        (state.province?'':note(t(`Dibandingkan dengan metode yang mendahulukan wilayah terluas, model menemukan lebih banyak kasus di ${wins} provinsi, sama di ${ties}, dan lebih rendah di ${data.length-wins-ties}.`,`Against area ranking, the model did better in ${wins} provinces, tied in ${ties} and did worse in ${data.length-wins-ties}.`)))
     }
   }
   function scenarios() {
     slider('count',t('Laporan tambahan','Additional reports'),0,63,15,n=>'+'+n)
-    choices('policy',t('Dahulukan','Prioritise'),['lowest_share','largest_gap'],'lowest_share',
-      p=>p==='lowest_share'?t('Persentase terendah','Lowest rate'):t('Kekurangan terbanyak','Largest backlog'))
+    choices('policy',t('Dahulukan','Prioritize'),['lowest_share','largest_gap'],'lowest_share',
+      p=>p==='lowest_share'?t('Persentase terendah','Lowest rate'):t('Sisa laporan terbanyak','Largest backlog'))
     return ()=>{
       const data=rows.filter(r=>r.additional===state.count)
       const chosen=data.filter(r=>r.policy===state.policy)
       const floor=group=>pct(Math.min(...group.map(r=>r.pct)))
       const other=floor(data.filter(r=>r.policy!==state.policy))
-      output.innerHTML=metric(floor(chosen),t(`capaian bidang terendah. Strategi lainnya menghasilkan ${other}.`,`lowest division completion rate. The other strategy gives ${other}.`))+
+      output.innerHTML=metric(floor(chosen),t(`merupakan persentase terendah di antara kelima bidang. Dengan strategi lain, angka terendahnya ${other}.`,`lowest division completion rate. The other strategy gives ${other}.`))+
         chosen.map(r=>bar(r.division==='UPT PALD'?r.division:r.division.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()),`<em>+${r.assigned}</em> · ${r.after}/${r.target} · ${pct(r.pct)}`,100*r.before/r.target,100*r.assigned/r.target)).join('')+
         note(t(`<b>${147+state.count}/210</b> laporan masuk, ${63-state.count} tersisa. Kuning menunjukkan tambahan pada setiap bidang.`,`<b>${147+state.count}/210</b> reports filed, ${63-state.count} outstanding. Gold shows new reports in each division.`))
     }
@@ -123,13 +123,13 @@
         `<div class="exp-window"><div style="width:${r.time_pct}%"></div></div>
         <div class="exp-ends"><span>${t('Teramati','Observed')}<b>${fmt(r.covered_days,1)} ${t('hari','days')}</b></span><span>${t('Tersisa','Remaining')}<b>${fmt(r.remaining_days,1)} ${t('hari','days')}</b></span></div>`+
         note(t(`Rentang pencarian M${fmt(r.magnitude,1)} adalah <b>${fmt(r.window_days,1)} hari</b>. Mulai M5,8 pada skala ini, durasinya melebihi 365 hari.`,`The M${fmt(r.magnitude,1)} search spans <b>${fmt(r.window_days,1)} days</b>. Starting at M5.8 on this scale, the window exceeds 365 days.`))+
-        `<p class="exp-axis">${t('Cakupan waktu pada hari yang sama','Time coverage at the same event age')}</p>`+
+        `<p class="exp-axis">${t('Perbandingan untuk gempa yang terjadi pada hari yang sama','Coverage for earthquakes on the same date')}</p>`+
         [5,6,7,8].map(m=>{const v=sample.find(row=>row.magnitude===m);return bar('M'+fmt(m,1),pct(v.time_pct),v.time_pct,0,m===r.magnitude?'added':'')}).join('')+
-        note(t('Persentase waktu ini tidak menunjukkan peluang gempa susulan.','Time coverage does not indicate aftershock probability.'))
+        note(t('Persentase ini menunjukkan berapa lama gempa bisa diamati. Peluang terjadinya gempa susulan tidak bisa disimpulkan dari angka ini.','Time coverage does not indicate aftershock probability.'))
     }
   }
   function adaptive() {
-    choices('days',t('Horizon (hari bursa)','Forecast horizon (trading days)'),[1,5,20],20)
+    choices('days',t('Jangka waktu prediksi (hari bursa)','Forecast horizon (trading days)'),[1,5,20],20)
     choices('block',t('Panjang blok','Block length'),[20,40,60],20)
     const label = m=>({
       'Equal blend':t('Bobot sama','Equal blend'),
@@ -152,7 +152,7 @@
           <div aria-hidden="true"><i style="left:${pos(r.lo)}%;width:${pos(r.hi)-pos(r.lo)}%"></i><b style="left:${pos(r.log_rmse_delta_pct)}%"></b></div>
           <strong>${signed(r.log_rmse_delta_pct,2)}%</strong></div>`).join('')}
         </div>`+
-        note(t('Kiri dari nol berarti galat lebih kecil. Garis menunjukkan interval 95%.','Left of zero means a smaller error. Lines show 95% intervals.'))+
+        note(t('Nilai di sebelah kiri nol menandakan galat yang lebih kecil. Garis menunjukkan interval 95%.','Left of zero means a smaller error. Lines show 95% intervals.'))+
         note(t(`Interval ${label(best.model)} <b>${interval(best)}</b> mencakup nol. Keunggulannya atas random walk masih belum pasti.`,
           `The ${label(best.model)} interval of <b>${interval(best)}</b> includes zero. Its advantage over the random walk remains uncertain.`))
     }

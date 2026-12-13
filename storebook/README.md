@@ -1,0 +1,44 @@
+# Storebook | Google Merchandise Store
+
+A product analytics case study by Wisam Ahmada Tuqo Wahdana. How much of the January rebound came from traffic, and how much came from the purchase journey?
+
+**Read the case** in [Findings](FINDINGS.md) and [Measurement notes](METHODS.md). Open **index.html** in a browser to explore the data offline, switch between English and Indonesian, export tables or print the five-page Brief. The data is an obfuscated historical sample. There is no live connection to a store.
+
+[Open the live analysis](https://kiel0712.github.io/storebook/) · [Buka versi bahasa Indonesia](https://kiel0712.github.io/storebook/?lang=id)
+
+## Evidence at a glance
+
+| Window | Sessions | Orders | Order value | Sessions with an order |
+| --- | ---: | ---: | ---: | ---: |
+| 30 Nov 2020 to 24 Jan 2021 | 229,956 | 3,235 | $221,843 | 2,904 |
+| 28 Dec to 10 Jan | 49,473 | 304 | $19,613 | 287 |
+| 11 Jan to 24 Jan | 55,172 | 588 | $38,959 | 552 |
+
+The dashboard opens on the last fortnight. Open Dashboard and use the eight-week preset to reproduce the first row. The comparison dates span the holidays, so the observed change should not be projected forward.
+
+## Rebuild
+
+Use Python 3.12 and about 6 GB of available disk. The prepared outputs and dashboard already work without the archive. To reproduce the modeling run, download [the flattened GA4 export by hashiromer](https://www.kaggle.com/datasets/hashiromer/ga4-merchandise-store-flattened-bigquery) as the original ZIP to **raw/ga.zip**. Public data was accessed through that export. [Google documents the source and its limitations](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset).
+
+~~~sh
+cd storebook
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+mkdir -p raw
+curl --fail --location 'https://www.kaggle.com/api/v1/datasets/download/hashiromer/ga4-merchandise-store-flattened-bigquery' --output raw/ga.zip
+python build.py
+python -m unittest discover -s tests -v
+~~~
+
+The build verifies the snapshot SHA-256 before extraction. Repackaging can change the hash. If a source changes, inspect its grain and field definitions before accepting it. Use the --cache argument to reuse the local event table after a successful run. The code reads the local export through DuckDB. It does not require a cloud account. Only publish the aggregate results and dashboard.
+
+| Folder | Purpose |
+| --- | --- |
+| sql | Source typing, order deduplication, ordered funnel, cart features, product page proxies and aggregate marts |
+| src | Rolling model selection, paired bootstrap, revenue attribution, clustering, cohorts and test planning |
+| results | Downloadable aggregate evidence and evaluation metrics |
+| index.html, JS, CSS and fonts | Original browser UI, charts, local fonts and data bundle |
+| tests | Reconciliation, leakage safeguards in the build, metric checks and snapshot tests |
+
+DM Sans is included under the SIL Open Font License in fonts/OFL.txt. Google Merchandise Store is the subject of this independent study. Google does not endorse it.

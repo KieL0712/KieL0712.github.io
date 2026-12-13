@@ -29,15 +29,15 @@ const L=(id,en)=>lang==='id'?id:en;
 const label=(el,name)=>el.setAttribute('aria-label',name);
 const base='./';
 const path=p=>base+p.href+'?lang='+lang;
-const tabs=all('[data-en]'), categories={all:['Semua bidang','All topics'],dashboard:['Dashboard','Dashboard'],web:['Aplikasi web','Web apps'],ramal:['Deret waktu','Time series'],teks:['Analisis teks','Text analysis'],wilayah:['Analisis wilayah','Spatial analysis'],ml:['Machine learning','Machine learning']};
+const tabs=all('[data-en]'), categories={all:['Semua topik','All topics'],dashboard:['Dashboard','Dashboards'],web:['Aplikasi web','Web apps'],ramal:['Deret waktu','Time series'],teks:['Analisis teks','Text analysis'],wilayah:['Analisis wilayah','Spatial analysis'],ml:['Machine learning','Machine learning']};
 
 const tones=['#ac6626','#596fbc','#797680','#176960','#913e38','#364f80','#75618e','#306790'];
 const tags=p=>'<div class="tags">'+p.tags.map(t=>'<span>'+t+'</span>').join('')+'</div>';
 const metric=p=>'<div class="metric"><strong>'+p.angka+'</strong>'+p.ket+'</div>';
-const quick=()=>L('Ringkasan','Quick view'),full=()=>L('Baca studi','Read case study');
+const quick=()=>L('Ringkasan','Quick view'),full=()=>L('Baca studi kasus','Read case study');
 const slideIndex=new Map();
 function previewNav(p,i){
- const labels=i<2?[L('Dasbor','Dashboard'),L('Analisis','Analysis')]:[L('Temuan','Findings'),L('Perbandingan','Comparison')];
+ const labels=i<2?[L('Dashboard','Dashboard'),L('Analisis','Analysis')]:[L('Temuan','Findings'),L('Perbandingan','Comparison')];
  return '<div class="framebar"><div class="frame-tabs">'+labels.map((l,k)=>'<button type="button" data-frame="'+k+'">'+l+'</button>').join('')+'</div><span class="frame-count" aria-live="polite"></span></div>'
 }
 function activeFrame(i){
@@ -79,7 +79,7 @@ document.addEventListener('keydown',e=>{
  e.preventDefault();changeFrame(+$('#detail').dataset.index,e.key==='ArrowRight'?1:-1)
 });
 
-const stacks=['Python · Streamlit · Leaflet','JavaScript · Google Drive API','SQL · DuckDB · Python','Spatial analysis · pandas','NLP · Python · InSet','Time series · statsmodels','Bayesian statistics · PyMC'];
+const stacks=()=>['Python · Streamlit · Leaflet','JavaScript · Google Drive API','SQL · DuckDB · Python',L('Analisis spasial','Spatial analysis')+' · pandas','NLP · Python · InSet',L('Deret waktu','Time series')+' · statsmodels',L('Statistika Bayesian','Bayesian statistics')+' · PyMC'];
 const demos=['https://gempa-indonesia.streamlit.app/','https://kiel0712.github.io/Dashboard-Disperkim/'];
 const focusIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
 const nf=(v,n=0)=>v.toLocaleString(lang==='id'?'id-ID':'en-US',{maximumFractionDigits:n,minimumFractionDigits:n});
@@ -108,10 +108,11 @@ function renderCards(){
  animObserver.disconnect();
  const list=projectOrder.filter(i=>filter==='all'||data[lang].projects[i].f.includes(filter));
  $('#category').textContent=L(...categories[filter]);
- $('#count').textContent=String(list.length).padStart(2,'0');
+ const showBook=['all','dashboard','ml','web'].includes(filter);
+ $('#count').textContent=String(list.length+Number(showBook)).padStart(2,'0');
  const renderOne=(i,n)=>{
   const p=data[lang].projects[i],title=p.judul,feature=i<2;
-  const section=filter==='all'&&(i===0||i===3)?`<h3 class="work-group" id="${feature?'dashboards':'explore'}">${feature?L('Dasbor interaktif','Interactive dashboards'):L('Studi data','Data studies')}</h3>`:'';
+  const section=filter==='all'&&(i===0||i===3)?`<h3 class="work-group" id="${feature?'dashboards':'explore'}">${feature?L('Dashboard interaktif','Interactive dashboards'):L('Analisis data','Data analysis')}</h3>`:'';
   const action=`<button type="button" class="mini-open" data-project="${i}" aria-label="${quick()} · ${title}">${focusIcon}<span>${quick()}</span></button>`;
   let art;
   if(feature){
@@ -128,20 +129,26 @@ function renderCards(){
   if(i===6)return `<article class="work-item thesis-story" data-card="6" style="--t:0ms">
    <div class="work-detail">
     <h3><a href="${path(p)}">${title}</a></h3>
-    <p>${L('Pada 13 Juli 2026, sekolah kembali masuk dan program Makan Bergizi Gratis (MBG) dimulai lagi. Dalam skripsi ini, saya meneliti apakah perubahan harga pangan saat itu berbeda dari pola awal tahun ajaran sebelum ada MBG.','On July 13, 2026, schools reopened and Indonesia’s free school meal program (MBG) resumed. In my thesis, I ask how much of the price change around that date was typical for the start of a school year.')}</p>
-    <p>${L('Saya mengamati harga harian lima bahan pangan di 38 kabupaten dan kota. Sebagai pembanding, saya memakai periode libur sekolah tahun 2022, 2023, dan 2024.','I track daily prices for five foods in 38 cities and regencies. I use the school breaks in 2022, 2023 and 2024 as a comparison.')}</p>
+    <p>${L('Pada 13 Juli 2026, siswa di Jawa Timur kembali masuk sekolah dan penyaluran Makan Bergizi Gratis (MBG) dilanjutkan. Dalam skripsi ini, saya meneliti apakah perubahan harga pangan saat itu berbeda dari pola awal tahun ajaran sebelum ada MBG.','When students in East Java returned to school on July 13, 2026, meals resumed under Indonesia’s Makan Bergizi Gratis (MBG) program. My thesis asks whether food prices followed the usual pattern for the start of a school year.')}</p>
+    <p>${L('Saya membandingkan harga harian lima bahan pangan di 38 kabupaten dan kota sebelum, selama, dan sesudah libur sekolah. Sebagai pembanding, saya menggunakan data 2022, 2023, dan 2024.','I track daily prices for five food staples across 38 cities and regencies, comparing the 2026 school break with those in 2022, 2023 and 2024.')}</p>
     <div class="work-tech">${L('Regresi tersegmentasi Bayesian','Bayesian segmented regression')} · PyMC</div>
     <div class="work-actions"><a class="project-link" href="${path(p)}">${L('Lihat rancangan penelitian','Read the study design')}</a>${action}</div>
-   </div><div class="thesis-figure">${art}<p>${L('Pilih tahun dan periode untuk melihat tanggal pengamatan. Penelitian masih berlangsung.','Choose a year and a phase to see the dates. This research is still in progress.')}</p></div>
+   </div><div class="thesis-figure">${art}<p>${L('Pilih tahun dan periode untuk melihat tanggal pengamatan. Penelitian masih berlangsung.','Select a year and a period to see the dates. My thesis is still in progress.')}</p></div>
   </article>`;
-  const metric=i===0?`<span><b data-count="5">5</b> ${L('menit sekali','min updates')}</span>`:i===1?`<span><b data-count="147">147</b> / 210 ${L('laporan · demo','reports · demo')}</span>`:'';
+  const metric=i===0?`<span>${L("Diperbarui setiap ","")}<b data-count="5">5</b> ${L('menit','min between updates')}</span>`:i===1?`<span><b data-count="147">147</b> / 210 ${L('laporan · demo','reports · demo')}</span>`:'';
   return section+`<article data-card="${i}" class="work-item ${feature?'dashboard-work':''} ${filter==='all'&&(i===3||i===5)?'panorama':''}" style="--t:${n%2*65}ms">
-   ${art}<div class="work-detail"><div class="work-tech">${metric}${stacks[i]}</div>
+   ${art}<div class="work-detail"><div class="work-tech">${metric}${stacks()[i]}</div>
    <h3><a href="${path(p)}">${title}</a></h3><p>${p.ringkas}</p>
-   <div class="work-actions">${feature?`<a class="live-demo" href="${demos[i]}" rel="noopener" target="_blank">${icon('play')} ${i===0?L('Buka dasbor','Open dashboard'):L('Coba demo','Try demo')}</a>`:''}
-   <a class="project-link" href="${path(p)}">${full()}</a>${[0,1,3,5].includes(i)?`<a class="project-link" href="${path(p)}#experiment">${({0:L('Durasi pengamatan','Time coverage'),1:L('Atur prioritas','Plan submissions'),3:L('Uji model','Test the model'),5:L('Uji kombinasi','Compare blends')})[i]}</a>`:''}${action}</div></div></article>`
+   <div class="work-actions">${feature?`<a class="live-demo" href="${demos[i]}" rel="noopener" target="_blank">${icon('play')} ${i===0?L('Buka dashboard','Open dashboard'):L('Coba demo','Try demo')}</a>`:''}
+   <a class="project-link" href="${path(p)}">${i===2?L('Baca studi','Read case study'):full()}</a>${[0,1,3,5].includes(i)?`<a class="project-link" href="${path(p)}#experiment">${({0:L('Lama pengamatan','Observation period'),1:L('Atur prioritas','Plan submissions'),3:L('Uji model','Test the model'),5:L('Uji kombinasi','Compare forecasts')})[i]}</a>`:''}${action}</div></div></article>`
  };
- $('#cards').innerHTML=list.map(renderOne).join('');
+ const book=`<article class="book-feature">
+ <div class="book-info"><div class="work-tech">GA4 · SQL · Python · scikit-learn</div>
+ <h3><a href="storebook/?lang=${lang}">${L('Storebook · Perilaku belanja','Storebook · E-commerce analytics')}</a></h3>
+ <p>${L('Pada 11–24 Januari 2021, pendapatan Google Merchandise Store hampir dua kali lipat dibandingkan dua pekan sebelumnya. Jumlah kunjungan hanya naik 11,5%. Apa yang berubah dalam proses belanja?','Google Merchandise Store revenue nearly doubled on January 11–24, 2021, compared with the previous two weeks. Visits rose just 11.5%. Where in the purchase journey did shoppers behave differently?')}</p>
+ <div class="work-actions"><a class="live-demo" href="storebook/?lang=${lang}">${icon('play')} ${L('Buka analisis','Open analysis')}</a><a class="project-link" href="storebook/?lang=${lang}#path">${L('Telusuri alur pembelian','Explore the purchase journey')}</a></div></div>
+ <a class="book-shot" href="storebook/?lang=${lang}" aria-label="Storebook"><iframe title="Storebook" tabindex="-1" loading="lazy" inert aria-hidden="true" src="storebook/?embed=1&lang=${lang}"></iframe></a></article>`;
+ $('#cards').innerHTML=(showBook?book:'')+list.map(renderOne).join('');
  $('#thesis-body').innerHTML=renderOne(6,0);
  all('.work-item').forEach(article=>{
   const i=+article.dataset.card;
@@ -178,7 +185,7 @@ function mapViz(v,m){
  v.innerHTML=`<div class="tilemap" role="group" aria-label="${L('Peta skematis 34 provinsi','Tile map of 34 provinces')}">${tiles.map(([label,x,y],k)=>{
  const r=rows[k];return `<button type="button" data-k="${k}" title="${r[0]}" aria-label="${r[0]}, #${rank(r)}" style="--x:${x};--y:${y};--shade:${Math.round(26+65*(34-rank(r))/33)}%;--lag:${x*24}ms">${label}</button>`
  }).join('')}</div>
- <div class="geo-key"><span>${L('Celah lebih kecil','Smaller gap')}</span><i></i><span>${L('Lebih besar','Larger gap')}</span></div><div class="province"><select aria-label="${L('Pilih provinsi','Select a province')}">${rows.map((r,k)=>[r[0],k]).sort((a,b)=>a[0].localeCompare(b[0])).map(([s,k])=>`<option value="${k}">${s}</option>`).join('')}</select>${icon('chevron')}</div>
+ <div class="geo-key"><span>${L('Lebih sempit','Smaller area')}</span><i></i><span>${L('Lebih luas','Larger area')}</span></div><div class="province"><select aria-label="${L('Pilih provinsi','Select a province')}">${rows.map((r,k)=>[r[0],k]).sort((a,b)=>a[0].localeCompare(b[0])).map(([s,k])=>`<option value="${k}">${s}</option>`).join('')}</select>${icon('chevron')}</div>
  <div class="region-read" aria-live="polite"></div>`;
  const select=v.querySelector('select');
  const show=k=>{
@@ -219,9 +226,9 @@ function fxViz(v,m){
  <path d="M0 160 L${line(1)} L749 160 Z" fill="url(#area-fx)"/>
  <polyline points="${line(1)}" stroke="#63dcff" stroke-width="1.8" fill="none"/>
  <polyline points="${line(2)}" stroke="#ffce71" stroke-width="1.4" fill="none"/>
- </svg><i></i><input aria-label="${L('Tanggal target','Target date')}" type="range" min="0" max="749" step="1" value="749"></div>
+ </svg><i></i><input aria-label="${L('Tanggal prediksi','Forecast date')}" type="range" min="0" max="749" step="1" value="749"></div>
  <div class="ends"><span>${shortDate(a[0][0],true)}</span><span>${shortDate(a[n-1][0],true)}</span></div>
- <div class="readout" aria-live="polite">Δ log RMSE · ${L('IK','CI')} 95% &nbsp; [${series.delta[m].slice(1).map(v=>nf(v,2)+'%').join(L(' – ', ', '))}]</div>`;
+ <div class="readout" aria-live="polite">Δ log RMSE · ${L('IK 95%','95% CI')} &nbsp; [${series.delta[m].slice(1).map(v=>nf(v,2)+'%').join(L(' hingga ', ', '))}]</div>`;
  const input=v.querySelector('input');
  function show(k){
   const [d,r,f]=a[k];input.value=k;
@@ -241,20 +248,21 @@ function jobs(){
  ${j.photos.map((f,x)=>`<button data-image="${i*2+x}"><img loading="lazy" alt="${f.caption}" src="${f.src}"></button>`).join('')}</div></div></article>`).join('')
 }
 function motionLabel(){
- label($('#motion'),paused?L('Putar animasi','Play motion'):L('Jeda animasi','Pause motion'));
+ label($('#motion'),paused?L('Putar animasi','Play animation'):L('Jeda animasi','Pause animation'));
  $('#motion').innerHTML=icon(paused?'play':'pause');
 }
 function render(){
  document.documentElement.lang=lang;
+ document.querySelector('meta[name="description"]').content=L('Portofolio Wisam Ahmada Tuqo Wahdana, mahasiswa Sains Data di Universitas Brawijaya, Malang. Jelajahi dashboard, analisis data, dan penelitian saya tentang harga pangan di Jawa Timur.','Wisam Ahmada Tuqo Wahdana studies data science at Universitas Brawijaya in Malang. Explore his dashboards, data analysis and research on food prices in East Java.');
  document.title='Wisam Ahmada Tuqo Wahdana • '+L('Sains Data','Data Science');
  tabs.forEach(el=>el.textContent=el.dataset[lang]);
  ['id','en'].forEach(k=>$('#'+k).setAttribute('aria-pressed',lang===k));
  $('#filter').innerHTML=Object.entries(categories).map(([k,v])=>'<option value="'+k+'">'+L(...v)+'</option>').join('');
  $('#filter').value=filter;
  label($('#filter'),L('Filter proyek','Filter projects'));label($('#grid'),L('Galeri','Gallery'));label($('#list'),L('Daftar','List'));
- label($('#copy'),L('Salin email','Copy email'));label($('#prev'),L('Sebelumnya','Previous'));label($('#next'),L('Berikutnya','Next'));
+ label($('#copy'),L('Salin alamat email','Copy email address'));label($('#prev'),L('Sebelumnya','Previous'));label($('#next'),L('Berikutnya','Next'));
  all('.close').forEach(el=>label(el,L('Tutup','Close')));
- label($('.controls'),L('Pola animasi','Motion patterns'));
+ label($('.controls'),L('Pola animasi','Animation styles'));
  all('.mode').forEach((el,i)=>label(el,L(['Lanskap','Gelombang','Sinyal'][i],['Terrain','Wave','Signal'][i])));
  motionLabel();renderCards();jobs();
 }
@@ -300,7 +308,7 @@ document.addEventListener('click',e=>{
 if(location.hash==='#explore')window.addEventListener('load',()=>document.getElementById('explore')?.scrollIntoView({behavior:'instant'}),{once:true});
 let timer;
 $('#copy').onclick=async()=>{
- try{await navigator.clipboard.writeText('wisamahmada@gmail.com');$('#copy').innerHTML=icon('check');$('#status').textContent=L('Email disalin','Email copied')}
+ try{await navigator.clipboard.writeText('wisamahmada@gmail.com');$('#copy').innerHTML=icon('check');$('#status').textContent=L('Alamat email disalin','Email address copied')}
  catch{const range=document.createRange();range.selectNodeContents($('.email a'));const sel=getSelection();sel.removeAllRanges();sel.addRange(range);$('#status').textContent=L('Tekan Ctrl+C atau ⌘C untuk menyalin','Press Ctrl+C or ⌘C to copy')}
  clearTimeout(timer);timer=setTimeout(()=>{$('#copy').innerHTML=icon('copy');$('#status').textContent=''},2800)
 };

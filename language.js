@@ -39,9 +39,9 @@
     </div>
     <div class="lexDesc">
       <div id="selectedWord" aria-live="polite"></div>
-      <p>${L('Pilih kata atau frasa untuk melihat seberapa sering kata itu muncul. Satu komentar bisa masuk hitungan beberapa kata.','Select a word or phrase to see how many comments contain it. A comment can contribute to several counts.')}</p>
-      <p class="lexFine">${L('Kosakata pilihan, minimal lima komentar. Huruf diseragamkan ke huruf kecil. Tiap kata atau pasangan kata berurutan dihitung satu kali per komentar. Tautan dan tag akun diabaikan.','The list includes selected terms found in at least five comments. I counted it once per comment, ignored capitalization and removed links and account tags.')}</p>
-      <div class="case-data"><a download href="evidence/terms.csv">${L('Unduh frekuensi','Download frequencies')} ↓</a></div>
+      <p>${L('Pilih kata atau frasa untuk melihat berapa banyak komentar yang memuatnya. Satu komentar bisa memuat beberapa kata yang berbeda.','Select a word or phrase to see how many comments contain it. A comment can contribute to several counts.')}</p>
+      <p class="lexFine">${L('Daftar ini memuat kata dan frasa pilihan yang muncul dalam sedikitnya lima komentar. Saya menghitung setiap kata atau pasangan kata yang berurutan satu kali per komentar, tanpa membedakan huruf besar dan kecil. Tautan dan nama akun yang ditandai tidak ikut dihitung.','The list includes selected terms found in at least five comments. I counted each word or consecutive word pair once per comment, ignoring capitalization, links and account mentions.')}</p>
+      <div class="case-data"><a download href="evidence/terms.csv">${L('Unduh data frekuensi','Download frequencies')} ↓</a></div>
     </div>
    </div>
  </div>`;
