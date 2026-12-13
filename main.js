@@ -87,11 +87,11 @@ const shortDate=(d,yr=false)=>new Date(d+'T12:00:00').toLocaleDateString(lang===
 const projectOrder=[0,1,3,2,4,5];
 const projectModes=()=>({
  2:[2021,2022,2023],3:[L('Wilayah','All land'),L('Permukiman','Settlements')],
- 4:[L('Kata','Words'),L('Otomatis','Auto'),L('Konteks','Context')],
+ 4:[L('Kata','Words'),L('Sentimen','Sentiment')],
  5:[1,5,20].map(n=>n+L(' hari',n===1?' day':' days')),
  6:[2022,2023,2024,2026]
 });
-const labTitles=()=>['','',L('Jumlah tender','Tender count'),L('Wilayah tanpa 4G','Areas without 4G'),L('510 komentar','510 comments'),'USD / IDR',L('Kalender penelitian','Study calendar')];
+const labTitles=()=>['','',L('Jumlah tender','Tender count'),L('Wilayah tanpa 4G','Areas without 4G'),L('9.480 komentar','9,480 comments'),'USD / IDR',L('Kalender penelitian','Study calendar')];
 const animObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(!e.isIntersecting)return;
  e.target.classList.add('in-view');
@@ -192,13 +192,14 @@ function mapViz(v,m){
 function wordViz(v,m){
  const words=series.words;
  if(!m){
-  const group=ids=>`<div>${ids.map(i=>`<button data-k="${i}" style="--size:${3.1+words[i][1]*.056}cqw;--j:${i%4}">${words[i][0]}</button>`).join('')}</div>`;
+  const group=ids=>`<div>${ids.map(i=>`<button data-k="${i}" style="--size:${3.05+5.3*words[i][1]/words[0][1]}cqw;--j:${i%4}">${words[i][0]}</button>`).join('')}</div>`;
   v.innerHTML=`<div class="cloud">${group([11,4,9])}${group([7,0,2,10])}${group([6,1,3,14])}${group([13,5,12,8])}</div><div class="readout" aria-live="polite"></div>`;
-  const show=k=>v.querySelector('.readout').textContent='“'+words[k][0]+'” · '+words[k][1]+L(' dari 510 komentar',' of 510 comments');
+  const show=k=>v.querySelector('.readout').textContent='“'+words[k][0]+'” · '+nf(words[k][1])+L(' dari 9.480 komentar',' of 9,480 comments');
   marks(v,show);show(0);return
  }
- const val=series.sent[m-1],labels=L(['Positif','Netral','Negatif'],['Positive','Neutral','Negative']);
- v.innerHTML=`<div class="swarm" aria-hidden="true">${Array.from({length:510},(_,j)=>`<i class="dot-${j<val[0]?0:j<val[0]+val[1]?1:2}"></i>`).join('')}</div><div class="readout" aria-live="polite">${val.map((n,j)=>`<span class="dot-${j}">${labels[j]} ${n}</span>`).join('')}</div>`
+ const val=series.sentiment,labels=L(['Positif','Netral','Negatif'],['Positive','Neutral','Negative']);
+ const total=val.reduce((a,b)=>a+b,0);
+ v.innerHTML=`<div class="bsps-bars">${val.map((n,j)=>`<div style="color:${['#98e8cb','#99cfff','#ffb099'][j]}"><span>${labels[j]}</span><b>${nf(n)} · ${nf(100*n/total,1)}%</b><i style="--length:${100*n/total}%"></i></div>`).join('')}</div><div class="readout">${L('Sentimen setelah penyaringan','Sentiment after filtering')}</div>`
 }
 function calendarViz(v,m){
  const dates=series.calendar.slice(3*m,m*3+3);

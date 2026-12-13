@@ -7,7 +7,7 @@
 #selectedWord{display:grid;gap:6px}#selectedWord strong{font:700 clamp(2rem,4vw,3rem)/1.15 Manrope;color:#ffd065;letter-spacing:-.035em}
 #language .lexFine{font-size:.88rem;color:#9da6b2}.freq,.stack{overflow:hidden;border-radius:6px;background:#292d33;height:10px;margin:10px 0}.freq div{height:100%;background:#ffc64a;transition:width .32s}
 #rank{max-height:380px;overflow:auto;padding-right:10px}
-#rank button{display:grid;grid-template-columns:34% 1fr 34px;align-items:center;width:100%;gap:9px;text-align:left;padding:8px 4px;font-size:.91rem}
+#rank button{display:grid;grid-template-columns:minmax(0,40%) 1fr 50px;align-items:center;width:100%;gap:9px;text-align:left;padding:8px 4px;font-size:.91rem}
 #rank button[aria-pressed=true]{color:#ffcb60}#rank button:hover{background:#191b1e}#rank b{text-align:right}
 #rank i,.reasonList i{background:#79bdf1;height:7px;border-radius:4px}
 #rank button[aria-pressed=true] i{background:#ffcb60}
@@ -16,3 +16,24 @@
 .reasonList>div{margin:16px 0;position:relative;padding-bottom:14px}.reasonList i{position:absolute;left:0;bottom:0}
 .layerBreak{padding:45px 0 0}
 @media(max-width:850px){.lexGrid{grid-template-columns:1fr;gap:30px}.lexGrid .case-switch button{font-size:.83rem;padding:6px 10px}#cloud:not([hidden]){padding:18px 9px;gap:3px 6px}#cloud button{min-height:35px}#language{padding-top:34px}}
+
+#rank span{overflow-wrap:anywhere}
+#language #scope{flex-wrap:wrap}
+#language .reasonList span{max-width:78%}
+#language #selectedWord strong{overflow-wrap:anywhere}
+#language .layerPair{padding-block:4px}
+#language #cloud button{max-width:100%;overflow-wrap:anywhere}
+.full-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding-block:44px;border-bottom:1px solid #30343b}
+.full-grid>*{min-width:0}
+.full-grid h2{font:700 clamp(1.55rem,3vw,2.45rem)/1.17 Manrope,sans-serif;letter-spacing:-.04em;margin:14px 0 16px}
+.full-grid p:not(.case-kind){margin-top:15px;color:#c3c9cf}
+#full-model .layerPair{padding:5px 0}
+#full-model .stack{height:25px;margin-block:18px}
+#full-model .case-switch button{padding-inline:12px}
+@media(max-width:850px){.full-grid{grid-template-columns:1fr;gap:16px}}
+#app main>section[aria-label]{display:none!important}
+
+@media(max-width:500px){
+ #full-model #year-choice{display:grid;grid-template-columns:repeat(3,1fr)}
+ #full-model #year-choice button{min-height:44px}
+}

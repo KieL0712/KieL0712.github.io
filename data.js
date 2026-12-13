@@ -166,13 +166,13 @@ const data={
    },
    {
     "href": "bsps.html",
-    "img": "evidence/d1-id.svg",
-    "alt": "Asal setiap label",
+    "img": "evidence/1-id.svg",
+    "alt": "Sentimen dalam 9.480 komentar",
     "kat": "Opini publik, analisis teks",
-    "judul": "Tanggapan warga tentang BSPS",
-    "angka": "255 / 363",
-    "ket": "komentar netral yang semula berlabel positif atau negatif",
-    "ringkas": "Keluhan soal mahalnya cicilan rumah terdengar negatif, tapi belum tentu ditujukan ke program bedah rumah. Saya menelusuri perbedaan itu dalam 510 komentar.",
+    "judul": "Sentimen terhadap BSPS di YouTube",
+    "angka": "9.480",
+    "ket": "komentar dari 284 video",
+    "ringkas": "Dari 9.480 komentar, 31,4% berlabel negatif. Ketika jumlah suka ikut dihitung, porsinya naik menjadi 46,6%.",
     "tags": [
      "Analisis teks",
      "NLP",
@@ -184,24 +184,24 @@ const data={
     ],
     "frames": [
      {
-      "label": "Asal setiap label",
-      "value": "255 / 363",
-      "note": "komentar netral yang semula berlabel positif atau negatif",
-      "copy": "Dari 363 komentar tanpa sikap yang jelas terhadap BSPS, klasifikasi awal memberi label positif pada 125 komentar dan negatif pada 130 komentar. Banyak yang membahas hal lain.",
-      "img": "evidence/d1-id.svg",
-      "alt": "Asal setiap label",
-      "hash": "#detail-study",
-      "file": "evidence/d1.csv"
-     },
-     {
-      "label": "Dari teks ke sikap terhadap BSPS",
-      "value": "510",
-      "note": "komentar dalam dua lapis",
-      "copy": "Kedua metode memberi label yang sama pada 228 komentar. Perbedaan terbesar muncul pada komentar yang nadanya jelas, tetapi sikapnya terhadap bantuan belum tentu jelas.",
+      "label": "Sentimen dalam 9.480 komentar",
+      "value": "9.480",
+      "note": "komentar dari 284 video",
+      "copy": "Dari 9.480 komentar, 31,4% berlabel negatif. Ketika jumlah suka ikut dihitung, porsinya naik menjadi 46,6%.",
       "img": "evidence/1-id.svg",
-      "alt": "Dari teks ke sikap terhadap BSPS",
+      "alt": "Sentimen dalam 9.480 komentar",
       "hash": "",
       "file": "evidence/1.csv"
+     },
+     {
+      "label": "Komposisi sentimen per tahun",
+      "value": "51,5%",
+      "note": "berlabel negatif pada 2024",
+      "copy": "Pada 2024, 550 dari 1.068 komentar berlabel negatif. Pada 2025, jumlahnya naik menjadi 914 dari 2.066 komentar, tetapi porsinya turun menjadi 44,2%.",
+      "img": "evidence/d1-id.svg",
+      "alt": "Komposisi sentimen per tahun",
+      "hash": "#detail-study",
+      "file": "evidence/d1.csv"
      }
     ]
    },
@@ -516,13 +516,13 @@ const data={
    },
    {
     "href": "bsps.html",
-    "img": "evidence/d1-en.svg",
-    "alt": "Origin of each label",
+    "img": "evidence/1-en.svg",
+    "alt": "Sentiment in 9,480 comments",
     "kat": "Public opinion · Text analysis",
-    "judul": "What people say about BSPS",
-    "angka": "255 / 363",
-    "ket": "neutral comments first classified as positive or negative",
-    "ringkas": "A comment about expensive mortgage payments can sound negative even when it says nothing about the housing grant. I looked at how often that distinction mattered.",
+    "judul": "BSPS sentiment on YouTube",
+    "angka": "9,480",
+    "ket": "comments across 284 videos",
+    "ringkas": "The model labeled 31.4% of 9,480 comments as negative. When I weighted each comment by one plus its likes, that share rose to 46.6%.",
     "tags": [
      "Text analysis",
      "NLP",
@@ -534,24 +534,24 @@ const data={
     ],
     "frames": [
      {
-      "label": "Origin of each label",
-      "value": "255 / 363",
-      "note": "neutral comments first classified as positive or negative",
-      "copy": "Of the 363 comments with no clear opinion on BSPS, the first classifier marked 125 as positive and 130 as negative. Many were about something else entirely.",
-      "img": "evidence/d1-en.svg",
-      "alt": "Origin of each label",
-      "hash": "#detail-study",
-      "file": "evidence/d1.csv"
-     },
-     {
-      "label": "From text to programme stance",
-      "value": "510",
-      "note": "comments in both layers",
-      "copy": "The two methods agreed on 228 comments. The biggest difference came from comments with a clear emotional tone but no clear opinion on the grant.",
+      "label": "Sentiment in 9,480 comments",
+      "value": "9,480",
+      "note": "comments across 284 videos",
+      "copy": "The model labeled 31.4% of 9,480 comments as negative. When I weighted each comment by one plus its likes, that share rose to 46.6%.",
       "img": "evidence/1-en.svg",
-      "alt": "From text to programme stance",
+      "alt": "Sentiment in 9,480 comments",
       "hash": "",
       "file": "evidence/1.csv"
+     },
+     {
+      "label": "Sentiment by year",
+      "value": "51.5%",
+      "note": "negative in 2024",
+      "copy": "In 2024, the model marked 550 of 1,068 comments as negative. In 2025, the count rose to 914 out of 2,066, while the share fell to 44.2%.",
+      "img": "evidence/d1-en.svg",
+      "alt": "Sentiment by year",
+      "hash": "#detail-study",
+      "file": "evidence/d1.csv"
      }
     ]
    },

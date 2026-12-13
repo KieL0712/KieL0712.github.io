@@ -573,3 +573,9 @@ h1{font-size:clamp(4.2rem,17vw,6.6rem);margin-top:20px;line-height:.96}
  #kontak .email button{width:42px;height:42px}
  #kontak .eyebrow:before{width:26px}
 }
+
+.bsps-bars{height:32cqw;display:grid;align-content:center;gap:3cqw;font-size:clamp(.85rem,3.1cqw,1.2rem);font-variant-numeric:tabular-nums}
+.bsps-bars div{display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:.9cqw}
+.bsps-bars i{grid-column:1/-1;background:#ffffff17;height:1.6cqw;border-radius:1cqw;overflow:hidden}
+.bsps-bars i:before{display:block;content:"";background:currentColor;width:var(--length);height:100%;border-radius:inherit}
+@media(max-width:680px){.bsps-bars{height:39cqw}}

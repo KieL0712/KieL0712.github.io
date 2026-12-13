@@ -35,21 +35,19 @@ function drawChart(id,rows,mode,ind,small=false){
     ['mon','tue','wed','thu','fri','sat','sun'].forEach((d,j)=>{let x=58+dx*j;box(x,y,dx-4,48,i===2&&j===6?red:hues[i],5);txt(x+dx/2-2,y+30,r[d],'#111','middle',15,700)})})
   }
  }else if(id===1){
-  const names=L(['Positif','Netral','Negatif'],['Positive','Neutral','Negative']),keys=['positif','netral','negatif'];
-  const l=small?80:145,c=(W-l)/3;
-  txt(2,26,L('Lapis 1 ↓','Layer 1 ↓'),gold);
-  txt(l+(W-l)/2,26,L('Lapis 2 · Konteks','Layer 2 · Context'),gold,'middle',15,700);
-  names.forEach((name,j)=>txt(l+c*(j+.5),58,name,white,'middle'));
-  rows.forEach((row,i)=>{
-   const n=keys.reduce((v,k)=>v+row[k],0), y=73+i*84;
-   txt(2,y+34,names[i],white);txt(2,y+55,'n = '+n,grey,'start',12);
-   keys.forEach((k,j)=>{
-    const v=row[k],x=l+j*c,p=v/n;
-    box(x+2,y,c-5,76,'#232830',7);
-    body+='<rect x="'+(x+2)+'" y="'+y+'" width="'+(c-5)+'" height="76" rx="7" fill="'+(i===j?teal:gold)+'" opacity="'+p+'"/>';
-    txt(x+c/2,y+45,mode?fmt(100*p,1)+'%':v,p>.44?'#0c1116':white,'middle',small?17:23,700)
-   })
-  })
+  const names=L(['Positif','Netral','Negatif'],['Positive','Neutral','Negative']);
+  const total=rows.reduce((s,r)=>s+r.comments,0),colors=[teal,blue,red];
+  let x=2;
+  rows.forEach((r,j)=>{let w=(W-4)*r.comments/total;box(x,18,w-2,31,colors[j],3);x+=w});
+  txt(3,76,L('Jumlah komentar','Total comments'),grey,'start',small?17:19);
+  txt(W-4,76,fmt(total),white,'end',23,700);
+  rows.forEach((r,j)=>{
+    const p=r.comments/total,y=122+j*85;
+    txt(3,y,names[j],white,'start',small?17:20,600);
+    txt(W-4,y,mode?fmt(p*100,1)+'%':fmt(r.comments),colors[j],'end',small?20:23,700);
+    box(3,y+14,W-7,13,'#303740',5);
+    box(3,y+14,(W-7)*p,13,colors[j],4)
+  });
  }else if(id===4){
   const fx=id===4, set=fx?rows.filter(r=>r.days===[20,5,1][mode]&&r.block===20):rows;
   const names=L(['Integritas','Kredit','Tukang','Kualitas','Biaya','Birokrasi','Sasaran','Manfaat'],['Integrity','Loans','Workers','Quality','Cost','Process','Targeting','Benefits']);
