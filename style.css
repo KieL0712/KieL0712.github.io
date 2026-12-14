@@ -402,12 +402,30 @@ option{background:var(--surface);color:var(--ink)}
 
 /* Experience and training */
 #jobs{margin:clamp(28px,3.4vw,50px) 0 0}
-.internship{border-top:1px solid var(--rule);padding:32px 0 42px}
-.job-heading{gap:12px;justify-content:space-between;margin-bottom:20px}
-.role,.period{display:block;color:var(--muted);font-weight:500}
-.role{color:var(--accent);margin-top:7px}
-.period{font-size:.95rem;font-variant-numeric:tabular-nums}
-.jobbody{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.internship{border-top:1px solid var(--rule)}
+.internship .job-heading{
+ display:grid;grid-template-columns:1fr auto auto;grid-template-rows:auto auto;gap:6px 28px;
+ text-align:left;width:100%;padding:clamp(21px,2.1vw,30px) 0;align-items:center;
+}
+.internship .job-heading:active{transform:none}
+.job-heading .org{grid-row:1;grid-column:1}
+.job-heading .role,.job-heading .period{font:500 .98rem/1.45 var(--font);letter-spacing:-.015em}
+.job-heading .role{color:var(--body);grid-column:1;grid-row:2}
+.job-heading .period{color:var(--muted);grid-column:2;grid-row:1/3;font-variant-numeric:tabular-nums}
+.job-toggle{grid-column:3;grid-row:1/3;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--stroke);color:var(--ink)}
+.job-toggle svg{width:19px;height:19px}
+.job-heading[aria-expanded=true] .job-toggle{background:var(--accent);color:var(--onaccent);border-color:transparent}
+.job-heading[aria-expanded=true] .job-toggle svg{display:none}
+.job-heading[aria-expanded=true] .job-toggle::before{content:"";width:14px;height:2px;border-radius:1px;background:currentColor}
+.job-heading[aria-expanded=true] .role,.job-heading:hover .org{color:var(--accent)}
+.job-heading:hover .job-toggle{border-color:var(--accent)}
+.jobbody[hidden]{display:none}
+.jobbody{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:0 0 clamp(26px,3vw,40px)}
+@media(prefers-reduced-motion:no-preference){
+ .jobbody:not([hidden]){animation:reveal-job .22s ease-out}
+ .job-toggle,.job-heading .org{transition:color .2s,background .2s,border-color .2s}
+ @keyframes reveal-job{from{opacity:0;transform:translateY(-5px)}}
+}
 .jobbody p+p{margin-top:15px}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-content:start}
 .shots button{overflow:hidden;border-radius:14px;cursor:zoom-in;background:var(--surface)}
@@ -426,8 +444,12 @@ option{background:var(--surface);color:var(--ink)}
 .training-status:before{content:"";background:var(--stroke);height:12px;width:1px}
 @media(max-width:960px){.extras{grid-template-columns:1fr}.jobbody{gap:4%}}
 @media(max-width:730px){
- .jobbody{grid-template-columns:1fr;gap:20px}.job-heading{flex-direction:column;align-items:flex-start;gap:5px;margin-bottom:16px}
- .period{font-size:.9rem}.internship{padding:26px 0 30px}
+ .jobbody{grid-template-columns:1fr;gap:20px}
+ .internship .job-heading{grid-template-columns:1fr auto;grid-template-rows:auto auto auto;gap:5px 12px;padding:19px 0}
+ .job-heading .org{font-size:clamp(1.17rem,4.8vw,1.45rem);letter-spacing:-.035em}
+ .job-heading .role{font-size:.93rem}
+ .job-heading .period{grid-column:1;grid-row:3;font-size:.86rem}
+ .job-toggle{grid-column:2;grid-row:1/4;width:35px;height:35px}
  .extras{gap:16px;padding-top:28px}.training,.competition{padding:19px}.competition,.training h3{gap:11px}
  .shots{gap:10px}.shots button{border-radius:11px}
 }

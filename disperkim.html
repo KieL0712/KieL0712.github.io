@@ -28,7 +28,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </style>
 <style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
 <link rel="stylesheet" href="assets/portfolio.css?v=dark-1">
-<link rel="stylesheet" href="case.css?v=31"><link rel="stylesheet" href="experiment.css?v=31"><link rel="stylesheet" href="theme.css?v=2">
+<link rel="stylesheet" href="case.css?v=32"><link rel="stylesheet" href="experiment.css?v=31"><link rel="stylesheet" href="theme.css?v=2">
 <script src="theme.js?v=2"></script>
 </head>
 <body>
@@ -68,7 +68,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
 <div><dt style="color: var(--muted); font-size: 14px">Tools</dt><dd style="margin: 0; font-weight: 600">Node.js, Express, Google Drive API, PDFKit</dd></div>
 <div><dt style="color: var(--muted); font-size: 14px">Users</dt><dd style="margin: 0; font-weight: 600">Administrators and division staff</dd></div>
-<div><dt style="color: var(--muted); font-size: 14px">Demo</dt><dd style="margin: 0; font-weight: 600">Use the password demo123 to try the app.</dd></div>
+<div><dt style="color: var(--muted); font-size: 14px">Demo</dt><dd style="margin: 0; font-weight: 600">Try the app as an administrator or operator.</dd></div>
 </dl>
 </section>
 
@@ -230,8 +230,8 @@ Not allowed</span>
 </div>
 </section>
 
-<section aria-labelledby="judul-fitur" style="border-top: 1px solid var(--rule)">
-<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<section class="case-width study-block" aria-labelledby="judul-fitur">
+<div style="display: flex; flex-direction: column; gap: 24px">
 <h2 id="judul-fitur" style="margin: 0; font-family: var(--display); font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">App features</h2>
 <div role="group" aria-label="App sections" style="display: flex; flex-wrap: wrap; gap: 8px">
 
@@ -256,8 +256,8 @@ Not allowed</span>
 </div>
 </section>
 
-<section aria-labelledby="judul-cerita" style="border-top: 1px solid var(--rule)">
-<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<section class="case-width study-block" aria-labelledby="judul-cerita">
+<div style="display: flex; flex-direction: column; gap: 28px">
 <h2 id="judul-cerita" style="margin: 0; font-family: var(--display); font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">One dashboard for five divisions</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
 <div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid var(--accent); padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Before the app</h3><p style="margin: 0; color: var(--body)">Staff had to open each folder and count files before they could follow up on a missing report.</p></div>
@@ -322,7 +322,7 @@ Not allowed</span>
 <dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
 <div><dt style="color: var(--muted); font-size: 14px">Perangkat</dt><dd style="margin: 0; font-weight: 600">Node.js, Express, Google Drive API, PDFKit</dd></div>
 <div><dt style="color: var(--muted); font-size: 14px">Pengguna</dt><dd style="margin: 0; font-weight: 600">Admin dan operator tiap bidang</dd></div>
-<div><dt style="color: var(--muted); font-size: 14px">Demo</dt><dd style="margin: 0; font-weight: 600">Gunakan sandi demo123 untuk mencoba aplikasi.</dd></div>
+<div><dt style="color: var(--muted); font-size: 14px">Demo</dt><dd style="margin: 0; font-weight: 600">Coba aplikasi sebagai admin atau operator.</dd></div>
 </dl>
 </section>
 
@@ -384,8 +384,8 @@ Not allowed</span>
 </div>
 </section>
 
-<section aria-labelledby="judul-fitur" style="border-top: 1px solid var(--rule)">
-<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<section class="case-width study-block" aria-labelledby="judul-fitur">
+<div style="display: flex; flex-direction: column; gap: 24px">
 <h2 id="judul-fitur" style="margin: 0; font-family: var(--display); font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Fitur aplikasi</h2>
 <div role="group" aria-label="Bagian aplikasi" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
@@ -400,8 +400,8 @@ Not allowed</span>
 </div>
 </section>
 
-<section aria-labelledby="judul-cerita" style="border-top: 1px solid var(--rule)">
-<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<section class="case-width study-block" aria-labelledby="judul-cerita">
+<div style="display: flex; flex-direction: column; gap: 28px">
 <h2 id="judul-cerita" style="margin: 0; font-family: var(--display); font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Satu dashboard untuk lima bidang</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 40px">
 <div style="flex: 1 1 300px; min-width: 0; border-top: 2px solid var(--accent); padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 19px">Sebelum ada aplikasi</h3><p style="margin: 0; color: var(--body)">Staf harus membuka setiap folder dan menghitung berkas sebelum menindaklanjuti laporan yang belum masuk.</p></div>
@@ -460,7 +460,7 @@ Not allowed</span>
     "Coba demo": "Try the demo",
     "Pengguna": "Users",
     "Admin dan operator tiap bidang": "Administrators and division staff",
-    "Gunakan sandi demo123 untuk mencoba aplikasi.": "Use the password demo123 to try the app.",
+    "Coba aplikasi sebagai admin atau operator.": "Try the app as an administrator or operator.",
     "Tampilan aplikasi": "Application preview",
     "Beranda Sistem Dokumen Dinas: status laporan tiap bidang dan grafik unggahan bulanan, dengan data contoh": "Document tracker showing each division’s reporting status and monthly uploads, using sample data",
     "Tampilan beranda dengan contoh laporan dan nama berkas fiktif.": "The demo homepage uses sample reports and fictional filenames.",

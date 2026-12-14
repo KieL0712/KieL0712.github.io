@@ -239,11 +239,34 @@ function fxViz(v,m){
  input.onpointermove=e=>{if(e.pointerType==='mouse'&&!e.buttons){const b=input.getBoundingClientRect();show(Math.min(n-1,Math.max(0,Math.round((e.clientX-b.left)*(n-1)/b.width))))}};
  show(n-1)
 }
-function jobs(){
- $('#jobs').innerHTML=data[lang].jobs.map((j,i)=>`<article class="internship"><div class="job-heading">
- <div><h3 class="org">${j.org}</h3><span class="role">${j.peran}</span></div><span class="period">${j.periode}</span></div>
- <div class="jobbody"><div>${j.poin.map(s=>'<p>'+s+'</p>').join('')}</div><div class="shots">
- ${j.photos.map((f,x)=>`<button data-image="${i*2+x}"><img loading="lazy" alt="${f.caption}" src="${f.src}"></button>`).join('')}</div></div></article>`).join('')
+let openJob = null;
+function jobs() {
+ const list = $('#jobs');
+ list.innerHTML = data[lang].jobs.map((job,i) => `
+   <article class="internship">
+    <h3><button type="button" id="job-${i}" class="job-heading" aria-expanded="${i===openJob}" aria-controls="job-detail-${i}">
+      <span class="org">${job.org}</span>
+      <span class="role">${job.peran}</span>
+      <span class="period">${job.periode}</span>
+      <span class="job-toggle" aria-hidden="true">${icon('plus')}</span>
+    </button></h3>
+    <div class="jobbody" id="job-detail-${i}" aria-labelledby="job-${i}" ${i===openJob?'':'hidden'}>
+      <div>${job.poin.map(s=>'<p>'+s+'</p>').join('')}</div>
+      <div class="shots">${job.photos.map((photo,k)=>`<button type="button" data-image="${k}"><img loading="lazy" alt="${photo.caption}" src="${photo.src}"></button>`).join('')}</div>
+    </div>
+   </article>`).join('');
+ const buttons = [...list.querySelectorAll('.job-heading')];
+ buttons.forEach((button,i) => {
+   button.onclick = () => {
+     openJob = openJob===i ? null : i;
+     buttons.forEach((item,k) => {
+       item.setAttribute('aria-expanded',k===openJob);
+       document.getElementById(item.getAttribute('aria-controls')).hidden = k!==openJob;
+     });
+     const header = document.querySelector('header.at-opening');
+     if (button.getBoundingClientRect().top < header.offsetHeight) button.scrollIntoView({block:'start',behavior:'instant'});
+   };
+ });
 }
 function introText(){
  const p=$('#intro'),line=p.dataset[lang],subject=L('mahasiswa Sains Data','data science student');
@@ -289,7 +312,8 @@ $('#filter').onchange=e=>{filter=e.target.value;renderCards()};
 const detail=$('#detail'),gallery=$('#gallery');
 let current=0;
 function showPhoto(n){
- const photos=data[lang].jobs.flatMap(j=>j.photos);
+ if(openJob===null)return;
+ const photos=data[lang].jobs[openJob].photos;
  current=(n+photos.length)%photos.length;const p=photos[current];
  $('#photo').src=p.src;$('#photo').alt=p.caption;$('#caption').textContent=p.caption;
  if(!gallery.open)gallery.showModal()

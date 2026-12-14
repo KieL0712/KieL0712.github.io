@@ -47,6 +47,8 @@ body{margin:0;background:var(--paper)!important;color:var(--ink);font:1rem/1.64 
 .has-study #app>div{background:var(--paper)!important;font-family:var(--font)!important}
 .has-study #app main :is(h1,h2,h3){font-family:var(--display)!important;letter-spacing:-.04em!important}
 .has-study #app main>section{padding-top:42px!important}
+.study-block{border-top:1px solid var(--rule);padding-block:42px clamp(40px,5vw,72px)}
+.study-block h2[id]{scroll-margin-top:42px}
 .has-study #app main>section[aria-label]{padding-bottom:12px!important}
 .has-study #app main>section[aria-label]>div{min-width:0}
 .has-study #app main [style*="background: #15"],.has-study #app main [style*="background: #1A"]{background-color:var(--surface)!important}
@@ -55,7 +57,7 @@ body{margin:0;background:var(--paper)!important;color:var(--ink);font:1rem/1.64 
 .has-study nav.sections{top:calc(var(--bar) + 1px)}
 .has-study :is(#app,.wrap) :is(a,button){overflow-wrap:anywhere}
 @media(max-width:990px){.case-overview{grid-template-columns:1fr;gap:34px}.case-shell .case-summary{max-width:70ch}.case-shell h1{max-width:24ch}.case-visual #plot{max-width:700px;margin:auto}}
-@media(max-width:680px){#topbar .case-width{height:var(--bar);font-size:.875rem;gap:8px}.case-home img{width:36px}.case-home{gap:9px}.case-home span{padding-left:9px}.case-shell .case-row{gap:12px}.case-row label{margin-right:2px}.case-width{width:var(--measure)}.case-shell h1{font-size:clamp(2.12rem,8.9vw,3.2rem);margin:15px 0 18px}.case-shell .case-kind{font-size:.75rem}.case-shell .case-visual{padding:16px 14px;border-radius:16px}.case-shell .case-switch button{padding:6px 11px;min-height:42px}.case-overview{padding:35px 0 28px;gap:26px}.case-links{margin-top:20px}.case-links a{padding:10px 15px}.case-method{grid-template-columns:1fr;gap:25px;padding:25px 0}.case-data button,.case-data a{min-height:40px;display:flex;align-items:center}.case-visual #plot svg text{font-weight:500}.has-study nav.sections{top:calc(var(--bar) + 1px)}.has-study #app main>section{max-width:100%;padding-inline:16px!important}.has-study #app main>section[style*="border-top"]{padding-inline:0!important}.has-study #app main>section *{min-width:0;overflow-wrap:break-word}.has-study #app main>section img{max-width:100%}}
+@media(max-width:680px){#topbar .case-width{height:var(--bar);font-size:.875rem;gap:8px}.case-home img{width:36px}.case-home{gap:9px}.case-home span{padding-left:9px}.case-shell .case-row{gap:12px}.case-row label{margin-right:2px}.case-width{width:var(--measure)}.case-shell h1{font-size:clamp(2.12rem,8.9vw,3.2rem);margin:15px 0 18px}.case-shell .case-kind{font-size:.75rem}.case-shell .case-visual{padding:16px 14px;border-radius:16px}.case-shell .case-switch button{padding:6px 11px;min-height:42px}.case-overview{padding:35px 0 28px;gap:26px}.case-links{margin-top:20px}.case-links a{padding:10px 15px}.case-method{grid-template-columns:1fr;gap:25px;padding:25px 0}.case-data button,.case-data a{min-height:40px;display:flex;align-items:center}.case-visual #plot svg text{font-weight:500}.has-study nav.sections{top:calc(var(--bar) + 1px)}.has-study #app main>section *{min-width:0;overflow-wrap:break-word}.has-study #app main>section img{max-width:100%}}
 @media(max-width:370px){.case-home span{display:none}.case-visual #plot{margin-inline:-4px}.case-visual .case-switch{gap:4px}.case-shell .case-switch button{padding:6px 8px;font-size:.81rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 
@@ -105,7 +107,7 @@ body{margin:0;background:var(--paper)!important;color:var(--ink);font:1rem/1.64 
 .case-width .case-kind{letter-spacing:.09em}
 .case-method .case-source{color:var(--muted)}
 .case-shell .case-tail{font-weight:500}
-.has-study #app main>section,.has-study .wrap{width:var(--measure);max-width:1300px!important;padding-inline:0!important}
+.has-study #app main>section,.has-study .wrap{width:var(--measure);max-width:1300px!important;margin-inline:auto;padding-inline:0!important}
 .has-study #app button,.has-study #app input{font-family:inherit}
 .has-study #app :is(h2,h3){font-weight:600!important}
 .has-study #app main [style*="border-radius: 22px"]{border-radius:var(--radius)!important}
@@ -117,7 +119,6 @@ body{margin:0;background:var(--paper)!important;color:var(--ink);font:1rem/1.64 
  #topbar .case-width{gap:10px}
  #topbar .case-row{font-size:.875rem;gap:10px}.case-row label{margin:0}.case-home{font-size:.875rem}
  .case-shell .case-switch button{font-size:.875rem;min-height:40px}
- .has-study #app main>section{margin-inline:auto!important}
 }
 @media(max-width:510px){#topbar .case-home{display:none}}
 @media(max-width:375px){
