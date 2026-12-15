@@ -1479,8 +1479,8 @@ function reportIntro() {
   if (new URLSearchParams(location.search).has("embed") || location.protocol === "file:")
     return "";
   const reportPage = T("p_45eg1d269d", "sMTFG");
-  const reportURL = "https://datastudio.google.com/embed/reporting/e27f8e56-28ef-40f0-bd77-737b147f3b19/page/" + reportPage + T("?hl=en","?hl=id");
-  const title = T("Storebook · Daily revenue, device mix and revenue growth", "Storebook · Pendapatan harian, jenis perangkat, dan rincian kenaikan pendapatan");
+  const reportURL = "https://datastudio.google.com/embed/reporting/ec79a389-65bc-4973-859e-db8f18ac769d/page/" + reportPage + T("?hl=en","?hl=id");
+  const title = T("Storebook · Interactive traffic, orders, checkout and revenue dashboard", "Storebook · Dashboard interaktif kunjungan, pesanan, checkout, dan pendapatan");
   const totals = [sum(past), sum(recent)];
   const byDevice = devices.map(dev => {
     const revenue = sum(days.filter(r => r.dev === dev && r.d >= recent[0].d)).revenue;
