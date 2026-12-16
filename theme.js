@@ -10,7 +10,7 @@
   function paint() {
     const dark = html.dataset.theme !== 'light';
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = dark ? '#0e1016' : '#f9fafc';
+    if (meta) meta.content = dark ? '#080d19' : '#f9fafc';
     const button = document.querySelector('#opening-theme, .theme-toggle');
     if (!button) return;
     button.title = html.lang === 'id'

@@ -10,7 +10,8 @@
  const dataLink=root+'evidence/'+id+'.csv';
  const source=id===0?'mailto:wisamahmada@gmail.com':id===1?'evidence/corpus.py':href;
  const other={1:['#full-model',L('Pilih tahun','Explore by year')],2:['https://kiel0712.github.io/Dashboard-Disperkim/',L('Coba demo','Try demo')],3:['https://gempa-indonesia.streamlit.app/',L('Buka dashboard','Open dashboard')],4:[href+'/blob/main/reports/LAPORAN.md',L('Baca laporan','Read report')],6:['#instansi',L('Bandingkan instansi','Compare agencies')]};
- const options=names.map((s,k)=>'<option value="'+link(pages[k])+'" '+(k===id?'selected':'')+'>'+T(s)+'</option>').join('');
+ const options=names.map((s,k)=>'<option value="'+link(pages[k])+'" '+(k===id?'selected':'')+'>'+T(s)+'</option>').join('')+
+   '<option value="'+root+'storebook/?lang='+(ind?'id':'en')+'">Storebook</option>';
  document.documentElement.lang=ind?'id':'en';
  document.body.classList.add('has-study');
  const trail=[
@@ -35,6 +36,7 @@
  const nav=$('#topbar'), first=$('#overview');
  nav.innerHTML=`<div class="case-width"><a class="home-button" href="${root||'./'}?lang=${ind?'id':'en'}#atas">${L('Beranda','Home')}</a><a class="case-home" aria-label="${id===0?L('Skripsi','Thesis'):L('Semua proyek','All projects')}" href="${link('index.html')}${id===0?'#skripsi':'#proyek'}"><img src="${root}mark.svg?v=2" alt="WA"><span>${id===0?L('Skripsi','Thesis'):L('Semua proyek','All projects')}</span></a><div class="case-row"><label>${L('Proyek','Projects')}<select aria-label="${L('Pilih proyek','Choose project')}">${options}</select></label><a class="${ind?'':'active'}" href="?lang=en">EN</a><a class="${ind?'active':''}" href="?lang=id">ID</a></div></div>`;
  nav.querySelector('select').onchange=e=>{location.href=e.target.value};
+ import('./project-picker.js').catch(() => { /* Keep the native select available offline. */ });
  first.innerHTML=`<div class="case-width"><div class="case-overview"><div><p class="case-kind">${T(study.topic)}</p><h1>${T(study.title)}</h1><p class="case-summary">${T(study.summary)}</p>
  <div class="case-links">${id===1?'<a href="#language">'+L('Awan kata','Word cloud')+'</a>':''}${other[id]?'<a href="'+other[id][0]+'">'+other[id][1]+'</a>':''}<a href="${source}" ${id===1?"download":""}>${id===0?L('Hubungi saya','Get in touch'):id===1?L('Unduh skrip','Download script'):L('Lihat kode','View code')}</a>${id!==0&&!other[id]?'<a href="'+href+'/blob/main/insights/report.py">'+L('Skrip analisis','Analysis script')+'</a>':''}</div></div>
  <figure class="case-visual"><h2>${T(study.chart)}</h2><div class="case-switch">${study.modes.length===1?'':study.modes.map((m,i)=>'<button type="button" data-mode="'+i+'">'+T(m)+'</button>').join('')}</div><div id="plot"></div><figcaption aria-live="polite" id="finding"></figcaption><div class="case-data"><button aria-expanded="false" aria-controls="records" id="showrows">${L('Lihat tabel','View table')}</button><a download href="${dataLink}">${L('Unduh CSV','Download CSV')}</a></div></figure></div>

@@ -70,7 +70,8 @@ const icon = (k, n = 18) =>
   `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ico[k]}"/></svg>`;
 const nav = () => ({
   overview: T("Traffic and sales", "Kunjungan dan penjualan"),
-  home: T("Overview", "Ringkasan"),
+  home: "Looker Studio",
+  study: T("Revenue analysis", "Studi kasus penjualan"),
   path: T("Purchase journey", "Alur pembelian"),
   customers: T("Customers", "Pelanggan"),
   products: T("Product pages", "Halaman produk"),
@@ -1047,12 +1048,13 @@ function exportData(key) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 const labelsShort = () => ({
-  home: T("Summary", "Ringkasan"),
+  home: "Dashboard",
   path: T("Checkout", "Pembelian"),
   customers: T("Customers", "Pelanggan"),
   products: T("Products", "Produk"),
 });
 const analytical = () => ({
+  study: nav().study,
   overview: nav().overview,
   model: T("Purchase model", "Model pembelian"),
   test: T("A/B calculator", "Kalkulator A/B"),
@@ -1475,9 +1477,7 @@ function takeaway(s, c) {
   return `<section class="plain"><h2>${copy[0]}</h2><p>${copy[1]}</p></section>`;
 }
 
-function reportIntro() {
-  if (new URLSearchParams(location.search).has("embed") || location.protocol === "file:")
-    return "";
+function lookerDashboard() {
   const reportPage = T("p_45eg1d269d", "sMTFG");
   const reportURL = "https://datastudio.google.com/embed/reporting/ec79a389-65bc-4973-859e-db8f18ac769d/page/" + reportPage + T("?hl=en","?hl=id");
   const title = T("Storebook · Interactive traffic, orders, checkout and revenue dashboard", "Storebook · Dashboard interaktif kunjungan, pesanan, checkout, dan pendapatan");
@@ -1488,31 +1488,31 @@ function reportIntro() {
   });
   const windowRevenue = rows => rows.slice(8,12).reduce((total,r)=>total+r.revenue,0);
   const priorFour = windowRevenue(past), currentFour = windowRevenue(recent);
-  const fourShare = pct((currentFour-priorFour) / difference);
   return `<section class="reportIntro" aria-labelledby="reportHeading">
-    <div class="reportCopy">
-      <div class="reportBrand"><img src="mark.svg" width="22" height="25" alt="">Storebook <span>/</span> Dashboard</div>
-      <h2 id="reportHeading">${T("Revenue <em>nearly doubled.</em>", "Pendapatan <em>hampir dua kali lipat.</em>")}</h2>
-      <p>${T(
-        `The store brought in <b>${money(totals[1].revenue)}</b> from January 11 to 24, up from <b>${money(totals[0].revenue)}</b> in the previous two weeks. Just four days, January 19–22, accounted for <b>${fourShare}</b> of the increase.`,
-        `Pada 11–24 Januari, pendapatan toko mencapai <b>${money(totals[1].revenue)}</b>. Dua pekan sebelumnya, angkanya <b>${money(totals[0].revenue)}</b>. Sebanyak <b>${fourShare}</b> dari kenaikan ini terjadi dalam empat hari, pada 19–22 Januari.`
-      )}</p>
-      <div class="reportNext"><strong>${T("Can the store repeat this performance?", "Bisakah penjualan setinggi ini terulang?")}</strong>
-      <p>${T(
-        `Sales peaked at <b>${money(peak)}</b> on January 20. Before setting a new target, check what sold that day and how shoppers found the store.`,
-        `Penjualan tertinggi terjadi pada 20 Januari, senilai <b>${money(peak)}</b>. Sebelum menetapkan target baru, cek produk yang laris hari itu dan dari mana pembelinya datang.`
-      )}</p></div>
-      <a href="${reportURL.replace('/embed/', '/')}" target="_blank" rel="noopener noreferrer">${T("Open in Looker Studio", "Buka di Looker Studio")} ${icon('arrow',17)}</a>
+    <div class="reportHeadingRow">
+      <h1 id="reportHeading">
+        <img src="../media/looker-studio.svg" width="19" height="30" alt="">Looker Studio
+        <span>Google Merchandise Store</span>
+      </h1>
+      <a class="reportDirect" href="${reportURL.replace('/embed/', '/')}" target="_blank" rel="noopener noreferrer">
+        ${T("Open in new tab","Buka di tab baru")} ${icon('arrow',17)}
+      </a>
     </div>
     <figure class="reportPlot">
-      <div class="reportZoom">
-        <button type="button" aria-controls="reportView" aria-expanded="false" id="zoomReport">${icon("search",16)} <span>${T("Enlarge dashboard","Perbesar dashboard")}</span></button>
-        <span>${T("Swipe to explore","Geser untuk melihat grafik")}</span>
+      <div id="reportView">
+        <iframe src="${reportURL}" title="${title}" width="1000" height="800" allowfullscreen
+          sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
       </div>
-      <div id="reportView"><iframe src="${reportURL}" title="${title}" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div>
-      <figcaption><span>Google Merchandise Store · GA4</span><span>${T("11–24 Jan 2021 vs 28 Dec 2020–10 Jan 2021", "11–24 Jan 2021 vs 28 Des 2020–10 Jan 2021")}</span></figcaption>
-      <details class="reportValues">
-        <summary>${T("View data tables","Lihat angka dashboard")}</summary>
+      <figcaption class="reportTools">
+        <button type="button" aria-controls="reportView" aria-pressed="false" id="zoomReport">
+          ${icon("search",17)} <span>${T("Enlarge","Perbesar")}</span>
+        </button>
+        <span class="panNote">${T("Swipe to pan","Geser untuk melihat seluruh laporan")}</span>
+        <a href="report/storebook-jan${T('-en','')}.png" target="_blank" rel="noopener">${T("View snapshot (PNG)","Lihat gambar (PNG)")}</a>
+      </figcaption>
+    </figure>
+    <details class="reportValues">
+        <summary>${T("View dashboard data as tables","Lihat data dashboard dalam tabel")}</summary>
         <h3>${T("How the two periods compare", "Perbandingan dua periode")}</h3>
         ${table([T("Metric","Indikator"),T("28 Dec–10 Jan","28 Des–10 Jan"),"11–24 Jan"], [
           [metrics().revenue, ...totals.map(r => money(r.revenue))],
@@ -1531,13 +1531,22 @@ function reportIntro() {
           [1,0,3,2].map(i => [i === 3 ? T("Average spend per visit with an order","Rata-rata belanja per kunjungan dengan pesanan") : factorNames()[i], money(drivers[i].delta), pct(drivers[i].delta/difference)])
           .concat([[T("Total increase","Total kenaikan"),money(difference),"100%"]]))}
         <p>${T("These estimates show how much each factor contributed to revenue growth. They can’t tell us why shoppers changed their behavior.", "Tabel ini menunjukkan perkiraan kontribusi tiap faktor. Untuk mengetahui mengapa perilaku pembeli berubah, kita masih perlu mengujinya.")}</p>
-      </details>
-    </figure>
+    </details>
   </section>`;
 }
 
+// Keep the Looker canvas at desktop width so it doesn't add an internal scrollbar.
+const reportSizer = new ResizeObserver(([{ target, contentRect }]) => {
+  const frame = target.querySelector("iframe");
+  if (frame?.offsetWidth) {
+    const scale = Math.min(1, contentRect.width / frame.offsetWidth);
+    target.style.setProperty("--report-scale", String(scale));
+  }
+});
+
 function render() {
   halt();
+  reportSizer.disconnect();
   for (const dialog of $$("dialog[open]")) dialog.close();
 
   const s = section(),
@@ -1546,7 +1555,7 @@ function render() {
     c = current();
   const title =
     s === "home"
-      ? T("Google Merchandise Store", "Google Merchandise Store")
+      ? "Looker Studio · Google Merchandise Store"
       : labels[s];
   document.documentElement.lang = T("en", "id");
   document.title = title + " · Storebook";
@@ -1559,10 +1568,10 @@ function render() {
   $("#tip").hidden = true;
   $("#shell").innerHTML =
     mast(s) +
-    (s === "home" ? reportIntro() : "") +
     "<main>" +
     (s === "home"
-      ? story()
+      ? lookerDashboard()
+      : s === "study" ? story()
       : `<div class="wrapMain"><div class="titleLine"><div><h1>${title}</h1><p>${filtered ? date(c.now[0].d, true) + " – " + date(c.now.at(-1).d, true) : s === "audit" ? "1 Nov 2020 – 31 Jan 2021" : full()} · USD</p></div>
  <div class="filters">${filtered ? `<div class="tools">${pick("span", periods, T("Period", "Periode"), "calendar")}${pick("dev", [["", T("All devices", "Semua perangkat")], ...devices.map((k) => [k, device(k)])], T("Device", "Perangkat"), "filter")}${pick("channel", [["", T("All sources", "Semua sumber")], ...channels.map((k) => [k, medium(k)])], T("Medium", "Sumber kunjungan"))}${state.dev || state.channel ? '<button class="icon" id="reset" aria-label="' + T("Reset filters", "Atur ulang filter") + '">×</button>' : ""}</div>` : ""}<button class="btn" data-csv="${s}">${icon("download", 17)} CSV</button></div></div>
  <div id="plainText">${takeaway(s, c)}</div>
@@ -1570,7 +1579,8 @@ function render() {
  </div>`) +
     `<footer class="colophon"><span>Storebook &nbsp; / &nbsp; Wisam Ahmada</span><a href="#audit">${T("GA4 sample & methods", "Sampel GA4 dan metode")}</a><a href="storebook.zip" download>${T("Source files", "Kode sumber")} ${icon("download", 15)}</a></footer></main>`;
   document.body.classList.remove("open");
-  if (s === "home") bindStory();
+  if (s === "home") reportSizer.observe($("#reportView"));
+  if (s === "study") bindStory();
   if (section() !== "home" && location.hash) {
     document.querySelector("main").setAttribute("tabindex", "-1");
   }
@@ -1625,12 +1635,14 @@ $("#shell").onclick = (e) => {
   if (!b) return;
   const d = b.dataset;
   if (b.id === "zoomReport") {
-    const zoom = b.getAttribute("aria-expanded") !== "true";
-    b.setAttribute("aria-expanded", String(zoom));
+    const zoom = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", String(zoom));
+    $(".reportIntro").classList.toggle("enlarged", zoom);
     b.querySelector("span").textContent = zoom
       ? T("Fit to screen", "Sesuaikan layar")
-      : T("Enlarge dashboard", "Perbesar dashboard");
+      : T("Enlarge", "Perbesar");
     $("#reportView").scrollLeft = 0;
+    $(".reportPlot").scrollIntoView({block:"start", behavior:"instant"});
     return;
   }
   if (d.csv) return exportData(d.csv);
@@ -1641,6 +1653,7 @@ $("#shell").onclick = (e) => {
     return;
   }
   if (d.lang) {
+    if (d.lang === document.documentElement.lang) return;
     id = d.lang === "id";
     const query = new URLSearchParams(location.search);
     query.set("lang", d.lang);

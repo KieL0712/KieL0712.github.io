@@ -324,8 +324,8 @@ const data={
     "periode": "Februari sampai Mei 2026",
     "poin": [
      "Saya menyiapkan data Disperkim untuk portal Satu Data.",
-     "Saya membandingkan kinerja 71 instalasi pengolahan air limbah (IPAL) komunal dengan regresi, random forest, dan K-means.",
-     "Saya membuat dashboard untuk memantau laporan yang belum masuk dari tiap bidang."
+     "Saya membandingkan kinerja 71 instalasi pengolahan air limbah komunal menggunakan data 2010–2025, regresi linear berganda, random forest, dan K-means.",
+     "Saya membuat dashboard dengan Node.js dan Google Drive API agar staf di lima bidang bisa memantau 210 laporan wajib tanpa membuka setiap folder satu per satu."
     ]
    },
    {
@@ -344,7 +344,7 @@ const data={
     "periode": "Juni sampai Juli 2025",
     "poin": [
      "Saya mengumpulkan lebih dari 300 catatan usaha mikro, kecil, dan menengah (UMKM) melalui survei lapangan di Tlogomas.",
-     "Saya membuat dashboard hasil survei dan menerbitkannya di situs Kelurahan Tlogomas agar staf kelurahan dan warga bisa melihat hasilnya."
+     "Saya membuat dashboard Power BI untuk menampilkan hasil survei di situs Kelurahan Tlogomas agar bisa diakses staf kelurahan dan warga."
     ]
    }
   ]
@@ -674,8 +674,8 @@ const data={
     "periode": "February–May 2026",
     "poin": [
      "Prepared Disperkim’s datasets for the Satu Data portal.",
-     "Compared the performance of 71 community wastewater treatment plants using regression, random forests and K-means clustering.",
-     "Built a tracker that shows staff which reports each division has yet to submit."
+     "Compared 71 community wastewater treatment plants using 2010–2025 records, multiple linear regression, random forests and K-means clustering.",
+     "Built a dashboard using Node.js and the Google Drive API so five divisions could track 210 required reports without checking folders one by one."
     ]
    },
    {
@@ -694,7 +694,7 @@ const data={
     "periode": "June–July 2025",
     "poin": [
      "Collected more than 300 survey records from small business owners in Tlogomas.",
-     "Built a dashboard for residents and local officials and published it on the Kelurahan Tlogomas website."
+     "Published the survey results in a Power BI dashboard on the Kelurahan Tlogomas website for residents and local officials."
     ]
    }
   ]

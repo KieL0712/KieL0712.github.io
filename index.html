@@ -2,19 +2,30 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0e1016"><meta name="description" content="Wisam Ahmada Tuqo Wahdana studies Data Science at Universitas Brawijaya in Malang. His projects include a map of earthquakes in Indonesia and a study of 4G coverage."><meta property="og:title" content="Wisam Ahmada | Data Science Portfolio">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="Wisam Ahmada Tuqo Wahdana studies data science at Universitas Brawijaya in Malang. Explore his dashboards, data analysis and research on food prices in East Java.">
+<meta property="og:title" content="Wisam Ahmada | Data Science Portfolio">
+<meta property="og:description" content="Explore Google Merchandise Store sales, compare 4G coverage in Indonesia and see the data behind each project.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Wisam Ahmada Tuqo Wahdana","alternateName":"Wisam Ahmada","affiliation":{"@type":"CollegeOrUniversity","name":"Universitas Brawijaya"},"sameAs":["https://github.com/KieL0712","https://www.linkedin.com/in/wisam-ahmada0712"]}}
+</script>
 <title>Wisam Ahmada Tuqo Wahdana • Data Science</title>
 <link rel="icon" href="mark.svg?v=2">
 <link rel="preload" href="storebook/fonts/dm400.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="storebook/fonts/dm600.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="storebook/fonts/dm700.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="theme.css?v=2">
 <script src="theme.js?v=2"></script>
+<link rel="stylesheet" href="project-picker.css">
+<script defer src="project-picker.js"></script>
 <link rel="stylesheet" href="style.css?v=27">
 <link rel="stylesheet" href="intro.css?v=2">
-<script defer src="data.js?v=23"></script><script defer src="globe.js?v=1"></script><script defer src="series.js?v=17"></script>
+<script defer src="data.js?v=23"></script><script defer src="globe.js?v=2"></script><script defer src="series.js?v=17"></script>
 <link rel="stylesheet" href="coverage.css?v=2">
-<script defer src="coverage-geo.js?v=1"></script><script defer src="coverage.js?v=2"></script>
-<script defer src="main.js?v=33"></script>
+<link rel="stylesheet" href="portfolio.css?v=2">
+<link rel="stylesheet" href="store-trend.css">
+<script defer src="store-trend.js"></script>
+<script defer src="main.js?v=35"></script>
 </head>
 <body id="atas" tabindex="-1">
 <a class="skip" href="#proyek" data-id="Langsung ke proyek" data-en="Skip to projects">Skip to projects</a>
@@ -42,10 +53,10 @@
 <span id="field-of-study" hidden><span data-id="Portofolio" data-en="Portfolio">Portfolio</span> · <span data-id="Sains Data" data-en="Data Science">Data Science</span></span>
 <div class="availability"><span></span><b data-en="Open to internships" data-id="Terbuka untuk magang">Open to internships</b></div>
 <h1 id="name">Wisam<br>Ahmada<span>.</span></h1>
-<p id="intro" data-id="Saya mahasiswa Sains Data di Universitas Brawijaya, Malang. Minat utama saya adalah analisis dan visualisasi data." data-en="I’m a data science student at Universitas Brawijaya in Malang, Indonesia. I’m particularly interested in data analysis and visualization.">I’m a data science student at Universitas Brawijaya in Malang, Indonesia. I’m particularly interested in data analysis and visualization.</p>
+<p id="intro" data-id="Saya mahasiswa Sains Data di Universitas Brawijaya, Malang. Saya membuat peta dan dashboard interaktif untuk menganalisis penjualan dan layanan publik." data-en="I’m a data science student at Universitas Brawijaya in Malang, Indonesia. I build interactive maps and dashboards to study sales and public services.">I’m a data science student at Universitas Brawijaya in Malang, Indonesia. I build interactive maps and dashboards to study sales and public services.</p>
 <div class="cta">
 <a class="btn see-work" href="#proyek"><i data-icon="grid"></i><span data-en="View projects" data-id="Lihat proyek">View projects</span></a>
-<a class="btn open-cv" href="https://kiel0712.github.io/cv/CV_ATS_Wisam_Ahmada.pdf" target="_blank" rel="noopener"><i data-icon="file"></i><span data-en="View CV" data-id="Lihat CV">View CV</span></a>
+<a class="btn open-cv" href="cv/CV_ATS_Wisam_Ahmada.pdf" target="_blank" rel="noopener"><i data-icon="file"></i><span data-en="View CV" data-id="Lihat CV">View CV</span></a>
 <div class="social">
 <a href="https://github.com/KieL0712" aria-label="GitHub" data-icon="github" target="_blank" rel="noopener"></a>
 <a href="https://www.linkedin.com/in/wisam-ahmada0712" aria-label="LinkedIn" data-icon="linkedin" target="_blank" rel="noopener"></a>
@@ -53,16 +64,39 @@
 </div></div>
 <div class="globe-art">
 <div class="plot">
-<canvas id="world" tabindex="0" aria-describedby="where globe-help" aria-label="Rotate globe using the arrow keys" role="group"></canvas>
-<div id="where"><span class="pin"></span><div class="location"><small data-en="My location" data-id="Lokasi saya">My location</small><b>Malang, Indonesia</b><time id="time"></time></div></div>
+<canvas id="world" width="680" height="568" tabindex="0" aria-describedby="where globe-help" aria-label="Rotate globe using the arrow keys" role="group"></canvas>
+<div id="where"><span class="pin"></span><div class="location"><b><i data-icon="pin"></i>Malang, Indonesia</b><time id="time"></time></div></div>
 </div>
-<div id="globe-help" class="hint"><span data-icon="rotate"></span><span data-en="Drag to rotate" data-id="Geser untuk memutar">Drag to rotate</span><button id="recenter" aria-label="Recenter on Malang" data-icon="target"></button></div>
+<div id="globe-help" class="hint"><span data-icon="rotate"></span><span data-en="Drag to rotate" data-id="Geser untuk memutar">Drag to rotate</span><button id="west" aria-label="Rotate west" data-icon="left"></button><button id="recenter" aria-label="Recenter on Malang" data-icon="target"></button><button id="east" aria-label="Rotate east" data-icon="right"></button></div>
 </div></div></section>
+<section id="proyek" class="wrap block">
+<div class="sectiontitle">
+<h2><span data-id="Proyek pilihan" data-en="Selected work">Selected work</span><sup id="count" aria-live="polite">07</sup></h2>
+<div class="filters">
+<div class="project-search"><label for="query"><i data-icon="search"></i></label><input type="search" id="query" maxlength="60" autocomplete="off" aria-controls="cards" aria-keyshortcuts="/"><kbd aria-hidden="true">/</kbd><button id="clear-query" hidden type="button" data-icon="close"></button></div>
+<label class="select"><i data-icon="filter"></i><span id="category"></span><i data-icon="chevron"></i><select id="filter"></select></label>
+<div class="views"><button data-icon="grid" id="grid" aria-pressed="true"></button><button data-icon="list" id="list" aria-pressed="false"></button></div></div>
+</div>
+<div id="cards"></div>
+</section>
+<section class="wrap block" id="skripsi" aria-labelledby="thesis-title">
+<h2 id="thesis-title" class="eyebrow"><span data-en="Undergraduate thesis" data-id="Skripsi">Undergraduate thesis</span></h2>
+<div id="thesis-body"></div>
+<details class="method-note">
+<summary><span data-id="Bagaimana membedakan pengaruh MBG dari awal tahun ajaran?" data-en="How can we separate the effect of school meals from the start of term?">How can we separate the effect of school meals from the start of term?</span><i data-icon="plus"></i></summary>
+<p data-id="Keduanya dimulai pada hari yang sama. Saya memakai kalender 2022–2024 untuk melihat pola harga saat sekolah dibuka kembali sebelum ada MBG. Perbedaan pada 2026 masih bisa dipengaruhi panen, pasokan, dan perubahan harga lain. Perbandingan ini saja belum membuktikan pengaruh MBG." data-en="Both resumed on the same day. The 2022–2024 calendars show how prices typically moved when schools reopened before the meal program. Harvests, supply and other price shocks could also affect the 2026 comparison. The timing alone cannot establish a causal effect."></p>
+</details>
+</section>
+<section id="pengalaman" class="wrap block">
+<h2 data-id="Pengalaman" data-en="Experience">Experience</h2>
+<div id="jobs"></div>
+<div id="related-work"></div>
+</section>
 <section id="profil" class="wrap block">
 <div class="bio">
 <div class="portrait">
 <div class="orbit" aria-hidden="true"></div>
-<img class="headshot" src="https://avatars.githubusercontent.com/u/144715694?v=4&amp;size=480" width="240" height="240" alt="Wisam Ahmada Tuqo Wahdana" referrerpolicy="no-referrer">
+<img class="headshot" loading="lazy" src="https://avatars.githubusercontent.com/u/144715694?v=4&amp;size=480" width="240" height="240" alt="Wisam Ahmada Tuqo Wahdana" referrerpolicy="no-referrer">
 </div>
 <div class="bio-copy">
 <h2 class="eyebrow" data-id="Tentang saya" data-en="About me">About me</h2>
@@ -104,21 +138,7 @@
 </ul>
 </div>
 </section>
-<section id="proyek" class="wrap block">
-<div class="sectiontitle">
-<h2><span data-id="Proyek pilihan" data-en="Selected work">Selected work</span><sup id="count">07</sup></h2>
-<div class="filters"><label class="select"><i data-icon="filter"></i><span id="category"></span><i data-icon="chevron"></i><select id="filter"></select></label>
-<div class="views"><button data-icon="grid" id="grid" aria-pressed="true"></button><button data-icon="list" id="list" aria-pressed="false"></button></div></div>
-</div>
-<div id="cards"></div>
-</section>
-<section class="wrap block" id="skripsi" aria-labelledby="thesis-title">
-<h2 id="thesis-title" class="eyebrow"><span data-en="Undergraduate thesis" data-id="Skripsi">Undergraduate thesis</span></h2>
-<div id="thesis-body"></div>
-</section>
-<section id="pengalaman" class="wrap block">
-<h2 data-id="Pengalaman" data-en="Experience">Experience</h2>
-<div id="jobs"></div>
+<div id="learning">
 <div class="extras"><div class="competition"><i data-icon="cup"></i><div><h3>GEMASTIK XVIII</h3><p data-id="Tim kami lolos ke babak kedua divisi Penambangan Data. Saya menulis kode untuk menghitung luas wilayah yang belum terjangkau 4G pada 81.827 catatan desa, lalu mengurutkannya dari yang terluas." data-en="My team reached the second round of the Data Mining competition. I calculated the area without 4G coverage for each of 81,827 village records and ranked them by that area.">My team reached the second round of the Data Mining competition. I calculated the area without 4G coverage for each of 81,827 village records and ranked them by that area.</p>
 <button class="textlink" data-project="3" data-id="Lihat peringkat" data-en="See the rankings">See the rankings</button>
 </div></div><section class="training" id="training"><h3><i data-icon="book"></i><span data-id="Pelatihan" data-en="Training">Training</span></h3>
@@ -129,10 +149,11 @@
 <div><h4>Data Analyst Bootcamp</h4><p>DSAREA</p></div>
 <div><h4>LLM-Based Tools &amp; Gemini API Integration for Data Scientists</h4><p>Hacktiv8</p></div>
 </div></section></div>
-</section>
+</div>
 </main>
 <footer id="kontak"><div class="wrap">
 <h2 class="eyebrow" data-id="Hubungi saya" data-en="Get in touch">Get in touch</h2>
+<p class="invite" data-id="Saya mencari kesempatan magang di bidang analisis data dan sains data. Kirimkan detail posisi atau proyek yang ingin dibahas." data-en="I’m looking for an internship in data analysis or data science. Send me a role description or a project you’d like to discuss."></p>
 <div class="email"><a href="mailto:wisamahmada@gmail.com">wisamahmada@gmail.com</a><button data-icon="copy" id="copy"></button></div>
 <span role="status" id="status"></span>
 <div class="footlinks"><a href="https://github.com/KieL0712" target="_blank" rel="noopener"><i data-icon="github"></i>GitHub</a><a href="https://www.linkedin.com/in/wisam-ahmada0712" target="_blank" rel="noopener"><i data-icon="linkedin"></i>LinkedIn</a><a href="https://www.instagram.com/wisam_ahmada/" target="_blank" rel="noopener noreferrer" title="@wisam_ahmada"><i data-icon="instagram"></i>Instagram</a><a href="#atas" data-id="Kembali ke atas" data-en="Back to top">Back to top</a></div>

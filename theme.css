@@ -18,8 +18,8 @@
 }
 :root,:root[data-theme=dark]{
  color-scheme:dark;
- --paper:#0e1016;--surface:#151923;--panel:#191f2d;--light:#222838;--rule:#303644;--stroke:#495167;
- --ink:#f8f9ff;--body:#c4cad8;--muted:#abb3c5;--accent:#89a5ff;--onaccent:#0d162a;--hover-accent:#abc0ff;
+ --paper:#080d19;--surface:#0e1628;--panel:#141f36;--light:#1c2b46;--rule:#25324a;--stroke:#485b7c;
+ --ink:#f5f8ff;--body:#c4cee3;--muted:#a7b7d2;--accent:#8bb6ff;--onaccent:#07152c;--hover-accent:#b4d1ff;
  --sky-top:#23365d;--sky-base:#12192a;
  --series-b:#73d5ff;--series-c:#bfafff;--positive:#68dfbd;--negative:#ff9d91;--good:#45db9b;
  --scale-low:#536fae;--scale-high:#b1e4ff;--blue-dot:#85a6ff;
@@ -64,3 +64,12 @@ html :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
  #topbar .home-button,.mast .home-button,#detail .home-button{font-size:.875rem;min-height:38px;gap:6px;padding:0 12px}
  .home-button:before{width:16px;height:16px}
 }
+html {scroll-padding-top:var(--bar)}
+html :is(button,a,summary,select,[role="button"]):focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+html :is(button,a,summary,select,[role="button"]){cursor:pointer}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition-duration:0s!important;animation-duration:.001ms!important;animation-iteration-count:1!important}
+}
+@media(max-width:680px){:root{--bar:66px}}
+::selection{color:#05132e;background:#c0dbff}
+@media print{.theme-toggle,.read-progress{display:none!important}}

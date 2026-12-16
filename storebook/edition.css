@@ -1658,84 +1658,85 @@ html.embed .trend {
 }
 
 
+/* Storebook opens directly on the bilingual Looker Studio report. */
 .reportIntro {
-  width: min(calc(100% - 2 * var(--gutter)), 1350px, max(1040px, calc(187.5svh - 359px)));
-  margin-inline: auto;
-  padding-block: clamp(20px, 2.2vw, 38px);
-  display: grid;
-  grid-template-columns: 1fr 1.85fr;
-  gap: clamp(26px,3.3vw,58px);
-  align-items: center;
+  width:min(calc(100% - 2 * var(--gutter)), 1120px, max(850px, calc(125svh - 264px)));
+  margin-inline:auto;
+  padding-bottom:24px;
 }
-.reportBrand, .reportCopy a, .reportPlot figcaption {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.reportIntro.enlarged {width:min(calc(100% - 2 * var(--gutter)), 1480px)}
+.reportHeadingRow, #reportHeading, .reportDirect, .reportTools, .reportTools button, .reportTools a {
+  display:flex; align-items:center;
 }
-.reportBrand {
-  font-size: .82rem;
-  font-weight: 600;
-  letter-spacing: .07em;
-  text-transform: uppercase;
+.reportHeadingRow, .reportTools {justify-content:space-between;gap:16px}
+.reportHeadingRow {padding:18px 0}
+#shell #reportHeading {
+  gap:10px; margin:0; color:var(--ink); text-transform:none;
+  font:600 clamp(1.25rem,2vw,1.6rem)/1.15 var(--font); letter-spacing:-.045em;
 }
-.reportBrand span { color: var(--accent); }
-.reportCopy h2 {
-  font: 400 clamp(2.05rem,3vw,3.4rem)/1.06 Fraunces,serif;
-  letter-spacing: -.055em;
-  text-wrap: balance;
-  margin: 1.4rem 0 1rem;
+#reportHeading img {object-fit:contain;flex:none}
+[data-theme=dark] #reportHeading img {filter:brightness(1.48)}
+#reportHeading span {
+  font-size:1rem;line-height:1.35;font-weight:400;color:var(--body);
+  margin-left:8px;padding-left:18px;border-left:1px solid var(--stroke);letter-spacing:-.016em;
 }
-.reportCopy em { color:var(--accent); }
-.reportCopy p {
-  color:var(--muted);
-  font-size:clamp(.98rem,1.12vw,1.13rem);
-  line-height:1.55;
-  max-width:52ch;
+.reportDirect {
+  gap:8px;justify-content:center;flex:none;color:var(--accent);
+  padding:0 15px;min-height:42px;border:1px solid var(--rule);
+  background:var(--bluewash);border-radius:10px;font-size:.94rem;font-weight:600;
 }
-.reportCopy b { color:var(--ink); white-space:nowrap; }
-.reportCopy a {
-  width:fit-content;
-  margin-top:1.2rem;
-  font-size:.93rem;
-  font-weight:600;
-  color:var(--accent);
-  padding-block:.42rem;
-  border-bottom:1px solid;
+.reportDirect svg {transform:rotate(-45deg)}
+.reportDirect:hover {border-color:var(--accent)}
+.reportPlot {margin:0;min-width:0;scroll-margin-top:8px}
+#reportView {
+  position:relative;width:100%;aspect-ratio:5 / 4;overflow:hidden;overflow:clip;
+  border-radius:14px;background:#0d1222;outline:1px solid var(--rule);
+  scrollbar-color:var(--stroke) var(--surface);
 }
-.reportCopy a svg { transform:rotate(-45deg); }
-.reportCopy a:hover { color:var(--ink); }
-.reportPlot { margin:0; min-width:0; }
-.reportPlot iframe {
-  border:0;
-  outline:1px solid var(--line);
-  display:block;
-  width:100%;
-  height:auto;
-  aspect-ratio:800 / 640;
-  padding-bottom:12px;
-  box-sizing:content-box;
-  background:#0d1222;
-  border-radius:12px;
+#reportView iframe {
+  position:absolute;top:0;left:0;
+  display:block;border:0;box-sizing:content-box;
+  width:100%;height:auto;min-width:900px;max-width:none;aspect-ratio:5 / 4;
+  transform-origin:top left;transform:scale(var(--report-scale,1));
 }
-.reportPlot figcaption {
-  margin-top:12px;
-  font-size:.82rem;
-  color:var(--muted);
-  flex-wrap:wrap;
-  justify-content:space-between;
-  gap:4px 16px;
+.enlarged #reportView {overflow:auto;aspect-ratio:auto}
+.enlarged #reportView iframe {position:static;transform:none;min-width:1180px}
+.reportTools {font-size:.94rem;min-height:56px;gap:14px}
+.reportTools a, .reportTools button {min-height:44px;gap:7px;color:var(--body);font:500 .92rem/1.3 var(--font)}
+.reportTools a {margin-left:auto}
+.reportTools button {color:var(--accent)}
+.reportTools a:hover, .reportTools button:hover {color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.reportTools .panNote {display:none}
+.reportIntro .reportValues {border-top:1px solid var(--rule);margin:0;padding:8px 0}
+.reportIntro .reportValues summary {padding:11px 0;font-size:.95rem;font-weight:500;color:var(--body)}
+.reportIntro .reportValues summary:hover {color:var(--accent)}
+.reportIntro .reportValues summary::marker {color:var(--accent)}
+@media (max-width:1280px) {
+  .enlarged .reportPlot {display:flex;flex-direction:column}
+  .enlarged .reportTools {order:-1;flex-wrap:wrap;row-gap:0;padding-bottom:10px}
+  .enlarged .panNote {display:block;color:var(--muted);font-size:.9rem}
 }
-.reportIntro + .mast { border-top:1px solid var(--line); }
-@media(max-width:1000px){
-  .reportIntro { grid-template-columns:1fr; gap:20px; max-width:800px; }
-  .reportCopy h2 { font-size:clamp(2rem,5vw,3.2rem); margin:14px 0; }
-  .reportCopy p { max-width:none; }
-  .reportCopy a { margin-top:8px; }
+@media (max-width:950px) {
+  .reportIntro, .reportIntro.enlarged {width:calc(100% - 2 * var(--gutter))}
+  .enlarged #reportView iframe {min-width:1050px}
 }
-@media(max-width:640px){
-  .reportIntro { padding-block:20px; }
-  .reportPlot figcaption { font-size:.78rem; }
-  .reportBrand { font-size:.75rem; }
+@media (max-width:680px) {
+  .reportIntro, .reportIntro.enlarged {width:calc(100% - 28px)}
+  .enlarged #reportView iframe {min-width:900px}
+  .enlarged .panNote {order:3;width:100%}
+  .reportHeadingRow {gap:6px;padding:14px 3px}
+  #shell #reportHeading {gap:7px;font-size:1.18rem}
+  #reportHeading img {width:16px;height:25px}
+  #reportHeading span {display:none}
+  .reportDirect {padding-inline:11px;gap:5px;font-size:.85rem;min-height:40px}
+  .reportTools {padding-inline:4px;gap:6px}
+  .reportTools a,.reportTools button {font-size:.88rem}
+  #reportView {border-radius:10px}
+}
+@media(max-width:365px){
+  .reportHeadingRow {padding-inline:0}
+  #shell #reportHeading {font-size:1.06rem}
+  .reportDirect {font-size:.81rem;padding-inline:8px}
 }
 @media print { .reportIntro { display:none; } }
 .reportValues { font-size:.88rem; margin-top:10px; }
@@ -1745,7 +1746,6 @@ html.embed .trend {
 .reportValues :is(th,td):first-child { white-space:normal; text-align:left; }
 .reportValues h3 { font-size:1rem; margin:22px 0 6px; }
 .reportValues > .scroll:last-of-type tr:last-child td { font-weight:700; }
-@media(min-width:1001px) { .reportIntro:has(.reportValues[open]) { align-items:start; } }
 .reportValues p { margin-top:8px; color:var(--muted); }
 
 #shell .rangeNote {
@@ -1755,47 +1755,6 @@ html.embed .trend {
   line-height: 1.5;
 }
 
-.reportNext { margin-top:1.3rem; border-top:1px solid var(--line); padding-top:1rem; }
-.reportNext strong { display:block; margin-bottom:4px; color:var(--accent); }
-.reportPlot { grid-area:1 / 2; }
-@media(max-width:1000px) {
-  .reportPlot {grid-area:1 / 1;}
-  .reportCopy {grid-area:2 / 1;}
-  .reportNext {margin-top:12px; padding-top:10px;}
-}
-
-.reportZoom { display:none; }
-#reportView { min-width:0; }
-@media (min-width:1001px) and (max-height:800px) {
-  .reportIntro { padding-block:18px; }
-  .reportCopy h2 { font-size:clamp(2rem,2.75vw,2.45rem); }
-  .reportCopy p { font-size:1rem; }
-}
-@media (max-width:760px) {
-  .reportZoom {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    margin-bottom:8px;
-    color:var(--muted);
-    font-size:.8rem;
-  }
-  .reportZoom button {
-    display:flex;
-    align-items:center;
-    gap:6px;
-    min-height:44px;
-    color:var(--accent);
-    font-weight:600;
-    font-size:.92rem;
-  }
-  #zoomReport[aria-expanded=false] + span { display:none; }
-  #reportView { overflow-x:auto; border-radius:10px; }
-  .reportPlot:has(#zoomReport[aria-expanded=true]) iframe { width:800px; }
-  .reportPlot:has(#zoomReport[aria-expanded=true]) #reportView { padding-bottom:10px; }
-  .reportIntro { padding-top:6px; }
-}
 
 /* Storebook uses the portfolio theme on screen. The printed receipt stays paper and ink. */
 @media screen{
@@ -1818,7 +1777,7 @@ html.embed .trend {
  .utilities{gap:10px}
  .mast #openBrief{border-radius:40px;border-color:var(--stroke);font-weight:500}
  #shell :is(h1,h2,h3),.slide h2,#method h2{font-family:var(--font);font-weight:600;letter-spacing:-.044em}
- .headline em,.reportCopy h2 em,.lede h1 em{font-family:var(--font);font-style:normal;font-weight:600}
+ .headline em,.lede h1 em{font-family:var(--font);font-style:normal;font-weight:600}
  #shell :is(.panel,.stats,.strip,.counter),#method,#brief{border-radius:var(--radius)}
  #shell .counter{background:var(--dots),var(--sky)}
  #shell .stats{overflow:hidden}
@@ -1836,7 +1795,7 @@ html.embed .trend {
  #shell .kpi:first-child{border-radius:var(--radius) 0 0 var(--radius)}
  #shell .kpi:last-child{border-radius:0 var(--radius) var(--radius) 0}
  #shell :is(.panel,.stats,.strip){border-color:var(--rule)}
- .reportCopy .reportBrand,.mast{letter-spacing:-.015em}
+ .mast{letter-spacing:-.015em}
  #brief .slide strong{font-family:var(--font);font-weight:600;font-style:normal}
  :root[data-theme] #tip{color:var(--ink);background:var(--surface);border:1px solid var(--stroke)}
  .mast>.home-button{margin-right:auto}

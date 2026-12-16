@@ -1,3 +1,4 @@
+@import url("project-picker.css");
 :root{scroll-padding-top:var(--bar)}
 body{margin:0;background:var(--paper)!important;color:var(--ink);font:1rem/1.64 var(--font)}
 .case-shell,.case-shell *{box-sizing:border-box}
@@ -127,3 +128,17 @@ body{margin:0;background:var(--paper)!important;color:var(--ink);font:1rem/1.64 
  #topbar .home-button{padding-inline:9px}
  .case-row label{gap:4px}
 }
+
+/* Reading position on long studies */
+@supports (animation-timeline:scroll()){
+ @media(prefers-reduced-motion:no-preference){
+  #topbar::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--accent);transform-origin:0 50%;animation:caseProgress linear both;animation-timeline:scroll(root)}
+  @keyframes caseProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ }
+}
+.case-home img{filter:brightness(1.38)}
+[data-theme=light] .case-home img{filter:brightness(.86)}
+#topbar .case-row a{font-weight:500}
+#topbar .case-row a.active{color:var(--accent)}
+.case-shell .case-links a{border-radius:10px}
+
