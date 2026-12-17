@@ -12,7 +12,7 @@ const trillion = v => 'Rp' + f(v / 1e12, 0) + word(' T', 'T');
 
 if (indo) {
   document.documentElement.lang = 'id';
-  document.title = 'Harga pemenang tender pemerintah | Wisam Ahmada';
+  document.title = 'Nilai kontrak tender pemerintah | Wisam Ahmada';
   const desc = 'Perbandingan nilai kontrak dan HPS pada 257.535 tender pemerintah di Indonesia selama 2021–2023.';
   document.querySelector('meta[name="description"]').content = desc;
   document.querySelector('meta[property="og:description"]').content = desc;
@@ -81,7 +81,7 @@ function render(m) {
   const names = {
     near_ceiling: word('kontrak mendekati HPS', 'contracts near the estimate'),
     savings: word('selisih HPS dan nilai kontrak', 'gap between contract value and estimate'),
-    repeat_win: word('tender yang dimenangkan pemenang langganan', 'tenders won by repeat winners')
+    repeat_win: word('tender dengan pemenang berulang', 'tenders won by repeat winners')
   };
   const catKey = {w: 'works', s: 'services', g: 'goods'};
   const catName = {all: word('semua pekerjaan', 'all work'), w: word('konstruksi', 'construction'), s: word('jasa', 'services'), g: word('barang', 'goods')};
@@ -108,7 +108,7 @@ function render(m) {
     svg(host, w, h, s, names[metric] + ', ' + catName[cat]);
     const a = rows[0].v, b = rows[rows.length - 1].v, label = names[metric].charAt(0).toUpperCase() + names[metric].slice(1);
     get('trend-note').textContent = label + (cat === 'all' ? '' : ' (' + catName[cat] + ')') + ': ' + pct(a) + ' (2021) → ' + pct(b) + ' (2023).' +
-      (metric === 'repeat_win' ? word(' Angka ini hanya tersedia untuk semua pekerjaan.', ' This figure is only available for all work combined.') : '');
+      (metric === 'repeat_win' ? word(' Angka ini hanya tersedia untuk gabungan semua jenis pekerjaan.', ' This measure covers all categories combined.') : '');
     document.querySelectorAll('[data-metric]').forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.metric === metric));
     document.querySelectorAll('[data-cat]').forEach(btn => {
       btn.setAttribute('aria-pressed', btn.dataset.cat === cat);
@@ -144,7 +144,7 @@ function render(m) {
       const n = count(b), v = n / total, hh = (B0 - top) * Math.min(v, max) / max, x = L + i * bw;
       const col = b >= thr - 1e-9 ? C.gold : b === 0.8 ? 'var(--stroke)' : C.bar;
       const range = b === 0.8 ? word('di bawah ', 'below ') + f(80.5, 1) + '%' : b >= 1 ? '100%' : f(b * 100, 1) + '–' + f(b * 100 + 0.5, 1) + '%';
-      const t = '<b>' + esc(range) + word(' dari anggaran', ' of the budget') + '</b><br>' + pct(v) + word(' tender (', ' of tenders (') + f(n) + ')';
+      const t = '<b>' + esc(range) + word(' dari HPS', ' of the estimate') + '</b><br>' + pct(v) + word(' tender (', ' of tenders (') + f(n) + ')';
       // the hit area spans the full column so short bars are easy to point at
       s += '<rect x="' + x + '" y="' + top + '" width="' + bw + '" height="' + (B0 - top) + '" fill="transparent"' + tipAttr(t) + '/>';
       s += '<rect x="' + (x + 1) + '" y="' + (B0 - hh) + '" width="' + Math.max(1, bw - 2) + '" height="' + hh + '" fill="' + col + '" pointer-events="none"/>';
@@ -154,13 +154,13 @@ function render(m) {
       const i = bins.findIndex(x => Math.abs(x - b) < 1e-6);
       s += text(L + i * bw + bw / 2, h - 8, l, {anchor: 'middle'});
     });
-    svg(host, w, h, s, word('Sebaran nilai kontrak terhadap anggaran, ', 'Distribution of contract value against the budget, ') + year);
-    get('hist-note').textContent = word('Arahkan kursor ke batang untuk melihat jumlah tendernya. Batang abu-abu paling kiri menggabungkan semua kontrak di bawah 80,5% anggaran.',
-      'Point at a bar to see its tender count. The leftmost grey bar combines all contracts below 80.5% of the budget.');
+    svg(host, w, h, s, word('Sebaran nilai kontrak terhadap HPS, ', 'Distribution of contract value relative to the estimate, ') + year);
+    get('hist-note').textContent = word('Pilih batang untuk melihat jumlah tender. Batang paling kiri mencakup semua kontrak di bawah 80,5% HPS.',
+      'Select a bar to see the tender count. The first bar includes all contracts below 80.5% of the estimate.');
     const ys = [2021, 2022, 2023].map(y => shareFrom(y, thr));
     const rising = ys[0] < ys[1] && ys[1] < ys[2];
     get('thr-note').textContent = word('Dengan batas ' + thrLabel(thr) + ': ', 'With a ' + thrLabel(thr) + ' cut-off: ') + ys.map((v, i) => (2021 + i) + ' ' + pct(v)).join(' → ') + '. ' +
-      (rising ? word('Porsinya tetap naik tiap tahun, jadi kesimpulan tidak bergantung pada batas 99%.', 'The share still rises every year, so the finding does not hinge on the 99% cut-off.')
+      (rising ? word('Porsi kontrak yang mencapai ambang ini naik setiap tahun.', 'The share rose each year at this threshold.')
               : word('Pada batas ini porsinya tidak naik tiap tahun.', 'At this cut-off the share does not rise every year.'));
     get('thr-out').textContent = thrLabel(thr);
     document.querySelectorAll('[data-year]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.year === year));
@@ -194,9 +194,9 @@ function render(m) {
       else s += dot.replace('RR', 2.8).replace('FILL', C.blue + '" fill-opacity=".6');
     });
     s += mark;
-    s += text((L + R) / 2, h - 2, word('Porsi di batas anggaran, 2021 →', 'Share at the ceiling, 2021 →'), {anchor: 'middle', size: 12});
+    s += text((L + R) / 2, h - 2, word('Mendekati HPS, 2021 →', 'Near estimate (%), 2021 →'), {anchor: 'middle', size: 12});
     s += text(L + 6, top + 12, '2023 ↑', {size: 12});
-    svg(host, w, h, s, word('Porsi tender di batas anggaran per instansi, 2021 dibanding 2023', 'Share of tenders at the ceiling per agency, 2021 versus 2023'));
+    svg(host, w, h, s, word('Porsi kontrak mendekati HPS per instansi, 2021 dibanding 2023', 'Share of contracts near the estimate per agency, 2021 versus 2023'));
   }
   const P = m.persistence;
   get('scatter-note').textContent = word('Setiap titik adalah satu instansi (', 'Each dot is one agency (') + f(P.n) +
@@ -207,7 +207,7 @@ function render(m) {
 
   // ---------- forest plot ----------
   const relabel = {'Budget 10× larger': ['Anggaran 10× lebih besar', 'Budget 10× larger'], 'Decided in ≤ 8 days': ['Tender kilat (≤ 8 hari)', 'Rushed tender (≤ 8 days)'],
-    'Repeat winner (≥ 3×)': ['Pemenang langganan', 'Repeat winner'], 'Goods (vs works)': ['Barang (vs konstruksi)', 'Goods (vs construction)'], 'Services (vs works)': ['Jasa (vs konstruksi)', 'Services (vs construction)']};
+    'Repeat winner (≥ 3×)': ['Pemenang berulang', 'Repeat winner'], 'Goods (vs works)': ['Barang (vs konstruksi)', 'Goods (vs construction)'], 'Services (vs works)': ['Jasa (vs konstruksi)', 'Services (vs construction)']};
   function forest() {
     const rows = m.model.odds, host = get('forest'), w = Math.max(280, host.clientWidth);
     const narrow = w < 520, rowH = narrow ? 40 : 30, h = rows.length * rowH + 30;
@@ -218,7 +218,7 @@ function render(m) {
     rows.forEach((r, i) => {
       const y = 16 + i * rowH + dy, up = r.or > 1, col = up ? C.gold : C.blue;
       const lab = relabel[r.en] || [r.id, r.en], name = indo ? lab[0] : lab[1];
-      const t = '<b>' + esc(name) + '</b><br>' + (up ? word('Peluang ', 'Odds ') + f(r.or, 2) + word('× lebih besar', '× higher') : word('Peluang ', 'Odds ') + f(1 / r.or, 2) + word('× lebih kecil', '× lower')) +
+      const t = '<b>' + esc(name) + '</b><br>' + (up ? word('Odds ', 'Odds ') + f(r.or, 2) + word('× lebih besar', '× higher') : word('Odds ', 'Odds ') + f(1 / r.or, 2) + word('× lebih kecil', '× lower')) +
         '<br>' + word('Rentang 95%: ', '95% range: ') + f(r.lo, 2) + '–' + f(r.hi, 2) + '×';
       s += '<rect x="0" y="' + (y - rowH / 2 - (narrow ? 6 : 0)) + '" width="' + w + '" height="' + rowH + '" fill="transparent"' + tipAttr(t) + '/>';
       s += '<g pointer-events="none">' + text(narrow ? L : 0, narrow ? y - 10 : y + 4, name, {fill: 'var(--body)', size: 12});
@@ -226,7 +226,7 @@ function render(m) {
       s += text(R + 44, y + 4, f(r.or, 1) + '×', {anchor: 'end', fill: C.ink, size: 12, weight: 700}) + '</g>';
     });
     host.style.height = h + 'px';
-    svg(host, w, h, s, word('Perubahan peluang menang di batas anggaran', 'Change in the odds of winning at the ceiling'));
+    svg(host, w, h, s, word('Rasio odds kontrak mendekati HPS', 'Odds ratios for contracts near the estimate'));
   }
   get('model-note').textContent = word('Biru = lebih sering, ungu = lebih jarang. Dihitung dengan regresi logistik atas ', 'Blue = more often, purple = less often. Estimated with logistic regression on ') + f(m.model.n) +
     word(' tender.', ' tenders.');
@@ -250,31 +250,31 @@ function render(m) {
 
   function profileHTML(b, auto) {
     const rank = ranked.indexOf(b) + 1, nat = T.near_ceiling;
-    let sum = word('Di instansi ini, ' + tenths(b.near) + ' dari 10 tender dimenangkan di batas anggaran. Rata-rata nasional ' + tenths(nat) + ' dari 10.',
-      'At this agency, ' + tenths(b.near) + ' in 10 tenders were won at the budget ceiling. The national average is ' + tenths(nat) + ' in 10.');
+    let sum = word('Di instansi ini, ' + tenths(b.near) + ' dari 10 kontrak bernilai setidaknya 99% HPS. Rata-rata nasional ' + tenths(nat) + ' dari 10.',
+      'At this agency, ' + tenths(b.near) + ' in 10 contracts came within 1% of the estimate. The national average is ' + tenths(nat) + ' in 10.');
     if (b.y[0] != null && b.y[2] != null && Math.abs(b.y[2] - b.y[0]) >= 0.05)
       sum += ' ' + word('Porsinya ' + (b.y[2] > b.y[0] ? 'naik' : 'turun') + ' dari ' + pct(b.y[0], 0) + ' pada 2021 menjadi ' + pct(b.y[2], 0) + ' pada 2023.',
         'The share ' + (b.y[2] > b.y[0] ? 'rose' : 'fell') + ' from ' + pct(b.y[0], 0) + ' in 2021 to ' + pct(b.y[2], 0) + ' in 2023.');
-    const signs = [['near', word('Menang di batas anggaran', 'Won at the ceiling')], ['rep', word('Pemenang langganan', 'Repeat winners')], ['top', word('Porsi pemenang terbesar', "Largest firm's share")]]
+    const signs = [['near', word('Kontrak mendekati HPS', 'Near the estimate')], ['rep', word('Pemenang berulang', 'Repeat winners')], ['top', word('Porsi penyedia terbesar', "Largest firm's share")]]
       .map(([k, l]) => pbar(esc(l) + '<small>' + word('lebih tinggi dari ', 'higher than ') + pct(below(k, b[k]), 0) + word(' instansi', ' of agencies') + '</small>', b[k], med[k])).join('');
     const years = [2021, 2022, 2023].map((y, i) => b.y[i] == null ? '<div class="pbar"><span>' + y + '<small>' + f(b.ny[i]) + word(' tender', ' tenders') + '</small></span><span class="track"></span><strong>–</strong></div>'
       : pbar(y + '<small>' + f(b.ny[i]) + word(' tender', ' tenders') + '</small>', b.y[i], Y[i].near_ceiling)).join('');
     const bands = b.band.map((v, i) => pbar(bandNames[i], v, m.profile.bands[i], 1, i === 4)).join('');
     const cats = ['w', 's', 'g'].filter(c => b.cat[c]).map(c => pbar(esc(catLabel[c]) + '<small>' + f(b.cat[c][0]) + word(' tender', ' tenders') + '</small>', b.cat[c][1], m.profile.category[c][1])).join('');
-    return (auto ? '<p class="note prof-auto">' + word('Ditampilkan otomatis: instansi dengan skor tertinggi. Klik nama instansi lain di tabel atau titik di grafik sebar untuk menggantinya.', 'Shown by default: the agency with the highest score. Click another agency in the table or a dot in the scatter plot to switch.') + '</p>' : '') +
+    return (auto ? '<p class="note prof-auto">' + word('Profil pertama menampilkan instansi dengan skor tertinggi. Untuk beralih, pilih nama lain di tabel atau titik di grafik.', 'The first profile shows the highest-scoring agency. Choose a name in the table or a dot on the chart to open another profile.') + '</p>' : '') +
       '<div class="prof-head"><div><p class="eyebrow">' + esc(typeName[b.type] || b.type) + ' · ' + f(b.n) + word(' tender · Rp', ' tenders · Rp') + f(b.award / 1e9, 0) + word(' M', 'B') + '</p>' +
       '<h3 id="prof-name">' + esc(short(b.name)) + '</h3></div>' +
       '<div class="prof-score"><span class="score' + (b.score >= 80 ? ' hi' : '') + '">' + f(b.score, 0) + '</span><span>' + word('Skor, peringkat ', 'Score, rank ') + f(rank) + word(' dari ', ' of ') + f(B.length) + '</span></div></div>' +
       '<p class="prof-sum">' + esc(sum) + '</p>' +
       '<p class="legend prof-legend"><span class="key"><i class="gold"></i>' + word('Instansi ini', 'This agency') + '</span><span class="key"><i class="tick"></i>' + word('Median instansi atau angka nasional', 'Agency median or national figure') + '</span></p>' +
       '<div class="prof-grid">' +
-      '<section><h4>' + word('Tiga tanda dalam skor', 'The three signs in the score') + '</h4>' + signs + '</section>' +
-      '<section><h4>' + word('Menang di batas anggaran per tahun', 'Won at the ceiling, by year') + '</h4>' + years + '</section>' +
-      '<section><h4>' + word('Nilai kontrak sebagai persen anggaran', 'Contract value as a share of the budget') + '</h4>' + bands + '</section>' +
-      '<section><h4>' + word('Menang di batas anggaran per jenis pekerjaan', 'Won at the ceiling, by type of work') + '</h4>' + cats + '</section></div>' +
+      '<section><h4>' + word('Tiga komponen skor', 'How the score breaks down') + '</h4>' + signs + '</section>' +
+      '<section><h4>' + word('Kontrak mendekati HPS per tahun', 'Near the estimate, by year') + '</h4>' + years + '</section>' +
+      '<section><h4>' + word('Nilai kontrak dibandingkan dengan HPS', 'Contract value as a share of the estimate') + '</h4>' + bands + '</section>' +
+      '<section><h4>' + word('Kontrak mendekati HPS per jenis pekerjaan', 'Near the estimate, by type of work') + '</h4>' + cats + '</section></div>' +
       '<div class="prof-actions"><button type="button" class="more" id="prof-link">' + word('Salin tautan profil', 'Copy profile link') + '</button>' +
       '<button type="button" class="more" id="prof-close">' + word('Tutup', 'Close') + '</button><span id="prof-msg" class="note" aria-live="polite"></span></div>' +
-      '<p class="note">' + word('Profil ini membantu memutuskan apa yang perlu diperiksa. Angkanya tidak membuktikan pelanggaran.', 'This profile helps decide what to check. The figures do not prove wrongdoing.') + '</p>';
+      '<p class="note">' + word('Gunakan profil ini untuk memilih tender yang perlu ditinjau. Skor tinggi saja belum cukup untuk menyimpulkan ada pelanggaran.', 'Use this profile to decide where to look more closely. A high score alone can’t establish wrongdoing.') + '</p>';
   }
   const urlFor = id => location.pathname + '?' + (indo ? 'lang=id&' : '') + (id ? 'a=' + encodeURIComponent(id) : '');
   function setUrl(id) {

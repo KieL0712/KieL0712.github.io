@@ -12,8 +12,8 @@
  yearBox.innerHTML=`<div class="case-width full-grid">
  <div><p class="case-kind">${L('Sentimen per tahun','Sentiment by year')}</p>
  <h2>${L('Bagaimana sentimen berubah?', 'How did sentiment change?')}</h2>
- <p>${L('Pada 2023, hampir dua dari tiga komentar berlabel positif. Setahun kemudian, lebih dari separuh komentar berlabel negatif.', 'In 2023, nearly two in three comments were positive. A year later, more than half were negative.')}</p>
- <p>${L('Pilih tahun untuk melihat jumlah dan persentase tiap sentimen. Data 2026 mencakup komentar hingga 7 Juni.', 'Select a year to compare the three labels. The 2026 data runs through June 7.')}</p></div>
+ <p>${L('Pada 2023, hampir dua dari tiga komentar bernada positif. Setahun kemudian, lebih dari separuh komentar bernada negatif.', 'In 2023, nearly two in three comments were positive. A year later, more than half were negative.')}</p>
+ <p>${L('Pilih tahun untuk melihat rinciannya. Komentar tahun 2026 baru tercatat sampai 7 Juni.', 'Choose a year to see the breakdown. The 2026 figures cover comments through June 7.')}</p></div>
  <div><div class="case-switch" id="year-choice">${[L('Semua','All'),...more.rows.map(r=>r.year)].map(y=>`<button type="button">${y}</button>`).join('')}</div>
  <div aria-live="polite" id="year-data"></div><div class="case-data"><a href="evidence/d1.csv" download>${L('Unduh data tahunan','Download annual counts')}</a><a href="#detail-study">${L('Bandingkan tahun','Compare years')}</a></div></div></div>`;
  const yrBtns=[...yearBox.querySelectorAll('button')];
@@ -39,7 +39,7 @@
     </div>
     <div class="lexDesc">
       <div id="selectedWord" aria-live="polite"></div>
-      <p>${L('Pilih kata atau frasa untuk melihat berapa banyak komentar yang memuatnya. Satu komentar bisa memuat beberapa kata yang berbeda.','Select a word or phrase to see how many comments contain it. A comment can contribute to several counts.')}</p>
+      <p>${L('Pilih kata atau frasa untuk melihat berapa banyak komentar yang memakainya. Satu komentar bisa muncul di beberapa hitungan.','Select a word or phrase to see how many comments contain it. A comment can contribute to several counts.')}</p>
       <p class="lexFine">${L('Daftar ini memuat kata dan frasa pilihan yang muncul dalam sedikitnya lima komentar. Saya menghitung setiap kata atau pasangan kata yang berurutan satu kali per komentar, tanpa membedakan huruf besar dan kecil. Tautan dan nama akun yang ditandai tidak ikut dihitung.','The list includes selected terms found in at least five comments. I counted each word or consecutive word pair once per comment, ignoring capitalization, links and account mentions.')}</p>
       <div class="case-data"><a download href="evidence/terms.csv">${L('Unduh data frekuensi','Download frequencies')} ↓</a></div>
     </div>

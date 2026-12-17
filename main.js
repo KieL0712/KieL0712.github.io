@@ -42,7 +42,7 @@ const L=(id,en)=>lang==='id'?id:en;
 const label=(el,name)=>el.setAttribute('aria-label',name);
 const base='./';
 const path=p=>base+p.href+'?lang='+lang;
-const tabs=all('[data-en]'), categories={all:['Semua topik','All topics'],dashboard:['Dashboard','Dashboards'],web:['Aplikasi web','Web apps'],ramal:['Deret waktu','Time series'],teks:['Analisis teks','Text analysis'],wilayah:['Analisis wilayah','Spatial analysis'],ml:['Machine learning','Machine learning']};
+const tabs=all('[data-en]'), categories={all:['Semua topik','All topics'],dashboard:['Dashboard','Dashboards'],web:['Aplikasi web','Web apps'],ramal:['Deret waktu','Time series'],teks:['Analisis teks','Text analysis'],wilayah:['Analisis spasial','Spatial analysis'],ml:['Machine learning','Machine learning']};
 
 const quick=()=>L('Ringkasan','Quick view'),full=()=>L('Baca studi kasus','Read case study');
 const slideIndex=new Map();
@@ -182,28 +182,28 @@ function renderCards(){
   if(i===6)return `<article class="work-item thesis-story" data-card="6" style="--t:0ms">
    <div class="work-detail">
     <h3><a href="${path(p)}">${title}</a></h3>
-    <p>${L('Pada 13 Juli 2026, siswa di Jawa Timur kembali masuk sekolah dan penyaluran Makan Bergizi Gratis (MBG) dilanjutkan. Dalam skripsi ini, saya meneliti apakah perubahan harga pangan saat itu berbeda dari pola awal tahun ajaran sebelum ada MBG.','When students in East Java returned to school on July 13, 2026, meals resumed under Indonesia’s Makan Bergizi Gratis (MBG) program. My thesis asks whether food prices followed the usual pattern for the start of a school year.')}</p>
-    <p>${L('Saya membandingkan harga harian lima bahan pangan di 38 kabupaten dan kota sebelum, selama, dan sesudah libur sekolah. Sebagai pembanding, saya menggunakan data 2022, 2023, dan 2024.','I track daily prices for five food staples across 38 cities and regencies, comparing the 2026 school break with those in 2022, 2023 and 2024.')}</p>
+    <p>${L('Pada 13 Juli 2026, siswa di Jawa Timur kembali masuk sekolah. Hari itu juga, program Makan Bergizi Gratis (MBG) kembali berjalan. Saya ingin tahu apakah harga pangan bergerak seperti biasanya saat tahun ajaran dimulai.','East Java’s schools reopened on July 13, 2026, the day free school meals resumed under Indonesia’s Makan Bergizi Gratis (MBG) program. Did food prices follow their usual back-to-school pattern?')}</p>
+    <p>${L('Untuk skripsi ini, saya menelusuri harga harian lima bahan pangan di 38 kabupaten dan kota. Saya membandingkan pola harga di sekitar libur sekolah 2026 dengan pola pada 2022, 2023, dan 2024.','For my thesis, I’m tracking daily prices for five staples across 38 cities and regencies. I compare the weeks before, during and after the 2026 break with the same stages of the school year in 2022, 2023 and 2024.')}</p>
     <div class="work-tech">${L('Regresi tersegmentasi Bayesian','Bayesian segmented regression')} · PyMC</div>
-    <div class="work-actions"><a class="project-link" href="${path(p)}">${L('Lihat rancangan penelitian','Read the study design')}</a>${action}</div>
-   </div><div class="thesis-figure">${art}<p>${L('Pilih tahun dan periode untuk melihat tanggal pengamatan. Penelitian masih berlangsung.','Select a year and a period to see the dates. My thesis is still in progress.')}</p></div>
+    <div class="work-actions"><a class="project-link" href="${path(p)}">${L('Lihat rancangan penelitian','See how I’m testing it')}</a>${action}</div>
+   </div><div class="thesis-figure">${art}<p>${L('Pilih tahun, lalu pilih bagian kalender untuk melihat tanggalnya. Penelitian ini masih berlangsung.','Select a year and a section of the calendar to see the dates. The study is ongoing.')}</p></div>
   </article>`;
-  const metric=i===0?`<span>${L("Diperbarui setiap ","")}<b data-count="5">5</b> ${L('menit','min between updates')}</span>`:i===1?`<span><b data-count="147">147</b> / 210 ${L('laporan · demo','reports · demo')}</span>`:'';
+  const metric=i===0?`<span>${L("Diperbarui tiap ","Updates every ")}<b data-count="5">5</b> ${L('menit','minutes')}</span>`:i===1?`<span><b data-count="147">147</b> / 210 ${L('laporan · demo','reports · demo')}</span>`:'';
   return section+`<article data-card="${i}" class="work-item ${feature?'dashboard-work':''} ${i===3?'coverage-work':filter==='all'&&i===5?'panorama':''}" style="--t:${n%2*65}ms">
    ${art}<div class="work-detail"><div class="work-tech">${metric}${stacks()[i]}</div>
    <h3><a href="${path(p)}">${title}</a></h3><p>${p.ringkas}</p>
    <div class="work-actions">${feature?`<a class="live-demo" href="${demos[i]}" rel="noopener" target="_blank">${icon('play')} ${i===0?L('Buka dashboard','Open dashboard'):L('Coba demo','Try demo')}</a>`:''}
-   <a class="project-link" href="${path(p)}">${i===2?L('Baca studi','Read case study'):full()}</a>${[0,1,3,5].includes(i)?`<a class="project-link" href="${path(p)}#experiment">${({0:L('Lama pengamatan','Observation period'),1:L('Atur prioritas','Plan submissions'),3:L('Uji model','Test the model'),5:L('Uji kombinasi','Compare forecasts')})[i]}</a>`:''}${action}</div></div></article>`
+   <a class="project-link" href="${path(p)}">${full()}</a>${[0,1,3,5].includes(i)?`<a class="project-link" href="${path(p)}#experiment">${({0:L('Coba ubah magnitudo','Change the magnitude'),1:L('Pilih prioritas','Prioritize reports'),3:L('Uji model','Test the model'),5:L('Bandingkan prediksi','Compare forecasts')})[i]}</a>`:''}${action}</div></div></article>`
  };
  const book=`<article class="book-feature">
  <div class="book-info">
  <div class="store-name"><img src="storebook/mark.svg" alt="" width="21" height="23">Storebook <span>Google Merchandise Store</span></div>
- <h3><a href="storebook/?lang=${lang}">${L('Mengapa pendapatan naik 98,6% saat kunjungan hanya naik 11,5%?','Why did revenue grow 98.6% when visits rose just 11.5%?')}</a></h3>
- <p>${L('Porsi kunjungan yang mencapai checkout naik dari 1,22% menjadi 2,06%. Dalam analisis saya, perubahan ini menyumbang sekitar <strong>75,6% dari kenaikan pendapatan</strong>.','The share of visits reaching checkout rose from 1.22% to 2.06%. My analysis attributes <strong>75.6% of the revenue gain</strong> to that shift.')}</p>
+ <h3><a href="storebook/?lang=${lang}">${L('Pendapatan naik 98,6%, kunjungan naik 11,5%. Apa yang berubah?','Revenue nearly doubled. Visits grew just 11.5%.')}</a></h3>
+ <p>${L('Dari setiap 10.000 kunjungan, 206 berlanjut ke checkout. Dua pekan sebelumnya, angkanya 122. Menurut perhitungan saya, perubahan ini menjelaskan sekitar <strong>75,6% dari kenaikan pendapatan</strong>.','Shoppers reached checkout on 2.06% of visits, up from 1.22%. I estimate that change accounted for <strong>75.6% of the $19,346 increase</strong> in revenue.')}</p>
  <div class="work-tech">GA4 · SQL · Python · Looker Studio</div>
  <div class="work-actions"><a class="live-demo" href="storebook/?lang=${lang}">${icon('play')} ${L('Buka dashboard','Open dashboard')}</a><a class="project-link" href="storebook/?lang=${lang}#path">${L('Alur pembelian','Purchase funnel')}</a></div></div>
  <div class="store-stage">
- <div class="store-tabs"><button aria-pressed="true" type="button">${L('Tren harian','Daily trends')}</button><button aria-pressed="false" type="button">${L('Rincian kenaikan','Revenue breakdown')}</button></div>
+ <div class="store-tabs"><button aria-pressed="true" type="button">${L('Tren harian','Daily trends')}</button><button aria-pressed="false" type="button">${L('Rincian kenaikan pendapatan','Revenue breakdown')}</button></div>
  <store-trend></store-trend>
  <div class="book-shot" hidden>
   <span class="book-printer">
@@ -226,7 +226,7 @@ function renderCards(){
  </div></div></article>`;
  $('#cards').innerHTML=(showBook?book:'')+list.map(renderOne).join('');
  if(!list.length&&!showBook){
-   $('#cards').innerHTML='<div class="empty-projects" role="status"><p>'+L('Tidak ada proyek yang cocok dengan pencarian dan topik ini.','No projects match this search and topic.')+'</p><button type="button" class="textlink">'+L('Tampilkan semua proyek','Show all projects')+'</button></div>';
+   $('#cards').innerHTML='<div class="empty-projects" role="status"><p>'+L('Tidak ada proyek yang cocok. Coba kata kunci atau topik lain.','No matches. Try a different keyword or topic.')+'</p><button type="button" class="textlink">'+L('Tampilkan semua proyek','Show all projects')+'</button></div>';
    $('.empty-projects button').onclick=()=>{query.value='';filter=$('#filter').value='all';renderCards();saveView();query.focus()}
  }
  prepareMap($('#cards coverage-map'));
@@ -258,10 +258,10 @@ function marks(v,show){
 }
 function bidViz(v,m){
  const values=series.bids.slice(m*3,m*3+3),total=values.reduce((s,r)=>s+r[0],0);
- const names=L(['Barang','Jasa','Konstruksi'],['Goods','Services','Works']);
+ const names=L(['Barang','Jasa','Konstruksi'],['Goods','Services','Construction']);
  const cell=k=>`<button class="cat c${k}" aria-label="${names[k]} · ${nf(values[k][0])}" data-k="${k}" style="flex:${values[k][0]}"><span>${names[k]}</span><b>${nf(values[k][0])}</b></button>`;
  v.innerHTML=`<div class="tree year-${m}">${cell(2)}<div style="flex:${total-values[2][0]}">${cell(1)}${cell(0)}</div></div><div class="readout" aria-live="polite"></div>`;
- const show=k=>{v.querySelector('.readout').textContent=names[k]+' · '+nf(values[k][1],1)+L('% dimenangkan pada ≥99% HPS','% won at ≥99% of estimate')};
+ const show=k=>{v.querySelector('.readout').textContent=names[k]+' · '+nf(values[k][1],1)+L('% bernilai ≥99% HPS','% at ≥99% of the estimate')};
  marks(v,show);show(2)
 }
 function wordViz(v,m){
@@ -321,7 +321,7 @@ function jobs() {
       <span class="job-toggle" aria-hidden="true">${icon('plus')}</span>
     </button></h3>
     <div class="jobbody" id="job-detail-${i}" aria-labelledby="job-${i}" ${i===openJob?'':'hidden'}>
-      <div>${job.poin.map(s=>'<p>'+s+'</p>').join('')}${i===1?`<a class="job-link textlink" href="${path(data[lang].projects[1])}">${L('Lihat dashboard Disperkim','See the Disperkim dashboard')}</a>`:''}</div>
+      <div>${job.poin.map(s=>'<p>'+s+'</p>').join('')}${i===1?`<a class="job-link textlink" href="${path(data[lang].projects[1])}">${L('Buka dashboard Disperkim','See the Disperkim dashboard')}</a>`:''}</div>
       <div class="shots">${job.photos.map((photo,k)=>`<button type="button" data-image="${k}"><img loading="lazy" alt="${photo.caption}" src="${photo.src}" width="${!k&&i!==1?1080:1920}" height="${!k&&i!==1?1920:i===2?1440:1080}"></button>`).join('')}</div>
     </div>
    </article>`).join('');
@@ -357,13 +357,13 @@ function introText(){
 }
 function render(){
  document.documentElement.lang=lang;
- document.querySelector('meta[name="description"]').content=L('Portofolio Wisam Ahmada Tuqo Wahdana, mahasiswa Sains Data di Universitas Brawijaya, Malang. Jelajahi dashboard, analisis data, dan penelitian saya tentang harga pangan di Jawa Timur.','Wisam Ahmada Tuqo Wahdana studies data science at Universitas Brawijaya in Malang. Explore his dashboards, data analysis and research on food prices in East Java.');
+ document.querySelector('meta[name="description"]').content=L('Portofolio Wisam Ahmada Tuqo Wahdana, mahasiswa Sains Data Universitas Brawijaya. Proyek saya mencakup peta jangkauan 4G, dashboard penjualan, dan riset harga pangan di Jawa Timur.','Wisam Ahmada Tuqo Wahdana’s data science portfolio includes a 4G coverage map, a retail sales dashboard and research on food prices in East Java.');
  document.title='Wisam Ahmada Tuqo Wahdana • '+L('Sains Data','Data Science');
  tabs.forEach(el=>el.textContent=el.dataset[lang]);
  ['id','en'].forEach(k=>$('#'+k).setAttribute('aria-pressed',lang===k));
  $('#filter').innerHTML=Object.entries(categories).map(([k,v])=>'<option value="'+k+'">'+L(...v)+'</option>').join('');
  $('#filter').value=filter;
- query.placeholder=L('Cari proyek atau alat','Search projects or tools');
+ query.placeholder=L('Cari proyek atau teknologi','Search projects or tools');
  label(query,query.placeholder);
  label($('#clear-query'),L('Hapus pencarian','Clear search'));
  label($('#filter'),L('Filter proyek','Filter projects'));label($('#grid'),L('Galeri','Gallery'));label($('#list'),L('Daftar','List'));

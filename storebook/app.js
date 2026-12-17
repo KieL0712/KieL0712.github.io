@@ -202,7 +202,7 @@ function overview(c) {
   );
   const right = card(
     T("Checkout completion", "Alur checkout"),
-    `<div class="big">${pct(a.converted / a.checkouts, 2)}</div>${note(T("of visits that reached checkout resulted in an order with a transaction ID", "dari kunjungan yang mencapai checkout berakhir dengan pesanan ber-ID transaksi"))}<div class="flow">${flow(a)}</div>${jump("path", T("Explore the journey", "Lihat alur pembelian"))}`,
+    `<div class="big">${pct(a.converted / a.checkouts, 2)}</div>${note(T("of visits that reached checkout resulted in an order with a transaction ID", "dari kunjungan yang mencapai checkout menghasilkan pesanan dengan ID transaksi"))}<div class="flow">${flow(a)}</div>${jump("path", T("Explore the journey", "Lihat alur pembelian"))}`,
     "",
     "tide",
   );
@@ -228,8 +228,8 @@ function overview(c) {
     ) +
       note(
         T(
-          "Each visitor is grouped by the first traffic medium GA4 recorded for them. Some referrals come from the store’s own site.",
-          "Pengunjung dikelompokkan berdasarkan sumber kunjungan pertama yang tercatat di GA4. Sebagian rujukan berasal dari situs toko sendiri.",
+          "I grouped visitors by the first traffic source GA4 recorded for them. Some referral links led back to the store from its own pages.",
+          "Saya mengelompokkan pengunjung menurut sumber kunjungan pertama yang tercatat di GA4. Sebagian tautan rujukan ternyata berasal dari halaman toko sendiri.",
         ),
       ),
     state.channel
@@ -264,8 +264,8 @@ function overview(c) {
     strip(
       T("How orders are counted", "Cara menghitung pesanan"),
       T(
-        "I counted each transaction ID once and excluded orders worth $0 or less. The conversion rate is the share of sessions with an order. Each comparison covers two periods of equal length.",
-        "Saya hanya menghitung pesanan yang nilainya lebih dari nol, satu kali untuk setiap ID transaksi. Tingkat konversi menunjukkan persentase sesi yang menghasilkan pesanan. Kedua periode yang dibandingkan sama panjang.",
+        "I counted each transaction ID once and kept orders worth more than $0. The conversion rate tells you what share of visits included an order. Both periods in each comparison span the same number of days.",
+        "Saya hanya menghitung pesanan bernilai positif, satu kali untuk tiap ID transaksi. Tingkat konversi menunjukkan berapa persen kunjungan yang menghasilkan pesanan. Kedua periode yang dibandingkan selalu sama panjang.",
       ),
       jump("audit", T("Data audit", "Audit data")),
     )
@@ -419,8 +419,8 @@ function journey({ a }) {
       `<div class="stages">${stages.map(([key, label], i) => `<div><button type="button"><span>${label}</span><div class="track"><i style="width:${(a[key] * 100) / (a.views || 1)}%"></i></div><b>${F(a[key])}</b><em>${i ? pct(a[key] / a[stages[i - 1][0]]) : "100%"}</em></button></div>`).join("")}</div><div id="stageInfo" aria-live="polite"></div>` +
         note(
           T(
-            "Each bar shows how many visits reached that step after completing the earlier steps in order. Events with the same timestamp are left out. The percentage shows how many visits continued from the previous step.",
-            "Grafik hanya menghitung kunjungan yang setiap tahapnya tercatat berurutan pada waktu yang berbeda. Persentase menunjukkan berapa banyak yang lanjut dari tahap sebelumnya.",
+            "Each bar counts visits that reached that step in sequence. If two events share a timestamp, I leave them out because I can’t tell which came first. The percentage shows how many visits continued from the step before.",
+            "Setiap batang menghitung kunjungan yang melewati tahap belanja secara berurutan. Jika dua aktivitas tercatat pada waktu yang sama, saya tidak menyertakannya karena urutannya belum jelas. Persentasenya menunjukkan berapa banyak kunjungan yang berlanjut dari tahap sebelumnya.",
           ),
         ) +
         strip(
@@ -431,8 +431,8 @@ function journey({ a }) {
               " kunjungan menghasilkan pesanan meski catatannya tidak lengkap",
           ),
           T(
-            "Those orders still count toward revenue. Some events may be missing or have identical timestamps. Shoppers may also return to a saved cart.",
-            "Nilai pesanan tersebut tetap masuk dalam pendapatan. Bisa jadi ada aktivitas yang tidak terekam, dua tahap tercatat pada waktu yang sama, atau pembeli memakai keranjang dari kunjungan sebelumnya.",
+            "I still included these orders in revenue. A shopper may have opened a saved cart, or two steps may have shared a timestamp. Some events may also be missing.",
+            "Pesanan ini tetap saya masukkan dalam pendapatan. Pembeli mungkin membuka keranjang lama, dua tahap bisa tercatat pada waktu yang sama, atau ada aktivitas yang luput dari pencatatan.",
           ),
         ),
     ) +
@@ -440,15 +440,15 @@ function journey({ a }) {
       T("What changed in January?", "Apa yang berubah pada Januari?"),
       note(
         T(
-          "This comparison covers all devices and channels, regardless of the filters above. It compares January 11–24 with December 28–January 10.",
-          "Grafik ini membandingkan 11–24 Januari dengan 28 Desember–10 Januari. Semua perangkat dan sumber kunjungan tetap dihitung, apa pun filter yang Anda pilih.",
+          "This chart always compares January 11–24 with December 28–January 10 across all devices and traffic sources. The filters above don’t change this comparison.",
+          "Grafik ini selalu membandingkan 11–24 Januari dengan 28 Desember–10 Januari. Filter di atas tidak mengubah grafik ini. Semua perangkat dan sumber kunjungan ikut dihitung.",
         ),
       ) +
         `${waterfall()}<div class="bridge">${D.decision.drivers.map((v, i) => `<div><span>${T(v.name, ["Jumlah sesi", "Sesi yang mencapai checkout", "Penyelesaian checkout", "Nilai per sesi dengan pesanan"][i])}</span><div class="track"><i style="width:${v.delta / 150}%"></i></div><strong>+${money(v.delta)}</strong><small>${money(v.lo)} … ${money(v.hi)}</small></div>`).join("")}</div>` +
         note(
           T(
-            "Revenue rose by $19,346. The share of sessions that reached checkout grew from 1.22% to 2.06%, accounting for 75.6% of the increase. The interval for checkout completion includes zero.",
-            "Pendapatan naik US$19.346. Persentase kunjungan yang mencapai checkout naik dari 1,22% menjadi 2,06%. Perubahan ini diperkirakan menyumbang 75,6% dari kenaikan pendapatan. Kontribusi tahap penyelesaian pesanan masih belum pasti karena rentang estimasinya mencakup nol.",
+            "Revenue rose by $19,346. The share of visits reaching checkout climbed from 1.22% to 2.06%. I estimate that shift accounts for 75.6% of the increase. For checkout completion, the interval includes zero.",
+            "Pendapatan naik US$19.346. Porsi kunjungan yang berlanjut ke checkout naik dari 1,22% menjadi 2,06%. Menurut perhitungan saya, perubahan ini menyumbang sekitar 75,6% dari kenaikan pendapatan. Untuk penyelesaian checkout, rentang estimasinya masih mencakup nol.",
           ),
         ) +
         expander(
@@ -458,8 +458,8 @@ function journey({ a }) {
           ),
           note(
             T(
-              "Revenue equals sessions × checkout rate × checkout completion rate × revenue per converting session. I averaged each factor’s contribution over all 24 possible orders of substitution (Shapley method). The 95% percentile intervals use 2,000 paired bootstrap samples of visitors. The results describe these dates only and cannot isolate holiday effects or establish causality.",
-              "Pendapatan dihitung dari jumlah sesi × persentase sesi yang mencapai checkout × tingkat penyelesaian checkout × pendapatan per sesi yang menghasilkan pesanan. Dengan metode Shapley, saya menghitung rata-rata kontribusi tiap faktor dari 24 kemungkinan urutan perubahan. Interval 95% dihitung dari persentil 2.000 sampel bootstrap berpasangan per pengunjung. Hasil ini hanya berlaku untuk kedua periode tersebut. Pengaruh liburan dan hubungan sebab akibat belum bisa dipastikan.",
+              "I calculated revenue as visits × checkout rate × checkout completion rate × revenue per visit with an order. I changed one figure at a time and averaged its contribution across all 24 possible sequences (the Shapley method). I used 2,000 paired bootstrap samples of visitors to get 95% percentile intervals. This comparison can’t separate holiday effects from other changes or establish causation.",
+              "Saya menghitung pendapatan dengan mengalikan jumlah kunjungan, rasio masuk checkout, rasio penyelesaian checkout, dan rata-rata belanja per kunjungan yang menghasilkan pesanan. Dengan metode Shapley, saya mengganti satu angka tiap kali, lalu merata-ratakan kontribusinya dari 24 kemungkinan urutan. Untuk interval persentil 95%, saya memakai 2.000 sampel bootstrap pengunjung berpasangan. Perbandingan ini belum bisa memisahkan pengaruh liburan dari perubahan lain atau memastikan penyebabnya.",
             ),
           ),
         ),
@@ -494,8 +494,8 @@ function customers() {
       ) +
         note(
           T(
-            "W+1 is the share or count of visitors who returned the following week. A dash means the week falls outside the data. Some visitors may have shopped here before the study began.",
-            "Kolom +1 menunjukkan pengunjung yang kembali pada pekan berikutnya. Tanda pisah berarti data pekan itu belum tersedia. Sebagian pengunjung mungkin sudah pernah berbelanja sebelum periode pengamatan.",
+            "W+1 shows how many visitors came back the following week, as a count or a percentage. A dash means that week falls outside the sample. Some visitors may have shopped here before the study began.",
+            "Kolom +1 menunjukkan jumlah atau persentase pengunjung yang kembali seminggu kemudian. Tanda pisah berarti pekan itu di luar periode pengamatan. Sebagian pengunjung mungkin sudah pernah berbelanja sebelum periode ini.",
           ),
         ),
       `<button class="btn" id="toggle">${state.cohort ? T("Show counts", "Lihat jumlah") : T("Show rates", "Lihat persentase")}</button>`,
@@ -524,16 +524,16 @@ function customers() {
       ) +
         note(
           T(
-            "The three middle columns show medians. The 292 buyers who ordered more frequently accounted for 24.0% of revenue. Some placed multiple orders on the same day.",
-            "Sebanyak 292 pembeli yang lebih sering memesan menyumbang 24,0% dari total pendapatan. Tiga kolom di tengah menunjukkan nilai median. Satu pembeli bisa memesan beberapa kali dalam sehari.",
+            "The 292 customers who ordered more often accounted for 24.0% of revenue. A customer could place several orders in a day. The three middle columns show medians.",
+            "Sebanyak 292 pembeli yang lebih sering memesan menyumbang 24,0% dari pendapatan. Satu orang bisa membuat beberapa pesanan dalam sehari. Tiga kolom tengah menampilkan nilai median.",
           ),
         ) +
         expander(
           T("How the groups were chosen", "Cara mengelompokkan pembeli"),
           note(
             T(
-              "I grouped buyers by days since their last order, order count and total spend. I applied log(1+x), standardized the three variables and fit K-means. I chose the highest silhouette score among solutions with at least 5% of buyers per cluster and a median adjusted Rand index of at least 0.80 across 20 bootstrap runs. These groups describe only the eight weeks observed.",
-              "Saya mengelompokkan pembeli berdasarkan selang waktu sejak pesanan terakhir, jumlah pesanan, dan total belanja. Ketiga variabel saya ubah dengan rumus log(1+x), lalu saya standardisasi sebelum menjalankan K-means. Saya memilih skor silhouette tertinggi dengan dua syarat. Tiap kelompok harus mencakup minimal 5% pembeli dan median adjusted Rand index dari 20 kali bootstrap harus mencapai 0,80. Hasilnya hanya menggambarkan delapan pekan pengamatan.",
+              "I grouped buyers by how recently they ordered, how often they ordered and how much they spent. I applied log(1+x) to each measure, standardized the results and ran K-means. I kept solutions where each group had at least 5% of buyers and the median adjusted Rand index reached 0.80 across 20 bootstrap runs. Of those, I chose the highest silhouette score. These groups describe the eight weeks in this sample.",
+              "Saya mengelompokkan pembeli menurut kapan terakhir kali mereka memesan, berapa kali mereka memesan, dan berapa total belanjanya. Sebelum menjalankan K-means, saya menerapkan log(1+x) pada tiap variabel lalu menstandarkannya. Saya hanya mempertimbangkan hasil dengan minimal 5% pembeli per kelompok dan median adjusted Rand index minimal 0,80 dari 20 kali bootstrap. Dari hasil yang lolos, saya memilih skor silhouette tertinggi. Pengelompokan ini hanya menggambarkan delapan pekan pengamatan.",
             ),
           ) +
             table(
@@ -614,8 +614,8 @@ function products() {
       )}</div><div id="merch">${merchRows()}</div>` +
         note(
           T(
-            "I counted each product title once per session and excluded sessions with more than ten distinct titles to limit the influence of unusually long browsing sessions.",
-            "Saya hanya menghitung judul yang menyerupai nama produk, satu kali per sesi. Agar sesi yang sangat panjang tidak terlalu memengaruhi hasil, saya membatasi analisis pada sesi dengan paling banyak sepuluh judul berbeda.",
+            "I counted each product title once per visit. To keep unusually long browsing sessions from dominating the results, I left out visits with more than ten distinct titles.",
+            "Dalam satu kunjungan, saya menghitung setiap judul yang menyerupai nama produk satu kali. Saya menyisihkan kunjungan dengan lebih dari sepuluh judul berbeda agar kunjungan yang sangat panjang tidak mendominasi hasil.",
           ),
         ),
       F(d.pageN) + " " + T("visits", "kunjungan"),
@@ -640,8 +640,8 @@ function products() {
       ) +
         note(
           T(
-            "I used each visitor’s first product browsing session and excluded sessions with more than ten titles. Lift compares actual joint views with the number expected if the two pages were viewed independently. Product variants and page layout can influence the result.",
-            "Saya memakai sesi pertama saat pengunjung melihat produk dan mengecualikan sesi dengan lebih dari sepuluh judul. Lift membandingkan seberapa sering dua halaman dilihat dalam satu sesi dengan perkiraan jika keduanya tidak saling berkaitan. Varian produk dan tata letak halaman bisa memengaruhi hasilnya.",
+            "I looked at the first time each person browsed products and excluded visits with more than ten titles. Lift shows how often two pages appeared together compared with what I’d expect if views were independent. Page layout and product variants can affect that number.",
+            "Saya memakai kunjungan pertama tiap orang saat melihat produk dan membatasi analisis pada kunjungan dengan paling banyak sepuluh judul. Lift membandingkan seberapa sering dua halaman dilihat bersama dengan perkiraannya jika kedua halaman dipilih secara independen. Tata letak halaman dan variasi produk bisa memengaruhi hasilnya.",
           ),
         ) +
         expander(
@@ -673,8 +673,8 @@ function model() {
       ),
       note(
         T(
-          "At the first cart addition, the model estimates the chance of an order later in the same session. It uses only information available at that moment, including pages viewed, time spent browsing, device, traffic source and visit history.",
-          "Saat pengunjung pertama kali menambahkan produk ke keranjang, model memperkirakan peluang ia memesan dalam sesi yang sama. Model hanya memakai informasi yang sudah tersedia saat itu, seperti jumlah halaman yang dilihat, lama kunjungan, perangkat, sumber kunjungan, dan riwayat kunjungan.",
+          "When someone adds the first item to their cart, how likely are they to order before the visit ends? The model uses what’s known at that point, including pages viewed, time on site, device, traffic source and past visits.",
+          "Begitu pengunjung menambahkan barang pertama ke keranjang, model memperkirakan peluang ia memesan sebelum kunjungannya berakhir. Model hanya memakai informasi yang sudah tersedia saat itu, termasuk halaman yang dilihat, lama kunjungan, perangkat, sumber kunjungan, dan riwayat kunjungan.",
         ),
       ) +
         expander(
@@ -713,8 +713,8 @@ function model() {
               ),
               note(
                 T(
-                  "Each week I extended the training period, using only completed sessions. I kept each visitor’s sessions together in 2,000 paired bootstrap samples. Lower log loss and Brier scores indicate better predictions. For ROC AUC and average precision, higher is better.",
-                  "Setiap pekan, saya menambah data latih dengan sesi yang sudah berakhir. Dalam 2.000 sampel bootstrap berpasangan, semua sesi milik satu pengunjung selalu diambil bersama. Model yang baik memiliki log loss dan skor Brier yang rendah, serta ROC AUC dan average precision yang tinggi.",
+                  "Each week I added completed visits to the training set. I drew 2,000 paired bootstrap samples, keeping each visitor’s visits together. Better predictions have lower log loss and Brier scores, and higher ROC AUC and average precision.",
+                  "Setiap pekan, saya menambahkan kunjungan yang sudah berakhir ke data latih. Dalam 2.000 sampel bootstrap berpasangan, saya menjaga agar semua kunjungan dari orang yang sama tetap satu kelompok. Makin baik prediksinya, makin rendah log loss dan skor Brier, serta makin tinggi ROC AUC dan average precision.",
                 ),
               ) +
                 table(
@@ -744,8 +744,8 @@ function model() {
       `<div class="legend"><span>${swatch(colors[0])}${T("Predicted", "Prediksi")}</span><span>${swatch(colors[1])}${T("Observed", "Aktual")}</span></div><div class="cal">${m.cal.map((r, i) => `<div><b>${pct(r.rate, 0)}</b><div><i style="height:${r.pred * 240}%"></i><i style="height:${r.rate * 240}%"></i></div>${i + 1}</div>`).join("")}</div>` +
         note(
           T(
-            "The model predicted an average purchase rate of 36.1% for the top 10% of carts. The actual rate was 31.3%. The ranking can help select a group to test, but it cannot predict the effect of an offer.",
-            "Untuk 10% keranjang dengan skor tertinggi, model memperkirakan tingkat pembelian sebesar 36,1%. Angka sebenarnya 31,3%. Peringkat ini bisa membantu memilih kelompok untuk uji coba, tetapi tidak menunjukkan siapa yang akan merespons penawaran.",
+            "The model put the purchase rate for the highest-scoring 10% of carts at 36.1%. The observed rate was 31.3%. Those scores can help choose a test group. We’d still need an experiment to learn whether an offer changes anyone’s decision.",
+            "Untuk 10% keranjang dengan skor tertinggi, model memperkirakan 36,1% akan berakhir dengan pembelian. Angka sebenarnya 31,3%. Skor ini membantu memilih kelompok uji. Untuk mengetahui apakah promo memengaruhi keputusan pembeli, kita masih perlu melakukan eksperimen.",
           ),
         ) +
         expander(
@@ -766,17 +766,17 @@ function scenario() {
     `<div class="stats">${box(T("Target rate", "Target"), pct(p + state.pp / 100, 2))}${box(T("Extra buyers", "Tambahan pembeli"), F(s.extra))}${box(T("Scenario value", "Perkiraan tambahan pendapatan"), money(s.value))}${box(T("Visitors per group", "Pengunjung per kelompok"), F(s.per_arm))}</div>` +
     note(
       T(
-        "This estimate assumes the same 5,403 visitors and a constant order value per conversion. No test has been run.",
-        "Simulasi ini memakai 5.403 pengunjung yang sama dan menganggap nilai per konversi tetap. Hasil sebenarnya baru bisa diketahui setelah uji dilakukan.",
+        "This scenario assumes the same 5,403 visitors and the same average spend per conversion. The test is still in the planning stage.",
+        "Dalam simulasi ini, jumlah pengunjung tetap 5.403 dan rata-rata belanja per konversi tetap sama. Uji A/B ini belum dijalankan.",
       ),
     ) +
     `<div class="capacity"><i style="width:${Math.min(100, (t.users * 50) / s.per_arm)}%"></i></div><b>${F(t.users)} / ${F(s.per_arm * 2)} ${T("distinct checkout visitors", "pengunjung unik pada tahap checkout")}</b>` +
     note(
       s.per_arm * 2 > t.users
         ? T(
-            "The observed audience falls short by " +
+            "The test would need another " +
               F(s.per_arm * 2 - t.users) +
-              ". Allow for more traffic before running this test.",
+              " visitors. Allow more time to reach that number.",
             "Masih kurang " +
               F(s.per_arm * 2 - t.users) +
               " pengunjung untuk mencapai ukuran sampel yang dibutuhkan.",
@@ -794,8 +794,8 @@ function test() {
       T("Plan the sample size", "Tentukan ukuran sampel"),
       note(
         T(
-          "Of the 5,403 visitors who reached checkout, 2,419 placed an order during their first recorded checkout session. That gives a baseline of 44.77%.",
-          "Dari 5.403 pengunjung yang mencapai tahap checkout, 2.419 langsung memesan pada sesi pertama saat mereka melakukan checkout. Angka 44,77% ini menjadi acuan untuk uji A/B.",
+          "Of the 5,403 visitors who reached checkout, 2,419 ordered on their first recorded visit to checkout. That puts the baseline purchase rate at 44.77%.",
+          "Dari 5.403 pengunjung yang sampai ke checkout, 2.419 memesan pada kunjungan pertama mereka ke tahap itu. Saya memakai persentase ini, 44,77%, sebagai acuan.",
         ),
       ) +
         `<label class="range">${T("Minimum detectable increase", "Kenaikan terkecil yang ingin dideteksi")}<output>+${state.pp}${T(" pp", " poin persentase")}</output><input type="range" id="effect" min="1" max="8" value="${state.pp}" step="1" aria-label="${T("Percentage points", "Poin persentase")}"></label><div id="scenario" aria-live="polite">${scenario()}</div>`,
@@ -808,8 +808,8 @@ function test() {
           [
             T("Assignment", "Pengacakan"),
             T(
-              "Randomly assign each visitor to one of two groups with equal probability at their first checkout. Keep the assignment across visits.",
-              "Saat pertama kali masuk ke tahap checkout, setiap pengunjung diacak ke salah satu dari dua kelompok dengan peluang yang sama. Kelompoknya tetap pada kunjungan berikutnya.",
+              "At the first checkout, give each visitor a 50% chance of seeing either version. Show them the same version whenever they return.",
+              "Saat pengunjung pertama kali masuk ke checkout, tampilkan salah satu dari dua versi secara acak dengan peluang yang sama. Saat ia kembali, tampilkan versi yang sama.",
             ),
           ],
           [
@@ -820,14 +820,14 @@ function test() {
             T("Variant", "Varian"),
             T(
               "Display delivery cost and order total together before payment.",
-              "Tampilkan ongkos kirim dan total pesanan secara bersamaan sebelum pembayaran.",
+              "Tampilkan ongkir bersama total belanja sebelum pembeli membayar.",
             ),
           ],
           [
             T("Primary metric", "Metrik utama"),
             T(
               "Measure the share of visitors who order in their first checkout session. Count each visitor once.",
-              "Hitung persentase pengunjung yang memesan pada sesi checkout pertama. Setiap pengunjung dihitung satu kali.",
+              "Hitung berapa persen pengunjung yang memesan pada kunjungan pertama mereka ke checkout. Hitung setiap orang sekali.",
             ),
           ],
           [
@@ -840,8 +840,8 @@ function test() {
           [
             T("Decision rule", "Aturan keputusan"),
             T(
-              "Once the sample is complete, calculate a two-sided 95% confidence interval for the difference in conversion rates. Adopt the change only if the lower bound is positive and the other key metrics show no meaningful deterioration.",
-              "Setelah sampel terpenuhi, hitung interval kepercayaan 95% dua sisi untuk selisih tingkat konversi. Terapkan perubahan hanya jika batas bawahnya di atas nol dan indikator penting lainnya tidak memburuk secara berarti.",
+              "Once both groups reach the planned size, calculate a two-sided 95% confidence interval for the difference in conversion rates. Roll out the change only if the entire interval is above zero and the other key measures hold steady or improve.",
+              "Setelah jumlah pengunjung memenuhi target, hitung interval kepercayaan 95% dua sisi untuk selisih tingkat konversi. Terapkan perubahan hanya jika seluruh interval berada di atas nol dan indikator penting lainnya tidak turun secara berarti.",
             ),
           ],
         ],
@@ -871,8 +871,8 @@ function audit() {
       T("Why eight weeks?", "Mengapa delapan pekan?"),
       note(
         T(
-          "On November 21–24, checkout activity continued but no cart additions were recorded. From January 26, many purchases had zero value. I used the eight full Monday–Sunday weeks between these two gaps.",
-          "Pada 21–24 November, pengunjung tetap melakukan checkout, tetapi tidak ada aktivitas penambahan produk ke keranjang yang tercatat. Sejak 26 Januari, banyak pembelian tercatat bernilai nol. Karena itu, saya memilih delapan pekan penuh dari Senin hingga Minggu di antara kedua periode tersebut.",
+          "I found checkout activity on November 21–24 with no recorded cart additions. Starting January 26, many orders showed a value of zero. I used the eight full weeks between those dates, each running Monday through Sunday.",
+          "Pada 21–24 November, aktivitas checkout tercatat meski tidak ada catatan barang masuk ke keranjang. Mulai 26 Januari, banyak pesanan tercatat bernilai nol. Saya memakai delapan pekan penuh di antara kedua tanggal itu, masing-masing dari Senin sampai Minggu.",
         ),
       ) +
         `<div class="calendar">${quality.map((r) => `<button aria-label="${r.d}" data-day="${r.d}" class="${dates.includes(r.d) ? "kept" : r.cart_events === 0 || r.zero_value / r.purchases > 0.5 ? "bad" : ""}"></button>`).join("")}</div><div class="legend">${swatch("#16846d")}${T("Included", "Dipakai")} ${swatch("#df8b4c")}${T("Tracking alert", "Peringatan")} ${swatch("#d9e1dd")}${T("Excluded", "Di luar periode")}</div><div id="day" class="readout"></div>`,
@@ -921,8 +921,8 @@ function audit() {
       ) +
         note(
           T(
-            "The full transaction ID in the event parameters distinguishes more orders than the shorter ecommerce field. Repeated IDs matched on buyer, session and amount, so I counted only the first occurrence. I excluded purchases with missing IDs. The export has no returns data.",
-            "ID transaksi pada parameter aktivitas lebih lengkap daripada ID di kolom ecommerce. Jika ID muncul berulang kali, pembeli, sesi, dan nilainya selalu sama. Saya hanya menghitung catatan pertama dan mengeluarkan pembelian tanpa ID. Nilai pesanan belum memperhitungkan retur karena datanya tidak tersedia.",
+            "The full transaction ID in the event parameters lets me tell apart orders that share a shorter ecommerce ID. Repeated full IDs had the same buyer, visit and amount, so I kept the first record. I left out purchases without IDs. The export has no returns data.",
+            "ID transaksi lengkap di parameter aktivitas membedakan pesanan yang terlihat sama di kolom ecommerce. Saat ID lengkap muncul berulang, pembeli, kunjungan, dan nilainya sama. Saya menyimpan catatan pertama dan menyisihkan pembelian tanpa ID. Data ini tidak memuat pengembalian barang.",
           ),
         ) +
         note(
@@ -944,8 +944,8 @@ function audit() {
       T("Source & reproducibility", "Sumber data dan cara mengulang analisis"),
       note(
         T(
-          "I used an obfuscated GA4 sample from the Google Merchandise Store and identified sessions by combining visitor and session IDs. Each session is dated by its first event in UTC. All events must fall within the study period. Individual IDs are excluded from the published results.",
-          "Saya memakai sampel GA4 dari Google Merchandise Store yang datanya telah disamarkan. Setiap sesi dikenali dari gabungan ID pengunjung dan ID sesi. Tanggal sesi mengikuti waktu aktivitas pertama dalam UTC. Seluruh aktivitas dalam sesi harus berada dalam periode pengamatan. ID pengunjung tidak ditampilkan.",
+          "Google masked identifying details in this GA4 sample from the Google Merchandise Store. I paired visitor and session IDs to identify each visit and used the first event’s UTC date. I kept visits that fell entirely within the study period and left individual IDs out of the published results.",
+          "Saya memakai sampel GA4 dari Google Merchandise Store yang sudah disamarkan. Gabungan ID pengunjung dan ID sesi menandai satu kunjungan. Tanggalnya mengikuti aktivitas pertama dalam waktu UTC. Saya hanya menyertakan kunjungan yang seluruh aktivitasnya terjadi dalam periode penelitian. ID individu tidak saya tampilkan dalam hasil publik.",
         ),
       ) +
         `<div class="tools"><a class="btn" href="${google}" target="_blank" rel="noopener">Google GA4 ↗</a><a class="btn" href="${kaggle}" target="_blank" rel="noopener">Kaggle CSV ↗</a><a class="btn primary" href="storebook.zip" download>${icon("code")} Python & SQL</a></div>`,
@@ -971,30 +971,30 @@ function day(s) {
 function brief() {
   const slides = id ? [
     ["Pendapatan hampir dua kali lipat", money(periods[1][3]),
-      "Pada 11–24 Januari 2021, pendapatan toko naik dari US$19.613 menjadi US$38.959 dibandingkan dua pekan sebelumnya. Jumlah kunjungan hanya naik 11,5%."],
+      "Pada 11–24 Januari 2021, toko mencatat pendapatan US$38.959. Dua pekan sebelumnya, pendapatannya US$19.613. Dalam periode yang sama, kunjungan hanya naik 11,5%."],
     ["Lebih banyak kunjungan berlanjut ke checkout", pct(drivers[1].delta / difference),
-      "Dari 10.000 kunjungan, 206 mencapai checkout, naik dari 122. Perubahan ini diperkirakan menyumbang US$14.626 dari total kenaikan pendapatan sebesar US$19.346."],
+      "Dari setiap 10.000 kunjungan, 206 berlanjut ke checkout. Sebelumnya hanya 122. Perubahan ini diperkirakan menyumbang US$14.626 dari kenaikan pendapatan sebesar US$19.346."],
     ["Sebagian riwayat belanja tidak lengkap", "772",
-      "Dalam delapan pekan, ada 772 kunjungan yang menghasilkan pesanan meski tahapan belanjanya tidak tercatat lengkap atau berurutan. Cek apakah pembeli menggunakan keranjang lama atau beberapa aktivitas tercatat pada waktu yang sama."],
+      "Selama delapan pekan, ada 772 kunjungan yang menghasilkan pesanan meski sebagian tahap belanja tidak tercatat berurutan. Cek apakah pembeli membuka keranjang lama atau beberapa aktivitas tercatat pada waktu yang sama."],
     ["Keranjang mana yang paling sering berujung pada pembelian?", "31,3%",
-      "Dari 10% keranjang dengan skor tertinggi di data uji, 31,3% berakhir dengan pembelian. Rata-rata keseluruhan 18,2%. Model bisa membantu memilih kelompok untuk uji coba, meski perkiraan peluang belinya masih terlalu tinggi."],
+      "Di antara 10% keranjang dengan skor tertinggi, 31,3% berakhir dengan pembelian. Rata-rata di seluruh data uji hanya 18,2%. Skor ini bisa membantu memilih kelompok uji, meski model masih terlalu optimistis soal peluang belinya."],
     ["Berapa pengunjung yang dibutuhkan untuk uji A/B?", F(8672),
-      "Untuk menguji apakah informasi ongkir yang muncul lebih awal bisa menaikkan tingkat pembelian dari 44,77% menjadi 47,77%, diperlukan 8.672 pengunjung. Baru 5.403 yang memenuhi syarat."]
+      "Apakah pembeli lebih sering memesan kalau ongkir muncul lebih awal? Untuk mendeteksi kenaikan dari 44,77% menjadi 47,77%, kita perlu 8.672 pengunjung. Baru 5.403 yang memenuhi syarat."]
   ] : [
-    ["Revenue nearly doubled on modest traffic growth", money(periods[1][3]),
+    ["Revenue nearly doubled as visits rose 11.5%", money(periods[1][3]),
       "From January 11 to 24, 2021, the store generated $38,959 in sales, up from $19,613 in the prior two weeks. Visits rose just 11.5%."],
     ["Checkout starts accounted for most of the gain", pct(drivers[1].delta / difference),
       "For every 10,000 visits, 206 reached checkout, up from 122. The higher checkout rate accounts for an estimated $14,626 of the $19,346 increase in revenue."],
-    ["Some orders have gaps in their history", "772",
-      "Over eight weeks, shoppers placed orders on 772 visits where the store didn’t record every step in sequence. Check for saved carts and events with identical timestamps before treating missing steps as lost sales."],
+    ["Which steps went unrecorded?", "772",
+      "Across eight weeks, 772 visits ended in an order even though at least one earlier step was missing or out of sequence. Check for saved carts and identical timestamps before counting these gaps as lost sales."],
     ["How well did the model identify likely buyers?", "31.3%",
-      "In the test data, 31.3% of the highest-scoring 10% of carts led to a purchase. The overall rate was 18.2%. The model ranked carts well but overestimated the odds of purchase for this group."],
+      "The top 10% of carts by score converted at 31.3%, compared with 18.2% across the test set. The model helped identify promising carts, though it overestimated their chances of converting."],
     ["How much traffic would the shipping test need?", F(8672),
-      "Detecting a rise in the purchase rate from 44.77% to 47.77% would take 8,672 visitors. Only 5,403 qualified during the study. Check tracking and plan for a longer test before launch."]
+      "An increase from 44.77% to 47.77% would take 8,672 visitors to detect. Only 5,403 qualified during the study. Check tracking and allow more time to recruit visitors."]
   ];
   let i = 0;
   const b = $("#brief");
-  b.innerHTML = `<div class="slidebar"><b>Storebook / ${T("Executive brief", "Ringkasan eksekutif")}</b><button class="btn" id="print">${T("Print / PDF", "Cetak / PDF")}</button><button class="icon" id="close" aria-label="${T("Close", "Tutup")}">${icon("close")}</button></div>${slides.map(([h, v, p], j) => `<section class="slide"><small>GOOGLE MERCHANDISE STORE  /  0${j + 1}</small><h2>${h}</h2><strong>${v}</strong><p>${p}</p><footer>Wisam Ahmada · GA4 / 2020–21</footer></section>`).join("")}<div class="slidebar"><button aria-label="${T("Previous slide", "Slide sebelumnya")}" id="prev" class="btn">${icon("back")}</button><span id="pos"></span><button aria-label="${T("Next slide", "Slide berikutnya")}" id="next" class="btn">${icon("arrow")}</button></div>`;
+  b.innerHTML = `<div class="slidebar"><b>Storebook / ${T("Sales summary", "Ringkasan penjualan")}</b><button class="btn" id="print">${T("Print / PDF", "Cetak / PDF")}</button><button class="icon" id="close" aria-label="${T("Close", "Tutup")}">${icon("close")}</button></div>${slides.map(([h, v, p], j) => `<section class="slide"><small>GOOGLE MERCHANDISE STORE  /  0${j + 1}</small><h2>${h}</h2><strong>${v}</strong><p>${p}</p><footer>Wisam Ahmada · GA4 / 2020–21</footer></section>`).join("")}<div class="slidebar"><button aria-label="${T("Previous slide", "Slide sebelumnya")}" id="prev" class="btn">${icon("back")}</button><span id="pos"></span><button aria-label="${T("Next slide", "Slide berikutnya")}" id="next" class="btn">${icon("arrow")}</button></div>`;
   const show = () => {
     $$(".slide").forEach((s, j) => (s.hidden = i !== j));
     $("#pos").textContent = i + 1 + " / " + slides.length;
@@ -1063,7 +1063,7 @@ const analytical = () => ({
 function mast(s) {
   const tab = ([k, l]) =>
     `<a href="#${k === "overview" ? "traffic" : k}" ${s === k ? 'aria-current="page"' : ""}>${l}</a>`;
-  const briefLabel = T("Executive brief", "Ringkasan eksekutif");
+  const briefLabel = T("Sales summary", "Ringkasan penjualan");
   return `<div class="mast">
   <a class="logo" href="#home"><img src="mark.svg" width="24" height="27" alt="">Storebook</a>
   <a class="home-button" href="../?lang=${id ? "id" : "en"}#atas">${T("Home", "Beranda")}</a>
@@ -1097,20 +1097,20 @@ function metricsInfo() {
     part = pct(v.delta / difference);
   const lines = [
     T(
-      "The store saw 5,699 more visits. The extra traffic accounts for an estimated",
-      "Toko mencatat 5.699 kunjungan tambahan. Kontribusinya diperkirakan sebesar",
+      "The store had 5,699 more visits. I estimate those extra visits accounted for",
+      "Ada 5.699 kunjungan tambahan. Menurut perhitungan saya, kenaikan ini menyumbang sekitar",
     ),
     T(
-      "Checkout starts rose from 122 to 206 per 10,000 visits. That shift accounts for an estimated",
-      "Dari setiap 10.000 kunjungan, 206 berlanjut ke checkout. Sebelumnya hanya 122. Perubahan ini diperkirakan menyumbang",
+      "Checkout starts rose from 122 to 206 per 10,000 visits. I estimate that change accounted for",
+      "Dari setiap 10.000 kunjungan, 206 berlanjut ke checkout. Sebelumnya hanya 122. Selisih ini menyumbang sekitar",
     ),
     T(
-      "For every 100 visits that reached checkout, about 48 ended in a purchase, up from 47. That difference accounts for an estimated",
-      "Dari setiap 100 kunjungan yang mencapai checkout, sekitar 48 berakhir dengan pesanan. Sebelumnya 47. Selisih ini diperkirakan menyumbang",
+      "For every 100 visits that reached checkout, about 48 ended in a purchase, up from 47. I estimate that difference accounted for",
+      "Dari setiap 100 kunjungan yang sampai ke checkout, sekitar 48 berakhir dengan pesanan. Sebelumnya 47. Perubahan ini menyumbang sekitar",
     ),
     T(
-      "Shoppers spent an average of $2.24 more on visits when they bought something. This accounts for an estimated",
-      "Rata-rata belanja per kunjungan dengan pesanan naik US$2,24. Selisihnya diperkirakan menyumbang",
+      "On visits that ended in an order, shoppers spent an extra $2.24 on average. I estimate that accounted for",
+      "Untuk kunjungan yang menghasilkan pesanan, rata-rata belanja naik US$2,24. Selisih ini menyumbang sekitar",
     ),
   ];
   const values = periods.map(([n, k, b, r]) => [n, k / n, b / k, r / b][i]);
@@ -1165,14 +1165,14 @@ function summaryPage() {
       <div class="kicker"><i aria-hidden="true"></i>${nav().study}</div>
       <h2 id="studyHeading">${T(`Revenue grew ${growth}.<br><em>Visits rose ${visits}.</em>`, `Pendapatan naik ${growth}.<br><em>Kunjungan naik ${visits}.</em>`)}</h2>
       <p>${T(
-        `On January 11–24, 206 out of every 10,000 visits reached checkout. In the previous two weeks, 122 did.`,
-        `Pada 11–24 Januari 2021, dari setiap 10.000 kunjungan, 206 berlanjut ke checkout. Dua pekan sebelumnya, hanya 122 yang mencapai tahap ini.`
+        `From January 11 to 24, 2021, shoppers reached checkout on 206 out of every 10,000 visits. Two weeks earlier, that figure was 122.`,
+        `Pada 11–24 Januari 2021, dari setiap 10.000 kunjungan, 206 berlanjut ke checkout. Dua pekan sebelumnya, angkanya baru 122.`
       )}</p>
       <p>${T(
-        `That higher checkout rate accounts for an estimated <strong>${share}</strong> of the <strong>${money(difference)}</strong> in additional revenue.`,
-        `Kenaikan rasio masuk checkout diperkirakan menyumbang <strong>${share}</strong> dari tambahan pendapatan sebesar <strong>${money(difference)}</strong>.`
+        `I estimate that this change accounts for <strong>${share}</strong> of the extra <strong>${money(difference)}</strong> in sales.`,
+        `Pendapatan toko bertambah <strong>${money(difference)}</strong>. Menurut perhitungan saya, kenaikan rasio masuk checkout menyumbang sekitar <strong>${share}</strong> dari tambahan itu.`
       )}</p>
-      <div class="advice"><strong>${T("What to check first", "Langkah pertama")}</strong><span>${T("Before spending more on ads, check whether the store tracked the steps from cart to checkout consistently.", "Sebelum menambah anggaran iklan, pastikan cara mencatat aktivitas dari keranjang hingga checkout sama di kedua periode.")}</span></div>
+      <div class="advice"><strong>${T("What to check first", "Langkah pertama")}</strong><span>${T("Before spending more on ads, check whether the store tracked the steps from cart to checkout consistently.", "Sebelum menambah anggaran iklan, cek apakah toko mencatat langkah dari keranjang ke checkout dengan cara yang sama di kedua periode.")}</span></div>
     </div>
     <figure class="normal">
       <h2>${T("For every 10,000 visits", "Dari setiap 10.000 kunjungan")}</h2>
@@ -1188,20 +1188,20 @@ function recommendations() {
     <h2>${T("What should the store do next?", "Apa yang sebaiknya dilakukan pengelola toko?")}</h2>
     <div class="steps">
     <article><h3>${T("Look for gaps in tracking", "Periksa riwayat pesanan")}</h3>
-    <p>${T(`Shoppers placed orders on ${F(all.converted)} visits over eight weeks. In ${F(all.converted - all.full_path)} of those visits, at least one earlier step was missing or out of order. Cross-check a few orders against the activity log. Some shoppers may have returned to saved carts.`, `Selama delapan pekan, ada ${F(all.converted)} kunjungan yang menghasilkan pesanan. Pada ${F(all.converted - all.full_path)} di antaranya, tahapan belanja tidak tercatat lengkap atau berurutan. Ambil beberapa contoh pesanan dan cek apakah pembeli melanjutkan belanja dari keranjang lama.`)}</p>
+    <p>${T(`During eight weeks, shoppers placed orders on ${F(all.converted)} visits. In ${F(all.converted - all.full_path)} of those visits, at least one earlier step was missing or out of sequence. Match a few orders to their activity logs. Did the shoppers return to saved carts?`, `Dalam delapan pekan, ${F(all.converted)} kunjungan menghasilkan pesanan. Pada ${F(all.converted - all.full_path)} di antaranya, ada tahap yang terlewat atau tercatat di luar urutan. Cocokkan beberapa pesanan dengan riwayat aktivitas pembeli. Apakah mereka membuka keranjang lama?`)}</p>
     <a href="#path">${T("Review purchase steps", "Lihat alur pembelian")}</a></article>
-    <article><h3>${T("Test an earlier shipping estimate", "Uji kapan ongkir sebaiknya muncul")}</h3>
-    <p>${T("Would more shoppers complete their purchase if they saw shipping costs sooner? To detect a rise from 44.77% to 47.77%, the test would need 8,672 visitors. Only 5,403 in this sample qualify.", "Coba tampilkan ongkir lebih awal dan bandingkan hasilnya dengan tampilan saat ini. Untuk mendeteksi kenaikan persentase pembeli dari 44,77% menjadi 47,77%, dibutuhkan 8.672 pengunjung. Saat ini baru 5.403 yang memenuhi syarat.")}</p>
+    <article><h3>${T("Test an earlier shipping estimate", "Coba tampilkan ongkir lebih awal")}</h3>
+    <p>${T("Would showing shipping costs earlier help more shoppers place an order? Detecting a rise from 44.77% to 47.77% would take 8,672 visitors. Only 5,403 in this sample qualify.", "Coba tampilkan ongkir lebih awal kepada sebagian pengunjung dan bandingkan hasilnya dengan tampilan saat ini. Untuk mendeteksi kenaikan tingkat pembelian dari 44,77% menjadi 47,77%, kita perlu 8.672 pengunjung. Baru 5.403 yang memenuhi syarat.")}</p>
     <a href="#test">${T("Calculate the sample size", "Hitung kebutuhan pengunjung")}</a></article>
-    <article><h3>${T("Check whether the lift lasts", "Bandingkan dengan pekan biasa")}</h3>
-    <p>${T("The comparison period included New Year’s Day. Repeat the analysis outside the holidays before shifting ad spend. You’ll also need ad costs and profit per order, both missing from this sample.", "Periode pembanding bertepatan dengan libur Tahun Baru. Ulangi analisis di luar musim liburan sebelum mengalihkan anggaran iklan. Lengkapi juga data biaya iklan dan laba per pesanan.")}</p>
+    <article><h3>${T("See if the gain holds outside the holidays", "Bandingkan dengan pekan biasa")}</h3>
+    <p>${T("The earlier two weeks included New Year’s Day. Repeat the comparison outside the holidays before moving any ad spend. You’ll also need ad costs and profit per order, both missing from this sample.", "Dua pekan pembanding mencakup libur Tahun Baru. Sebelum mengubah anggaran iklan, ulangi perbandingan di luar musim liburan. Cari juga data biaya iklan dan laba per pesanan. Keduanya belum tersedia di sini.")}</p>
     <a href="#traffic">${T("Explore traffic sources", "Bandingkan sumber kunjungan")}</a></article>
     </div>
   </section>
   <section class="sources">
     <h2>${T("Data and methods", "Data dan metode")}</h2>
-    <p>${T("I used a Google Analytics 4 sample from the Google Merchandise Store. The main comparison covers 28 December 2020–10 January 2021 and 11–24 January 2021. The wider study covers 30 November 2020–24 January 2021.", "Saya menggunakan sampel Google Analytics 4 dari Google Merchandise Store. Perbandingan utama mencakup 28 Desember 2020–10 Januari 2021 dan 11–24 Januari 2021. Analisis lengkap mencakup 30 November 2020–24 Januari 2021.")}</p>
-    <p>${T("One person can visit several times and place more than one order in a visit. Each order counts toward revenue once. The breakdown estimates how much changed at each step. It can’t tell us what motivated shoppers.", "Satu orang bisa berkunjung beberapa kali dan membuat beberapa pesanan sekaligus. Saat menghitung pendapatan, saya hanya menghitung setiap pesanan satu kali. Rincian pada struk membantu kita melihat apa yang berubah, tetapi penyebabnya masih perlu diteliti.")}</p>
+    <p>${T("I used a Google Analytics 4 sample from the Google Merchandise Store. I compared January 11–24, 2021 with the previous two weeks, December 28, 2020 to January 10, 2021. For the wider analysis, I used the eight weeks from November 30, 2020 to January 24, 2021.", "Saya memakai sampel Google Analytics 4 dari Google Merchandise Store. Saya membandingkan penjualan pada 11–24 Januari 2021 dengan dua pekan sebelumnya, 28 Desember 2020 hingga 10 Januari 2021. Untuk analisis delapan pekan, saya memakai data 30 November 2020 hingga 24 Januari 2021.")}</p>
+    <p>${T("One shopper can visit several times and place multiple orders in a single visit. I count each order once when adding up revenue. The receipt estimates how much each step contributed. We still need to find out why shoppers behaved differently.", "Satu orang bisa berkunjung berkali-kali dan membuat beberapa pesanan dalam satu kunjungan. Saat menjumlahkan pendapatan, saya menghitung setiap pesanan sekali. Struk di atas memperkirakan kontribusi tiap faktor. Alasan pembeli mengubah kebiasaan belanja masih perlu diteliti.")}</p>
     <div><a href="#audit">${T("Data checks", "Pemeriksaan data")}</a><a href="#model">${T("Model evaluation", "Evaluasi model")}</a><a href="storebook.zip" download>${T("Code and results", "Kode dan hasil analisis")} ${icon("download", 16)}</a></div>
   </section>`;
 }
@@ -1213,7 +1213,7 @@ function story() {
   <div class="copy">
   <div class="headline"><div class="kicker">${T("Four factors", "Empat faktor")}</div>
   <h2>${T("Where did the extra", "Dari mana tambahan")} <em>${money(difference)}</em> ${T("come from?", "berasal?")}</h2>
-  <p>${T("Choose a factor on the receipt to compare the two periods and see how much it contributed to revenue growth.", "Pilih salah satu faktor pada struk untuk melihat perubahannya dan perkiraan kontribusinya terhadap kenaikan pendapatan.")}</p></div>
+  <p>${T("Choose a factor on the receipt to compare the two periods and see how much it contributed to revenue growth.", "Pilih satu baris pada struk untuk membandingkan kedua periode dan melihat perkiraan sumbangannya terhadap kenaikan pendapatan.")}</p></div>
   <div id="reading" aria-live="polite"></div>
   <div class="cta"><button id="how">${icon("info", 17)} ${T("How it’s calculated", "Cara menghitung")}</button>
   <a href="#path">${T("Explore checkout", "Lihat alur pembelian")}</a></div></div></section>
@@ -1236,9 +1236,9 @@ function method() {
     m = $("#method");
   m.innerHTML = `<div class="slidebar"><span>Storebook</span><button class="icon" aria-label="${T("Close", "Tutup")}">${icon("close")}</button></div>
  <h2>${T("How the four factors add up", "Cara menghitung kontribusi")}</h2>
- <p>${T("I split revenue into four factors, then replaced each previous value with the new value in all 24 possible orders. The receipt shows the average change attributed to each factor (Shapley decomposition).", "Saya membagi pendapatan menjadi empat faktor, lalu mengganti nilai lama dengan nilai baru dalam 24 kemungkinan urutan. Struk menampilkan rata-rata perubahan pendapatan untuk tiap faktor (dekomposisi Shapley).")}</p>
+ <p>${T("I changed one of the four figures at a time, starting with the earlier period and working toward the later one. The result for each factor depends on which one changes first. The receipt averages its contribution across all 24 possible sequences. This is called a Shapley decomposition.", "Saya mulai dari angka dua pekan sebelumnya, lalu mengganti keempat angka satu per satu dengan angka periode terbaru. Urutan penggantian memengaruhi hasil tiap faktor. Karena itu, saya mencoba semua 24 urutan dan menampilkan rata-rata kontribusi tiap faktor di struk. Cara ini disebut dekomposisi Shapley.")}</p>
  <p><b>${factorNames()[picked].replace("*", "")} · +${money(v.delta)}</b><br>${T("95% bootstrap interval", "Interval bootstrap 95%")} · ${money(v.lo)} – ${money(v.hi)}</p>
- <p>${T("I resampled visitors 2,000 times, keeping each visitor’s activity in both periods together. The earlier period includes New Year’s Day. The comparison cannot establish cause and effect.", "Saya mengambil 2.000 sampel ulang pengunjung dengan mempertahankan aktivitas tiap pengunjung di kedua periode. Periode awal mencakup Tahun Baru. Perbandingan ini tidak membuktikan hubungan sebab akibat.")}</p><a href="#path">${T("See all intervals", "Lihat semua interval")}</a>`;
+ <p>${T("I drew 2,000 bootstrap samples of visitors. Each time I selected a visitor, I kept their activity from both periods together. The earlier period includes New Year’s Day, so holiday shopping could explain part of the difference. The comparison alone can’t establish cause and effect.", "Saya mengambil sampel ulang pengunjung 2.000 kali. Setiap kali seorang pengunjung terpilih, seluruh aktivitasnya di kedua periode ikut dihitung. Periode awal mencakup Tahun Baru, jadi pola belanja saat liburan mungkin ikut berperan. Perbandingan ini saja belum cukup untuk memastikan penyebabnya.")}</p><a href="#path">${T("See all intervals", "Lihat semua interval")}</a>`;
   m.querySelector("button").onclick = () => m.close();
   m.querySelector("a").onclick = () => m.close();
   m.showModal();
@@ -1411,18 +1411,18 @@ function takeaway(s, c) {
             )
           : "") +
         T(
-          "Select a metric to see its daily values.",
-          "Pilih indikator untuk melihat tren hariannya.",
+          "Choose a metric to see how it changed day by day.",
+          "Pilih metrik untuk melihat perubahannya dari hari ke hari.",
         ),
     ],
     path: [
       T(
         "How many visits turned into orders?",
-        "Berapa banyak kunjungan yang berakhir dengan pesanan?",
+        "Berapa kunjungan yang berakhir dengan pesanan?",
       ),
       T(
-        `Of ${F(a.sessions)} visits, ${F(a.checkouts)} reached checkout and ${F(a.converted)} included a purchase. The chart counts only steps recorded in order. A gap in tracking can look like a shopper leaving.`,
-        `Dari ${F(a.sessions)} kunjungan, ${F(a.checkouts)} mencapai checkout dan ${F(a.converted)} menghasilkan pesanan. Jika ada tahap yang tidak tercatat, pembeli yang menyelesaikan pesanan pun bisa terlihat seolah berhenti di tengah jalan.`,
+        `Shoppers reached checkout on ${F(a.checkouts)} of ${F(a.sessions)} visits and placed orders on ${F(a.converted)}. The chart follows steps recorded in sequence. A missed step can make a completed purchase look like an abandoned cart.`,
+        `Dari ${F(a.sessions)} kunjungan, ${F(a.checkouts)} berlanjut ke checkout dan ${F(a.converted)} menghasilkan pesanan. Grafik hanya mengikuti tahap yang tercatat berurutan. Kalau ada tahap yang terlewat, pembeli bisa terlihat berhenti di tengah jalan meski sudah memesan.`,
       ),
     ],
     customers: [
@@ -1431,8 +1431,8 @@ function takeaway(s, c) {
         "Berapa pembeli yang kembali berbelanja?",
       ),
       T(
-        `${F(data.repeat)} of ${F(data.buyers)} customers (${pct(data.repeat / data.buyers)}) bought again on a later day. Compare groups over the same number of weeks after their first purchase. Recent customers have had less time to return.`,
-        `Dari ${F(data.buyers)} pembeli, ${F(data.repeat)} orang (${pct(data.repeat / data.buyers)}) kembali berbelanja pada hari lain. Pembeli baru punya lebih sedikit waktu untuk kembali. Karena itu, bandingkan kelompok pembeli dalam rentang waktu yang sama sejak transaksi pertama.`,
+        `Of ${F(data.buyers)} buyers, ${F(data.repeat)} (${pct(data.repeat / data.buyers)}) placed another order on a later day. Newer buyers have had less time to return. Compare groups at the same number of weeks since their first order.`,
+        `Dari ${F(data.buyers)} pembeli, ${F(data.repeat)} orang (${pct(data.repeat / data.buyers)}) kembali berbelanja pada hari lain. Pembeli baru punya waktu lebih singkat untuk kembali. Agar adil, bandingkan tiap kelompok pada pekan yang sama sejak pesanan pertama.`,
       ),
     ],
     products: [
@@ -1441,8 +1441,8 @@ function takeaway(s, c) {
         "Halaman produk mana yang paling banyak dikunjungi?",
       ),
       T(
-        `${esc(p.title)} led with ${F(p.sessions)} visits. In ${F(p.buys)} of them, shoppers later placed an order. Order details do not identify the purchased item. Check item records before deciding how much stock to buy.`,
-        `Halaman ${esc(p.title)} mencatat ${F(p.sessions)} kunjungan. Sebanyak ${F(p.buys)} di antaranya berlanjut ke pemesanan. Data ini belum menunjukkan barang yang dibeli, jadi periksa rincian pesanan sebelum menambah stok.`,
+        `${esc(p.title)} drew the most visits (${F(p.sessions)}). Shoppers placed an order on ${F(p.buys)} of those visits. They may have bought a different product, so check the items in each order before restocking.`,
+        `Halaman ${esc(p.title)} paling sering dibuka, dengan ${F(p.sessions)} kunjungan. Dari jumlah itu, ${F(p.buys)} berlanjut ke pemesanan. Barang yang dibeli bisa saja berbeda dari yang dilihat. Periksa rincian pesanan sebelum menambah stok.`,
       ),
     ],
     model: [
@@ -1451,28 +1451,28 @@ function takeaway(s, c) {
         "Seberapa baik model mengenali calon pembeli?",
       ),
       T(
-        "Among the top 10% of carts by score, 31% led to an order. The overall rate was 18%. Test discounts on a small group first. Some shoppers would buy at full price.",
-        "Di kelompok 10% keranjang dengan skor tertinggi, sekitar 31 dari 100 berakhir dengan pembelian. Secara keseluruhan, angkanya 18 dari 100. Uji dulu pada kelompok kecil karena sebagian orang mungkin tetap membeli tanpa diskon.",
+        "Among the highest-scoring 10% of carts, 31 in 100 led to an order. Across all carts, 18 in 100 did. I’d test a discount on a small group first, since some shoppers would have paid full price.",
+        "Dari setiap 100 keranjang di kelompok 10% teratas, sekitar 31 berakhir dengan pesanan. Untuk seluruh keranjang, angkanya 18 dari 100. Sebelum menawarkan diskon, saya akan mengujinya pada kelompok kecil. Sebagian pembeli mungkin tetap memesan dengan harga penuh.",
       ),
     ],
     test: [
       T(
         "Would more shoppers buy if they saw shipping costs sooner?",
-        "Apakah lebih banyak orang akan membeli jika ongkir terlihat sejak awal?",
+        "Kalau ongkir terlihat lebih awal, apakah lebih banyak orang akan memesan?",
       ),
       T(
-        `This test has not run. To detect a rise from ${pct(trial.buyers / trial.users, 2)} to ${pct(trial.buyers / trial.users + state.pp / 100, 2)}, we would need ${F(grid.per_arm * 2)} visitors split into two groups. The sample has ${F(trial.users)} eligible visitors.`,
-        `Uji ini belum dilakukan. Untuk mendeteksi kenaikan pembelian dari ${pct(trial.buyers / trial.users, 2)} ke ${pct(trial.buyers / trial.users + state.pp / 100, 2)}, kita perlu ${F(grid.per_arm * 2)} pengunjung yang dibagi menjadi dua kelompok. Data saat ini mencakup ${F(trial.users)} pengunjung yang memenuhi syarat.`,
+        `I haven’t run this test yet. Detecting an increase from ${pct(trial.buyers / trial.users, 2)} to ${pct(trial.buyers / trial.users + state.pp / 100, 2)} would take ${F(grid.per_arm * 2)} visitors across two groups. Only ${F(trial.users)} visitors in the sample qualify.`,
+        `Saya belum menjalankan uji ini. Untuk mendeteksi kenaikan tingkat pembelian dari ${pct(trial.buyers / trial.users, 2)} menjadi ${pct(trial.buyers / trial.users + state.pp / 100, 2)}, kita perlu membagi ${F(grid.per_arm * 2)} pengunjung ke dalam dua kelompok. Dalam data ini, ${F(trial.users)} pengunjung memenuhi syarat.`,
       ),
     ],
     audit: [
       T(
-        "Which dates are suitable for comparison?",
+        "Why did I use 56 days of data?",
         "Mengapa hanya 56 hari yang dianalisis?",
       ),
       T(
-        "Only 56 of 92 days were used for the main analysis. Some other dates lacked cart records or had many orders worth zero. Including them could distort the comparison.",
-        "Saya memilih delapan pekan penuh dari 92 hari yang tersedia. Pada beberapa hari di luar periode itu, aktivitas keranjang tidak tercatat atau banyak pesanan bernilai nol. Hal ini bisa membuat penjualan terlihat lebih rendah dari yang sebenarnya.",
+        "I chose eight full weeks from the 92 days available. On some of the other days the store recorded no cart additions or logged many orders at $0. Those gaps could skew the comparison.",
+        "Dari 92 hari yang tersedia, saya memilih delapan pekan penuh. Pada beberapa hari lainnya, barang yang masuk ke keranjang tidak tercatat atau banyak pesanan tercatat bernilai nol. Masalah itu bisa mengubah hasil perbandingan.",
       ),
     ],
   }[s];
@@ -1532,7 +1532,7 @@ function lookerDashboard() {
         ])}
         <p>${T(
           `Sales totaled <b>${money(currentFour)}</b> on January 19–22, compared with <b>${money(priorFour)}</b> on January 5–8. Both periods ran from Tuesday to Friday.`,
-          `Dari Selasa hingga Jumat, 19–22 Januari, toko mencatat penjualan sebesar <b>${money(currentFour)}</b>. Pada hari yang sama dua pekan sebelumnya, totalnya <b>${money(priorFour)}</b>.`
+          `Pada 19–22 Januari, dari Selasa sampai Jumat, penjualan mencapai <b>${money(currentFour)}</b>. Dua pekan sebelumnya, pada 5–8 Januari, penjualan mencapai <b>${money(priorFour)}</b>.`
         )}</p>
         <h3>${T("Revenue by device", "Pendapatan per perangkat")} · 11–24 Jan</h3>
         ${table([T("Device","Perangkat"),metrics().revenue,T("Share","Porsi")], byDevice)}
@@ -1540,7 +1540,7 @@ function lookerDashboard() {
         ${table([T("Factor","Faktor"),T("Estimate","Estimasi"),T("Share","Porsi")],
           [1,0,3,2].map(i => [i === 3 ? T("Average spend per visit with an order","Rata-rata belanja per kunjungan dengan pesanan") : factorNames()[i], money(drivers[i].delta), pct(drivers[i].delta/difference)])
           .concat([[T("Total increase","Total kenaikan"),money(difference),"100%"]]))}
-        <p>${T("These estimates show how much each factor contributed to revenue growth. They can’t tell us why shoppers changed their behavior.", "Tabel ini menunjukkan perkiraan kontribusi tiap faktor. Untuk mengetahui mengapa perilaku pembeli berubah, kita masih perlu mengujinya.")}</p>
+        <p>${T("These estimates show how much each factor contributed to revenue growth. They can’t tell us why shoppers changed their behavior.", "Tabel ini memperkirakan sumbangan tiap faktor terhadap kenaikan pendapatan. Alasan pembeli mengubah cara berbelanja masih perlu diteliti.")}</p>
     </div>
   </section>`;
 }
@@ -1588,6 +1588,10 @@ function render() {
       : labels[s];
   document.documentElement.lang = T("en", "id");
   document.title = title + " · Storebook";
+  document.querySelector('meta[name="description"]').content = T(
+    "Explore sales at the Google Merchandise Store and see how often visits led to checkout and an order.",
+    "Lihat penjualan Google Merchandise Store dan telusuri berapa banyak kunjungan yang berlanjut ke checkout dan pemesanan."
+  );
   const periods = [
     [7, T("Last 7 days", "7 hari terakhir")],
     [14, T("Last 14 days", "14 hari terakhir")],

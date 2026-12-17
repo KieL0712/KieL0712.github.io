@@ -15,24 +15,24 @@
  document.documentElement.lang=ind?'id':'en';
  document.body.classList.add('has-study');
  const trail=[
- ['School calendars|Kalender sekolah','139 days per year|139 hari per tahun','Align school breaks|Selaraskan libur sekolah','Compare full weeks|Bandingkan pekan utuh'],
- ['Filter comments|Saring komentar','9,480 comments|9.480 komentar','Classify sentiment|Klasifikasi sentimen','Compare years|Bandingkan per tahun'],
- ['Demo archive|Arsip demo','Group by division|Kelompokkan per bidang','Apply report quotas|Terapkan kuota laporan','Count missing reports|Hitung kekurangan'],
- ['BMKG and USGS|BMKG dan USGS','Filter events|Saring kejadian','Estimate energy|Hitung estimasi energi','Map nearby events|Petakan gempa sekitar'],
- ['ECB exchange rates|Kurs ECB','Rolling forecasts|Prediksi bergulir','Compare log errors|Bandingkan galat log','Block bootstrap|Bootstrap blok'],
- ['Village records|Data desa','Estimate uncovered area|Hitung luas tanpa sinyal','Rank 34 provinces|Urutkan 34 provinsi','Rank settlements|Urutkan permukiman'],
- ['Group tenders by year|Kelompokkan per tahun','Compare bids with estimates|Bandingkan harga dengan HPS','Apply 2021 weights|Terapkan bobot 2021','Compare the two results|Bandingkan kedua hasil']
+ ["Match school calendars|Cocokkan kalender", "Select 139 days|Pilih 139 hari", "Align the breaks|Samakan awal libur", "Check full weeks|Cek pekan penuh"],
+ ["Collect comments|Kumpulkan komentar", "Keep relevant replies|Saring komentar", "Classify sentiment|Tentukan sentimen", "Compare years|Bandingkan tiap tahun"],
+ ["Open the demo|Buka arsip demo", "Group by division|Pisahkan per bidang", "Check each target|Cek target laporan", "Count what’s missing|Hitung kekurangannya"],
+ ["Combine catalogs|Gabungkan katalog", "Select events|Pilih gempa", "Estimate energy|Hitung energi", "Map nearby events|Petakan gempa sekitar"],
+ ["Get ECB rates|Ambil kurs ECB", "Forecast each date|Buat prediksi", "Compare errors|Bandingkan galat", "Resample in blocks|Ambil sampel per blok"],
+ ["Read village records|Baca data desa", "Map 4G gaps|Hitung luas tanpa 4G", "Rank the provinces|Urutkan provinsi", "Focus on housing|Batasi ke permukiman"],
+ ["Group by year|Pisahkan per tahun", "Compare bids to HPS|Bandingkan dengan HPS", "Use the 2021 mix|Pakai komposisi 2021", "Measure the gap|Hitung selisihnya"]
  ][id];
  const check=[
- 'Each window starts on a Monday. Restricting the comparison to full weeks drops six days from the final phase.|Setiap periode dimulai hari Senin. Jika hanya pekan utuh yang dihitung, enam hari terakhir tidak disertakan.',
+ 'Each period begins on a Monday. I leave out the last six days when I compare full weeks.|Setiap periode dimulai pada hari Senin. Untuk membandingkan pekan penuh, saya menyisihkan enam hari terakhir.',
  'I excluded 4,888 of the original 14,368 comments before classification. The filters removed off-topic posts, language mismatches, spam, duplicates, symbol-only replies and quiz answers. All charts and word counts use the remaining 9,480 comments.|Dari 14.368 komentar awal, saya menghapus 4.888 dari analisis sebelum pelabelan. Filter menyisihkan komentar di luar topik, teks yang tidak lolos filter bahasa, spam, duplikat, simbol, dan jawaban kuis. Seluruh grafik dan frekuensi kata memakai 9.480 komentar yang tersisa.',
- 'The demo starts with 147 of 210 reports on file. That leaves 63 to collect.|Di lima bidang, 147 laporan memenuhi kuota dari 210 laporan wajib. Total kekurangannya 63 laporan.',
- 'Magnitude 5 is the reference for energy. Increasing magnitude by one unit multiplies the energy estimate by about 31.6.|Magnitudo 5 menjadi acuan energi. Kenaikan satu unit magnitudo melipatgandakan estimasi energi sekitar 31,6 kali.',
+ 'When you open the demo, 147 of the 210 required reports are on file. That leaves 63 still due.|Di lima bidang, 147 laporan memenuhi kuota dari 210 laporan wajib. Total kekurangannya 63 laporan.',
+ 'Magnitude 5 is the reference for energy. Increasing magnitude by one unit multiplies the energy estimate by about 31.6.|Magnitudo 5 menjadi acuan energi. Jika magnitudo naik satu tingkat, perkiraan energinya menjadi sekitar 31,6 kali lipat.',
  'All four models use the same 750 forecast dates. I also checked how the interval changes with blocks of 20, 40 and 60 origins.|Keempat model memakai 750 tanggal prediksi yang sama. Saya juga memeriksa perubahan interval untuk blok 20, 40, dan 60 titik.',
- 'The 81,827 records contain 81,768 distinct code prefixes. I report the record count separately from unique codes.|Sebanyak 81.827 baris memuat 81.768 awalan kode berbeda. Jumlah baris dan kode unik dilaporkan terpisah.',
- 'With the 2021 mix of goods, services and construction, the 2023 share comes to 33.1%.|Jika komposisi barang, jasa, dan konstruksi tetap seperti pada 2021, angka tahun 2023 menjadi 33,1%.'
+ 'Some village codes share the same prefix. I counted 81,827 records and 81,768 distinct prefixes.|Beberapa kode desa punya awalan yang sama. Dari 81.827 catatan, saya menemukan 81.768 awalan kode yang berbeda.',
+ 'With the 2021 mix of goods, services and construction, the 2023 share comes to 33.1%.|Dengan porsi barang, jasa, dan konstruksi seperti pada 2021, persentase kontrak yang mendekati HPS pada 2023 menjadi 33,1%.'
  ][id];
- const trailHTML=`<div class="study-trail"><h2>${L('Langkah analisis','How I approached it')}</h2><ol>${trail.map(s=>`<li>${T(s)}</li>`).join('')}</ol><p><strong>${L('Catatan','A closer look')}</strong> ${T(check)}</p></div>`;
+ const trailHTML=`<div class="study-trail"><h2>${L('Langkah analisis','How I approached it')}</h2><ol>${trail.map(s=>`<li>${T(s)}</li>`).join('')}</ol><p><strong>${L('Catatan','Note')}</strong> ${T(check)}</p></div>`;
  const nav=$('#topbar'), first=$('#overview');
  nav.innerHTML=`<div class="case-width"><a class="home-button" href="${root||'./'}?lang=${ind?'id':'en'}#atas">${L('Beranda','Home')}</a><a class="case-home" aria-label="${id===0?L('Skripsi','Thesis'):L('Semua proyek','All projects')}" href="${link('index.html')}${id===0?'#skripsi':'#proyek'}"><img src="${root}mark.svg?v=2" alt="WA"><span>${id===0?L('Skripsi','Thesis'):L('Semua proyek','All projects')}</span></a><div class="case-row"><label>${L('Proyek','Projects')}<select aria-label="${L('Pilih proyek','Choose project')}">${options}</select></label><a class="${ind?'':'active'}" href="?lang=en">EN</a><a class="${ind?'active':''}" href="?lang=id">ID</a></div></div>`;
  nav.querySelector('select').onchange=e=>{location.href=e.target.value};
@@ -52,9 +52,17 @@
  }
  first.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=Number(b.dataset.mode);update()});
  const keys=Object.keys(rows[0]);
+ const columnNames={
+  year:L('Tahun','Year'),tenders:L('Jumlah tender','Tenders'),observed_pct:L('Mendekati HPS (%)','Near estimate (%)'),
+  fixed_mix_pct:L('Komposisi 2021 (%)','At 2021 mix (%)'),difference_pp:L('Selisih (poin persentase)','Difference (pp)'),
+  category:L('Kategori','Category'),share_2021_pct:L('Porsi tender 2021 (%)','2021 share (%)'),
+  near_2021_pct:L('Mendekati HPS 2021 (%)','Near estimate in 2021 (%)'),near_2023_pct:L('Mendekati HPS 2023 (%)','Near estimate in 2023 (%)'),
+  change_pp:L('Perubahan (poin persentase)','Change (pp)'),fixed_contribution_pp:L('Kontribusi (poin persentase)','Contribution (pp)')
+ };
+ const categories={goods:L('Barang','Goods'),services:L('Jasa','Services'),construction:L('Konstruksi','Construction'),works:L('Konstruksi','Construction')};
  const table=document.createElement('table');
  const head=table.createTHead().insertRow();
- keys.forEach(k=>{const th=document.createElement('th');th.scope='col';th.textContent=k.replaceAll('_',' ');head.append(th)});
+ keys.forEach(k=>{const th=document.createElement('th');th.scope='col';th.textContent=columnNames[k]||k.replaceAll('_',' ');head.append(th)});
  const tbody=table.createTBody();
  rows.forEach(r=>{const tr=tbody.insertRow();keys.forEach(k=>{tr.insertCell().textContent=typeof r[k]==='number'?r[k].toLocaleString(ind?'id-ID':'en-US',{maximumFractionDigits:5,useGrouping:k!=='year'}):r[k]})});
  panel.append(table);
@@ -67,7 +75,7 @@ extra.id="detail-study";
 extra.className="case-shell";
 extra.innerHTML=`<div class="case-width">
 <div class="inside-study">
-<div><p class="case-kind">${L("Analisis lanjutan","Further analysis")}</p>
+<div><p class="case-kind">${L("Analisis lanjutan","A closer look")}</p>
 <h2>${T(plus.title)}</h2><p>${T(plus.summary)}</p>
 <p class="more-note">${T(plus.method)}</p></div>
 <figure><img width="560" height="310" src="${root}evidence/d${id}-${ind?'id':'en'}.svg" alt="${T(plus.alt)}">
@@ -82,10 +90,10 @@ moreBtn.onclick=()=>{
  if(!morePanel.firstChild){
   const moreGrid=document.createElement('table');
   const header=moreGrid.createTHead().insertRow(),body=moreGrid.createTBody();
-  Object.keys(plus.rows[0]).forEach(key=>{const th=document.createElement('th');th.scope='col';th.textContent=key.replaceAll('_',' ');header.append(th)});
+  Object.keys(plus.rows[0]).forEach(key=>{const th=document.createElement('th');th.scope='col';th.textContent=columnNames[key]||key.replaceAll('_',' ');header.append(th)});
   plus.rows.forEach(r=>{
     const row=body.insertRow();
-    Object.values(r).forEach(value=>{row.insertCell().textContent=typeof value==='number'?value.toLocaleString(ind?'id-ID':'en-US',{maximumFractionDigits:5}):value})
+    Object.values(r).forEach(value=>{row.insertCell().textContent=typeof value==='number'?value.toLocaleString(ind?'id-ID':'en-US',{maximumFractionDigits:5}):(categories[value]||value)})
   });
   morePanel.append(moreGrid);
  }

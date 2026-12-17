@@ -8,8 +8,8 @@ const data={
     "kat": "Kebencanaan, data real-time",
     "judul": "Peta gempa Indonesia",
     "angka": "5 menit",
-    "ket": "jarak waktu antara dua pembaruan data",
-    "ringkas": "Saya menggabungkan laporan BMKG dan USGS dalam satu peta. Pilih satu gempa untuk melihat kedalamannya dan menelusuri gempa lain yang terjadi di sekitarnya beberapa hari kemudian.",
+    "ket": "interval pembaruan peta",
+    "ringkas": "Saya menggabungkan laporan BMKG dan katalog USGS di satu peta. Pilih satu gempa, lalu putar ulang beberapa hari berikutnya untuk melihat kejadian lain di sekitarnya.",
     "tags": [
      "Dashboard",
      "Python",
@@ -21,22 +21,22 @@ const data={
     ],
     "frames": [
      {
-      "label": "Tampilan dashboard",
+      "label": "Peta gempa",
       "value": "5 menit",
-      "note": "jarak waktu antara dua pembaruan data",
-      "copy": "Peta ini memadukan laporan terbaru BMKG dengan arsip USGS. Anda bisa memutar urutan kejadian atau memilih satu provinsi.",
+      "note": "interval pembaruan peta",
+      "copy": "Pilih provinsi untuk melihat gempa di wilayah itu, lalu putar ulang kejadiannya. Peta ini memuat laporan terbaru BMKG dan arsip USGS.",
       "img": "media/0.webp",
       "alt": "Tampilan Dashboard Gempa Bumi Indonesia",
       "hash": "",
       "file": ""
      },
      {
-      "label": "Luas pencarian relatif ke M 5",
+      "label": "Luas pencarian dibandingkan dengan gempa M5",
       "value": "3,13×",
-      "note": "luas area pencarian untuk gempa M7 dibandingkan dengan M5",
-      "copy": "Radius pencarian sekitar 40 km untuk magnitudo 5 dan 71 km untuk magnitudo 7. Luas wilayah yang diperiksa pun menjadi lebih dari tiga kali lipat.",
+      "note": "luas pencarian untuk M7 dibandingkan dengan M5",
+      "copy": "Dari magnitudo 5 ke 7, radius pencarian bertambah dari sekitar 40 km menjadi 71 km. Luas yang perlu diperiksa pun menjadi lebih dari tiga kali lipat.",
       "img": "evidence/d3-id.svg",
-      "alt": "Luas pencarian relatif ke M 5",
+      "alt": "Luas pencarian dibandingkan dengan gempa M5",
       "hash": "#detail-study",
       "file": "evidence/d3.csv"
      }
@@ -47,10 +47,10 @@ const data={
     "img": "media/1.webp",
     "alt": "Beranda Sistem Dokumen Dinas dengan data contoh",
     "kat": "Tata kelola dinas, aplikasi web",
-    "judul": "Pemantauan laporan Disperkim Kota Batu",
+    "judul": "Pelacak laporan Disperkim Kota Batu",
     "angka": "63",
     "ket": "laporan belum masuk dalam versi demo",
-    "ringkas": "Staf Disperkim biasanya membuka folder Google Drive satu per satu untuk menghitung laporan. Saya membuat dashboard yang menunjukkan laporan mana saja yang belum masuk dari kelima bidang.",
+    "ringkas": "Saat magang di Disperkim, saya melihat staf harus membuka folder Google Drive satu per satu untuk menghitung laporan. Saya membuat dashboard agar mereka bisa langsung mengecek apa yang masih kurang di tiap bidang.",
     "tags": [
      "Aplikasi web",
      "Google Drive API"
@@ -61,22 +61,22 @@ const data={
     ],
     "frames": [
      {
-      "label": "Tampilan dashboard",
+      "label": "Contoh arsip",
       "value": "63",
       "note": "laporan belum masuk dalam versi demo",
-      "copy": "Dalam demo, Cipta Karya masih perlu mengirim 22 laporan dan Bina Konstruksi 17. Dua bidang ini menyumbang 39 dari 63 laporan yang belum masuk.",
+      "copy": "Dalam demo ini, Cipta Karya masih perlu menyerahkan 22 laporan dan Bina Konstruksi 17. Jika digabung, keduanya mencakup 39 dari 63 laporan yang belum masuk.",
       "img": "media/1.webp",
       "alt": "Beranda Sistem Dokumen Dinas dengan data contoh",
       "hash": "",
       "file": ""
      },
      {
-      "label": "Kekurangan per jenis · demo",
+      "label": "Berkas yang belum masuk menurut jenisnya",
       "value": "33 / 63",
-      "note": "dari berkas yang belum masuk berupa perjanjian kinerja",
-      "copy": "Lebih dari separuh berkas yang belum masuk adalah perjanjian kinerja. Cipta Karya masih kurang 13 berkas dan Perumahan sembilan.",
+      "note": "berkas yang belum masuk berupa perjanjian kinerja",
+      "copy": "Perjanjian kinerja mencakup lebih dari separuh berkas yang belum masuk. Cipta Karya masih perlu menyerahkan 13 berkas jenis ini dan Perumahan 9.",
       "img": "evidence/d2-id.svg",
-      "alt": "Kekurangan per jenis · demo",
+      "alt": "Berkas yang belum masuk menurut jenisnya",
       "hash": "#detail-study",
       "file": "evidence/d2.csv"
      }
@@ -85,12 +85,12 @@ const data={
    {
     "href": "projects/pengadaan-indonesia/",
     "img": "evidence/d6-id.svg",
-    "alt": "Mendekati HPS · 2021–23",
+    "alt": "Kontribusi tiap jenis pekerjaan",
     "kat": "Pengadaan pemerintah · Indonesia",
-    "judul": "Harga pemenang tender pemerintah",
+    "judul": "Nilai kontrak tender pemerintah",
     "angka": "6,29 pp",
-    "ket": "dari konstruksi dengan bobot 2021",
-    "ringkas": "Pada 2023, tiga dari sepuluh kontrak bernilai setidaknya 99% dari harga perkiraan sendiri (HPS). Dua tahun sebelumnya, angkanya sekitar dua dari sepuluh.",
+    "ket": "kontribusi konstruksi jika komposisi tender mengikuti tahun 2021",
+    "ringkas": "Pada 2021, sekitar dua dari sepuluh kontrak bernilai setidaknya 99% dari harga perkiraan sendiri (HPS). Pada 2023, angkanya menjadi tiga dari sepuluh. Saya mengecek apakah perubahan jenis pekerjaan yang ditenderkan bisa menjelaskan selisih itu.",
     "tags": [
      "SQL",
      "DuckDB",
@@ -102,22 +102,22 @@ const data={
     ],
     "frames": [
      {
-      "label": "Mendekati HPS · 2021–23",
+      "label": "Kontribusi tiap jenis pekerjaan",
       "value": "6,29 pp",
-      "note": "dari konstruksi dengan bobot 2021",
-      "copy": "Kenaikan paling tajam terjadi pada pengadaan barang. Namun, konstruksi paling memengaruhi angka keseluruhan karena mencakup 62,3% tender pada 2021.",
+      "note": "kontribusi konstruksi jika komposisi tender mengikuti tahun 2021",
+      "copy": "Porsi kontrak yang mendekati HPS naik paling tajam pada pengadaan barang. Namun, konstruksi menyumbang kenaikan terbesar secara keseluruhan karena porsinya mencapai 62,3% dari semua tender pada 2021.",
       "img": "evidence/d6-id.svg",
-      "alt": "Mendekati HPS · 2021–23",
+      "alt": "Kontribusi tiap jenis pekerjaan",
       "hash": "#detail-study",
       "file": "evidence/d6.csv"
      },
      {
-      "label": "Kontrak mendekati HPS",
+      "label": "Kontrak senilai minimal 99% HPS",
       "value": "30,3%",
-      "note": "tender 2023 dimenangkan pada ≥ 99% HPS",
-      "copy": "Saya menggunakan proporsi tender barang, jasa, dan konstruksi tahun 2021 untuk menghitung ulang angka 2023. Hasilnya naik menjadi 33,1%.",
+      "note": "kontrak tahun 2023 bernilai minimal 99% HPS",
+      "copy": "Bagaimana jika porsi barang, jasa, dan konstruksi tetap seperti tahun 2021? Dengan komposisi itu, persentase kontrak yang mendekati HPS pada 2023 menjadi 33,1%.",
       "img": "evidence/6-id.svg",
-      "alt": "Kontrak mendekati HPS",
+      "alt": "Kontrak senilai minimal 99% HPS",
       "hash": "",
       "file": "evidence/6.csv"
      }
@@ -126,12 +126,12 @@ const data={
    {
     "href": "sinyal-4g.html",
     "img": "evidence/d5-id.svg",
-    "alt": "Celah 4G · peringkat provinsi",
+    "alt": "Peringkat wilayah tanpa 4G",
     "kat": "Infrastruktur digital, GEMASTIK XVIII",
-    "judul": "Wilayah mana yang belum terjangkau 4G?",
+    "judul": "Permukiman mana yang belum terjangkau 4G?",
     "angka": "18 → 3",
-    "ket": "peringkat Nusa Tenggara Timur",
-    "ringkas": "Nusa Tenggara Timur menempati urutan ke-18 berdasarkan luas wilayah yang belum terjangkau 4G. Jika hanya permukiman yang dihitung, posisinya naik ke urutan ketiga.",
+    "ket": "peringkat NTT jika hanya permukiman yang dihitung",
+    "ringkas": "Jika dihitung dari luas seluruh wilayah tanpa 4G, Nusa Tenggara Timur ada di urutan ke-18. Kalau hanya permukiman yang dihitung, NTT ada di urutan ketiga.",
     "tags": [
      "Analisis wilayah",
      "scikit-learn",
@@ -143,22 +143,22 @@ const data={
     ],
     "frames": [
      {
-      "label": "Celah 4G · peringkat provinsi",
+      "label": "Peringkat wilayah tanpa 4G",
       "value": "18 → 3",
-      "note": "peringkat Nusa Tenggara Timur",
-      "copy": "Sekitar 30 km² permukiman di Nusa Tenggara Timur belum terjangkau 4G. Dalam data ini, hanya Papua dan Sumatera Selatan yang memiliki angka lebih besar.",
+      "note": "peringkat NTT jika hanya permukiman yang dihitung",
+      "copy": "Di NTT, sekitar 30 km² permukiman belum terjangkau 4G. Hanya Papua dan Sumatera Selatan yang memiliki permukiman tanpa 4G lebih luas.",
       "img": "evidence/d5-id.svg",
-      "alt": "Celah 4G · peringkat provinsi",
+      "alt": "Peringkat wilayah tanpa 4G",
       "hash": "#detail-study",
       "file": "evidence/d5.csv"
      },
      {
-      "label": "Kesenjangan terbesar per provinsi",
+      "label": "Luas wilayah tanpa 4G per provinsi",
       "value": "45%",
       "note": "luas wilayah desa yang belum terjangkau 4G",
-      "copy": "Rata-rata cakupan 4G per desa mencapai 90,7%. Angka ini turun saat dihitung berdasarkan luas karena sejumlah desa yang sangat luas memiliki cakupan rendah.",
+      "copy": "Rata-rata cakupan 4G per desa mencapai 90,7%. Jika dihitung berdasarkan luas wilayah, angkanya turun menjadi 55,3% karena beberapa desa yang sangat luas punya cakupan rendah.",
       "img": "evidence/5-id.svg",
-      "alt": "Kesenjangan terbesar per provinsi",
+      "alt": "Luas wilayah tanpa 4G per provinsi",
       "hash": "",
       "file": "evidence/5.csv"
      }
@@ -167,12 +167,12 @@ const data={
    {
     "href": "bsps.html",
     "img": "evidence/1-id.svg",
-    "alt": "Sentimen dalam 9.480 komentar",
+    "alt": "Nada komentar tentang BSPS",
     "kat": "Opini publik, analisis teks",
-    "judul": "Sentimen dalam komentar YouTube tentang BSPS",
+    "judul": "Komentar YouTube tentang bantuan perbaikan rumah",
     "angka": "9.480",
     "ket": "komentar dari 284 video",
-    "ringkas": "Dari 9.480 komentar tentang Bantuan Stimulan Perumahan Swadaya (BSPS), 31,4% bernada negatif. Jika setiap tanda suka menambah bobot komentar, persentasenya naik menjadi 46,6%.",
+    "ringkas": "Saya menelaah 9.480 komentar tentang Bantuan Stimulan Perumahan Swadaya (BSPS). Komentar negatif rata-rata mendapat lebih banyak tanda suka. Ketika tanda suka ikut dihitung, porsi komentar negatif naik dari 31,4% menjadi 46,6%.",
     "tags": [
      "Analisis teks",
      "NLP",
@@ -184,22 +184,22 @@ const data={
     ],
     "frames": [
      {
-      "label": "Sentimen dalam 9.480 komentar",
+      "label": "Nada komentar tentang BSPS",
       "value": "9.480",
       "note": "komentar dari 284 video",
-      "copy": "Dari 9.480 komentar, 31,4% berlabel negatif. Ketika jumlah suka ikut dihitung, porsinya naik menjadi 46,6%.",
+      "copy": "Saya memberi bobot satu untuk tiap komentar, lalu menambahkan satu untuk setiap tanda suka. Dengan cara itu, porsi komentar negatif naik dari 31,4% menjadi 46,6%.",
       "img": "evidence/1-id.svg",
-      "alt": "Sentimen dalam 9.480 komentar",
+      "alt": "Nada komentar tentang BSPS",
       "hash": "",
       "file": "evidence/1.csv"
      },
      {
-      "label": "Komposisi sentimen per tahun",
+      "label": "Sentimen dari tahun ke tahun",
       "value": "51,5%",
-      "note": "berlabel negatif pada 2024",
-      "copy": "Pada 2024, 550 dari 1.068 komentar berlabel negatif. Pada 2025, jumlahnya naik menjadi 914 dari 2.066 komentar, tetapi porsinya turun menjadi 44,2%.",
+      "note": "komentar pada 2024 berlabel negatif",
+      "copy": "Pada 2024, ada 550 komentar negatif dari total 1.068. Setahun kemudian, jumlahnya bertambah menjadi 914 dari 2.066, sementara persentasenya turun menjadi 44,2%.",
       "img": "evidence/d1-id.svg",
-      "alt": "Komposisi sentimen per tahun",
+      "alt": "Sentimen dari tahun ke tahun",
       "hash": "#detail-study",
       "file": "evidence/d1.csv"
      }
@@ -208,12 +208,12 @@ const data={
    {
     "href": "kurs.html",
     "img": "evidence/d4-id.svg",
-    "alt": "Kemenangan pada 20 hari kerja",
+    "alt": "Prediksi untuk 20 hari bursa ke depan",
     "kat": "Ekonomi, deret waktu",
-    "judul": "Prediksi kurs rupiah",
+    "judul": "Prediksi kurs rupiah terhadap dolar AS",
     "angka": "475 / 750",
-    "ket": "tanggal saat model drift lebih akurat dari kurs terakhir",
-    "ringkas": "Apakah model peramalan bisa memperkirakan kurs rupiah terhadap dolar AS dengan lebih akurat daripada kurs terakhir yang tersedia? Saya menguji empat model pada 750 tanggal yang sama.",
+    "ket": "tanggal saat model dengan drift lebih akurat dari acuan",
+    "ringkas": "Kalau kurs besok diperkirakan sama dengan hari ini, bisakah empat model peramalan memberi hasil yang lebih akurat? Saya mengujinya pada 750 tanggal yang sama.",
     "tags": [
      "Peramalan",
      "statsmodels",
@@ -225,22 +225,22 @@ const data={
     ],
     "frames": [
      {
-      "label": "Kemenangan pada 20 hari kerja",
+      "label": "Prediksi untuk 20 hari bursa ke depan",
       "value": "475 / 750",
-      "note": "tanggal ketika model dengan drift lebih akurat daripada acuan",
-      "copy": "Untuk prediksi 20 hari bursa ke depan, model dengan drift lebih akurat daripada acuan pada 475 tanggal. ARIMA unggul pada 460 tanggal, tetapi RMSE-nya sedikit lebih rendah karena ukuran ini lebih peka terhadap galat yang besar.",
+      "note": "tanggal saat model dengan drift lebih akurat dari acuan",
+      "copy": "Model dengan drift lebih dekat ke kurs aktual pada 475 tanggal, sedangkan ARIMA unggul pada 460 tanggal. Namun, RMSE ARIMA sedikit lebih rendah. Ini karena RMSE lebih peka terhadap prediksi yang meleset jauh.",
       "img": "evidence/d4-id.svg",
-      "alt": "Kemenangan pada 20 hari kerja",
+      "alt": "Prediksi untuk 20 hari bursa ke depan",
       "hash": "#detail-study",
       "file": "evidence/d4.csv"
      },
      {
-      "label": "Ketidakpastian terhadap random walk",
+      "label": "Seberapa pasti keunggulan ARIMA?",
       "value": "750",
-      "note": "tanggal uji dengan bootstrap blok",
-      "copy": "Pada horizon 20 hari bursa, galat ARIMA 2,32% lebih rendah dari acuan. Rentang 95% dari −6,14% hingga +1,39% masih mencakup nol, jadi keunggulannya belum pasti.",
+      "note": "tanggal prediksi yang diuji",
+      "copy": "Untuk 20 hari bursa ke depan, RMSE ARIMA pada skala log lebih rendah 2,32% dari acuan. Rentang 95% untuk selisihnya masih mencakup nol, dari −6,14% hingga +1,39%.",
       "img": "evidence/4-id.svg",
-      "alt": "Ketidakpastian terhadap random walk",
+      "alt": "Seberapa pasti keunggulan ARIMA?",
       "hash": "",
       "file": "evidence/4.csv"
      }
@@ -249,12 +249,12 @@ const data={
    {
     "href": "skripsi.html",
     "img": "evidence/d0-id.svg",
-    "alt": "Hari per fase",
+    "alt": "Berapa hari yang saya bandingkan?",
     "kat": "Skripsi, kebijakan publik",
     "judul": "MBG dan harga pangan di Jawa Timur",
     "angka": "133",
-    "ket": "hari dalam perbandingan pekan utuh",
-    "ringkas": "Di Jawa Timur, sekolah dan program Makan Bergizi Gratis kembali berjalan pada hari yang sama. Untuk skripsi, saya membandingkan harga pangan dengan masa libur sebelum ada MBG.",
+    "ket": "hari jika hanya pekan penuh yang dihitung",
+    "ringkas": "Sekolah dan program Makan Bergizi Gratis kembali berjalan pada hari yang sama. Saya membandingkan perubahan harga pangan saat itu dengan pola awal tahun ajaran sebelum ada MBG.",
     "tags": [
      "Statistika Bayesian",
      "PyMC",
@@ -266,22 +266,22 @@ const data={
     ],
     "frames": [
      {
-      "label": "Hari per fase",
+      "label": "Berapa hari yang saya bandingkan?",
       "value": "133",
-      "note": "hari dalam perbandingan pekan utuh",
-      "copy": "Setiap tahun, saya mengamati harga selama 139 hari. Untuk memeriksa apakah jumlah hari Senin hingga Minggu memengaruhi hasil, saya juga membandingkan periode yang hanya mencakup pekan penuh.",
+      "note": "hari jika hanya pekan penuh yang dihitung",
+      "copy": "Analisis utama mencakup 139 hari per tahun. Saya juga mencoba 133 hari agar Senin sampai Minggu muncul sama sering dalam tiap periode.",
       "img": "evidence/d0-id.svg",
-      "alt": "Hari per fase",
+      "alt": "Berapa hari yang saya bandingkan?",
       "hash": "#detail-study",
       "file": "evidence/d0.csv"
      },
      {
-      "label": "Empat jendela pembanding",
+      "label": "Kalender empat tahun ajaran",
       "value": "38",
       "note": "kabupaten/kota di Jawa Timur",
-      "copy": "Saya membandingkan pergerakan harga lima bahan pangan selama libur sekolah 2026 dengan pola pada 2022, 2023, dan 2024.",
+      "copy": "Saya membandingkan harga lima bahan pangan di sekitar libur sekolah 2026 dengan pola harga pada 2022, 2023, dan 2024.",
       "img": "evidence/0-id.svg",
-      "alt": "Empat jendela pembanding",
+      "alt": "Kalender empat tahun ajaran",
       "hash": "",
       "file": "evidence/0.csv"
      }
@@ -301,11 +301,10 @@ const data={
       "caption": "Penyerahan laporan evaluasi di SDN Tulungrejo 02"
      }
     ],
-    "peran": "Magang di bidang pengelolaan data",
+    "peran": "Magang pengelolaan data",
     "periode": "Juni 2026",
     "poin": [
-     "Saya mengelola data Kota Batu untuk portal Satu Data.",
-     "Bersama Bappelitbangda dan Diskominfo, saya ikut mengevaluasi program perangkat daerah."
+     "Saya mengelola data untuk portal Satu Data Kota Batu. Bersama tim Bappelitbangda dan Diskominfo, saya juga ikut mengevaluasi program perangkat daerah."
     ]
    },
    {
@@ -320,12 +319,11 @@ const data={
       "caption": "Pemeriksaan data bersama kepala bidang"
      }
     ],
-    "peran": "Magang sebagai operator Satu Data",
-    "periode": "Februari sampai Mei 2026",
+    "peran": "Operator Satu Data (magang)",
+    "periode": "Februari–Mei 2026",
     "poin": [
-     "Saya menyiapkan data Disperkim untuk portal Satu Data.",
-     "Saya membandingkan kinerja 71 instalasi pengolahan air limbah komunal menggunakan data 2010–2025, regresi linear berganda, random forest, dan K-means.",
-     "Saya membuat dashboard dengan Node.js dan Google Drive API agar staf di lima bidang bisa memantau 210 laporan wajib tanpa membuka setiap folder satu per satu."
+     "Saya menyiapkan data Disperkim untuk portal Satu Data dan membandingkan kinerja 71 instalasi pengolahan air limbah komunal. Untuk menganalisis data 2010–2025, saya menggunakan regresi linear berganda, random forest, dan K-means.",
+     "Di kantor, staf lima bidang perlu memantau 210 laporan wajib. Saya membuat dashboard dengan Node.js dan Google Drive API agar mereka bisa mengecek semua laporan dari satu tempat."
     ]
    },
    {
@@ -340,11 +338,11 @@ const data={
       "caption": "Pemaparan hasil survei di Kelurahan Tlogomas"
      }
     ],
-    "peran": "Magang sebagai petugas pendataan lapangan",
-    "periode": "Juni sampai Juli 2025",
+    "peran": "Petugas pendataan lapangan (magang)",
+    "periode": "Juni–Juli 2025",
     "poin": [
-     "Saya mengumpulkan lebih dari 300 catatan usaha mikro, kecil, dan menengah (UMKM) melalui survei lapangan di Tlogomas.",
-     "Saya membuat dashboard Power BI untuk menampilkan hasil survei di situs Kelurahan Tlogomas agar bisa diakses staf kelurahan dan warga."
+     "Saat mendata UMKM di Tlogomas, saya mengumpulkan lebih dari 300 catatan usaha.",
+     "Saya menyajikan hasil survei lewat dashboard Power BI di situs Kelurahan Tlogomas agar warga dan staf kelurahan bisa melihatnya."
     ]
    }
   ]
@@ -356,10 +354,10 @@ const data={
     "img": "media/0.webp",
     "alt": "Screenshot of the Indonesian earthquake dashboard",
     "kat": "Earthquakes · Live data",
-    "judul": "Earthquakes in Indonesia",
+    "judul": "Mapping earthquakes across Indonesia",
     "angka": "5 min",
     "ket": "between updates",
-    "ringkas": "I combined BMKG and USGS reports on one map. Select an earthquake to see its depth and replay nearby events over the following days.",
+    "ringkas": "I put recent reports from Indonesia’s BMKG and the USGS earthquake catalog on one map. Pick an earthquake to check its depth and replay what happened nearby over the next few days.",
     "tags": [
      "Dashboard",
      "Python",
@@ -371,22 +369,22 @@ const data={
     ],
     "frames": [
      {
-      "label": "Dashboard preview",
+      "label": "Earthquake map",
       "value": "5 min",
       "note": "between updates",
-      "copy": "The map brings together recent BMKG reports and the USGS archive. You can replay events in order or narrow the map to one province.",
+      "copy": "Follow events in order across Indonesia or narrow the map to a single province. The timeline draws on BMKG reports and the USGS archive.",
       "img": "media/0.webp",
       "alt": "Screenshot of the Indonesian earthquake dashboard",
       "hash": "",
       "file": ""
      },
      {
-      "label": "Search area relative to M 5",
+      "label": "How the search area changes with magnitude",
       "value": "3.13×",
-      "note": "as much area is searched for an M7 earthquake as for an M5",
-      "copy": "At magnitude 5 the search radius is about 40 km. At magnitude 7 it reaches 71 km. That more than triples the area the dashboard checks for nearby events.",
+      "note": "the search area at magnitude 7 compared with magnitude 5",
+      "copy": "The radius grows from about 40 km at magnitude 5 to 71 km at magnitude 7. That more than triples the area the map checks for nearby earthquakes.",
       "img": "evidence/d3-en.svg",
-      "alt": "Search area relative to M 5",
+      "alt": "How the search area changes with magnitude",
       "hash": "#detail-study",
       "file": "evidence/d3.csv"
      }
@@ -397,10 +395,10 @@ const data={
     "img": "media/1.webp",
     "alt": "Document tracker homepage with sample records",
     "kat": "Local government · Web application",
-    "judul": "Disperkim Kota Batu report tracker",
+    "judul": "A report tracker for Batu’s housing agency",
     "angka": "63",
     "ket": "reports still due in the demo",
-    "ringkas": "Staff used to count reports in separate Google Drive folders. I built a dashboard that shows which reports each of the five divisions still needs to submit.",
+    "ringkas": "Staff used to open Google Drive folders one at a time to count reports. During my internship, I built a dashboard that shows what each of the five divisions still needs to submit.",
     "tags": [
      "Web apps",
      "Google Drive API"
@@ -411,22 +409,22 @@ const data={
     ],
     "frames": [
      {
-      "label": "Dashboard preview",
+      "label": "Sample records",
       "value": "63",
       "note": "reports outstanding in the demo",
-      "copy": "In the demo, Cipta Karya still owes 22 reports and Bina Konstruksi owes 17. Together they account for 39 of the 63 outstanding reports.",
+      "copy": "Two divisions account for 39 of the 63 reports still due in the demo. Cipta Karya has 22 left to submit and Bina Konstruksi has 17.",
       "img": "media/1.webp",
       "alt": "Document tracker homepage with sample records",
       "hash": "",
       "file": ""
      },
      {
-      "label": "Backlog by type · demo",
+      "label": "Missing documents by type",
       "value": "33 / 63",
-      "note": "of the missing files are performance agreements",
-      "copy": "More than half the missing documents are performance agreements. Cipta Karya has 13 left to submit and Perumahan has nine.",
+      "note": "missing documents are performance agreements",
+      "copy": "More than half the missing files are performance agreements. Cipta Karya still needs to submit 13 and Perumahan needs to submit nine.",
       "img": "evidence/d2-en.svg",
-      "alt": "Backlog by type · demo",
+      "alt": "Missing documents by type",
       "hash": "#detail-study",
       "file": "evidence/d2.csv"
      }
@@ -435,12 +433,12 @@ const data={
    {
     "href": "projects/pengadaan-indonesia/",
     "img": "evidence/d6-en.svg",
-    "alt": "Near the estimate · 2021–23",
+    "alt": "How each category contributed",
     "kat": "Public procurement · Indonesia",
-    "judul": "Winning bids in public tenders",
+    "judul": "Winning bids in Indonesian public procurement",
     "angka": "6.29 pp",
-    "ket": "from construction at 2021 weights",
-    "ringkas": "In 2023, three in ten contracts were worth at least 99% of the agency’s estimate. Two years earlier it was closer to two in ten.",
+    "ket": "from construction, using the 2021 mix of tenders",
+    "ringkas": "By 2023, about three in ten contracts were worth at least 99% of the agency’s estimate, up from two in ten in 2021. Could a change in the types of work put out to tender explain the increase?",
     "tags": [
      "SQL",
      "DuckDB",
@@ -452,22 +450,22 @@ const data={
     ],
     "frames": [
      {
-      "label": "Near the estimate · 2021–23",
+      "label": "How each category contributed",
       "value": "6.29 pp",
-      "note": "from construction at 2021 weights",
-      "copy": "Goods saw the steepest rise. Construction had a bigger effect on the overall figure because it accounted for 62.3% of tenders in 2021.",
+      "note": "from construction, using the 2021 mix of tenders",
+      "copy": "Goods saw the sharpest rise in the share of contracts near the estimate. Construction had more influence on the total because it accounted for 62.3% of all tenders in 2021.",
       "img": "evidence/d6-en.svg",
-      "alt": "Near the estimate · 2021–23",
+      "alt": "How each category contributed",
       "hash": "#detail-study",
       "file": "evidence/d6.csv"
      },
      {
-      "label": "Contracts near the ceiling",
+      "label": "Contracts near the agency estimate",
       "value": "30.3%",
-      "note": "of 2023 tenders were won at ≥ 99% of the ceiling",
-      "copy": "I held the mix of goods, services and construction at its 2021 proportions. With those weights, the 2023 share rises to 33.1%.",
+      "note": "of 2023 contracts were worth at least 99% of the estimate",
+      "copy": "I recalculated the 2023 figure using the 2021 mix of goods, services and construction. The share went up to 33.1%.",
       "img": "evidence/6-en.svg",
-      "alt": "Contracts near the ceiling",
+      "alt": "Contracts near the agency estimate",
       "hash": "",
       "file": "evidence/6.csv"
      }
@@ -476,12 +474,12 @@ const data={
    {
     "href": "sinyal-4g.html",
     "img": "evidence/d5-en.svg",
-    "alt": "4G gaps · provincial ranks",
+    "alt": "How the rankings change",
     "kat": "Digital infrastructure · GEMASTIK XVIII",
-    "judul": "Where does 4G fall short?",
+    "judul": "Where do people live without 4G coverage?",
     "angka": "18 → 3",
-    "ket": "Nusa Tenggara Timur’s rank",
-    "ringkas": "Nusa Tenggara Timur ranks 18th by land area without 4G coverage. It moves up to third when the comparison is limited to residential areas.",
+    "ket": "East Nusa Tenggara’s rank when counting only residential land",
+    "ringkas": "East Nusa Tenggara ranks 18th for total land area without 4G. Limit the map to residential land and the province ranks third.",
     "tags": [
      "Spatial analysis",
      "scikit-learn",
@@ -493,22 +491,22 @@ const data={
     ],
     "frames": [
      {
-      "label": "4G gaps · provincial ranks",
+      "label": "How the rankings change",
       "value": "18 → 3",
-      "note": "Nusa Tenggara Timur’s rank",
-      "copy": "About 30 km² of settlements in Nusa Tenggara Timur lacked 4G. Only Papua and Sumatera Selatan had larger gaps in the dataset.",
+      "note": "East Nusa Tenggara’s rank when counting only residential land",
+      "copy": "About 30 km² of residential land in East Nusa Tenggara lacked 4G service. Only Papua and South Sumatra had larger gaps in this dataset.",
       "img": "evidence/d5-en.svg",
-      "alt": "4G gaps · provincial ranks",
+      "alt": "How the rankings change",
       "hash": "#detail-study",
       "file": "evidence/d5.csv"
      },
      {
-      "label": "Largest gaps by province",
+      "label": "Land without 4G by province",
       "value": "45%",
       "note": "of village land area without 4G",
-      "copy": "The average village had 90.7% coverage. Large villages with weak coverage explain why the total share of land reached was much lower.",
+      "copy": "The average village had 90.7% coverage. Several large villages had poor reception, so weighting by land area brings coverage down to 55.3%.",
       "img": "evidence/5-en.svg",
-      "alt": "Largest gaps by province",
+      "alt": "Land without 4G by province",
       "hash": "",
       "file": "evidence/5.csv"
      }
@@ -517,12 +515,12 @@ const data={
    {
     "href": "bsps.html",
     "img": "evidence/1-en.svg",
-    "alt": "Sentiment in 9,480 comments",
+    "alt": "How likes affect the results",
     "kat": "Public opinion · Text analysis",
-    "judul": "YouTube comments on Indonesia’s BSPS housing program",
+    "judul": "What people say about Indonesia’s BSPS housing grants",
     "angka": "9,480",
     "ket": "comments across 284 videos",
-    "ringkas": "Of 9,480 comments about BSPS, 31.4% were classified as negative. When I gave each comment an extra point for every like, the negative share rose to 46.6%.",
+    "ringkas": "I analyzed 9,480 YouTube comments about the home improvement program. Negative comments drew more likes on average. Giving each like an extra vote raised their share from 31.4% to 46.6%.",
     "tags": [
      "Text analysis",
      "NLP",
@@ -534,20 +532,20 @@ const data={
     ],
     "frames": [
      {
-      "label": "Sentiment in 9,480 comments",
+      "label": "How likes affect the results",
       "value": "9,480",
       "note": "comments across 284 videos",
-      "copy": "The model labeled 31.4% of 9,480 comments as negative. When I weighted each comment by one plus its likes, that share rose to 46.6%.",
+      "copy": "With one vote per comment, 31.4% were negative. Adding one vote per like gave negative comments 46.6% of the total weight.",
       "img": "evidence/1-en.svg",
-      "alt": "Sentiment in 9,480 comments",
+      "alt": "How likes affect the results",
       "hash": "",
       "file": "evidence/1.csv"
      },
      {
       "label": "Sentiment by year",
       "value": "51.5%",
-      "note": "negative in 2024",
-      "copy": "In 2024, the model marked 550 of 1,068 comments as negative. In 2025, the count rose to 914 out of 2,066, while the share fell to 44.2%.",
+      "note": "of comments in 2024 were negative",
+      "copy": "Negative comments increased from 550 in 2024 to 914 in 2025. The total grew even faster, from 1,068 to 2,066, so the negative share fell to 44.2%.",
       "img": "evidence/d1-en.svg",
       "alt": "Sentiment by year",
       "hash": "#detail-study",
@@ -558,12 +556,12 @@ const data={
    {
     "href": "kurs.html",
     "img": "evidence/d4-en.svg",
-    "alt": "Wins at 20 trading days",
+    "alt": "Accuracy 20 trading days ahead",
     "kat": "Economics · Time series",
-    "judul": "Forecasting the rupiah",
+    "judul": "Forecasting the rupiah against the US dollar",
     "angka": "475 / 750",
-    "ket": "dates when drift beat the latest rate",
-    "ringkas": "Can a forecasting model predict the rupiah’s value against the US dollar more accurately than the latest exchange rate? I tested four models on the same 750 dates.",
+    "ket": "dates when the drift model beat the benchmark",
+    "ringkas": "I used today’s exchange rate as my forecast for the next trading day. Could any of four models do better over 750 dates? I also tested forecasts five and twenty trading days ahead.",
     "tags": [
      "Forecasting",
      "statsmodels",
@@ -575,22 +573,22 @@ const data={
     ],
     "frames": [
      {
-      "label": "Wins at 20 trading days",
+      "label": "Accuracy 20 trading days ahead",
       "value": "475 / 750",
-      "note": "dates when the model with drift beat the benchmark",
-      "copy": "At 20 trading days, the model with drift beat the benchmark on 475 dates and ARIMA on 460. ARIMA had a slightly lower RMSE, a metric that gives larger errors more weight.",
+      "note": "dates when the drift model beat the benchmark",
+      "copy": "The drift model beat the benchmark on 475 dates and ARIMA on 460. ARIMA still had a slightly lower root mean squared error, which puts more weight on large misses.",
       "img": "evidence/d4-en.svg",
-      "alt": "Wins at 20 trading days",
+      "alt": "Accuracy 20 trading days ahead",
       "hash": "#detail-study",
       "file": "evidence/d4.csv"
      },
      {
-      "label": "Uncertainty versus random walk",
+      "label": "How much better was ARIMA?",
       "value": "750",
-      "note": "forecast origins in a block bootstrap",
-      "copy": "ARIMA’s error was 2.32% lower than the benchmark over 20 trading days. The 95% interval ran from −6.14% to +1.39%, so the advantage remains uncertain.",
+      "note": "dates in the forecast comparison",
+      "copy": "At 20 trading days, ARIMA’s log RMSE was 2.32% lower. The 95% interval for the difference ran from −6.14% to +1.39%, leaving room for either forecast to do better.",
       "img": "evidence/4-en.svg",
-      "alt": "Uncertainty versus random walk",
+      "alt": "How much better was ARIMA?",
       "hash": "",
       "file": "evidence/4.csv"
      }
@@ -599,12 +597,12 @@ const data={
    {
     "href": "skripsi.html",
     "img": "evidence/d0-en.svg",
-    "alt": "Days per phase",
+    "alt": "Counting complete weeks",
     "kat": "Undergraduate thesis · Public policy",
-    "judul": "MBG and food prices in East Java",
+    "judul": "School meals and food prices in East Java",
     "angka": "133",
-    "ket": "days in the full-week comparison",
-    "ringkas": "In East Java, classes and school meals resumed on the same day. For my thesis, I’m comparing prices with earlier school breaks to see what usually changes when students return.",
+    "ket": "days when I count only complete weeks",
+    "ringkas": "Classes and free school meals resumed on the same day in East Java. For my thesis, I’m looking at how food prices usually change when school starts, using years before the program began.",
     "tags": [
      "Bayesian statistics",
      "PyMC",
@@ -616,22 +614,22 @@ const data={
     ],
     "frames": [
      {
-      "label": "Days per phase",
+      "label": "Counting complete weeks",
       "value": "133",
-      "note": "days in the full-week comparison",
-      "copy": "I track prices for 139 days each year. I also compare full weeks so that each day of the week appears equally often within a period.",
+      "note": "days when I count only complete weeks",
+      "copy": "My main analysis covers 139 days each year. I also checked a 133-day window so each phase includes the same number of Mondays as Sundays.",
       "img": "evidence/d0-en.svg",
-      "alt": "Days per phase",
+      "alt": "Counting complete weeks",
       "hash": "#detail-study",
       "file": "evidence/d0.csv"
      },
      {
-      "label": "Four comparable windows",
+      "label": "Four school calendars",
       "value": "38",
       "note": "cities and regencies in East Java",
-      "copy": "I compare price changes for five food staples around the 2026 school break with those in 2022, 2023 and 2024.",
+      "copy": "I compare prices for five staples around the 2026 school break with the same periods in 2022, 2023 and 2024.",
       "img": "evidence/0-en.svg",
-      "alt": "Four comparable windows",
+      "alt": "Four school calendars",
       "hash": "",
       "file": "evidence/0.csv"
      }
@@ -654,8 +652,7 @@ const data={
     "peran": "Data Management Intern",
     "periode": "June 2026",
     "poin": [
-     "Managed datasets for Batu’s Satu Data portal.",
-     "Worked with Bappelitbangda and Diskominfo to review programs run by city agencies."
+     "I maintained datasets for Batu’s Satu Data portal and worked with Bappelitbangda and Diskominfo to review programs run by city agencies."
     ]
    },
    {
@@ -667,15 +664,14 @@ const data={
      },
      {
       "src": "media/10.jpg",
-      "caption": "Checking the data with division heads"
+      "caption": "Reviewing the data with the head of the division"
      }
     ],
     "peran": "Satu Data Intern",
     "periode": "February–May 2026",
     "poin": [
-     "Prepared Disperkim’s datasets for the Satu Data portal.",
-     "Compared 71 community wastewater treatment plants using 2010–2025 records, multiple linear regression, random forests and K-means clustering.",
-     "Built a dashboard using Node.js and the Google Drive API so five divisions could track 210 required reports without checking folders one by one."
+     "I prepared the housing agency’s data for Satu Data and compared 71 community wastewater treatment plants using records from 2010 to 2025. The analysis combined multiple linear regression, random forests and K-means clustering.",
+     "I also built a dashboard in Node.js using the Google Drive API. Staff across five divisions could check the status of 210 required reports in one place."
     ]
    },
    {
@@ -693,8 +689,8 @@ const data={
     "peran": "Field Data Collection Intern",
     "periode": "June–July 2025",
     "poin": [
-     "Collected more than 300 survey records from small business owners in Tlogomas.",
-     "Published the survey results in a Power BI dashboard on the Kelurahan Tlogomas website for residents and local officials."
+     "I collected more than 300 survey records from small business owners in Tlogomas.",
+     "I published the results as a Power BI dashboard on the Tlogomas administration’s website so residents and staff could explore the survey data."
     ]
    }
   ]

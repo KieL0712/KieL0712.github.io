@@ -10,23 +10,23 @@
     validation: [
       t('Uji model','Test the model'), t('Validasi lintas provinsi','Cross-province validation'),
       t('Desa mana yang perlu diperiksa dulu?', 'Which villages should we check first?'),
-      t('Dari 81.827 catatan desa, 14.209 memiliki cakupan 4G di bawah 90%. Bisakah kita menemukan catatan itu hanya dari luas wilayah dan permukiman, tanpa memakai data kualitas sinyal?',
-        'In 14,209 of 81,827 village records, 4G reaches less than 90% of the land. Can we find those records using only land and settlement areas?'),
-      t('Saya membagi 34 provinsi menjadi lima kelompok. Setiap kelompok diuji dengan model yang dilatih di provinsi lain. Model gradient boosting memakai luas wilayah, luas permukiman, dan rasio keduanya. Kuota dibulatkan ke atas di tiap provinsi. Angka acak adalah nilai harapan. Hasil ini mengukur kemampuan menyaring catatan dalam arsip, bukan kelayakan pembangunan menara.',
-        'I split 34 provinces into five groups and trained a gradient boosting model outside each test group. It uses land area, settlement area and their ratio. Each province’s quota rounds up. Random selection shows the expected count. This test measures how well the model screens archived records. Tower placement would require more information.')
+      t('Di 14.209 dari 81.827 catatan desa, sinyal 4G menjangkau kurang dari 90% wilayah. Bisakah model mengenali desa seperti ini hanya dari luas wilayah dan permukimannya?',
+        'Of the 81,827 village records, 14,209 show 4G coverage below 90%. How many could a model identify from the size of each village and its residential area alone?'),
+      t('Saya membagi 34 provinsi menjadi lima kelompok. Secara bergiliran, saya melatih model gradient boosting pada empat kelompok dan mengujinya pada kelompok yang tersisa. Model memakai luas wilayah, luas permukiman, dan rasio keduanya. Saya membulatkan kuota tiap provinsi ke atas. Angka untuk pilihan acak adalah nilai harapan. Hasil ini membantu menyaring data desa. Pemilihan lokasi menara masih perlu kajian lain.',
+        'I split 34 provinces into five groups. Each group took a turn as the test set while I trained a gradient boosting model on the other four. It uses land area, settlement area and their ratio. Each province’s quota rounds up. Random selection shows the expected count. This test measures how well the model screens archived records. Tower placement would require more information.')
     ],
     scenarios: [
       t('Atur prioritas','Plan submissions'), t('Simulasi arsip demo','Demo archive simulation'),
       t('Bidang mana yang perlu dibantu dulu?', 'Which division needs help first?'),
-      t('Dari 210 laporan wajib, 63 belum masuk. Kalau tim bisa menyelesaikan 15 laporan lagi, apakah sebaiknya mendahulukan bidang dengan persentase terendah atau kekurangan terbanyak?',
+      t('Masih ada 63 dari 210 laporan yang belum masuk. Kalau tim bisa menyelesaikan 15 laporan lagi, bidang mana yang didahulukan? Yang paling jauh dari target secara persentase atau yang paling banyak kekurangan laporan?',
         'The demo archive has 147 of 210 required reports. If staff can finish 15 more, should they start with the lowest completion rate or the largest backlog?'),
-      t('Setiap laporan memenuhi satu kewajiban yang masih kosong. Prioritas dihitung lagi setelah tiap laporan, dengan urutan abjad jika nilainya sama. Semua bidang bisa mencapai 80% dengan minimal 31 laporan tambahan yang dialokasikan sesuai kebutuhan. Simulasi ini tidak mengubah arsip.',
+      t('Setiap kali satu laporan masuk, simulasi menghitung ulang urutan prioritas. Jika hasilnya sama, nama bidang diurutkan sesuai abjad. Agar semua bidang mencapai 80% dari target, tim perlu menyelesaikan setidaknya 31 laporan sesuai kebutuhan tiap bidang. Arsip asli tetap sama.',
         'Each report fills one outstanding requirement. Priorities update after every report, with ties broken alphabetically. Getting every division to 80% requires at least 31 more reports in the right places. This simulation leaves the archive unchanged.')
     ],
     windows: [
       t('Uji durasi','Explore time limits'),t('Cakupan waktu katalog','Time span of the catalog'),
       t('Berapa lama gempa susulan bisa diamati?', 'How much follow-up time do we have?'),
-      t('Pencarian gempa susulan M7,0 mencakup sekitar 918 hari setelah gempa utama. Katalog dashboard hanya memuat 365 hari terakhir. Geser magnitudo untuk melihat kapan rentang pencarian mulai melebihi isi katalog.',
+      t('Setelah gempa bermagnitudo 7,0, rentang pencarian gempa susulan mencapai sekitar 918 hari. Katalog di dashboard hanya mencakup 365 hari terakhir. Geser magnitudo untuk melihat berapa lama kejadian bisa dipantau.',
         'For an M7.0 earthquake, the dashboard searches for nearby events over roughly 918 days. Its catalog goes back just 365 days. Change the magnitude to see when the search starts to outgrow the catalog.'),
       t('Radius dan durasi mengikuti rumus Gardner–Knopoff di dashboard. Simulasi menganggap data tersedia tanpa jeda sampai tanggal terakhir katalog. Persentase hanya mengukur waktu yang tercakup. Jumlah dan peluang gempa susulan tidak dapat disimpulkan dari angka ini.',
         'The search radius and duration use the dashboard’s Gardner–Knopoff formula. This illustration assumes continuous data up to the catalog cutoff. The percentage measures elapsed time alone. It cannot tell us how many aftershocks occurred or how likely they are.')
@@ -34,9 +34,9 @@
     adaptive: [
       t('Uji kombinasi','Compare forecasts'),t('Pengujian historis','Historical backtest'),
       t('Apakah menggabungkan prediksi membantu?', 'Does averaging forecasts help?'),
-      t('Saya menggabungkan lima prediksi kurs dengan bobot sama, lalu mencoba bobot yang mengikuti galat 63 atau 126 prediksi terakhir. Pembandingnya sederhana. Kurs hari ini dipakai untuk memprediksi kurs mendatang.',
+      t('Saya mulai dengan rata-rata lima prediksi kurs. Lalu saya memberi bobot lebih besar pada model yang lebih akurat dalam 63 atau 126 prediksi terakhir. Sebagai acuan, saya memakai kurs hari ini untuk memperkirakan kurs mendatang.',
         'I averaged five exchange rate forecasts, then tried giving more weight to models with smaller errors over the last 63 or 126 forecasts. The benchmark carries today’s rate forward.'),
-      t('Dari 750 tanggal per horizon, saya hanya memakai tanggal dengan setidaknya 126 hasil yang sudah diketahui sebelum prediksi dibuat. Semua model diuji pada tanggal yang sama per horizon. Bobot adaptif berbanding terbalik dengan rata-rata kuadrat galat log. Interval 95% dihitung dari 2.000 pengambilan sampel ulang blok berpasangan secara melingkar.',
+      t('Untuk tiap jangka waktu, saya memilih dari 750 tanggal yang tersedia. Saya hanya memakai tanggal ketika hasil dari setidaknya 126 prediksi sebelumnya sudah diketahui. Semua model diuji pada tanggal yang sama. Bobotnya berbanding terbalik dengan rata-rata kuadrat galat log. Untuk menghitung interval 95%, saya memakai bootstrap blok melingkar berpasangan dengan 2.000 pengulangan.',
         'From 750 dates per horizon I kept only those with 126 outcomes already known before the forecast. Every model uses the same test dates within a horizon. Adaptive weights use inverse mean squared log error. The 95% intervals use 2,000 paired circular block bootstrap samples.')
     ]
   }
@@ -90,13 +90,13 @@
       const sum=k=>data.reduce((a,r)=>a+r[k],0)
       const checked=sum('checked'), model=sum('model'), low=sum('low'), diff=model-sum('area')
       const wins=data.filter(r=>r.model>r.area).length, ties=data.filter(r=>r.model===r.area).length
-      const caption=t(`selisih jumlah temuan dibandingkan dengan cara mendahulukan wilayah terluas dari ${fmt(checked)} catatan yang diperiksa`,`difference in records found compared with checking the largest areas first, with ${fmt(checked)} checked`)
+      const caption=t(`selisih temuan antara model dan urutan desa terluas setelah memeriksa ${fmt(checked)} catatan`,`difference in low-coverage records found by the model versus checking the largest villages first (${fmt(checked)} records reviewed)`)
       const methods=[['model',t('Model tanpa data sinyal','Model without signal data'),'added'],['area',t('Wilayah terluas dulu','Largest area first'),''],['expected_random',t('Acak (perkiraan)','Random (expected)'),'muted']]
       output.innerHTML=metric(signed(diff),caption)+
         `<p class="exp-axis">${t('Catatan terpilih dengan cakupan di bawah 90%','Selected records with coverage below 90%')}</p>`+
         methods.map(([k,label,c])=>bar(label,fmt(sum(k),k==='expected_random'?1:0)+' · '+pct(100*sum(k)/checked),100*sum(k)/checked,0,c)).join('')+
         note(low?t(`Model menemukan <b>${fmt(model)} dari ${fmt(low)}</b> catatan desa dengan cakupan 4G di bawah 90% (${pct(100*model/low)}).`,`The model found <b>${fmt(model)} of ${fmt(low)}</b> low-coverage records (${pct(100*model/low)}).`):t('Tidak ada catatan dengan cakupan di bawah 90% di provinsi ini.','No records here have coverage below 90%.'))+
-        (state.province?'':note(t(`Dibandingkan dengan metode yang mendahulukan wilayah terluas, model menemukan lebih banyak kasus di ${wins} provinsi, sama di ${ties}, dan lebih rendah di ${data.length-wins-ties}.`,`Against area ranking, the model did better in ${wins} provinces, tied in ${ties} and did worse in ${data.length-wins-ties}.`)))
+        (state.province?'':note(t(`Dibandingkan dengan urutan desa terluas, model menemukan lebih banyak kasus di ${wins} provinsi, sama banyak di ${ties}, dan lebih sedikit di ${data.length-wins-ties}.`,`Against area ranking, the model did better in ${wins} provinces, tied in ${ties} and did worse in ${data.length-wins-ties}.`)))
     }
   }
   function scenarios() {
