@@ -935,7 +935,7 @@ main {
 :root {
   --old: #9cabc6;
   --mark: var(--accent);
-  --max: 1460px;
+  --max: 1120px;
 }
 :root[data-theme="dark"] {
   --old: #778095;
@@ -954,9 +954,9 @@ main {
   grid-template-columns: 1.17fr 1fr;
   gap: clamp(36px, 5vw, 98px);
   align-items: center;
-  padding: clamp(50px, 5.6vw, 105px) 0;
+  padding: clamp(34px, 3.6vw, 60px) 0;
 }
-.lede h1,
+.lede h2,
 .headline h2,
 .screenTitle h2,
 .actionsPlan h2,
@@ -968,8 +968,8 @@ main {
     serif;
   letter-spacing: -0.052em;
 }
-.lede h1 {
-  font-size: clamp(2.25rem, 4.33vw, 4.25rem);
+.lede h2 {
+  font-size: clamp(2rem, 3.55vw, 2.95rem);
   letter-spacing: -0.055em;
   line-height: 1.07;
   margin: 21px 0 26px;
@@ -1402,7 +1402,7 @@ main {
     gap: 7px;
     grid-template-columns: 6.9em 1fr 2em;
   }
-  .lede h1 {
+  .lede h2 {
     font-size: 4.08vw;
   }
   .printer {
@@ -1435,7 +1435,7 @@ main {
     display: block;
     padding: 34px 0 0;
   }
-  .lede h1 {
+  .lede h2 {
     font-size: min(8.55vw, 3.5rem);
     margin: 16px 0 20px;
   }
@@ -1660,9 +1660,8 @@ html.embed .trend {
 
 /* Storebook opens directly on the bilingual Looker Studio report. */
 .reportIntro {
-  width:min(calc(100% - 2 * var(--gutter)), 1120px, max(850px, calc(125svh - 264px)));
+  width:min(calc(100% - 2 * var(--gutter)), var(--max), max(850px, calc(125svh - 264px)));
   margin-inline:auto;
-  padding-bottom:24px;
 }
 .reportIntro.enlarged {width:min(calc(100% - 2 * var(--gutter)), 1480px)}
 .reportHeadingRow, #reportHeading, .reportDirect, .reportTools, .reportTools button, .reportTools a {
@@ -1699,18 +1698,59 @@ html.embed .trend {
   width:100%;height:auto;min-width:900px;max-width:none;aspect-ratio:5 / 4;
   transform-origin:top left;transform:scale(var(--report-scale,1));
 }
+.reportPreview {
+  position:absolute;inset:0;display:grid;place-items:center;
+  color:#f5f8ff;background:#0d1222;cursor:progress;
+  transition:opacity .26s ease .35s,visibility 0s linear .61s;
+}
+.reportPreview img {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  opacity:.75;
+}
+.reportPreview [role=status] {
+  position:relative;display:flex;align-items:center;gap:10px;
+  padding:11px 16px;border-radius:9px;border:1px solid #485b7c;background:#0e1628;
+  font:500 clamp(.83rem,1.1vw,1rem)/1.4 var(--font);box-shadow:0 5px 24px #080d1966;
+}
+.reportPreview [role=status]::before {
+  content:"";width:14px;height:14px;flex:none;border:2px solid #485b7c;
+  border-top-color:#8bb6ff;border-radius:50%;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .reportPreview [role=status]::before {animation:reportSpin .86s linear infinite}
+}
+@keyframes reportSpin {to {transform:rotate(1turn)}}
+#reportView[aria-busy=false] .reportPreview {
+  opacity:0;visibility:hidden;pointer-events:none;
+}
+#reportView[aria-busy=false] .reportPreview [role=status]::before {
+  animation:none;
+}
+#study {outline:none}
+#study .lede h2 {text-wrap:balance}
+#study .kicker {letter-spacing:.045em}
+#study .normal h2 {font-size:clamp(1.45rem,2.2vw,1.88rem)}
+#study :is(.lede,.steps,.sources,.headline) p {color:var(--body)}
+#study .lead p {font-size:clamp(1.025rem,1.15vw,1.12rem)}
+@media(min-width:821px){
+  #study .lead {gap:clamp(26px,4vw,64px)}
+  #study .lede h2 {font-size:clamp(1.9rem,3.6vw,2.88rem)}
+}
+@media(max-width:820px){
+  #study .lede h2 {font-size:clamp(1.58rem,7.6vw,2.85rem)}
+}
+@media(max-width:520px){
+  #study .normal h2 {font-size:clamp(1.24rem,5.8vw,1.7rem)}
+}
 .enlarged #reportView {overflow:auto;aspect-ratio:auto}
 .enlarged #reportView iframe {position:static;transform:none;min-width:1180px}
-.reportTools {font-size:.94rem;min-height:56px;gap:14px}
+.reportTools {justify-content:flex-start;flex-wrap:wrap;font-size:.94rem;min-height:56px;gap:0 24px}
 .reportTools a, .reportTools button {min-height:44px;gap:7px;color:var(--body);font:500 .92rem/1.3 var(--font)}
-.reportTools a {margin-left:auto}
-.reportTools button {color:var(--accent)}
+.reportTools .studyJump {margin-left:auto;gap:4px;color:var(--accent);font-weight:600}
+.reportTools button[aria-expanded=true],.reportTools button[aria-pressed=true] {color:var(--accent)}
 .reportTools a:hover, .reportTools button:hover {color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .reportTools .panNote {display:none}
-.reportIntro .reportValues {border-top:1px solid var(--rule);margin:0;padding:8px 0}
-.reportIntro .reportValues summary {padding:11px 0;font-size:.95rem;font-weight:500;color:var(--body)}
-.reportIntro .reportValues summary:hover {color:var(--accent)}
-.reportIntro .reportValues summary::marker {color:var(--accent)}
+.reportIntro .reportValues {border-top:1px solid var(--rule);margin:0;padding:0 0 24px}
 @media (max-width:1280px) {
   .enlarged .reportPlot {display:flex;flex-direction:column}
   .enlarged .reportTools {order:-1;flex-wrap:wrap;row-gap:0;padding-bottom:10px}
@@ -1729,9 +1769,19 @@ html.embed .trend {
   #reportHeading img {width:16px;height:25px}
   #reportHeading span {display:none}
   .reportDirect {padding-inline:11px;gap:5px;font-size:.85rem;min-height:40px}
-  .reportTools {padding-inline:4px;gap:6px}
-  .reportTools a,.reportTools button {font-size:.88rem}
+  .reportTools {padding-inline:1px;gap:0 clamp(9px,3vw,17px);justify-content:space-between}
+  .reportTools a,.reportTools button {font-size:.85rem;gap:3px}
+  .reportTools .studyJump {margin-left:0}
+  .enlarged .panNote {text-align:center}
+  .enlarged .reportTools .studyJump {order:1}
+  .reportTools .studyJump svg {width:14px}
+  .reportTools #zoomReport svg {width:15px}
   #reportView {border-radius:10px}
+}
+@media(max-width:390px){
+  .reportTools {column-gap:7px}
+  .reportTools a,.reportTools button {font-size:.8rem}
+  .reportTools svg {display:none}
 }
 @media(max-width:365px){
   .reportHeadingRow {padding-inline:0}
@@ -1740,7 +1790,6 @@ html.embed .trend {
 }
 @media print { .reportIntro { display:none; } }
 .reportValues { font-size:.88rem; margin-top:10px; }
-.reportValues summary { color:var(--accent); width:fit-content; padding:5px 0; }
 .reportValues table { width:100%; min-width:0; }
 .reportValues :is(th,td) { padding:8px 4px; font-size:.86rem; }
 .reportValues :is(th,td):first-child { white-space:normal; text-align:left; }
@@ -1777,7 +1826,7 @@ html.embed .trend {
  .utilities{gap:10px}
  .mast #openBrief{border-radius:40px;border-color:var(--stroke);font-weight:500}
  #shell :is(h1,h2,h3),.slide h2,#method h2{font-family:var(--font);font-weight:600;letter-spacing:-.044em}
- .headline em,.lede h1 em{font-family:var(--font);font-style:normal;font-weight:600}
+ .headline em,.lede h2 em{font-family:var(--font);font-style:normal;font-weight:600}
  #shell :is(.panel,.stats,.strip,.counter),#method,#brief{border-radius:var(--radius)}
  #shell .counter{background:var(--dots),var(--sky)}
  #shell .stats{overflow:hidden}

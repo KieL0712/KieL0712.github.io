@@ -71,7 +71,7 @@ const icon = (k, n = 18) =>
 const nav = () => ({
   overview: T("Traffic and sales", "Kunjungan dan penjualan"),
   home: "Looker Studio",
-  study: T("Revenue analysis", "Studi kasus penjualan"),
+  study: T("Sales case study", "Studi kasus penjualan"),
   path: T("Purchase journey", "Alur pembelian"),
   customers: T("Customers", "Pelanggan"),
   products: T("Product pages", "Halaman produk"),
@@ -81,7 +81,7 @@ const nav = () => ({
 });
 const section = () =>
   location.hash === "#traffic" ? "overview" :
-  location.hash !== "#overview" &&
+  !["#overview", "#study"].includes(location.hash) &&
   Object.hasOwn(nav(), location.hash.slice(1))
     ? location.hash.slice(1)
     : "home";
@@ -1160,17 +1160,17 @@ function summaryPage() {
     T("Resulted in an order", "Berakhir dengan pesanan"),
   ];
   const periodsLabel = [T("28 Dec–10 Jan", "28 Des–10 Jan"), "11–24 Jan"];
-  return `<section class="lead">
+  return `<section class="lead" aria-labelledby="studyHeading">
     <div class="lede">
-      <div class="kicker"><i></i>Google Merchandise Store</div>
-      <h1>${T(`Revenue grew ${growth}.<br><em>Visits rose just ${visits}.</em>`, `Pendapatan naik ${growth}.<br><em>Kunjungan hanya naik ${visits}.</em>`)}</h1>
+      <div class="kicker"><i aria-hidden="true"></i>${nav().study}</div>
+      <h2 id="studyHeading">${T(`Revenue grew ${growth}.<br><em>Visits rose ${visits}.</em>`, `Pendapatan naik ${growth}.<br><em>Kunjungan naik ${visits}.</em>`)}</h2>
       <p>${T(
-        `The biggest change came at checkout. For every 10,000 visits, 206 reached checkout, up from 122 in the previous two weeks.`,
-        `Perubahan terbesar terlihat saat pengunjung mulai checkout. Dari setiap 10.000 kunjungan, 206 berlanjut ke tahap ini. Dua pekan sebelumnya, jumlahnya 122.`
+        `On January 11–24, 206 out of every 10,000 visits reached checkout. In the previous two weeks, 122 did.`,
+        `Pada 11–24 Januari 2021, dari setiap 10.000 kunjungan, 206 berlanjut ke checkout. Dua pekan sebelumnya, hanya 122 yang mencapai tahap ini.`
       )}</p>
       <p>${T(
         `That higher checkout rate accounts for an estimated <strong>${share}</strong> of the <strong>${money(difference)}</strong> in additional revenue.`,
-        `Pendapatan bertambah <strong>${money(difference)}</strong>. Perubahan pada tahap checkout ini diperkirakan menyumbang <strong>${share}</strong> dari kenaikan tersebut.`
+        `Kenaikan rasio masuk checkout diperkirakan menyumbang <strong>${share}</strong> dari tambahan pendapatan sebesar <strong>${money(difference)}</strong>.`
       )}</p>
       <div class="advice"><strong>${T("What to check first", "Langkah pertama")}</strong><span>${T("Before spending more on ads, check whether the store tracked the steps from cart to checkout consistently.", "Sebelum menambah anggaran iklan, pastikan cara mencatat aktivitas dari keranjang hingga checkout sama di kedua periode.")}</span></div>
     </div>
@@ -1206,7 +1206,8 @@ function recommendations() {
   </section>`;
 }
 function story() {
-  return `${summaryPage()}
+  return `<article id="study" tabindex="-1" aria-labelledby="studyHeading">
+  ${summaryPage()}
   <section class="opening" id="breakdown">
   ${receipt()}
   <div class="copy">
@@ -1217,7 +1218,8 @@ function story() {
   <div class="cta"><button id="how">${icon("info", 17)} ${T("How it’s calculated", "Cara menghitung")}</button>
   <a href="#path">${T("Explore checkout", "Lihat alur pembelian")}</a></div></div></section>
   ${playback()}
-  ${recommendations()}`;
+  ${recommendations()}
+  </article>`;
 }
 function updateReceipt() {
   $$("#shell [data-factor]").forEach((el) =>
@@ -1488,7 +1490,8 @@ function lookerDashboard() {
   });
   const windowRevenue = rows => rows.slice(8,12).reduce((total,r)=>total+r.revenue,0);
   const priorFour = windowRevenue(past), currentFour = windowRevenue(recent);
-  return `<section class="reportIntro" aria-labelledby="reportHeading">
+  const preview = `report/preview-${T("en", "id")}.jpg`;
+  return `<section class="reportIntro" id="home" aria-labelledby="reportHeading">
     <div class="reportHeadingRow">
       <h1 id="reportHeading">
         <img src="../media/looker-studio.svg" width="19" height="30" alt="">Looker Studio
@@ -1499,20 +1502,27 @@ function lookerDashboard() {
       </a>
     </div>
     <figure class="reportPlot">
-      <div id="reportView">
-        <iframe src="${reportURL}" title="${title}" width="1000" height="800" allowfullscreen
-          sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+      <div id="reportView" aria-busy="true">
+        <template id="reportEmbed">
+          <iframe src="${reportURL}" title="${title}" width="1000" height="800" allowfullscreen inert
+            sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+        </template>
+        <div class="reportPreview">
+          <img src="${preview}" alt="" width="906" height="725" fetchpriority="high">
+          <span role="status">${T("Loading interactive dashboard…","Memuat dashboard interaktif…")}</span>
+        </div>
       </div>
       <figcaption class="reportTools">
         <button type="button" aria-controls="reportView" aria-pressed="false" id="zoomReport">
           ${icon("search",17)} <span>${T("Enlarge","Perbesar")}</span>
         </button>
         <span class="panNote">${T("Swipe to pan","Geser untuk melihat seluruh laporan")}</span>
-        <a href="report/storebook-jan${T('-en','')}.png" target="_blank" rel="noopener">${T("View snapshot (PNG)","Lihat gambar (PNG)")}</a>
+        <button type="button" aria-controls="reportValues" aria-expanded="false" id="showValues">${T("Data tables","Tabel data")}</button>
+        <a href="${preview}" target="_blank" rel="noopener" aria-label="${T("View dashboard image","Lihat gambar dashboard")}">${T("Image","Gambar")}</a>
+        <a class="studyJump" href="#study">${T("Case study","Studi kasus")} ${icon("down",17)}</a>
       </figcaption>
     </figure>
-    <details class="reportValues">
-        <summary>${T("View dashboard data as tables","Lihat data dashboard dalam tabel")}</summary>
+    <div id="reportValues" class="reportValues" role="region" aria-labelledby="showValues" hidden>
         <h3>${T("How the two periods compare", "Perbandingan dua periode")}</h3>
         ${table([T("Metric","Indikator"),T("28 Dec–10 Jan","28 Des–10 Jan"),"11–24 Jan"], [
           [metrics().revenue, ...totals.map(r => money(r.revenue))],
@@ -1531,8 +1541,27 @@ function lookerDashboard() {
           [1,0,3,2].map(i => [i === 3 ? T("Average spend per visit with an order","Rata-rata belanja per kunjungan dengan pesanan") : factorNames()[i], money(drivers[i].delta), pct(drivers[i].delta/difference)])
           .concat([[T("Total increase","Total kenaikan"),money(difference),"100%"]]))}
         <p>${T("These estimates show how much each factor contributed to revenue growth. They can’t tell us why shoppers changed their behavior.", "Tabel ini menunjukkan perkiraan kontribusi tiap faktor. Untuk mengetahui mengapa perilaku pembeli berubah, kita masih perlu mengujinya.")}</p>
-    </details>
+    </div>
   </section>`;
+}
+
+function mountReport() {
+  const view = $("#reportView");
+  const template = $("#reportEmbed");
+  const frame = template.content.firstElementChild;
+  // Attach the handler before insertion, including when the report is cached.
+  frame.addEventListener("load", () => {
+    if (!frame.isConnected) return;
+    view.setAttribute("aria-busy", "false");
+    frame.removeAttribute("inert");
+  }, { once: true });
+  template.replaceWith(frame);
+  reportSizer.observe(view);
+  $("#showValues").onclick = (event) => {
+    const values = $("#reportValues");
+    values.hidden = !values.hidden;
+    event.currentTarget.setAttribute("aria-expanded", String(!values.hidden));
+  };
 }
 
 // Keep the Looker canvas at desktop width so it doesn't add an internal scrollbar.
@@ -1570,8 +1599,7 @@ function render() {
     mast(s) +
     "<main>" +
     (s === "home"
-      ? lookerDashboard()
-      : s === "study" ? story()
+      ? lookerDashboard() + story()
       : `<div class="wrapMain"><div class="titleLine"><div><h1>${title}</h1><p>${filtered ? date(c.now[0].d, true) + " – " + date(c.now.at(-1).d, true) : s === "audit" ? "1 Nov 2020 – 31 Jan 2021" : full()} · USD</p></div>
  <div class="filters">${filtered ? `<div class="tools">${pick("span", periods, T("Period", "Periode"), "calendar")}${pick("dev", [["", T("All devices", "Semua perangkat")], ...devices.map((k) => [k, device(k)])], T("Device", "Perangkat"), "filter")}${pick("channel", [["", T("All sources", "Semua sumber")], ...channels.map((k) => [k, medium(k)])], T("Medium", "Sumber kunjungan"))}${state.dev || state.channel ? '<button class="icon" id="reset" aria-label="' + T("Reset filters", "Atur ulang filter") + '">×</button>' : ""}</div>` : ""}<button class="btn" data-csv="${s}">${icon("download", 17)} CSV</button></div></div>
  <div id="plainText">${takeaway(s, c)}</div>
@@ -1579,8 +1607,10 @@ function render() {
  </div>`) +
     `<footer class="colophon"><span>Storebook &nbsp; / &nbsp; Wisam Ahmada</span><a href="#audit">${T("GA4 sample & methods", "Sampel GA4 dan metode")}</a><a href="storebook.zip" download>${T("Source files", "Kode sumber")} ${icon("download", 15)}</a></footer></main>`;
   document.body.classList.remove("open");
-  if (s === "home") reportSizer.observe($("#reportView"));
-  if (s === "study") bindStory();
+  if (s === "home") {
+    mountReport();
+    bindStory();
+  }
   if (section() !== "home" && location.hash) {
     document.querySelector("main").setAttribute("tabindex", "-1");
   }
@@ -1629,7 +1659,7 @@ $("#shell").onchange = (e) => {
 $("#shell").onclick = (e) => {
   if (e.target.closest(".mast a")) {
     closeMenu();
-    if (e.target.closest("a").hash === location.hash) window.scrollTo(0, 0);
+    if (e.target.closest("a").hash === location.hash) positionSection();
   }
   const b = e.target.closest("button");
   if (!b) return;
@@ -1670,9 +1700,18 @@ $("#shell").onclick = (e) => {
   if (d.metric)
     $('[data-metric="' + d.metric + '"]').focus({ preventScroll: true });
 };
+function positionSection() {
+  if (location.hash === "#study") {
+    $("#study").focus({preventScroll: true});
+    $("#study").scrollIntoView({block: "start"});
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
 window.addEventListener("hashchange", () => {
-  render();
-  window.scrollTo(0, 0);
+  // The report and study share one page. Keep the iframe and its filters alive.
+  if (section() !== "home" || !$("#study")) render();
+  positionSection();
 });
 window.addEventListener("resize", () => {
   drawTrend();
@@ -1696,3 +1735,4 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) halt();
 });
 render();
+if (location.hash === "#study") positionSection();
