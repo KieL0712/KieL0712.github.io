@@ -1479,7 +1479,7 @@ function takeaway(s, c) {
 
 function lookerDashboard() {
   const reportPage = T("p_45eg1d269d", "sMTFG");
-  const reportURL = "https://datastudio.google.com/embed/reporting/ec79a389-65bc-4973-859e-db8f18ac769d/page/" + reportPage + T("?hl=en","?hl=id");
+  const reportURL = "https://datastudio.google.com/embed/reporting/26452b55-34e3-4a57-b42a-8da0117f537a/page/" + reportPage + T("?hl=en","?hl=id");
   const title = T("Storebook · Interactive traffic, orders, checkout and revenue dashboard", "Storebook · Dashboard interaktif kunjungan, pesanan, checkout, dan pendapatan");
   const totals = [sum(past), sum(recent)];
   const byDevice = devices.map(dev => {
