@@ -15,7 +15,7 @@ const icons={left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',
 target:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
  play:'<path fill="currentColor" d="M6 4l13 8-13 8z"/>',
  filter:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0zm6 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0z',
- chevron:'M6 9l6 6 6-6',plus:'M4 12h16M12 4v16',close:'M5 5l14 14M5 19 19 5',
+ external:'M6 18L18 6M7 6h11v11',chevron:'M6 9l6 6 6-6',plus:'M4 12h16M12 4v16',close:'M5 5l14 14M5 19 19 5',
  copy:'<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4q0-2-2-2H5Q2 2 2 5v8q0 2 2 2h1"/>',
  instagram:'<rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.6" stroke-width="2"/><circle cx="12" cy="12" r="4.4" stroke-width="2"/><circle cx="17.65" cy="6.4" r="1.25" fill="currentColor" stroke="none"/>',
  linkedin:'<path fill="currentColor" stroke="none" d="M3 8h4v13H3zm2-6a2.25 2.25 0 110 4.5A2.25 2.25 0 015 2zm5 6h3.7v1.8h.1a4 4 0 013.8-2.1C21 7.7 22 10 22 14v7h-4v-7c0-2-.4-3-2-3s-2.1 1.3-2.1 3v7H10z"/>',
@@ -415,6 +415,38 @@ function showPhoto(n){
  if(!gallery.open)gallery.showModal()
 }
 $('#prev').onclick=()=>showPhoto(current-1);$('#next').onclick=()=>showPhoto(current+1);
+// The CV language is an explicit choice, independent of the page language.
+const cvPicker=$('.cv-picker');
+const cvButton=cvPicker.querySelector('summary');
+const cvLinks=all('.cv-options a');
+function positionCV(){
+ if(!cvPicker.open)return;
+ const rect=cvButton.getBoundingClientRect();
+ const needed=$('.cv-options').offsetHeight+12;
+ cvPicker.classList.toggle('above',innerHeight-rect.bottom<needed&&rect.top>needed+$('#nav').offsetHeight);
+}
+cvPicker.addEventListener('toggle',positionCV);
+window.addEventListener('resize',positionCV);
+function closeCV(){
+ cvPicker.open=false;
+ cvButton.focus({preventScroll:true});
+}
+cvPicker.addEventListener('click',e=>{if(e.target.closest('a'))closeCV()});
+cvPicker.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&cvPicker.open){e.preventDefault();closeCV();return}
+ if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+ e.preventDefault();
+ cvPicker.open=true;
+ positionCV();
+ const index=cvLinks.indexOf(e.target);
+ const next=e.key==='ArrowDown'?index+1:(index<=0?cvLinks.length-1:index-1);
+ cvLinks[next%cvLinks.length].focus();
+});
+function dismissCV(e){
+ if(cvPicker.open&&!cvPicker.contains(e.target))cvPicker.open=false;
+}
+document.addEventListener('pointerdown',dismissCV);
+document.addEventListener('focusin',dismissCV);
 function menu(open){
  $('#nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open);
  $('#menu').innerHTML=icon(open?'close':'menu')

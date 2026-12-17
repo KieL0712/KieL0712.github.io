@@ -279,3 +279,27 @@ header.at-opening .lang button:hover,.method-note summary:hover{color:var(--acce
 @media(pointer:coarse){.project-search kbd{display:none}#clear-query{width:36px;height:38px}}
 @media(max-width:645px){.sectiontitle .filters{gap:10px}.project-search kbd{display:none}.filters .project-search{min-height:46px}}
 
+
+/* CV language picker */
+.opening:has(.cv-picker[open]){overflow:clip visible;z-index:2}
+.cv-picker{position:relative;flex:none}
+.cv-picker summary{list-style:none}
+.cv-picker summary::-webkit-details-marker{display:none}
+.cv-picker .cv-caret{display:flex}
+.opening .cv-picker .cv-caret svg{height:16px;width:16px;stroke-width:2}
+.opening .cv-picker[open] .open-cv{border-color:var(--accent);color:var(--accent);background:var(--bluewash);transform:none}
+.cv-picker[open] .cv-caret{transform:rotate(180deg)}
+.cv-options{position:absolute;z-index:5;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:230px;padding:6px;background:var(--surface);border:1px solid var(--stroke);border-radius:15px;box-shadow:0 12px 32px #030b2029}
+.cv-picker.above .cv-options{top:auto;bottom:calc(100% + 8px)}
+.cv-options a{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 10px;border-radius:9px;color:var(--ink);font:500 .94rem/1.3 var(--font);letter-spacing:-.015em;white-space:nowrap}
+.cv-options a:hover,.cv-options a:focus-visible{color:var(--accent);background:var(--bluewash);outline-offset:-2px}
+.cv-options a span{display:grid;place-items:center;width:30px;height:27px;border-radius:6px;background:var(--bluewash);color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.025em}
+.cv-options i{margin-left:auto;color:var(--muted)}
+.opening .cv-options i svg{width:16px;height:16px}
+@media(max-width:420px),(min-width:791px) and (max-width:1080px){
+ .opening .cta .cv-picker .open-cv>i{display:none}
+}
+@media(max-width:355px){
+ .opening .cta .btn{padding-inline:8px;gap:4px}
+ .cv-options{left:42%}
+}
