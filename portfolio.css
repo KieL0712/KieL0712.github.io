@@ -284,6 +284,8 @@ header.at-opening .lang button:hover,.method-note summary:hover{color:var(--acce
 .opening:has(.cv-picker[open]){overflow:clip visible;z-index:2}
 .cv-picker{position:relative;flex:none}
 .cv-picker summary{list-style:none}
+.cv-picker summary,.cv-options a{cursor:pointer;-webkit-user-select:none;user-select:none}
+.cv-options a>*{pointer-events:none}
 .cv-picker summary::-webkit-details-marker{display:none}
 .cv-picker .cv-caret{display:flex}
 .opening .cv-picker .cv-caret svg{height:16px;width:16px;stroke-width:2}

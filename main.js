@@ -431,7 +431,10 @@ function closeCV(){
  cvPicker.open=false;
  cvButton.focus({preventScroll:true});
 }
-cvPicker.addEventListener('click',e=>{if(e.target.closest('a'))closeCV()});
+// Let the browser follow the PDF link before dismissing the picker.
+cvPicker.addEventListener('click',e=>{
+ if(e.target.closest('a'))setTimeout(closeCV,0);
+});
 cvPicker.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&cvPicker.open){e.preventDefault();closeCV();return}
  if(!['ArrowDown','ArrowUp'].includes(e.key))return;
@@ -446,7 +449,10 @@ function dismissCV(e){
  if(cvPicker.open&&!cvPicker.contains(e.target))cvPicker.open=false;
 }
 document.addEventListener('pointerdown',dismissCV);
-document.addEventListener('focusin',dismissCV);
+// Safari can focus the page body on pointer-down inside a link.
+document.addEventListener('focusin',e=>{
+ if(e.target!==document.body)dismissCV(e);
+});
 function menu(open){
  $('#nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open);
  $('#menu').innerHTML=icon(open?'close':'menu')
