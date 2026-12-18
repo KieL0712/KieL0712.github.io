@@ -197,7 +197,7 @@ function renderCards(){
  };
  const book=`<article class="book-feature">
  <div class="book-info">
- <div class="store-name"><img src="storebook/mark.svg" alt="" width="21" height="23">Storebook <span>Google Merchandise Store</span></div>
+ <div class="store-name"><img src="mark.svg?v=2" alt="" width="32" height="21">Storebook <span>Google Merchandise Store</span></div>
  <h3><a href="storebook/?lang=${lang}">${L('Pendapatan naik 98,6%, kunjungan naik 11,5%. Apa yang berubah?','Revenue nearly doubled. Visits grew just 11.5%.')}</a></h3>
  <p>${L('Dari setiap 10.000 kunjungan, 206 berlanjut ke checkout. Dua pekan sebelumnya, angkanya 122. Menurut perhitungan saya, perubahan ini menjelaskan sekitar <strong>75,6% dari kenaikan pendapatan</strong>.','Shoppers reached checkout on 2.06% of visits, up from 1.22%. I estimate that change accounted for <strong>75.6% of the $19,346 increase</strong> in revenue.')}</p>
  <div class="work-tech">GA4 · SQL · Python · Looker Studio</div>

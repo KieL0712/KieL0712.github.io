@@ -1065,7 +1065,7 @@ function mast(s) {
     `<a href="#${k === "overview" ? "traffic" : k}" ${s === k ? 'aria-current="page"' : ""}>${l}</a>`;
   const briefLabel = T("Sales summary", "Ringkasan penjualan");
   return `<div class="mast">
-  <a class="logo" href="#home"><img src="mark.svg" width="24" height="27" alt="">Storebook</a>
+  <a class="logo" href="#home"><img src="../mark.svg?v=2" width="32" height="21" alt="">Storebook</a>
   <a class="home-button" href="../?lang=${id ? "id" : "en"}#atas">${T("Home", "Beranda")}</a>
   <div id="chapters">${Object.entries(labelsShort()).map(tab).join("")}
   <details id="more" ${s in analytical() ? 'class="active"' : ""}><summary>${T("Analysis", "Analisis")} ${icon("down", 17)}</summary><div>${Object.entries(analytical()).map(tab).join("")}<a href="storebook.zip" download>${T("Source files", "Kode sumber")} ${icon("download", 15)}</a></div></details></div>
