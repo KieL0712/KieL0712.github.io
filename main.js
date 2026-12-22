@@ -492,7 +492,7 @@ function highlightedSection(){
 }
 function track(){
  const current=highlightedSection();
- const id=current?.id==='skills'?'profil':current?.id;
+ const id=({skills:'profil',engineering:'proyek'})[current?.id]??current?.id;
  for(const a of menuLinks){
   const active=a.hash==='#'+id;
   if(active===a.classList.contains('current'))continue;

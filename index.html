@@ -25,8 +25,10 @@
 <link rel="stylesheet" href="coverage.css?v=2">
 <link rel="stylesheet" href="portfolio.css?v=4">
 <link rel="stylesheet" href="store-trend.css">
+<link rel="stylesheet" href="engineering.css">
 <script defer src="store-trend.js"></script>
-<script defer src="main.js?v=39"></script>
+<script defer src="main.js?v=40"></script>
+<script defer src="engineering.js"></script>
 </head>
 <body id="atas" tabindex="-1">
 <a class="skip" href="#proyek" data-id="Langsung ke proyek" data-en="Skip to projects">Skip to projects</a>
@@ -85,6 +87,90 @@
 <div class="views"><button data-icon="grid" id="grid" aria-pressed="true"></button><button data-icon="list" id="list" aria-pressed="false"></button></div></div>
 </div>
 <div id="cards"></div>
+</section>
+<section id="engineering" class="wrap block" aria-labelledby="engineering-title">
+<h2 id="engineering-title" data-id="Data engineering" data-en="Data engineering">Data engineering</h2>
+<p class="pipe-lead" data-id="Dua proyek di atas punya pipeline data sendiri. Pilih salah satu langkah untuk melihat perubahan datanya." data-en="Two of the projects above have their own data pipeline. Pick a step to see what happens to the data.">Two of the projects above have their own data pipeline. Pick a step to see what happens to the data.</p>
+<article class="pipe">
+<div class="pipe-head">
+<h3 data-id="Storebook: dari 4,3&nbsp;juta event jadi 840&nbsp;baris" data-en="Storebook: from 4.3&nbsp;million events to 840&nbsp;rows">Storebook: from 4.3&nbsp;million events to 840&nbsp;rows</h3>
+<div class="work-tech">DuckDB · SQL · Python</div>
+</div>
+<div class="pipe-stage"></div>
+<ol class="pipe-steps">
+<li><button type="button" aria-controls="store-1"><span>01_events.sql</span><b data-id="4.295.584 event" data-en="4,295,584 events">4,295,584 events</b></button>
+<div class="step-body" id="store-1"><div><p data-id="Membaca CSV mentah, lalu mengatur tipe data tiap kolom." data-en="Loads the raw CSV and sets a data type for each column.">Loads the raw CSV and sets a data type for each column.</p><a class="textlink" href="https://github.com/KieL0712/KieL0712.github.io/blob/main/storebook/sql/01_events.sql" target="_blank" rel="noopener" data-id="Buka kodenya di GitHub" data-en="Open the code on GitHub">Open the code on GitHub</a></div></div></li>
+<li><button type="button" aria-controls="store-2"><span>02_sessions.sql</span><b data-id="229.956 sesi" data-en="229,956 sessions">229,956 sessions</b></button>
+<div class="step-body" id="store-2"><div><p data-id="Membuang pesanan yang tercatat dobel, lalu mengelompokkan event selama delapan minggu jadi sesi." data-en="Removes duplicate orders, then groups eight weeks of events into sessions.">Removes duplicate orders, then groups eight weeks of events into sessions.</p><a class="textlink" href="https://github.com/KieL0712/KieL0712.github.io/blob/main/storebook/sql/02_sessions.sql" target="_blank" rel="noopener" data-id="Buka kodenya di GitHub" data-en="Open the code on GitHub">Open the code on GitHub</a></div></div></li>
+<li><button type="button" aria-controls="store-3"><span>03_carts.sql</span><b data-id="11.836 keranjang" data-en="11,836 carts">11,836 carts</b></button>
+<div class="step-body" id="store-3"><div><p data-id="Menyiapkan data untuk model, hanya dari event sebelum barang pertama masuk keranjang." data-en="Builds model features using only events before the first item was added to the cart.">Builds model features using only events before the first item was added to the cart.</p><a class="textlink" href="https://github.com/KieL0712/KieL0712.github.io/blob/main/storebook/sql/03_carts.sql" target="_blank" rel="noopener" data-id="Buka kodenya di GitHub" data-en="Open the code on GitHub">Open the code on GitHub</a></div></div></li>
+<li><button type="button" aria-controls="store-4"><span>04_discovery.sql</span><b data-id="25.786 sesi" data-en="25,786 sessions">25,786 sessions</b></button>
+<div class="step-body" id="store-4"><div><p data-id="Mencatat halaman produk yang dibuka di tiap sesi." data-en="Lists the product pages viewed in each session.">Lists the product pages viewed in each session.</p><a class="textlink" href="https://github.com/KieL0712/KieL0712.github.io/blob/main/storebook/sql/04_discovery.sql" target="_blank" rel="noopener" data-id="Buka kodenya di GitHub" data-en="Open the code on GitHub">Open the code on GitHub</a></div></div></li>
+<li><button type="button" aria-controls="store-5"><span>05_daily.sql</span><b data-id="840 baris" data-en="840 rows">840 rows</b></button>
+<div class="step-body" id="store-5"><div><p data-id="Merangkum sesi per hari, perangkat, dan sumber kunjungan untuk dashboard." data-en="Summarizes sessions by date, device and traffic source for the dashboard.">Summarizes sessions by date, device and traffic source for the dashboard.</p><a class="textlink" href="https://github.com/KieL0712/KieL0712.github.io/blob/main/storebook/sql/05_daily.sql" target="_blank" rel="noopener" data-id="Buka kodenya di GitHub" data-en="Open the code on GitHub">Open the code on GitHub</a></div></div></li>
+</ol>
+<div class="pipe-foot">
+<div>
+<p data-id="Prosesnya berhenti kalau file sumbernya berubah atau salah satu dari delapan pengecekan data gagal. Hasil akhirnya juga dicek dengan sembilan unit test." data-en="The build stops if the source file has changed or any of eight data checks fails. Nine unit tests cover the published results.">The build stops if the source file has changed or any of eight data checks fails. Nine unit tests cover the published results.</p>
+<div class="pipe-links"><a class="textlink" href="https://github.com/KieL0712/KieL0712.github.io/blob/main/storebook/build.py" target="_blank" rel="noopener" data-id="Lihat pengecekan data" data-en="See the data checks">See the data checks</a><a class="textlink" href="https://github.com/KieL0712/KieL0712.github.io/blob/main/storebook/tests/test_store.py" target="_blank" rel="noopener" data-id="Lihat unit test" data-en="See the unit tests">See the unit tests</a></div>
+</div>
+<details class="method-note">
+<summary><span data-id="Bagaimana pesanan dobel dibuang?" data-en="How are duplicate orders removed?">How are duplicate orders removed?</span><i data-icon="plus"></i></summary>
+<p data-id="Satu transaksi bisa tercatat beberapa kali. Query ini hanya menyimpan catatan pertama untuk tiap ID transaksi." data-en="The same transaction can be recorded more than once. This query keeps the first record for each transaction ID.">The same transaction can be recorded more than once. This query keeps the first record for each transaction ID.</p>
+<pre tabindex="0"><code>SELECT uid,sid,paramtx,ts,
+  d,usd,qty,sku
+FROM ev
+WHERE ev='purchase'
+  AND paramtx IS NOT NULL
+  AND usd&gt;0
+QUALIFY row_number() OVER (
+  PARTITION BY paramtx
+  ORDER BY ts,eid
+)=1;</code></pre>
+</details>
+</div>
+</article>
+<article class="pipe">
+<div class="pipe-head">
+<h3 data-id="Tender pemerintah: diperbarui tiap kodenya berubah" data-en="Public tenders: rebuilt when the code changes">Public tenders: rebuilt when the code changes</h3>
+<div class="work-tech">GitHub Actions · DuckDB · Python</div>
+</div>
+<div class="pipe-stage"></div>
+<ol class="pipe-steps">
+<li><button type="button" aria-controls="tender-1"><span>pengadaan.yml</span><b data-id="3 arsip" data-en="3 archives">3 archives</b></button>
+<div class="step-body" id="tender-1"><div><p data-id="Berjalan otomatis saat kode analisis berubah, lalu mengunduh data tender 2021–2023." data-en="Runs when the analysis code changes and downloads tender data for 2021–2023.">Runs when the analysis code changes and downloads tender data for 2021–2023.</p><a class="textlink" href="https://github.com/KieL0712/KieL0712.github.io/blob/main/.github/workflows/pengadaan.yml" target="_blank" rel="noopener" data-id="Buka kodenya di GitHub" data-en="Open the code on GitHub">Open the code on GitHub</a></div></div></li>
+<li><button type="button" aria-controls="tender-2"><span>01_bersihkan.py</span><b data-id="257.535 tender" data-en="257,535 tenders">257,535 tenders</b></button>
+<div class="step-body" id="tender-2"><div><p data-id="Menggabungkan data tender, kontrak, dan penyedia, lalu membuang yang dobel atau tidak valid." data-en="Joins tenders, contracts and suppliers, then drops duplicate and invalid records.">Joins tenders, contracts and suppliers, then drops duplicate and invalid records.</p><a class="textlink" href="https://github.com/KieL0712/KieL0712.github.io/blob/main/projects/pengadaan-indonesia/analysis/01_bersihkan.py" target="_blank" rel="noopener" data-id="Buka kodenya di GitHub" data-en="Open the code on GitHub">Open the code on GitHub</a></div></div></li>
+<li><button type="button" aria-controls="tender-3"><span>indikator.sql</span><b data-id="12 query" data-en="12 queries">12 queries</b></button>
+<div class="step-body" id="tender-3"><div><p data-id="Menandai harga yang mendekati HPS, proses yang cepat, dan pemenang berulang." data-en="Flags prices close to the official estimate, fast decisions and repeat winners.">Flags prices close to the official estimate, fast decisions and repeat winners.</p><a class="textlink" href="https://github.com/KieL0712/KieL0712.github.io/blob/main/projects/pengadaan-indonesia/analysis/indikator.sql" target="_blank" rel="noopener" data-id="Buka kodenya di GitHub" data-en="Open the code on GitHub">Open the code on GitHub</a></div></div></li>
+<li><button type="button" aria-controls="tender-4"><span>02_indikator.py</span><b data-id="539 instansi" data-en="539 agencies">539 agencies</b></button>
+<div class="step-body" id="tender-4"><div><p data-id="Memberi skor ke instansi yang punya minimal 60 tender, lalu menjalankan uji statistik." data-en="Scores agencies with at least 60 tenders and runs the statistical tests.">Scores agencies with at least 60 tenders and runs the statistical tests.</p><a class="textlink" href="https://github.com/KieL0712/KieL0712.github.io/blob/main/projects/pengadaan-indonesia/analysis/02_indikator.py" target="_blank" rel="noopener" data-id="Buka kodenya di GitHub" data-en="Open the code on GitHub">Open the code on GitHub</a></div></div></li>
+<li><button type="button" aria-controls="tender-5"><span>outputs/</span><b data-id="3 file" data-en="3 files">3 files</b></button>
+<div class="step-body" id="tender-5"><div><p data-id="Hasil barunya langsung disimpan ke repositori. Halaman proyek mengambil datanya dari metrics.json." data-en="The workflow commits the new results to the repository. The project page reads its data from metrics.json.">The workflow commits the new results to the repository. The project page reads its data from metrics.json.</p><a class="textlink" href="https://github.com/KieL0712/KieL0712.github.io/tree/main/projects/pengadaan-indonesia/outputs" target="_blank" rel="noopener" data-id="Buka foldernya di GitHub" data-en="Open the folder on GitHub">Open the folder on GitHub</a></div></div></li>
+</ol>
+<div class="pipe-foot">
+<div>
+<p data-id="Versi pustaka Python dikunci supaya hasilnya bisa dihitung ulang. Data mentahnya tidak ikut disimpan di repositori." data-en="Python package versions are pinned so the results can be reproduced. Raw data stays out of the repository.">Python package versions are pinned so the results can be reproduced. Raw data stays out of the repository.</p>
+<div class="pipe-links"><a class="textlink" href="https://github.com/KieL0712/KieL0712.github.io/actions/workflows/pengadaan.yml" target="_blank" rel="noopener" data-id="Lihat riwayat workflow" data-en="See the workflow runs">See the workflow runs</a></div>
+</div>
+<details class="method-note">
+<summary><span data-id="Bagaimana pemenang berulang ditandai?" data-en="How are repeat winners flagged?">How are repeat winners flagged?</span><i data-icon="plus"></i></summary>
+<p data-id="Penyedia ditandai kalau menang minimal tiga kali di instansi yang sama dalam setahun. Query ini juga menandai kontrak yang nilainya minimal 99% dari HPS dan tender yang selesai dalam delapan hari." data-en="A supplier is flagged after winning at least three tenders from the same agency in one year. The query also flags contracts worth at least 99% of the estimate and tenders decided within eight days.">A supplier is flagged after winning at least three tenders from the same agency in one year. The query also flags contracts worth at least 99% of the estimate and tenders decided within eight days.</p>
+<pre tabindex="0"><code>select t.*,
+  ratio &gt;= 0.99 as near_ceiling,
+  count(*) over (
+    partition by year,
+      buyer_id, supplier
+  ) &gt;= 3 as repeat_win,
+  datediff('day',
+    published, awarded) as days,
+  datediff('day',
+    published, awarded)
+    &lt;= 8 as short_window
+from tender t;</code></pre>
+</details>
+</div>
+</article>
 </section>
 <section class="wrap block" id="skripsi" aria-labelledby="thesis-title">
 <h2 id="thesis-title" class="eyebrow"><span data-en="Undergraduate thesis" data-id="Skripsi">Undergraduate thesis</span></h2>
