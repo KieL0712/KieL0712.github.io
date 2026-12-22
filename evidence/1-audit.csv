@@ -1,0 +1,4 @@
+model_label,reviewed,stance_positive,stance_none,stance_negative
+positive,240,115,125,0
+neutral,120,7,108,5
+negative,150,15,130,5

@@ -5,11 +5,11 @@
  const ind=new URLSearchParams(location.search).get('lang')==='id';
  const L=(id,en)=>ind?id:en;
  const T=s=>s.split('|')[ind?1:0]||s.split('|')[0];
- const link=p=>root+p+(ind?'?lang=id':'');
+ const link=p=>root+p+'?lang='+(ind?'id':'en');
  const href='https://github.com/KieL0712/'+repo;
  const dataLink=root+'evidence/'+id+'.csv';
  const source=id===0?'mailto:wisamahmada@gmail.com':id===1?'evidence/corpus.py':href;
- const other={1:['#full-model',L('Pilih tahun','Explore by year')],2:['https://kiel0712.github.io/Dashboard-Disperkim/',L('Coba demo','Try demo')],3:['https://gempa-indonesia.streamlit.app/',L('Buka dashboard','Open dashboard')],4:[href+'/blob/main/reports/LAPORAN.md',L('Baca laporan','Read report')],6:['#instansi',L('Bandingkan instansi','Compare agencies')]};
+ const other={1:['#full-model',L('Pilih tahun','Explore by year')],2:['https://kiel0712.github.io/Dashboard-Disperkim/',L('Coba demo','Try demo')],3:[root+'dashboard-gempa/',L('Buka dashboard','Open dashboard')],4:[href+'/blob/main/reports/LAPORAN.md',L('Baca laporan','Read report')],6:['#instansi',L('Bandingkan instansi','Compare agencies')]};
  const options=names.map((s,k)=>'<option value="'+link(pages[k])+'" '+(k===id?'selected':'')+'>'+T(s)+'</option>').join('')+
    '<option value="'+root+'storebook/?lang='+(ind?'id':'en')+'">Storebook</option>';
  document.documentElement.lang=ind?'id':'en';

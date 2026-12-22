@@ -34,6 +34,34 @@ function drawChart(id,rows,mode,ind,small=false){
    rows.slice(-3).forEach((r,i)=>{let y=85+i*77;txt(1,y+30,labels[i],white);
     ['mon','tue','wed','thu','fri','sat','sun'].forEach((d,j)=>{let x=58+dx*j;box(x,y,dx-4,48,i===2&&j===6?red:hues[i],5);txt(x+dx/2-2,y+30,r[d],'var(--onaccent)','middle',15,700)})})
   }
+ }else if(id===1&&mode<2){
+  // Audit of 510 labels: the stance on BSPS that a second reading found in each comment.
+  const stance=[['stance_negative',red,L('mengkritik BSPS','criticize BSPS')],['stance_positive',teal,L('mendukung BSPS','support BSPS')],['stance_none',blue,L('sikapnya tidak jelas','no clear stance')]];
+  if(!mode){
+   const r=rows.find(r=>r.model_label==='negative'),cols=small?15:25,step=(W+4)/cols,side=step-4;
+   stance.flatMap(([key,c])=>Array(r[key]).fill(c)).forEach((c,i)=>box((i%cols)*step,(small?6:12)+Math.floor(i/cols)*step,side,side,c,4));
+   const base=(small?6:12)+Math.ceil(r.reviewed/cols)*step;
+   stance.forEach(([key,c,name],i)=>{
+    if(small){txt(40,base+25+i*29,r[key],c,'end',20,700);txt(50,base+24+i*29,name,white,'start',15);return}
+    const x=i*W/3;
+    txt(x,base+86,r[key],c,'start',58,700);txt(x+2,base+122,name,white,'start',19)
+   })
+  }else{
+   stance.forEach(([,c,name],i)=>legend(3+(small?0:[0,205,410][i]),18+(small?i*22:0),c,name.charAt(0).toUpperCase()+name.slice(1)));
+   const names={positive:L('Label positif','Labeled positive'),neutral:L('Label netral','Labeled neutral'),negative:L('Label negatif','Labeled negative')};
+   rows.forEach((r,j)=>{
+    const y=(small?98:72)+j*(small?80:94);let x=0;
+    txt(0,y,names[r.model_label],white,'start',small?16:18,600);
+    txt(W,y,fmt(r.reviewed)+L(' komentar',' comments'),grey,'end',small?14:15);
+    stance.forEach(([key,c])=>{
+     if(!r[key])return;
+     const w=W*r[key]/r.reviewed;
+     box(x,y+12,Math.max(w-2,3),small?32:38,c,4);
+     if(w-2>String(r[key]).length*10+6)txt(x+(w-2)/2,y+(small?33:37),r[key],'var(--onaccent)','middle',small?15:17,700);
+     x+=w
+    })
+   })
+  }
  }else if(id===1){
   const names=L(['Positif','Netral','Negatif'],['Positive','Neutral','Negative']);
   const total=rows.reduce((s,r)=>s+r.comments,0),colors=[teal,blue,red];
@@ -44,7 +72,7 @@ function drawChart(id,rows,mode,ind,small=false){
   rows.forEach((r,j)=>{
     const p=r.comments/total,y=122+j*85;
     txt(3,y,names[j],white,'start',small?17:20,600);
-    txt(W-4,y,mode?fmt(p*100,1)+'%':fmt(r.comments),colors[j],'end',small?20:23,700);
+    txt(W-4,y,fmt(r.comments)+' · '+fmt(p*100,1)+'%',colors[j],'end',small?18:21,700);
     box(3,y+14,W-7,13,'var(--rule)',5);
     box(3,y+14,(W-7)*p,13,colors[j],4)
   });

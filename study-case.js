@@ -5,18 +5,18 @@
  const ind=new URLSearchParams(location.search).get('lang')==='id';
  const L=(id,en)=>ind?id:en;
  const T=s=>s.split('|')[ind?1:0]||s.split('|')[0];
- const link=p=>root+p+(ind?'?lang=id':'');
+ const link=p=>root+p+'?lang='+(ind?'id':'en');
  const href='https://github.com/KieL0712/'+repo;
  const dataLink=root+'evidence/'+id+'.csv';
- const source=id===0?'mailto:wisamahmada@gmail.com':id===1?'evidence/corpus.py':href;
- const other={1:['#full-model',L('Pilih tahun','Explore by year')],2:['https://kiel0712.github.io/Dashboard-Disperkim/',L('Coba demo','Try demo')],3:['https://gempa-indonesia.streamlit.app/',L('Buka dashboard','Open dashboard')],4:[href+'/blob/main/reports/LAPORAN.md',L('Baca laporan','Read report')],6:['#instansi',L('Bandingkan instansi','Compare agencies')]};
+ const source=id===0?'mailto:wisamahmada@gmail.com':href;
+ const other={1:['#audit',L('Baca hasil audit','See the audit')],2:['https://kiel0712.github.io/Dashboard-Disperkim/',L('Coba demo','Try demo')],3:[root+'dashboard-gempa/',L('Buka dashboard','Open dashboard (in Indonesian)')],4:[href+'/blob/main/reports/LAPORAN.md',L('Baca laporan','Read report')],6:['#instansi',L('Bandingkan instansi','Compare agencies')]};
  const options=names.map((s,k)=>'<option value="'+link(pages[k])+'" '+(k===id?'selected':'')+'>'+T(s)+'</option>').join('')+
    '<option value="'+root+'storebook/?lang='+(ind?'id':'en')+'">Storebook</option>';
  document.documentElement.lang=ind?'id':'en';
  document.body.classList.add('has-study');
  const trail=[
  ["Match school calendars|Cocokkan kalender", "Select 139 days|Pilih 139 hari", "Align the breaks|Samakan awal libur", "Check full weeks|Cek pekan penuh"],
- ["Collect comments|Kumpulkan komentar", "Keep relevant replies|Saring komentar", "Classify sentiment|Tentukan sentimen", "Compare years|Bandingkan tiap tahun"],
+ ["Collect comments|Kumpulkan komentar", "Keep relevant replies|Saring komentar", "Classify sentiment|Tentukan sentimen", "Audit the labels|Audit labelnya"],
  ["Open the demo|Buka arsip demo", "Group by division|Pisahkan per bidang", "Check each target|Cek target laporan", "Count what’s missing|Hitung kekurangannya"],
  ["Combine catalogs|Gabungkan katalog", "Select events|Pilih gempa", "Estimate energy|Hitung energi", "Map nearby events|Petakan gempa sekitar"],
  ["Get ECB rates|Ambil kurs ECB", "Forecast each date|Buat prediksi", "Compare errors|Bandingkan galat", "Resample in blocks|Ambil sampel per blok"],
@@ -38,20 +38,44 @@
  nav.querySelector('select').onchange=e=>{location.href=e.target.value};
  import('./project-picker.js').catch(() => { /* Keep the native select available offline. */ });
  first.innerHTML=`<div class="case-width"><div class="case-overview"><div><p class="case-kind">${T(study.topic)}</p><h1>${T(study.title)}</h1><p class="case-summary">${T(study.summary)}</p>
- <div class="case-links">${id===1?'<a href="#language">'+L('Awan kata','Word cloud')+'</a>':''}${other[id]?'<a href="'+other[id][0]+'">'+other[id][1]+'</a>':''}<a href="${source}" ${id===1?"download":""}>${id===0?L('Hubungi saya','Get in touch'):id===1?L('Unduh skrip','Download script'):L('Lihat kode','View code')}</a>${id!==0&&!other[id]?'<a href="'+href+'/blob/main/insights/report.py">'+L('Skrip analisis','Analysis script')+'</a>':''}</div></div>
- <figure class="case-visual"><h2>${T(study.chart)}</h2><div class="case-switch">${study.modes.length===1?'':study.modes.map((m,i)=>'<button type="button" data-mode="'+i+'">'+T(m)+'</button>').join('')}</div><div id="plot"></div><figcaption aria-live="polite" id="finding"></figcaption><div class="case-data"><button aria-expanded="false" aria-controls="records" id="showrows">${L('Lihat tabel','View table')}</button><a download href="${dataLink}">${L('Unduh CSV','Download CSV')}</a></div></figure></div>
+ <div class="case-links">${other[id]?'<a href="'+other[id][0]+'">'+other[id][1]+'</a>':''}<a href="${source}">${id===0?L('Hubungi saya','Get in touch'):L('Lihat kode','View code')}</a>${id!==0&&!other[id]?'<a href="'+href+'/blob/main/insights/report.py">'+L('Skrip analisis','Analysis script')+'</a>':''}</div></div>
+ <figure class="case-visual"><h2 id="chart-title">${T(study.chart)}</h2><div class="case-switch">${study.modes.length===1?'':study.modes.map((m,i)=>'<button type="button" data-mode="'+i+'">'+T(m)+'</button>').join('')}</div><div id="plot"></div><figcaption aria-live="polite" id="finding"></figcaption><div class="case-data"><button aria-expanded="false" aria-controls="records" id="showrows">${L('Lihat tabel','View table')}</button><a download id="csv" href="${dataLink}">${L('Unduh CSV','Download CSV')}</a></div></figure></div>
  <div id="records" hidden tabindex="0"></div>
- ${trailHTML}<div class="case-method"><div><h2>${id===1?L('Pelabelan sentimen','Sentiment classification'):L('Metode','Method')}</h2><p>${T(study.method)}</p><p class="case-source">${T(study.source)} · ${tools}</p></div><div><h2>${id===1?L('Membaca hasil','Interpreting the counts'):L('Batasan','Limitations')}</h2><p>${T(study.limit)}</p></div></div></div>`;
+ ${trailHTML}<div class="case-method"><div><h2>${id===1?L('Pelabelan sentimen','Sentiment classification'):L('Metode','Method')}</h2><p>${T(study.method)}</p><p class="case-source">${T(study.source)} · ${tools}</p></div><div><h2>${L('Batasan','Limitations')}</h2><p>${T(study.limit)}</p></div></div></div>`;
  const plot=$('#plot'),panel=$('#records'),btn=$('#showrows');
+ // A study can give each chart mode its own rows and file through "views".
+ const views=(raw.views||[]).map(v=>({rows:v.rows,file:root+'evidence/'+v.file,chart:v.chart}));
+ const view=()=>views[mode]||{rows,file:dataLink,chart:study.chart};
  let mode=0;
  function update(){
-   plot.innerHTML=drawChart(id,rows,mode,ind,plot.clientWidth<490);
-   plot.firstElementChild.setAttribute('aria-label',T(study.chart)+' · '+T(study.notes[mode]));
+   plot.innerHTML=drawChart(id,view().rows,mode,ind,plot.clientWidth<490);
+   $('#chart-title').textContent=T(view().chart);
+   plot.firstElementChild.setAttribute('aria-label',T(view().chart)+' · '+T(study.notes[mode]));
    $('#finding').textContent=T(study.notes[mode]);
    first.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.mode)===mode));
  }
- first.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=Number(b.dataset.mode);update()});
+ first.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=Number(b.dataset.mode);update();fillTable()});
  const terms={
+ "model_label": [
+  "Label model",
+  "Model label"
+ ],
+ "reviewed": [
+  "Diperiksa ulang",
+  "Reviewed"
+ ],
+ "stance_positive": [
+  "Mendukung BSPS",
+  "Supports BSPS"
+ ],
+ "stance_none": [
+  "Sikap tidak jelas",
+  "No clear stance"
+ ],
+ "stance_negative": [
+  "Mengkritik BSPS",
+  "Critical of BSPS"
+ ],
  "sentiment": [
   "Sentimen",
   "Sentiment"
@@ -359,13 +383,17 @@
    if(/^\d{4}-\d{2}-\d{2}$/.test(value))return new Date(value+'T12:00:00Z').toLocaleDateString(L('id-ID','en-GB'),{timeZone:'UTC',year:'numeric',month:'short',day:'numeric'});
    return value;
  }
- const keys=Object.keys(rows[0]);
- const table=document.createElement('table');
- const head=table.createTHead().insertRow();
- keys.forEach(k=>{const th=document.createElement('th');th.scope='col';th.textContent=columnLabel(k);head.append(th)});
- const tbody=table.createTBody();
- rows.forEach(r=>{const tr=tbody.insertRow();keys.forEach(k=>{tr.insertCell().textContent=typeof r[k]==='number'?r[k].toLocaleString(ind?'id-ID':'en-US',{maximumFractionDigits:5,useGrouping:k!=='year'}):cellText(r[k])})});
- panel.append(table);
+ function fillTable(){
+   const set=view().rows,keys=Object.keys(set[0]);
+   const table=document.createElement('table');
+   const head=table.createTHead().insertRow();
+   keys.forEach(k=>{const th=document.createElement('th');th.scope='col';th.textContent=columnLabel(k);head.append(th)});
+   const tbody=table.createTBody();
+   set.forEach(r=>{const tr=tbody.insertRow();keys.forEach(k=>{tr.insertCell().textContent=typeof r[k]==='number'?r[k].toLocaleString(ind?'id-ID':'en-US',{maximumFractionDigits:5,useGrouping:k!=='year'}):cellText(r[k])})});
+   panel.replaceChildren(table);
+   $('#csv').href=view().file;
+ }
+ fillTable();
  btn.onclick=()=>{panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',!panel.hidden);btn.textContent=panel.hidden?L('Lihat tabel','View table'):L('Sembunyikan tabel','Hide table');if(!panel.hidden)panel.scrollIntoView({block:'nearest'})};
  const order=[3,2,5,6,1,4],next=order[(order.indexOf(id)+1)%order.length];
  $('#study-footer').innerHTML=`<div class="case-width case-tail"><a href="${link('index.html')}${id===0?'#skripsi':'#proyek'}">${id===0?L('Skripsi','Thesis'):L('Semua proyek','All projects')}</a><a href="${id===0?link('index.html')+'#proyek':link(pages[next])}">${id===0?L('Lihat proyek','See projects'):L('Berikutnya','Next')+' · '+T(names[next])}</a></div>`;

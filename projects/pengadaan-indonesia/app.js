@@ -1,5 +1,5 @@
 'use strict';
-// Bare URLs open in English, like the rest of the portfolio. Indonesian carries ?lang=id.
+// locale.js has already settled ?lang= from the address, the last choice, or the browser.
 const indo = new URLSearchParams(location.search).get('lang') === 'id';
 const word = (id, en) => indo ? id : en;
 const locale = word('id-ID', 'en-US');
@@ -20,11 +20,11 @@ if (indo) {
   document.querySelectorAll('[data-id]').forEach(el => { el.textContent = el.dataset.id; });
   document.querySelectorAll('[data-label]').forEach(el => el.setAttribute('aria-label', el.dataset.label));
   document.querySelector('.pill[aria-current=page]').setAttribute('href', '?lang=id');
-  document.querySelectorAll('a[href^="../"]').forEach(a => {
-    const u = a.getAttribute('href');
-    if (/\.html$|\/$/.test(u)) a.setAttribute('href', u + '?lang=id');
-  });
 }
+document.querySelectorAll('a[href^="../"]').forEach(a => {
+  const u = a.getAttribute('href');
+  if (/\.html$|\/$/.test(u)) a.setAttribute('href', u + '?lang=' + word('id', 'en'));
+});
 document.querySelectorAll('.language-nav a').forEach(a => {
   if (a.dataset.language === document.documentElement.lang) a.setAttribute('aria-current', 'true');
   else a.removeAttribute('aria-current');
@@ -276,7 +276,7 @@ function render(m) {
       '<button type="button" class="more" id="prof-close">' + word('Tutup', 'Close') + '</button><span id="prof-msg" class="note" aria-live="polite"></span></div>' +
       '<p class="note">' + word('Gunakan profil ini untuk memilih tender yang perlu ditinjau. Skor tinggi saja belum cukup untuk menyimpulkan ada pelanggaran.', 'Use this profile to decide where to look more closely. A high score alone can’t establish wrongdoing.') + '</p>';
   }
-  const urlFor = id => location.pathname + '?' + (indo ? 'lang=id&' : '') + (id ? 'a=' + encodeURIComponent(id) : '');
+  const urlFor = id => location.pathname + '?' + (indo ? 'lang=id&' : 'lang=en&') + (id ? 'a=' + encodeURIComponent(id) : '');
   function setUrl(id) {
     history.replaceState(null, '', urlFor(id).replace(/[?&]$/, '') + location.hash);
     document.querySelectorAll('.language-nav a').forEach(a => { a.setAttribute('href', '?lang=' + a.dataset.language + (id ? '&a=' + encodeURIComponent(id) : '')); });

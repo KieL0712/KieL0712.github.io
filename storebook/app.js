@@ -10,6 +10,7 @@ const days = unpack(D.daily),
   quality = unpack(D.quality),
   dates = [...new Set(days.map((x) => x.d))];
 let id = new URLSearchParams(location.search).get("lang") !== "en";
+const repo = "https://github.com/KieL0712/KieL0712.github.io/tree/main/storebook";
 const T = (a, b) => (id ? b : a),
   F = (n, d = 0) =>
     Number.isFinite(n)
@@ -1068,7 +1069,7 @@ function mast(s) {
   <a class="logo" href="#home"><img src="../mark.svg?v=2" width="32" height="21" alt="">Storebook</a>
   <a class="home-button" href="../?lang=${id ? "id" : "en"}#atas">${T("Home", "Beranda")}</a>
   <div id="chapters">${Object.entries(labelsShort()).map(tab).join("")}
-  <details id="more" ${s in analytical() ? 'class="active"' : ""}><summary>${T("Analysis", "Analisis")} ${icon("down", 17)}</summary><div>${Object.entries(analytical()).map(tab).join("")}<a href="storebook.zip" download>${T("Source files", "Kode sumber")} ${icon("download", 15)}</a></div></details></div>
+  <details id="more" ${s in analytical() ? 'class="active"' : ""}><summary>${T("Analysis", "Analisis")} ${icon("down", 17)}</summary><div>${Object.entries(analytical()).map(tab).join("")}<a href="${repo}" target="_blank" rel="noopener">${T("Code on GitHub", "Kode di GitHub")} ${icon("arrow", 15)}</a></div></details></div>
   <div class="utilities"><div class="switch"><button data-lang="id" aria-pressed="${id}">ID</button> / <button data-lang="en" aria-pressed="${!id}">EN</button></div>
   <button class="theme-toggle" type="button"></button>
   <button id="openBrief" title="${briefLabel}" aria-label="${briefLabel}">${icon("report", 17)} <span>${T("Brief", "Presentasi")}</span></button>
@@ -1202,7 +1203,7 @@ function recommendations() {
     <h2>${T("Data and methods", "Data dan metode")}</h2>
     <p>${T("I used a Google Analytics 4 sample from the Google Merchandise Store. I compared January 11–24, 2021 with the previous two weeks, December 28, 2020 to January 10, 2021. For the wider analysis, I used the eight weeks from November 30, 2020 to January 24, 2021.", "Saya memakai sampel Google Analytics 4 dari Google Merchandise Store. Saya membandingkan penjualan pada 11–24 Januari 2021 dengan dua pekan sebelumnya, 28 Desember 2020 hingga 10 Januari 2021. Untuk analisis delapan pekan, saya memakai data 30 November 2020 hingga 24 Januari 2021.")}</p>
     <p>${T("One shopper can visit several times and place multiple orders in a single visit. I count each order once when adding up revenue. The receipt estimates how much each step contributed. We still need to find out why shoppers behaved differently.", "Satu orang bisa berkunjung berkali-kali dan membuat beberapa pesanan dalam satu kunjungan. Saat menjumlahkan pendapatan, saya menghitung setiap pesanan sekali. Struk di atas memperkirakan kontribusi tiap faktor. Alasan pembeli mengubah kebiasaan belanja masih perlu diteliti.")}</p>
-    <div><a href="#audit">${T("Data checks", "Pemeriksaan data")}</a><a href="#model">${T("Model evaluation", "Evaluasi model")}</a><a href="storebook.zip" download>${T("Code and results", "Kode dan hasil analisis")} ${icon("download", 16)}</a></div>
+    <div><a href="#audit">${T("Data checks", "Pemeriksaan data")}</a><a href="#model">${T("Model evaluation", "Evaluasi model")}</a><a href="${repo}" target="_blank" rel="noopener">${T("Code on GitHub", "Kode di GitHub")} ${icon("arrow", 16)}</a><a href="storebook.zip" download>${T("Code and results (ZIP)", "Kode dan hasil analisis (ZIP)")} ${icon("download", 16)}</a></div>
   </section>`;
 }
 function story() {
@@ -1609,7 +1610,7 @@ function render() {
  <div id="plainText">${takeaway(s, c)}</div>
  ${{ overview, path: journey, model, customers, products, test, audit }[s](c)}
  </div>`) +
-    `<footer class="colophon"><span>Storebook &nbsp; / &nbsp; Wisam Ahmada</span><a href="#audit">${T("GA4 sample & methods", "Sampel GA4 dan metode")}</a><a href="storebook.zip" download>${T("Source files", "Kode sumber")} ${icon("download", 15)}</a></footer></main>`;
+    `<footer class="colophon"><span>Storebook &nbsp; / &nbsp; Wisam Ahmada</span><a href="#audit">${T("GA4 sample & methods", "Sampel GA4 dan metode")}</a><a href="${repo}" target="_blank" rel="noopener">${T("Code on GitHub", "Kode di GitHub")} ${icon("arrow", 15)}</a></footer></main>`;
   document.body.classList.remove("open");
   if (s === "home") {
     mountReport();
@@ -1691,6 +1692,7 @@ $("#shell").onclick = (e) => {
     id = d.lang === "id";
     const query = new URLSearchParams(location.search);
     query.set("lang", d.lang);
+    window.rememberLanguage?.(d.lang);
     history.replaceState(null, "", "?" + query + location.hash);
   } else if (b.id === "toggle") state.cohort = !state.cohort;
   else if (b.id === "reset") {

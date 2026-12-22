@@ -9,7 +9,7 @@
   var SVG = 'http://www.w3.org/2000/svg';
   var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
 
-  // Bare portfolio URLs always open in English. Indonesian navigation carries ?lang=id.
+  // locale.js has already settled ?lang= from the address, the last choice, or the browser.
   var copyTag = document.getElementById('page-copy');
   var copy = copyTag ? JSON.parse(copyTag.textContent) : null;
   var language = new URLSearchParams(location.search).get('lang') === 'id' ? 'id' : 'en';
@@ -103,8 +103,8 @@
         destination.searchParams.set('lang', choice);
         el.setAttribute('href', destination.search + destination.hash);
         if (choice === language) el.setAttribute('aria-current', 'true');
-      } else if (language === 'id' && /^(?:[\w-]+\/)*[\w-]+\.html(?:#|$)/.test(href)) {
-        el.setAttribute('href', href.replace('.html', '.html?lang=id'));
+      } else if (/^(?:[\w-]+\/)*[\w-]+\.html(?:#|$)/.test(href)) {
+        el.setAttribute('href', href.replace('.html', '.html?lang=' + language));
       }
     }
     if (tag === 'input' && el.hasAttribute('value')) el.value = el.getAttribute('value');

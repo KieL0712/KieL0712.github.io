@@ -12,9 +12,9 @@ const data={
     "ringkas": "Saya menggabungkan laporan BMKG dan katalog USGS di satu peta. Pilih satu gempa, lalu putar ulang beberapa hari berikutnya untuk melihat kejadian lain di sekitarnya.",
     "tags": [
      "Dashboard",
-     "Python",
-     "Streamlit",
-     "Leaflet"
+     "JavaScript",
+     "Leaflet",
+     "Python"
     ],
     "f": [
      "dashboard"
@@ -90,7 +90,7 @@ const data={
     "judul": "Nilai kontrak tender pemerintah",
     "angka": "6,29 pp",
     "ket": "kontribusi konstruksi jika komposisi tender mengikuti tahun 2021",
-    "ringkas": "Pada 2021, sekitar dua dari sepuluh kontrak bernilai setidaknya 99% dari harga perkiraan sendiri (HPS). Pada 2023, angkanya menjadi tiga dari sepuluh. Saya mengecek apakah perubahan jenis pekerjaan yang ditenderkan bisa menjelaskan selisih itu.",
+    "ringkas": "Pada 2021, 22,2% kontrak bernilai minimal 99% dari harga perkiraan sendiri (HPS). Pada 2023, angkanya 30,3%. Perubahan jenis pekerjaan tidak menjelaskan kenaikan itu. Dengan komposisi tahun 2021, angkanya malah 33,1%.",
     "tags": [
      "SQL",
      "DuckDB",
@@ -169,10 +169,10 @@ const data={
     "img": "evidence/1-id.svg",
     "alt": "Nada komentar tentang BSPS",
     "kat": "Opini publik, analisis teks",
-    "judul": "Komentar YouTube tentang bantuan perbaikan rumah",
+    "judul": "Komentar bernada negatif belum tentu mengkritik BSPS",
     "angka": "9.480",
     "ket": "komentar dari 284 video",
-    "ringkas": "Saya menelaah 9.480 komentar tentang Bantuan Stimulan Perumahan Swadaya (BSPS). Komentar negatif rata-rata mendapat lebih banyak tanda suka. Ketika tanda suka ikut dihitung, porsi komentar negatif naik dari 31,4% menjadi 46,6%.",
+    "ringkas": "Model saya melabeli 31,4% dari 9.480 komentar YouTube tentang bantuan bedah rumah (BSPS) sebagai negatif. Dari 150 komentar negatif yang dibaca ulang dengan ChatGPT, 130 tidak menunjukkan sikap yang jelas terhadap program.",
     "tags": [
      "Analisis teks",
      "NLP",
@@ -213,7 +213,7 @@ const data={
     "judul": "Prediksi kurs rupiah terhadap dolar AS",
     "angka": "475 / 750",
     "ket": "tanggal saat model dengan drift lebih akurat dari acuan",
-    "ringkas": "Kalau kurs besok diperkirakan sama dengan hari ini, bisakah empat model peramalan memberi hasil yang lebih akurat? Saya mengujinya pada 750 tanggal yang sama.",
+    "ringkas": "Saya menguji empat model pada 750 tanggal, dengan kurs terakhir sebagai acuan. Tiga model tidak terbukti lebih akurat. Gradient boosting malah lebih buruk, dengan galat 28% lebih besar untuk prediksi 20 hari bursa ke depan.",
     "tags": [
      "Peramalan",
      "statsmodels",
@@ -360,9 +360,9 @@ const data={
     "ringkas": "I put recent reports from Indonesia’s BMKG and the USGS earthquake catalog on one map. Pick an earthquake to check its depth and replay what happened nearby over the next few days.",
     "tags": [
      "Dashboard",
-     "Python",
-     "Streamlit",
-     "Leaflet"
+     "JavaScript",
+     "Leaflet",
+     "Python"
     ],
     "f": [
      "dashboard"
@@ -438,7 +438,7 @@ const data={
     "judul": "Winning bids in Indonesian public procurement",
     "angka": "6.29 pp",
     "ket": "from construction, using the 2021 mix of tenders",
-    "ringkas": "By 2023, about three in ten contracts were worth at least 99% of the agency’s estimate, up from two in ten in 2021. Could a change in the types of work put out to tender explain the increase?",
+    "ringkas": "In 2021, 22.2% of contracts were worth at least 99% of the agency’s estimate. By 2023 it was 30.3%. A shift in the type of work doesn’t explain the rise. With the 2021 mix, the share would have been 33.1%.",
     "tags": [
      "SQL",
      "DuckDB",
@@ -517,10 +517,10 @@ const data={
     "img": "evidence/1-en.svg",
     "alt": "How likes affect the results",
     "kat": "Public opinion · Text analysis",
-    "judul": "What people say about Indonesia’s BSPS housing grants",
+    "judul": "Are negative comments really about the housing grants?",
     "angka": "9,480",
     "ket": "comments across 284 videos",
-    "ringkas": "I analyzed 9,480 YouTube comments about the home improvement program. Negative comments drew more likes on average. Giving each like an extra vote raised their share from 31.4% to 46.6%.",
+    "ringkas": "My model labeled 31.4% of 9,480 YouTube comments about Indonesia’s BSPS housing grants as negative. Of 150 negative comments that ChatGPT reread, 130 took no clear stance on the program.",
     "tags": [
      "Text analysis",
      "NLP",
@@ -561,7 +561,7 @@ const data={
     "judul": "Forecasting the rupiah against the US dollar",
     "angka": "475 / 750",
     "ket": "dates when the drift model beat the benchmark",
-    "ringkas": "I used today’s exchange rate as my forecast for the next trading day. Could any of four models do better over 750 dates? I also tested forecasts five and twenty trading days ahead.",
+    "ringkas": "I tested four models on 750 dates, using the latest rate as the benchmark. Three showed no proven advantage. Gradient boosting did worse, with an error 28% higher at 20 trading days.",
     "tags": [
      "Forecasting",
      "statsmodels",

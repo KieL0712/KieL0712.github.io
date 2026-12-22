@@ -90,8 +90,10 @@ document.addEventListener('keydown',e=>{
  e.preventDefault();changeFrame(+$('#detail').dataset.index,e.key==='ArrowRight'?1:-1)
 });
 
-const stacks=()=>['Python · Streamlit · Leaflet','JavaScript · Google Drive API','SQL · DuckDB · Python',L('Analisis spasial','Spatial analysis')+' · pandas','NLP · Python · InSet',L('Deret waktu','Time series')+' · statsmodels',L('Statistika Bayesian','Bayesian statistics')+' · PyMC'];
-const demos=['https://gempa-indonesia.streamlit.app/','https://kiel0712.github.io/Dashboard-Disperkim/'];
+const stacks=()=>['JavaScript · Leaflet · Python','JavaScript · Google Drive API','SQL · DuckDB · Python',L('Analisis spasial','Spatial analysis')+' · pandas','NLP · Python · InSet',L('Deret waktu','Time series')+' · statsmodels',L('Statistika Bayesian','Bayesian statistics')+' · PyMC'];
+const demos=['dashboard-gempa/','https://kiel0712.github.io/Dashboard-Disperkim/'];
+const repos={2:'KieL0712.github.io/tree/main/projects/pengadaan-indonesia',3:'GEMASTIK-XVIII-Pemerataan-4G',4:'Analisis-Sentimen-BSPS',5:'Forecasting-Kurs-Rupiah'};
+const github=repo=>`<a class="code-link" href="https://github.com/KieL0712/${repo}" rel="noopener" target="_blank">${L('Lihat kode','View code')}</a>`;
 const focusIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
 const nf=(v,n=0)=>v.toLocaleString(lang==='id'?'id-ID':'en-US',{maximumFractionDigits:n,minimumFractionDigits:n});
 const shortDate=(d,yr=false)=>new Date(d+'T12:00:00').toLocaleDateString(lang==='id'?'id-ID':'en-GB',{day:'numeric',month:'short',...(yr?{year:'numeric'}:{})});
@@ -107,11 +109,11 @@ const searchIndex=projectOrder.map(i=>{
 const bookIndex=normalizeQuery('Storebook Google Merchandise Store GA4 SQL Python BigQuery Looker Studio dashboard checkout funnel e-commerce ecommerce traffic penjualan kunjungan analisis web pendapatan revenue sales orders pesanan machine learning logistic regression regresi logistik');
 const projectModes=()=>({
  2:[2021,2022,2023],
- 4:[L('Kata','Words'),L('Sentimen','Sentiment')],
+ 4:[L('Audit','Audit'),L('Sentimen','Sentiment'),L('Kata','Words')],
  5:[1,5,20].map(n=>n+L(' hari',n===1?' day':' days')),
  6:[2022,2023,2024,2026]
 });
-const labTitles=()=>['','',L('Jumlah tender','Tender count'),'',L('9.480 komentar','9,480 comments'),'USD / IDR',L('Kalender penelitian','Study calendar')];
+const labTitle=(i,m)=>['','',L('Jumlah tender','Tender count'),'',m?L('9.480 komentar','9,480 comments'):L('150 komentar berlabel negatif','150 comments labeled negative'),'USD / IDR',L('Kalender penelitian','Study calendar')][i];
 const animObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(!e.isIntersecting)return;
  e.target.classList.add('in-view');
@@ -176,7 +178,7 @@ function renderCards(){
    art='<coverage-map id="4g"><span class="loading-map" role="status">'+L('Memuat peta 4G…','Loading the 4G map…')+'</span></coverage-map>';
   }else{
    art=`<div class="lab" role="group" aria-label="${title}">
-    <div class="lab-head"><strong>${labTitles()[i]}</strong><div class="lab-switch">${projectModes()[i].map((label,k)=>`<button type="button" data-mode="${k}" aria-pressed="${modes[i]===k}">${label}</button>`).join('')}</div></div>
+    <div class="lab-head"><strong>${labTitle(i,modes[i])}</strong><div class="lab-switch">${projectModes()[i].map((label,k)=>`<button type="button" data-mode="${k}" aria-pressed="${modes[i]===k}">${label}</button>`).join('')}</div></div>
     <div class="viz"></div></div>`;
   }
   if(i===6)return `<article class="work-item thesis-story" data-card="6" style="--t:0ms">
@@ -192,8 +194,7 @@ function renderCards(){
   return section+`<article data-card="${i}" class="work-item ${feature?'dashboard-work':''} ${i===3?'coverage-work':filter==='all'&&i===5?'panorama':''}" style="--t:${n%2*65}ms">
    ${art}<div class="work-detail"><div class="work-tech">${metric}${stacks()[i]}</div>
    <h3><a href="${path(p)}">${title}</a></h3><p>${p.ringkas}</p>
-   <div class="work-actions">${feature?`<a class="live-demo" href="${demos[i]}" rel="noopener" target="_blank">${icon('play')} ${i===0?L('Buka dashboard','Open dashboard'):L('Coba demo','Try demo')}</a>`:''}
-   <a class="project-link" href="${path(p)}">${full()}</a>${[0,1,3,5].includes(i)?`<a class="project-link" href="${path(p)}#experiment">${({0:L('Coba ubah magnitudo','Change the magnitude'),1:L('Pilih prioritas','Prioritize reports'),3:L('Uji model','Test the model'),5:L('Bandingkan prediksi','Compare forecasts')})[i]}</a>`:''}${action}</div></div></article>`
+   <div class="work-actions">${feature?`<a class="live-demo" href="${demos[i]}"${i?' rel="noopener" target="_blank"':''}>${icon('play')} ${i?L('Coba demo','Try demo'):L('Buka dashboard','Open dashboard')}</a>`:''}<a class="project-link" href="${path(p)}">${full()}</a>${feature?'':github(repos[i])}</div></div></article>`
  };
  const book=`<article class="book-feature">
  <div class="book-info">
@@ -201,7 +202,7 @@ function renderCards(){
  <h3><a href="storebook/?lang=${lang}">${L('Pendapatan naik 98,6%, kunjungan naik 11,5%. Apa yang berubah?','Revenue nearly doubled. Visits grew just 11.5%.')}</a></h3>
  <p>${L('Dari setiap 10.000 kunjungan, 206 berlanjut ke checkout. Dua pekan sebelumnya, angkanya 122. Menurut perhitungan saya, perubahan ini menjelaskan sekitar <strong>75,6% dari kenaikan pendapatan</strong>.','Shoppers reached checkout on 2.06% of visits, up from 1.22%. I estimate that change accounted for <strong>75.6% of the $19,346 increase</strong> in revenue.')}</p>
  <div class="work-tech">GA4 · SQL · Python · Looker Studio</div>
- <div class="work-actions"><a class="live-demo" href="storebook/?lang=${lang}">${icon('play')} ${L('Buka dashboard','Open dashboard')}</a><a class="project-link" href="storebook/?lang=${lang}#path">${L('Alur pembelian','Purchase funnel')}</a></div></div>
+ <div class="work-actions"><a class="live-demo" href="storebook/?lang=${lang}">${icon('play')} ${L('Buka dashboard','Open dashboard')}</a>${github('KieL0712.github.io/tree/main/storebook')}</div></div>
  <div class="store-stage">
  <div class="store-tabs"><button aria-pressed="true" type="button">${L('Tren harian','Daily trends')}</button><button aria-pressed="false" type="button">${L('Rincian kenaikan pendapatan','Revenue breakdown')}</button></div>
  <store-trend></store-trend>
@@ -242,7 +243,10 @@ function renderCards(){
   animObserver.observe(article);
   if(i<2||i===3)return;
   const lab=article.querySelector('.lab'),viz=lab.querySelector('.viz');
-  const draw=()=>[,,bidViz,,wordViz,fxViz,calendarViz][i](viz,modes[i]);
+  const draw=()=>{
+   lab.querySelector('strong').textContent=labTitle(i,modes[i]);
+   [,,bidViz,,bspsViz,fxViz,calendarViz][i](viz,modes[i])
+  };
   lab.querySelectorAll('button[data-mode]').forEach(b=>b.onclick=()=>{
     modes[i]=+b.dataset.mode;
     lab.querySelectorAll('button[data-mode]').forEach(el=>el.setAttribute('aria-pressed',el===b));
@@ -264,9 +268,15 @@ function bidViz(v,m){
  const show=k=>{v.querySelector('.readout').textContent=names[k]+' · '+nf(values[k][1],1)+L('% bernilai ≥99% HPS','% at ≥99% of the estimate')};
  marks(v,show);show(2)
 }
-function wordViz(v,m){
- const words=series.words;
+function bspsViz(v,m){
  if(!m){
+  const [against,support,unclear]=series.audit;
+  const parts=[[against,'--negative',L('mengkritik BSPS','criticize BSPS')],[support,'--positive',L('mendukung','support it')],[unclear,'--series-b',L('sikapnya tidak jelas','no clear stance')]];
+  v.innerHTML=`<div class="audit-dots" aria-hidden="true">${parts.map(([n,c])=>`<i style="background:var(${c})"></i>`.repeat(n)).join('')}</div><div class="readout">${parts.map(([n,c,s])=>`<span><b style="color:var(${c})">${n}</b> ${s}</span>`).join('')}</div>`;
+  return
+ }
+ const words=series.words;
+ if(m===2){
   const group=ids=>`<div>${ids.map(i=>`<button data-k="${i}" style="--size:${3.05+5.3*words[i][1]/words[0][1]}cqw;--j:${i%4}">${words[i][0]}</button>`).join('')}</div>`;
   v.innerHTML=`<div class="cloud">${group([11,4,9])}${group([7,0,2,10])}${group([6,1,3,14])}${group([13,5,12,8])}</div><div class="readout" aria-live="polite"></div>`;
   const show=k=>v.querySelector('.readout').textContent='“'+words[k][0]+'” · '+nf(words[k][1])+L(' dari 9.480 komentar',' of 9,480 comments');
@@ -309,34 +319,16 @@ function fxViz(v,m){
  input.onpointermove=e=>{if(e.pointerType==='mouse'&&!e.buttons){const b=input.getBoundingClientRect();show(Math.min(n-1,Math.max(0,Math.round((e.clientX-b.left)*(n-1)/b.width))))}};
  show(n-1)
 }
-let openJob = null;
+let photoJob = 0;
 function jobs() {
  const list = $('#jobs');
  list.innerHTML = data[lang].jobs.map((job,i) => `
    <article class="internship">
-    <h3><button type="button" id="job-${i}" class="job-heading" aria-expanded="${i===openJob}" aria-controls="job-detail-${i}">
-      <span class="org">${job.org}</span>
-      <span class="role">${job.peran}</span>
-      <span class="period">${job.periode}</span>
-      <span class="job-toggle" aria-hidden="true">${icon('plus')}</span>
-    </button></h3>
-    <div class="jobbody" id="job-detail-${i}" aria-labelledby="job-${i}" ${i===openJob?'':'hidden'}>
-      <div>${job.poin.map(s=>'<p>'+s+'</p>').join('')}${i===1?`<a class="job-link textlink" href="${path(data[lang].projects[1])}">${L('Buka dashboard Disperkim','See the Disperkim dashboard')}</a>`:''}</div>
-      <div class="shots">${job.photos.map((photo,k)=>`<button type="button" data-image="${k}"><img loading="lazy" alt="${photo.caption}" src="${photo.src}" width="${!k&&i!==1?1080:1920}" height="${!k&&i!==1?1920:i===2?1440:1080}"></button>`).join('')}</div>
-    </div>
+      <div class="jobbody"><h3>${job.org}</h3>
+      <div class="job-meta"><span>${job.peran}</span><span>${job.periode}</span></div>
+      ${job.poin.map(s=>'<p>'+s+'</p>').join('')}${i===1?`<a class="job-link textlink" href="${path(data[lang].projects[1])}">${L('Baca studi kasus dashboard ini','Read the dashboard case study')}</a>`:''}</div>
+      <div class="shots">${job.photos.map((photo,k)=>`<button type="button" data-job="${i}" data-image="${k}"><img loading="lazy" alt="${photo.caption}" src="${photo.src}" width="${!k&&i!==1?1080:1920}" height="${!k&&i!==1?1920:i===2?1440:1080}"></button>`).join('')}</div>
    </article>`).join('');
- const buttons = [...list.querySelectorAll('.job-heading')];
- buttons.forEach((button,i) => {
-   button.onclick = () => {
-     openJob = openJob===i ? null : i;
-     buttons.forEach((item,k) => {
-       item.setAttribute('aria-expanded',k===openJob);
-       document.getElementById(item.getAttribute('aria-controls')).hidden = k!==openJob;
-     });
-     const header = document.querySelector('header.at-opening');
-     if (button.getBoundingClientRect().top < header.offsetHeight) button.scrollIntoView({block:'start',behavior:'instant'});
-   };
- });
 }
 function introText(){
  const p=$('#intro'),line=p.dataset[lang],subject=L('mahasiswa Sains Data','data science student');
@@ -382,7 +374,7 @@ render();
  const map=document.getElementById('4g');
  const atMap=map&&map.getBoundingClientRect().top<innerHeight/2&&map.getBoundingClientRect().bottom>innerHeight/2;
  const anchor=highlightedSection();
- lang=k;const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);
+ lang=k;rememberLanguage(lang);const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);
  render();(atMap?document.getElementById('4g'):anchor)?.scrollIntoView({behavior:'instant'});
 });
 let searchTimer;
@@ -408,8 +400,7 @@ document.addEventListener('keydown',e=>{
 const detail=$('#detail'),gallery=$('#gallery');
 let current=0;
 function showPhoto(n){
- if(openJob===null)return;
- const photos=data[lang].jobs[openJob].photos;
+ const photos=data[lang].jobs[photoJob].photos;
  current=(n+photos.length)%photos.length;const p=photos[current];
  $('#photo').src=p.src;$('#photo').alt=p.caption;$('#caption').textContent=p.caption;
  if(!gallery.open)gallery.showModal()
@@ -467,7 +458,7 @@ document.addEventListener('click',e=>{
  if($('#nav').classList.contains('open'))menu(false);
  if(el?.matches('[data-frame]')){const i=+detail.dataset.index;slideIndex.set(i,+el.dataset.frame);paintFrame(i,true)}
  if(el?.matches('[data-project]'))openFrame(+el.dataset.project);
- if(el?.matches('[data-image]'))showPhoto(+el.dataset.image);
+ if(el?.matches('[data-image]')){photoJob=+el.dataset.job;showPhoto(+el.dataset.image)}
  if(el?.matches('#detail .home-button')){detail.close();$('#atas').focus({preventScroll:true})}
  if(el?.matches('.close'))el.closest('dialog').close();
  if(e.target.matches('dialog'))e.target.close()
@@ -492,7 +483,7 @@ function highlightedSection(){
 }
 function track(){
  const current=highlightedSection();
- const id=({skills:'profil',engineering:'proyek'})[current?.id]??current?.id;
+ const id=current?.id==='skills'?'profil':current?.id;
  for(const a of menuLinks){
   const active=a.hash==='#'+id;
   if(active===a.classList.contains('current'))continue;

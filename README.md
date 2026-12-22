@@ -7,16 +7,20 @@ Situs portofolio Wisam Ahmada Tuqo Wahdana, mahasiswa Sains Data Universitas Bra
 | Halaman | Isi |
 |---|---|
 | `index.html` | Beranda: ringkasan, daftar proyek, skripsi, pengalaman, kontak |
-| `gempa.html` | Dashboard Gempa Bumi Indonesia |
+| [`storebook/`](storebook/) | Analisis penjualan Google Merchandise Store: SQL, Python, Looker Studio |
+| `gempa.html` | Studi kasus peta gempa Indonesia |
+| [`dashboard-gempa/`](dashboard-gempa/) | Dashboard gempa yang mengambil data BMKG dan USGS langsung di browser |
 | `disperkim.html` | Sistem Dokumen Dinas Disperkim Kota Batu |
 | [Pengadaan pemerintah 2021–2023](projects/pengadaan-indonesia/) | 257.535 tender: indikator risiko, SQL (DuckDB), Python, regresi logistik |
 | `sinyal-4g.html` | Kesenjangan sinyal 4G, GEMASTIK XVIII |
-| `bsps.html` | Analisis sentimen program BSPS |
+| `bsps.html` | Sentimen komentar tentang BSPS dan audit 510 labelnya |
 | `kurs.html` | Peramalan kurs Rupiah |
 | `skripsi.html` | Skripsi: harga pangan saat jeda MBG |
 | `cv/` | CV dalam format PDF |
 
-Situs statis dengan enam proyek dan satu bagian skripsi dalam bahasa Inggris dan Indonesia. Beranda memakai data.js, series.js, main.js dan field.js. Setiap studi memuat ringkasan dan data di study-values. case.js dan graphs.js menangani pilihan grafik, tabel dan unduhan. evidence/ berisi salinan hasil analisis dari repositori terkait. Komponen lama masih memakai assets/dc.js dan morphdom (MIT).
+Situs statis dengan tujuh proyek dan satu bagian skripsi dalam bahasa Inggris dan Indonesia. locale.js memilih bahasa dari `?lang=` di alamat, pilihan terakhir pengunjung, lalu bahasa browser. Beranda memakai data.js, series.js dan main.js. Setiap studi memuat ringkasan dan data di study-values. case.js dan graphs.js menangani pilihan grafik, tabel dan unduhan. evidence/ berisi salinan hasil analisis dari repositori terkait. Komponen lama masih memakai assets/dc.js dan morphdom (MIT). media/og/ berisi gambar pratinjau 1200 × 630 untuk tautan yang dibagikan.
+
+Perhitungan provinsi dan kota terdekat di dashboard-gempa dicocokkan dengan versi Python. Jalankan `node dashboard-gempa/tests/paritas.mjs` untuk mengulang pengujiannya.
 
 ## Analisis pengadaan
 

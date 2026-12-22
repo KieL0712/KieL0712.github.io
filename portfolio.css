@@ -37,6 +37,12 @@ header.at-opening .btn.contact-top:hover{background:var(--ink);color:var(--paper
 .opening .social{border-color:var(--stroke);gap:8px;padding-left:16px;margin-left:6px}
 .opening .social a{color:var(--body);height:44px;min-width:36px}
 .opening .social a:hover{color:var(--ink);transform:translateY(-2px)}
+.worked-at{
+ display:block;max-width:31em;margin-top:clamp(24px,2.4vw,34px);padding-top:16px;border-top:1px solid var(--rule);
+ font-size:1rem;line-height:1.5;letter-spacing:-.012em;color:var(--body);text-wrap:pretty;
+ text-decoration:underline;text-decoration-color:var(--stroke);text-underline-offset:5px
+}
+.worked-at:hover{color:var(--accent);text-decoration-color:currentColor}
 .globe-art{margin:0 -3% 0 -1%;background:radial-gradient(ellipse closest-side,#3260cc24,#204cbf1f 65%,transparent 100%)}
 .globe-art:before{inset:-6% -8%;opacity:.24;mask-image:radial-gradient(ellipse closest-side,#000 64%,transparent 99%);background-size:37px 37px}
 .globe-art:after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 38% 30% at 39% 25%,#4989ff40,transparent),radial-gradient(ellipse 33% 37% at 72% 59%,#393ffc33,transparent)}
@@ -73,10 +79,8 @@ main .block h2:not(.eyebrow),#skripsi .eyebrow,.bio-copy h3{line-height:1.14;fon
 .work-item .work-actions a:not(.live-demo):hover,.book-feature .work-actions a:not(.live-demo):hover{text-decoration:underline;text-underline-offset:5px}
 .work-detail p,.book-info p{text-wrap:pretty}
 #cards .work-item{animation:none}
-.jobbody[hidden],.internship [hidden],.globe-art [hidden]{display:none!important}
-#jobs .org{letter-spacing:-.038em}
+.globe-art [hidden]{display:none!important}
 .work-actions :is(.project-link,.mini-open){color:var(--accent)}
-#jobs .job-toggle{border-color:var(--stroke)}
 .method-note{margin-top:24px;border-block:1px solid var(--rule);max-width:100%}
 .method-note summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 0;font-size:1.08rem;font-weight:600;list-style:none}
 .method-note summary::-webkit-details-marker{display:none}
@@ -248,7 +252,11 @@ main .block h2:not(.eyebrow),#skripsi .eyebrow,.bio-copy h3{line-height:1.14;fon
 }
 
 
-coverage-map:not(:defined){min-height:240px;max-height:680px;aspect-ratio:1020/520;display:grid;place-content:center;background:var(--surface);border-radius:var(--radius);color:var(--body)}
+/* Hold the finished map's height while it loads, so links further down the page land where they should. */
+coverage-map:not(:defined){box-sizing:content-box;height:86px;padding-bottom:52.4%;position:relative;background:var(--surface);border-radius:var(--radius);color:var(--body)}
+coverage-map .loading-map{position:absolute;inset:0;display:grid;place-content:center}
+@media(max-width:1023px){coverage-map:not(:defined){height:150px;padding-bottom:50%}}
+@media(max-width:782px){coverage-map:not(:defined){height:360px;padding-bottom:50%}}
 #query{font-size:1rem}
 #query:focus-visible{outline:0}
 .project-search input::placeholder{font-size:.93rem}

@@ -1,5 +1,5 @@
 (()=>{
- const {terms,rows,more}=JSON.parse(document.getElementById('study-values').textContent);
+ const {terms,rows,more,audit}=JSON.parse(document.getElementById('study-values').textContent);
  const id=document.documentElement.lang==='id', L=(a,b)=>id?a:b;
  const pc=(n,total)=> (n*100/total).toLocaleString(id?'id-ID':'en-US',{maximumFractionDigits:1,minimumFractionDigits:1})+'%';
  const el=document.createElement('section');
@@ -9,6 +9,17 @@
  const yearBox=document.createElement('section');
  yearBox.className='case-shell';yearBox.id='full-model';
  document.querySelector('#overview').after(yearBox);
+ const auditBox=document.createElement('section'),noStance=audit.reduce((n,[,c])=>n+c,0);
+ auditBox.className='case-shell';auditBox.id='audit';
+ yearBox.before(auditBox);
+ auditBox.innerHTML=`<div class="case-width full-grid">
+ <div><p class="case-kind">${L('Audit 510 label','Audit of 510 labels')}</p>
+ <h2>${L('Mengapa hasilnya berbeda?','Why do the two readings differ?')}</h2>
+ <p>${L('Model menilai nada kalimat. Pembacaan ulang menilai sikap terhadap BSPS. Keluhan tentang cicilan rumah komersial, misalnya, bernada negatif walaupun tidak membahas bantuan ini.','The model scores tone. The second reading looks for a stance on BSPS. A complaint about a commercial mortgage sounds negative without being about the grants.')}</p>
+ <p>${L('Grafik setelah bagian ini memakai label dari model. Anggap sebagai gambaran nada komentar, belum sebagai penilaian terhadap program.','The charts after this section use the model’s labels. Take them as a picture of tone rather than a verdict on the program.')}</p></div>
+ <div><h3>${L(`Isi ${noStance} komentar yang sikapnya tidak jelas`,`What the ${noStance} comments without a clear stance were about`)}</h3>
+ <div class="reasonList">${audit.map(([name,n])=>`<div><span>${name.split('|')[id?1:0]}</span><b>${n}</b><i aria-hidden="true" style="width:${n/audit[0][1]*100}%"></i></div>`).join('')}</div>
+ <div class="case-data"><a href="https://github.com/KieL0712/Analisis-Sentimen-BSPS#lapis-2--sikap-terhadap-program">${L('Metode audit di GitHub','Audit method on GitHub')}</a><a href="evidence/1-topics.csv" download>${L('Unduh CSV','Download CSV')}</a></div></div></div>`;
  yearBox.innerHTML=`<div class="case-width full-grid">
  <div><p class="case-kind">${L('Sentimen per tahun','Sentiment by year')}</p>
  <h2>${L('Bagaimana sentimen berubah?', 'How did sentiment change?')}</h2>
@@ -65,5 +76,5 @@
  }
  buttons.forEach((b,i)=>b.onclick=()=>{if(i===2)rank=!rank;else size=i+1;render()});
  render();
- if(['#language','#full-model'].includes(location.hash))window.addEventListener('load',()=>document.querySelector(location.hash)?.scrollIntoView({behavior:'instant'}),{once:true});
+ if(['#audit','#language','#full-model'].includes(location.hash))window.addEventListener('load',()=>document.querySelector(location.hash)?.scrollIntoView({behavior:'instant'}),{once:true});
 })();

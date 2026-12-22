@@ -103,7 +103,7 @@ body{margin:0;background:var(--paper)!important;color:var(--ink);font:1rem/1.64 
 .case-links a:hover{border-color:var(--accent)}
 .case-links a:first-child:hover{border-color:transparent}
 .case-shell .case-visual,.exp-board{border-radius:var(--radius);background:var(--card)}
-.case-data a,.case-data button{min-height:40px}
+.case-data a,.case-data button{min-height:40px;display:inline-flex;align-items:center}
 .case-visual #plot svg text,.has-study #app svg text{font-family:var(--font)}
 .case-width .case-kind{letter-spacing:.09em}
 .case-method .case-source{color:var(--muted)}

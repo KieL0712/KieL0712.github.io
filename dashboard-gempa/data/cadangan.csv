@@ -1,0 +1,113 @@
+time,latitude,longitude,depth,mag,magType,id,place,type
+2026-12-22T09:30:13Z,-6.0516,104.4741,30.82,5,mb,us7000u7v7,"111 km SW of Bandar Lampung, Indonesia",earthquake
+2026-12-21T16:56:42Z,-9.4352,112.8761,35,4.6,mb,us7000u7nf,"136 km S of Dampit, Indonesia",earthquake
+2026-12-20T22:33:45Z,-6.429,129.1208,198.638,4.4,mb,us7000u7hy,Banda Sea,earthquake
+2026-12-20T08:16:55Z,0.5122,126.098,35,4.9,mb,us7000u7e5,"146 km WSW of Ternate, Indonesia",earthquake
+2026-12-20T04:49:09Z,-5.3676,130.3766,73.315,4.6,mb,us7000u7df,"264 km W of Tual, Indonesia",earthquake
+2026-12-19T06:03:01Z,-5.059,130.4188,10,5.7,mww,us7000u78j,"252 km SE of Masohi, Indonesia",earthquake
+2026-12-18T20:02:02Z,-7.3562,105.42,18.312,4.6,mb,us7000u75j,"117 km SSW of Labuan, Indonesia",earthquake
+2026-12-18T19:16:34Z,-9.4144,113.9541,48.877,4.4,mb,us7000u757,"114 km S of Gambiran Satu, Indonesia",earthquake
+2026-12-18T18:03:22Z,0.256,121.9855,193.271,4.5,mb,us7000u74t,"123 km WSW of Gorontalo, Indonesia",earthquake
+2026-12-18T07:06:48Z,-9.4871,121.3981,104.467,5.9,mww,us7000u6yx,"76 km SSW of Ende, Indonesia",earthquake
+2026-12-18T01:40:56Z,-5.932,127.0568,10,4.5,mb,us7000u6xp,"277 km SSW of Ambon, Indonesia",earthquake
+2026-12-17T15:42:26Z,-7.7548,120.4365,10,4.8,mb,us7000u6td,"94 km N of Ruteng, Indonesia",earthquake
+2026-12-17T14:36:57Z,-7.8869,120.3596,13.121,5.1,mb,us7000u6t1,"80 km N of Ruteng, Indonesia",earthquake
+2026-12-16T02:36:44Z,-7.7127,128.9909,70.731,4.4,mb,us7000u6gp,"237 km ENE of Lospalos, Timor Leste",earthquake
+2026-12-15T19:23:08Z,2.6408,127.1355,78.919,4.6,mb,us7000u6e5,"140 km NW of Tobelo, Indonesia",earthquake
+2026-12-15T14:05:26Z,-6.2893,102.2964,10,4.9,mb,us7000u6bu,"271 km SSW of Pagar Alam, Indonesia",earthquake
+2026-12-15T13:11:51Z,5.6486,125.4073,53.597,4.9,mb,us7000u6br,"3 km WNW of Nuing, Philippines",earthquake
+2026-12-15T13:01:21Z,5.446,125.4266,10.769,4.7,mb,us7000u6bq,"6 km NW of Sarangani, Philippines",earthquake
+2026-12-15T05:15:06Z,1.2987,126.378,39.524,4.7,mb,us7000u69t,"125 km WNW of Ternate, Indonesia",earthquake
+2026-12-15T02:25:40Z,5.4061,125.3333,77.804,4.7,mb,us7000u694,"14 km W of Sarangani, Philippines",earthquake
+2026-12-14T11:06:45Z,-8.2103,118.5908,10,4.6,mb,us7000u642,"31 km NNW of Bima, Indonesia",earthquake
+2026-12-14T01:04:32Z,-8.3797,122.6006,180.423,4.3,mb,us7000u62h,"50 km ENE of Maumere, Indonesia",earthquake
+2026-12-13T13:06:26Z,-6.5506,128.169,304.53,4.5,mb,us7000u60h,"253 km NNE of Lospalos, Timor Leste",earthquake
+2026-12-13T06:06:38Z,-3.883,129.231,111.822,4.5,mb,us7000u5yi,"69 km SSE of Amahai, Indonesia",earthquake
+2026-12-12T19:38:47Z,-1.1657,138.6842,10,4.5,mb,us7000u5wd,"268 km NW of Abepura, Indonesia",earthquake
+2026-12-12T16:16:23Z,-6.9536,126.96,388.992,4.5,mb,us7000u5vq,"173 km N of Lospalos, Timor Leste",earthquake
+2026-12-12T11:20:38Z,2.7506,126.6628,37.381,5.5,mb,us7000u5ua,"187 km NW of Tobelo, Indonesia",earthquake
+2026-12-12T09:27:47Z,5.4958,125.4495,204.392,5,mww,us7000u5u2,"9 km SSE of Bukid, Philippines",earthquake
+2026-12-12T08:17:36Z,2.7082,126.7187,46.577,4.6,mb,us7000u5tm,"179 km NW of Tobelo, Indonesia",earthquake
+2026-12-12T03:25:35Z,-9.706,107.9608,10,4.6,mb,us7000u5sj,"247 km SSW of Cilacap, Indonesia",earthquake
+2026-12-12T01:20:31Z,2.7403,126.7571,35,5,mb,us7000u5s0,"178 km NW of Tobelo, Indonesia",earthquake
+2026-12-12T01:17:43Z,2.7157,126.6585,35,4.4,mb,us7000u730,"185 km NW of Tobelo, Indonesia",earthquake
+2026-12-11T16:24:55Z,4.3731,125.8271,88.826,4.9,mb,us7000u5m4,"120 km SSE of Sarangani, Philippines",earthquake
+2026-12-10T16:22:13Z,-7.9488,130.3659,10,5.1,mb,us6000uhhj,"Pulau Pulau Tanimbar, Indonesia",earthquake
+2026-12-10T15:36:30Z,2.6929,126.6073,39.548,4.4,mb,us7000u6v9,"188 km NW of Tobelo, Indonesia",earthquake
+2026-12-10T07:42:29Z,-2.2998,138.9592,43.006,4.5,mb,us7000u6v0,"188 km W of Abepura, Indonesia",earthquake
+2026-12-10T02:56:47Z,5.105,95.6929,10,4.5,mb,us6000uheb,"42 km SW of Sigli, Indonesia",earthquake
+2026-12-09T18:01:23Z,-8.5909,111.4983,64.449,5,mb,us6000uhb3,"61 km SSW of Trenggalek, Indonesia",earthquake
+2026-12-09T12:03:12Z,-6.3793,104.5226,38.138,4.5,mb,us6000uh7f,"133 km SW of Bandar Lampung, Indonesia",earthquake
+2026-12-09T11:07:18Z,3.8238,122.9091,544.101,5.3,mb,us6000uh77,"268 km SSE of Tabiauan, Philippines",earthquake
+2026-12-09T09:54:55Z,-6.0713,131.4254,35,4.6,mb,us6000uh70,"154 km WSW of Tual, Indonesia",earthquake
+2026-12-08T23:43:21Z,-3.0144,139.4586,35,4.1,mb,us7000u6dd,"138 km WSW of Abepura, Indonesia",earthquake
+2026-12-08T23:39:28Z,-6.9336,129.5386,126.726,4.1,mb,us7000u6db,Banda Sea,earthquake
+2026-12-08T20:10:09Z,0.0628,123.6372,159.498,4.6,mb,us6000uh1e,"82 km SE of Gorontalo, Indonesia",earthquake
+2026-12-08T05:55:57Z,-7.5215,128.0758,140.685,5,mb,us6000ugxw,"162 km NE of Lospalos, Timor Leste",earthquake
+2026-12-08T01:03:45Z,-8.3377,116.7154,10,5,mww,us6000ugww,"18 km NNE of Labuan Lombok, Indonesia",earthquake
+2026-12-07T07:10:25Z,-0.1038,123.1042,127.828,4.6,mb,us6000ug8f,"71 km S of Gorontalo, Indonesia",earthquake
+2026-12-07T00:49:07Z,-1.0389,134.5597,35,4.2,mb,us7000u64t,"58 km ESE of Manokwari, Indonesia",earthquake
+2026-12-06T17:33:57Z,-10.3308,122.7149,55.58,5.2,mb,us6000ug4r,"57 km NW of Baa, Indonesia",earthquake
+2026-12-06T13:50:43Z,-8.745,124.2024,119.024,4.6,mb,us6000ug40,"54 km NNW of Pante Makasar, Timor Leste",earthquake
+2026-12-06T07:15:48Z,-7.5879,126.3714,10.147,4.5,mb,us6000ug2p,"98 km N of Baukau, Timor Leste",earthquake
+2026-12-06T06:03:18Z,-6.0846,113.0772,574.443,5.6,mww,us6000ug1q,"112 km NNE of Bangkalan, Indonesia",earthquake
+2026-12-05T22:23:45Z,0.0516,123.7565,115.782,4.5,mb,us6000ug08,"87 km WSW of Modisi, Indonesia",earthquake
+2026-12-05T13:06:22Z,3.4155,126.2691,10,4.8,mb,us6000ufx6,"237 km SSE of Sarangani, Philippines",earthquake
+2026-12-05T09:03:26Z,6.3273,126.2271,70.06,4.5,mb,us6000ufwh,"6 km SE of Pondaguitan, Philippines",earthquake
+2026-12-05T03:36:38Z,-8.2088,129.0866,10,4.7,mb,us6000ufuw,"232 km E of Lospalos, Timor Leste",earthquake
+2026-12-04T21:37:49Z,-6.6416,106.1003,66.839,4.5,mb,us6000ufsb,"35 km SSW of Rangkasbitung, Indonesia",earthquake
+2026-12-04T18:54:13Z,6.3753,125.0554,273.878,4.2,mb,us6000ufq1,"6 km S of Lampitak, Philippines",earthquake
+2026-12-03T11:32:08Z,-8.3127,121.4202,10,5.3,mb,us6000ufaj,"64 km NNW of Ende, Indonesia",earthquake
+2026-12-03T05:14:52Z,-0.2176,98.219,20.429,4.4,mb,us6000uh9n,"98 km SSE of Teluk Dalam, Indonesia",earthquake
+2026-12-02T20:07:10Z,2.9808,126.8108,10,5.4,mb,us6000uf62,"192 km NW of Tobelo, Indonesia",earthquake
+2026-12-02T15:59:37Z,2.9758,126.7499,35,5.3,mww,us6000uf3p,"196 km NW of Tobelo, Indonesia",earthquake
+2026-12-02T13:17:45Z,-0.6022,99.9207,89.57,5,mww,us6000uf1n,"22 km W of Pariaman, Indonesia",earthquake
+2026-12-02T10:33:21Z,1.2677,126.8274,81.644,4.5,mb,us6000uf0z,"81 km NW of Ternate, Indonesia",earthquake
+2026-12-01T22:56:49Z,-6.6585,128.4317,288.504,4.2,mb,us6000uexn,"259 km NE of Lospalos, Timor Leste",earthquake
+2026-12-01T12:11:34Z,0.2649,121.5223,156.297,4.8,mb,us6000uetj,"174 km W of Gorontalo, Indonesia",earthquake
+2026-12-01T07:20:46Z,-8.8053,125.1646,10,4.8,mb,us6000ues2,"21 km NNW of Maliana, Timor Leste",earthquake
+2026-11-30T22:18:00Z,-2.7471,141.0133,20.648,4.7,mb,us6000ugse,"32 km WSW of Vanimo, Papua New Guinea",earthquake
+2026-11-30T17:09:59Z,-4.8285,138.816,10,4.2,mb,us6000ugsa,"109 km NE of Agats, Indonesia",earthquake
+2026-11-30T02:49:41Z,2.728,126.6583,49.076,4.7,mb,us6000ugr9,"186 km NW of Tobelo, Indonesia",earthquake
+2026-11-29T19:39:45Z,-8.4638,120.3116,10,4.3,mb,us6000ufpg,"23 km NW of Ruteng, Indonesia",earthquake
+2026-11-29T19:36:35Z,5.7675,126.0757,122.603,4,mb,us6000ufph,"50 km ESE of Mangili, Philippines",earthquake
+2026-11-29T15:25:19Z,-3.1872,135.0517,10,4.2,mb,us6000ufpd,"53 km WNW of Nabire, Indonesia",earthquake
+2026-11-29T15:18:59Z,0.1949,123.991,139.089,4.5,mb,us6000uebr,"57 km WSW of Modisi, Indonesia",earthquake
+2026-11-29T11:13:56Z,-6.6688,125.5083,528.683,4.3,mb,us6000ueb2,"207 km N of Metinaro, Timor Leste",earthquake
+2026-11-29T04:54:24Z,2.781,126.7689,35,5,mb,us6000ue9f,"180 km NW of Tobelo, Indonesia",earthquake
+2026-11-29T01:41:06Z,-3.3006,139.7922,97.368,4.1,mb,us6000ufp0,"121 km SW of Abepura, Indonesia",earthquake
+2026-11-29T01:30:50Z,2.784,126.7372,35,5.4,mb,us6000ue8i,"183 km NW of Tobelo, Indonesia",earthquake
+2026-11-29T01:04:21Z,2.6512,126.9886,35,4.5,mb,us6000ue8e,"152 km NW of Tobelo, Indonesia",earthquake
+2026-11-28T21:14:24Z,2.8472,126.7811,27.12,5.2,mb,us6000ue77,"184 km NW of Tobelo, Indonesia",earthquake
+2026-11-28T21:12:45Z,2.878,126.9304,22.95,5.1,mb,us6000ue76,"174 km NW of Tobelo, Indonesia",earthquake
+2026-11-28T21:03:27Z,2.9232,126.9449,35,5.2,mb,us6000ue72,"177 km NW of Tobelo, Indonesia",earthquake
+2026-11-28T20:20:36Z,-3.7211,128.2928,109.752,4.5,mb,us6000ue6v,"12 km ESE of Ambon, Indonesia",earthquake
+2026-11-28T11:07:21Z,1.339,127.9432,154.58,4.7,mb,us6000ue3f,"43 km S of Tobelo, Indonesia",earthquake
+2026-11-28T01:36:48Z,2.2887,126.0358,80.229,4.6,mb,us6000ue1d,"137 km NE of Bitung, Indonesia",earthquake
+2026-11-27T23:41:52Z,0.2938,122.7331,305.41,4,mb,us6000ue0r,"45 km SW of Gorontalo, Indonesia",earthquake
+2026-11-27T13:40:05Z,-6.1556,130.9383,64.33,4.3,mb,us6000udwp,"209 km WSW of Tual, Indonesia",earthquake
+2026-11-27T04:17:08Z,2.0474,126.6951,33.595,4.7,mb,us6000udu6,"150 km WNW of Tobelo, Indonesia",earthquake
+2026-11-27T02:39:20Z,-7.8241,120.5255,12.822,4.3,mb,us6000ufc2,"87 km N of Ruteng, Indonesia",earthquake
+2026-11-26T18:23:45Z,-7.9358,120.3411,10,4.2,mb,us6000ufd4,"75 km N of Ruteng, Indonesia",earthquake
+2026-11-26T16:18:00Z,4.6258,125.8,166.5,4.5,mb,us6000udqa,"93 km SSE of Sarangani, Philippines",earthquake
+2026-11-26T13:51:23Z,-7.7324,120.7142,10,4.3,mb,us6000udnc,"101 km NNE of Ruteng, Indonesia",earthquake
+2026-11-26T09:08:40Z,-10.5618,117.1955,15.139,5.5,mb,us6000udm8,"204 km S of Taliwang, Indonesia",earthquake
+2026-11-26T09:00:41Z,-10.773,117.1007,10,4.8,mb,us6000udm5,"225 km S of Taliwang, Indonesia",earthquake
+2026-11-25T18:29:58Z,-6.8566,105.2746,35,4.2,mb,us6000uf2w,"81 km SW of Labuan, Indonesia",earthquake
+2026-11-25T18:11:07Z,-9.2929,106.702,10,4,mb,us6000uf2u,"245 km SSW of Banjar, Indonesia",earthquake
+2026-11-25T12:08:13Z,-0.3577,123.0389,109.066,5.1,mb,us6000udf2,"71 km NNE of Luwuk, Indonesia",earthquake
+2026-11-24T19:32:59Z,-4.1977,136.8424,10,4.2,mb,us6000uev3,"175 km ESE of Nabire, Indonesia",earthquake
+2026-11-24T13:15:16Z,-3.5502,140.3942,51.893,4.2,mb,us6000ueuu,"108 km SSW of Abepura, Indonesia",earthquake
+2026-11-24T11:51:35Z,-6.56,129.8376,156.158,4.4,mb,us6000ud70,Banda Sea,earthquake
+2026-11-24T03:12:24Z,-7.2455,125.1556,518.522,4.3,mb,us6000ud41,"149 km N of Likisá, Timor Leste",earthquake
+2026-11-24T00:15:06Z,1.6866,127.4088,135.193,4.6,mb,us6000ud35,"66 km W of Tobelo, Indonesia",earthquake
+2026-11-23T23:33:56Z,-6.5092,108.6828,250.429,4.2,mb,us6000uek6,"25 km NNE of Cirebon, Indonesia",earthquake
+2026-11-23T15:55:43Z,-6.9906,131.0209,35,4.4,mb,us6000ucz8,"243 km SW of Tual, Indonesia",earthquake
+2026-11-23T11:24:31Z,1.4066,132.0741,10,4.8,mb,us6000ucyd,"206 km SSE of Tobi Village, Palau",earthquake
+2026-11-23T07:36:22Z,-7.4629,128.3659,135.935,5.4,mww,us6000ucx6,"190 km NE of Lospalos, Timor Leste",earthquake
+2026-11-23T06:47:39Z,-7.145,129.4598,139.289,4.5,mb,us6000ucwx,"Kepulauan Babar, Indonesia",earthquake
+2026-11-23T06:28:30Z,1.4237,126.3006,48.271,4.7,mb,us6000ucws,"130 km E of Bitung, Indonesia",earthquake
+2026-11-23T05:17:57Z,-8.2226,109.1393,81.469,4.5,mb,us6000uejp,"56 km SSE of Cilacap, Indonesia",earthquake
+2026-11-23T05:15:44Z,-7.521,128.6752,129.449,4.3,mb,us6000ucwk,"215 km ENE of Lospalos, Timor Leste",earthquake
+2026-11-23T00:08:01Z,2.9602,126.3749,53.297,4.7,mb,us6000ucv4,"217 km NE of Bitung, Indonesia",earthquake
+2026-11-22T23:50:42Z,3.061,126.424,29.384,4.7,mb,us6000ucv2,"229 km NW of Tobelo, Indonesia",earthquake

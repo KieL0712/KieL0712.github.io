@@ -41,7 +41,8 @@
     ]
   }
   const [action, kicker, title, intro, method] = config[name]
-  document.querySelector('#overview .case-links').insertAdjacentHTML('afterbegin','<a href="#experiment">'+action+'</a>')
+  // On the earthquake page the live dashboard stays the first action.
+  document.querySelector('#overview .case-links').insertAdjacentHTML(name==='windows'?'beforeend':'afterbegin','<a href="#experiment">'+action+'</a>')
   const section = document.createElement('section')
   section.id='experiment'
   section.className='case-shell'
